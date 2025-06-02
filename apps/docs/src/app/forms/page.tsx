@@ -26,6 +26,10 @@ interface FormData {
     startDate?: Date;
     endDate?: Date;
 
+    // Individual Certificate
+    subject?: string;
+    customText?: string;
+
     // IBAN (for specific steps)
     iban?: string;
 
@@ -55,7 +59,8 @@ export default function FormPage() {
                         <Steppers activeStep={activeStep} steps={steps} />
                         <Form<FormData>
                             onSubmit={handleFormSubmit}
-                            mode="onChange"
+                            mode="onSubmit"
+                            reValidateMode="onChange"
                             defaultValues={{
                                 salutation: '',
                                 title: '',
@@ -66,6 +71,8 @@ export default function FormPage() {
                                 city: '',
                                 country: '',
                                 address: '',
+                                subject: '',
+                                customText: '',
                                 iban: '',
                             }}
                         >
