@@ -114,7 +114,6 @@ export const Footer: React.FC<FooterProps> = ({
                                 style={{
                                     textDecoration: 'none',
                                     color: 'inherit',
-                                    marginRight: link.showSeparator ? '8px' : '0',
                                 }}
                             >
                                 {link.text}

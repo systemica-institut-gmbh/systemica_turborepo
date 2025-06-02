@@ -5,7 +5,7 @@ import { Footer } from '@ui-mui/footer';
 import { ThemeProvider } from '../components/themeProvider';
 
 export const metadata: Metadata = {
-    title: 'Systemica Docs',
+    title: 'Systemica Institut',
     description: 'Systemica Documentation Portal',
 };
 
