@@ -7,6 +7,7 @@ import IndividualCertificate from "./individualCertificate";
 import ContinuingEducationCertificate from "./continuingEducationCertificate";
 import IntermediateExamCertificate from "./intermediateExamCertificate";
 import IndividualParticipation from "./individualParticipation";
+import CancellationFeeInvoice from "./cancellationFeeInvoice";
 
 const Step2 = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -21,8 +22,6 @@ const Step2 = () => {
             });
         }
     }, [state?.step1, dispatch]);
-
-    console.log('state?.step1 value:', state?.step1)
 
     return (
         <>
@@ -81,6 +80,8 @@ const Step2 = () => {
             {state?.step1 === 4 && <IntermediateExamCertificate />}
 
             {state?.step1 === 5 && <IndividualParticipation />}
+
+            {state?.step1 === 6 && <CancellationFeeInvoice />}
 
         </>
     )
