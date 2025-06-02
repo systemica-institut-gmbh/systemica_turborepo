@@ -50,7 +50,7 @@ const TrainingCertificate = () => {
                     name="startDate"
                     control={control}
                     errors={errors}
-                    label="Startdatum/ Beginn deiner Ausbildung"
+                    label="Startdatum/ Beginn deiner Ausbildung*"
                     required={true}
                     gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
                 />
@@ -58,7 +58,7 @@ const TrainingCertificate = () => {
                     name="endDate"
                     control={control}
                     errors={errors}
-                    label="Enddatum/ voraussichtliches Ende deiner Ausbildung"
+                    label="Enddatum/ voraussichtliches Ende deiner Ausbildung*"
                     required={true}
                     gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
                     sx={{ pr: 1, width: '100%' }}

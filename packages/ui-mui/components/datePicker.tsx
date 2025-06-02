@@ -78,7 +78,7 @@ const DatePicker: React.FC<MuiDatePickerProps> = ({
                     }}
                     render={({ field }) => (
                         <MuiDatePicker
-                            label={label + (required ? '*' : '')}
+                            label={label}
                             format={format}
                             value={field.value || null}
                             onChange={(date: Dayjs | null) => {

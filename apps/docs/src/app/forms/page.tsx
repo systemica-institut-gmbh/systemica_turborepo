@@ -30,6 +30,9 @@ interface FormData {
     subject?: string;
     customText?: string;
 
+    // Continuing Education Certificate
+    specialistPsychotherapist?: string;
+
     // IBAN (for specific steps)
     iban?: string;
 
@@ -73,6 +76,7 @@ export default function FormPage() {
                                 address: '',
                                 subject: '',
                                 customText: '',
+                                specialistPsychotherapist: '',
                                 iban: '',
                             }}
                         >

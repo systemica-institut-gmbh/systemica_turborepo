@@ -182,12 +182,12 @@ const PersonalInformation = () => {
                     </Grid>
 
                     {(state?.step1 === 5 || state?.step1 === 9) &&
-                        <Grid container spacing={[4, 4, 2]} sx={{ mt: [0, 0, 2] }}>
+                        <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
                             <DatePicker
                                 name="birthDate"
                                 control={control}
                                 errors={errors}
-                                label="Geburtsdatum"
+                                label="Geburtsdatum*"
                                 required={true}
                                 gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
                             />

@@ -1,9 +1,12 @@
 import { useContext, useEffect } from "react";
+import { Grid, Typography } from "@mui/material";
 import { FormContext } from "../../../../context/forms.context";
 import PersonalInfo from "./personalInfo";
-import { Grid, Typography } from "@mui/material";
 import TrainingCertificate from "./trainingCertificate";
 import IndividualCertificate from "./individualCertificate";
+import ContinuingEducationCertificate from "./continuingEducationCertificate";
+import IntermediateExamCertificate from "./intermediateExamCertificate";
+import IndividualParticipation from "./individualParticipation";
 
 const Step2 = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -72,6 +75,12 @@ const Step2 = () => {
             {state?.step1 === 1 && <TrainingCertificate />}
 
             {state?.step1 === 2 && <IndividualCertificate />}
+
+            {state?.step1 === 3 && <ContinuingEducationCertificate />}
+
+            {state?.step1 === 4 && <IntermediateExamCertificate />}
+
+            {state?.step1 === 5 && <IndividualParticipation />}
 
         </>
     )

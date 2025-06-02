@@ -48,7 +48,7 @@ const IndividualCertificate: React.FC = () => {
 
     return (
         <>
-            <Grid container spacing={2} sx={{ mt: 4 }}>
+            <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
                 <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
                     <Controller
                         name="subject"
@@ -71,7 +71,7 @@ const IndividualCertificate: React.FC = () => {
                 </Grid>
             </Grid>
 
-            <Grid container spacing={2} sx={{ mt: 4 }}>
+            <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
                 <Grid size={12}>
                     <Select
                         name="address"
@@ -91,7 +91,7 @@ const IndividualCertificate: React.FC = () => {
                 </Grid>
             </Grid>
 
-            <Grid container spacing={2} sx={{ mt: 4 }}>
+            <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
                 <Grid size={{ xs: 12 }} className="pedding-0" sx={{ pl: 1, pr: 1 }}>
                     <JoditEditor
                         name="customText"
