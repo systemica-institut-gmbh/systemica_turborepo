@@ -3,10 +3,10 @@ import React from "react";
 
 interface SteppersProps {
     activeStep: number;
+    steps: string[];
 }
 
-const Steppers: React.FC<SteppersProps> = ({ activeStep }) => {
-    const steps: string[] = ["Formular wählen", "Ihre Angaben", "Preview", "Abschluss"];
+const Steppers: React.FC<SteppersProps> = ({ activeStep, steps }) => {
 
     return (
         <Box sx={{ width: '100%' }}>

@@ -13,6 +13,7 @@ interface FieldError {
 interface CustomTextFieldProps extends React.ComponentProps<typeof MuiTextField> {
     errorText?: string;        // Custom error message (highest priority)
     errorObject?: FieldError;  // React Hook Form error object
+    focusColor?: string;       // Custom focus color (like CssTextField)
 }
 
 export function TextField({
@@ -23,6 +24,7 @@ export function TextField({
     helperText,
     errorText,
     errorObject,
+    focusColor,
     sx,
     ...props
 }: CustomTextFieldProps) {
@@ -34,31 +36,65 @@ export function TextField({
         ? (errorText || errorObject?.message || helperText)
         : helperText;
 
-    // Default styling for consistent colors across all TextFields
+    // Use custom focusColor if provided, otherwise use default colors
+    const normalFocusColor = focusColor || '#44A6A7';
+    const errorColor = '#ef0303';
+
+    // Enhanced styling that supports both CssTextField-like behavior and default behavior
     const defaultSx = {
-        '& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            borderColor: isError ? '#ef0303' : '#44A6A7', // Red for error, teal for normal
-        },
+        // Input label when focused (normal state)
         '& .MuiInputLabel-root.Mui-focused': {
-            color: isError ? '#ef0303' : '#44A6A7', // Red for error, teal for normal
+            color: isError ? errorColor : normalFocusColor,
         },
-        '& .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline': {
-            borderColor: '#ef0303', // Error border color
-        },
+
+        // Input label when in error state
         '& .MuiInputLabel-root.Mui-error': {
-            color: '#ef0303', // Error label color
+            color: "#0009",
         },
+
+        // Focused color for input with variant='standard'
+        '& .MuiInput-underline:after': {
+            borderBottomColor: isError ? errorColor : normalFocusColor,
+        },
+
+        // Focused color for input with variant='filled'
+        '& .MuiFilledInput-underline:after': {
+            borderBottomColor: isError ? errorColor : normalFocusColor,
+        },
+
+        // Focused color for input with variant='outlined' (normal state)
+        '& .MuiOutlinedInput-root': {
+            '&.Mui-focused fieldset': {
+                borderColor: isError ? errorColor : normalFocusColor,
+            },
+        },
+
+        // Error state styling for outlined variant
+        '& .MuiOutlinedInput-root.Mui-error': {
+            '& fieldset': {
+                borderColor: "#0000003b",
+            },
+            '&:hover fieldset': {
+                borderColor: "#0000003b",
+            },
+            '&.Mui-focused fieldset': {
+                borderColor: normalFocusColor,
+            },
+        },
+
+        // Helper text styling
         '& .MuiFormHelperText-root.Mui-error': {
-            color: '#ef0303', // Error helper text color
+            color: errorColor,
             fontSize: '14px',
-            marginTop: '0px',
+            marginTop: '4px',
             marginLeft: '10px',
         },
         '& .MuiFormHelperText-root': {
             fontSize: '14px',
-            marginTop: '0px',
+            marginTop: '4px',
             marginLeft: '10px',
         },
+
         // Merge with any custom sx passed in
         ...sx,
     };

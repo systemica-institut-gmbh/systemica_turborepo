@@ -1,0 +1,77 @@
+import { useContext, useEffect } from "react";
+import { FormContext } from "../../../../context/forms.context";
+import PersonalInfo from "./personalInfo";
+import { Grid, Typography } from "@mui/material";
+import TrainingCertificate from "./trainingCertificate";
+
+const Step2 = () => {
+    const { state, dispatch } = useContext(FormContext);
+
+    // If step1 is undefined when Step2 is rendered, set a default value
+    useEffect(() => {
+        if (state?.step1 === undefined) {
+            console.log('Step1 is undefined, setting default value 1');
+            dispatch({
+                type: "STEP1",
+                payload: { step1: 1 }
+            });
+        }
+    }, [state?.step1, dispatch]);
+
+    console.log('state?.step1 value:', state?.step1)
+
+    return (
+        <>
+            {state?.step1 !== 6 && <PersonalInfo />}
+
+            {state?.step1 !== 6 && state?.step1 !== 7 && state?.step1 !== 9 && state?.step1 !== 14 && (
+                <Grid container>
+                    <Grid size={12}>
+                        <Typography
+                            className="pedding-0"
+                            sx={{
+                                pl: 1,
+                                pr: 1,
+                                mt: 4,
+                                fontWeight: 700,
+                                fontSize: 20,
+                                lineHeight: 1.6,
+                                color: "#363F4A",
+                                fontFamily: "Metropolis",
+                                fontStyle: "normal",
+                            }}>
+                            Formularspezifische Angaben
+                        </Typography>
+                    </Grid>
+
+                    {state?.step1 === 5 && (
+                        <Grid size={{ xs: 12, sm: 12, md: 8, xl: 8 }}>
+                            <Typography
+                                className="pedding-0"
+                                sx={{
+                                    pl: 1,
+                                    pr: 1,
+                                    mt: 2,
+                                    fontWeight: 400,
+                                    fontSize: 18,
+                                    color: "#6F7680",
+                                    fontFamily: "Inter",
+                                    fontStyle: "normal",
+                                    lineHeight: 1.6,
+                                }}>
+                                Die Akkreditierungsnummer (AKNR), Veranstalter-ID (VID) und Punkte sind nur auszufüllen, sofern diese relevant sind. Sollte es sich um eine
+                                eintägige Veranstaltung gehandelt haben, können Sie das Enddatum freilassen. Die Veranstaltung muss von Systemica organisiert worden sein,
+                                Veranstaltungen von Dritten können nicht bescheinigt werden.
+                            </Typography>
+                        </Grid>
+                    )}
+                </Grid>
+            )}
+
+            {state?.step1 === 1 && <TrainingCertificate />}
+
+        </>
+    )
+}
+
+export default Step2

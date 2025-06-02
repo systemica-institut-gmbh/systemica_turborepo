@@ -20,11 +20,13 @@
   },
   "dependencies": {
     "@mui/material": "^7.1.0",
-    "@types-mui": "workspace:*",
+    "@mui/x-date-pickers": "^8.0.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.1",
+    "dayjs": "^1.11.13",
     "next": "^15.3.3",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.56.2"
   }
 }

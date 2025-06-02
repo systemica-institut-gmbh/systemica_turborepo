@@ -1,3 +1,5 @@
+'use client';
+
 import React, { createContext, useReducer, ReactNode } from 'react';
 import { FormAction, FormContextType, FormState } from "@types-mui/forms";
 

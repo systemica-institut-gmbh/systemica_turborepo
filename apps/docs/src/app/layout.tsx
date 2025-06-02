@@ -3,6 +3,7 @@ import '../styles/globals.css';
 import { Header } from '@ui-mui/header';
 import { Footer } from '@ui-mui/footer';
 import { ThemeProvider } from '../components/themeProvider';
+import { FormProvider } from "../context/forms.context";
 
 export const metadata: Metadata = {
     title: 'Systemica Institut',
@@ -85,11 +86,13 @@ export default function RootLayout({
         <html lang="de">
             <body>
                 <ThemeProvider>
-                    <Header navigationLinks={navigationLinks} />
-                    <main>
-                        {children}
-                    </main>
-                    <Footer footerLinks={footerLinks} />
+                    <FormProvider>
+                        <Header navigationLinks={navigationLinks} />
+                        <main>
+                            {children}
+                        </main>
+                        <Footer footerLinks={footerLinks} />
+                    </FormProvider>
                 </ThemeProvider>
             </body>
         </html>

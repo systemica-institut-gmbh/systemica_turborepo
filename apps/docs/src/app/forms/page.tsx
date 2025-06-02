@@ -1,33 +1,82 @@
 'use client';
 
 import { Box, Button, Grid } from "@mui/material";
-import { Fragment, useState } from "react";
-import { FormProvider, useForm } from "react-hook-form";
+import { useState } from "react";
+import { Form } from "@ui-mui/form";
 import Steppers from "@ui-mui/components/stepper"
 import Step1 from "../../components/pages/forms/step1"
+import Step2 from "../../components/pages/forms/step2";
+
+// Define the form data interface
+interface FormData {
+    // Personal Information
+    salutation?: string;
+    title?: string;
+    firstName?: string;
+    lastName?: string;
+    streetAndHouseNumber?: string;
+    postalCode?: string;
+    city?: string;
+    country?: string;
+    birthDate?: Date;
+    birthPlace?: string;
+
+    // Training Certificate
+    address?: string;
+    startDate?: Date;
+    endDate?: Date;
+
+    // IBAN (for specific steps)
+    iban?: string;
+
+    // Other form fields as needed
+    [key: string]: unknown;
+}
 
 export default function FormPage() {
     const [activeStep, setActiveStep] = useState(1);
-    const methods = useForm({ mode: "onChange" });
-    const { handleSubmit, reset, setError, clearErrors } = { ...methods };
-    const onSubmit = async (data: any) => {
-        console.log('data', data)
-    }
+
+    const handleFormSubmit = async (data: FormData) => {
+        console.log('Form submitted with data:', data);
+        // Handle form submission logic here
+    };
 
     const handleBack = () => {
         setActiveStep((prevActiveStep) => prevActiveStep - 1);
     };
+
+    const steps: string[] = ["Formular wählen", "Ihre Angaben", "Preview", "Abschluss"];
 
     return (
         <div className="main-content">
             <div className="user-main-content py-14 px-44 w-full flex flex-col items-center bg-f8f8f8">
                 <div className="form-middle">
                     <Box sx={{ width: "100%" }} className="stepperstopNav">
-                        <Steppers activeStep={activeStep} />
-                        <Fragment>
-                            <FormProvider {...methods}>
-                                <form onSubmit={handleSubmit(onSubmit)}>
-                                    <Step1 setActiveStep={setActiveStep} />
+                        <Steppers activeStep={activeStep} steps={steps} />
+                        <Form<FormData>
+                            onSubmit={handleFormSubmit}
+                            mode="onChange"
+                            defaultValues={{
+                                salutation: '',
+                                title: '',
+                                firstName: '',
+                                lastName: '',
+                                streetAndHouseNumber: '',
+                                postalCode: '',
+                                city: '',
+                                country: '',
+                                address: '',
+                                iban: '',
+                            }}
+                        >
+                            {() => (
+                                <>
+                                    {activeStep === 1 && (
+                                        <Step1 setActiveStep={setActiveStep} />
+                                    )}
+                                    {activeStep === 2 && (
+                                        <Step2 />
+                                    )}
                                     {activeStep !== 1 && (
                                         <Grid container>
                                             <Grid size={12}>
@@ -73,9 +122,9 @@ export default function FormPage() {
                                             </Grid>
                                         </Grid>
                                     )}
-                                </form>
-                            </FormProvider>
-                        </Fragment>
+                                </>
+                            )}
+                        </Form>
                     </Box>
                 </div>
             </div>
