@@ -5,7 +5,11 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "paths": {
+      "@ui-mui/*": ["../../packages/ui-mui/components/*"],
+      "@types-mui/*": ["../../packages/types/mui/*"]
+    }
   },
   "include": [
     "**/*.ts",

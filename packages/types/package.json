@@ -1,0 +1,23 @@
+{
+    "name": "@types-mui",
+    "version": "0.0.0",
+    "private": true,
+    "main": "./index.ts",
+    "types": "./index.ts",
+    "exports": {
+        ".": "./index.ts",
+        "./mui/*": "./mui/*.ts",
+        "./*": "./*.ts"
+    },
+    "scripts": {
+        "check-types": "tsc --noEmit"
+    },
+    "devDependencies": {
+        "@repo/typescript-config": "workspace:*",
+        "@types/react": "19.1.0",
+        "typescript": "5.8.2"
+    },
+    "peerDependencies": {
+        "react": ">=19.0.0"
+    }
+}
