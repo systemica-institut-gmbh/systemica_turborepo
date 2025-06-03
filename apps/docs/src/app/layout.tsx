@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import '../styles/globals.css';
-import { Header } from '@ui-mui/header';
-import { Footer } from '@ui-mui/footer';
+import Header from '@ui-mui/header';
+import Footer from '@ui-mui/footer';
 import { ThemeProvider } from '../components/themeProvider';
 import { FormProvider } from "../context/forms.context";
 

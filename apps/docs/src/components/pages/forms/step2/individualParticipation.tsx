@@ -3,8 +3,8 @@ import { FormContext } from "../../../../context/forms.context";
 import { Grid, IconButton } from "@mui/material";
 import { Delete } from "@mui/icons-material";
 import { Controller, useFormContext } from "react-hook-form";
-import { TextField } from "@ui-mui/textField";
-import { Select } from "@ui-mui/select";
+import TextField from "@ui-mui/textField";
+import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
 import { IndividualParticipation as ParticipationEntry } from "@types-mui/forms";
 
@@ -366,7 +366,7 @@ const IndividualParticipation: React.FC = () => {
                 <Grid size={12} sx={{ pl: 1, pr: 1 }}>
                     <button
                         type="button"
-                        className="py-3 bg-white w-full flex font-normal text-base interFonts text-[#707070] items-center justify-center border-[1px] border-dashed border-[#D6D8DC] rounded-md"
+                        className="py-3 bg-white w-full flex font-normal text-base interFonts text-[#707070] items-center justify-center border-[1px] border-dashed border-[#D6D8DC] rounded-md cursor-pointer"
                         onClick={handleAddMore}
                     >
                         Bitte klicken, um ein neues Element hinzuzufügen.

@@ -2,8 +2,7 @@ import React from "react";
 import { Grid } from "@mui/material";
 import { useFormContext } from "react-hook-form";
 import DatePicker from "@ui-mui/datePicker";
-import { TextField } from "@ui-mui/textField";
-
+import TextField from "@ui-mui/textField";
 
 interface FormData {
     birthPlace?: string;

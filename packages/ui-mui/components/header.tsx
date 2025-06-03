@@ -21,7 +21,7 @@ interface HeaderProps {
     navigationLinks?: NavigationLink[];
 }
 
-export const Header: React.FC<HeaderProps> = ({
+const Header: React.FC<HeaderProps> = ({
     logoSrc = "/logo.png",
     logoAlt = "Systemica Docs",
     logoWidth = 150,
@@ -93,4 +93,6 @@ export const Header: React.FC<HeaderProps> = ({
             </header>
         </div>
     );
-}; 
+};
+
+export default Header;

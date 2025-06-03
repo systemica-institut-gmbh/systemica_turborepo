@@ -54,7 +54,7 @@ interface FormProps<TFieldValues extends FieldValues = FieldValues> {
  * </Form>
  * ```
  */
-export function Form<TFieldValues extends FieldValues = FieldValues>({
+const Form = <TFieldValues extends FieldValues = FieldValues>({
     children,
     onSubmit,
     defaultValues,
@@ -69,7 +69,7 @@ export function Form<TFieldValues extends FieldValues = FieldValues>({
     className,
     id,
     noFormElement = false,
-}: FormProps<TFieldValues>) {
+}: FormProps<TFieldValues>) => {
     // Create form instance with all React Hook Form features
     const methods = useForm<TFieldValues>({
         defaultValues,
@@ -108,4 +108,6 @@ export function Form<TFieldValues extends FieldValues = FieldValues>({
             )}
         </RHFFormProvider>
     );
-} 
+};
+
+export default Form; 

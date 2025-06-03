@@ -16,7 +16,7 @@ interface CustomTextFieldProps extends React.ComponentProps<typeof MuiTextField>
     focusColor?: string;       // Custom focus color (like CssTextField)
 }
 
-export function TextField({
+const TextField: React.FC<CustomTextFieldProps> = ({
     variant = 'outlined',
     fullWidth = true,
     size = 'medium',
@@ -27,7 +27,7 @@ export function TextField({
     focusColor,
     sx,
     ...props
-}: CustomTextFieldProps) {
+}) => {
     // Determine error state - if errorObject exists, we're in error state
     const isError = error || !!errorObject;
 
@@ -110,4 +110,6 @@ export function TextField({
             {...props}
         />
     );
-} 
+};
+
+export default TextField; 

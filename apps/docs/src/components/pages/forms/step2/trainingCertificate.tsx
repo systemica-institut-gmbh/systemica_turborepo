@@ -2,7 +2,7 @@ import { Grid } from "@mui/material";
 import { useContext } from "react";
 import { useFormContext } from "react-hook-form";
 import { FormContext } from "../../../../context/forms.context";
-import { Select } from "@ui-mui/select";
+import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
 
 const TrainingCertificate = () => {

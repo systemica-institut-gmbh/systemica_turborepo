@@ -7,14 +7,14 @@ interface CustomButtonProps extends React.ComponentProps<typeof MuiButton> {
     // All MUI Button props are inherited, no custom props needed for now
 }
 
-export function Button({
+const Button: React.FC<CustomButtonProps> = ({
     variant = 'contained',
     color = 'primary',
     fullWidth = false,
     size = 'medium',
     sx,
     ...props
-}: CustomButtonProps) {
+}) => {
     // Default styling for consistent look and feel
     const defaultSx = {
         borderRadius: 28,
@@ -100,4 +100,6 @@ export function Button({
             {...props}
         />
     );
-} 
+};
+
+export default Button; 

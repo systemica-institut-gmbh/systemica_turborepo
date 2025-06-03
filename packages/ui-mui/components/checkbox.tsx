@@ -18,7 +18,7 @@ interface CustomCheckboxProps extends React.ComponentProps<typeof MuiCheckbox> {
     helperText?: string;           // Helper text when no error
 }
 
-export function Checkbox({
+const Checkbox: React.FC<CustomCheckboxProps> = ({
     label,
     error = false,
     errorText,
@@ -26,7 +26,7 @@ export function Checkbox({
     helperText,
     sx,
     ...props
-}: CustomCheckboxProps) {
+}) => {
     // Determine error state
     const isError = error || !!errorObject;
 
@@ -111,4 +111,6 @@ export function Checkbox({
             )}
         </Box>
     );
-} 
+};
+
+export default Checkbox; 

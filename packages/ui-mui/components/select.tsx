@@ -73,7 +73,7 @@ interface CustomSelectProps<TFieldValues extends FieldValues = FieldValues> exte
     controlledValuesKey?: string;
 }
 
-export function Select<TFieldValues extends FieldValues = FieldValues>({
+const Select = <TFieldValues extends FieldValues = FieldValues>({
     name,
     label,
     options = [],
@@ -104,7 +104,7 @@ export function Select<TFieldValues extends FieldValues = FieldValues>({
     renderValue,
     MenuProps,
     inputProps
-}: CustomSelectProps<TFieldValues>) {
+}: CustomSelectProps<TFieldValues>) => {
     const isError = !!errorObject;
 
     // Auto-generate error message for required fields if no custom error exists
@@ -292,4 +292,6 @@ export function Select<TFieldValues extends FieldValues = FieldValues>({
             )}
         </FormControl>
     );
-}
+};
+
+export default Select;

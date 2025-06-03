@@ -1,8 +1,8 @@
 import React, { useContext } from "react";
 import { FormContext } from "../../../../context/forms.context";
 import { Grid } from "@mui/material";
-import { TextField } from "@ui-mui/textField";
-import { Select } from "@ui-mui/select";
+import TextField from "@ui-mui/textField";
+import Select from "@ui-mui/select";
 import JoditEditor from "@ui-mui/joditEditor";
 import { useFormContext, Controller } from "react-hook-form";
 

@@ -16,7 +16,7 @@ interface FooterProps {
     footerLinks?: FooterLink[];
 }
 
-export const Footer: React.FC<FooterProps> = ({
+const Footer: React.FC<FooterProps> = ({
     copyRight = "SSL verschlüsselt - © Systemica Institut GmbH. Alle Rechte vorbehalten.",
     footerLinks = [
         {
@@ -126,3 +126,5 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
     );
 };
+
+export default Footer

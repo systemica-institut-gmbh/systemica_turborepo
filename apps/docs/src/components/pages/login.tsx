@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { TextField } from '@ui-mui/textField';
-import { Checkbox } from '@ui-mui/checkbox';
-import { Button } from '@ui-mui/button';
+import TextField from '@ui-mui/textField';
+import Checkbox from '@ui-mui/checkbox';
+import Button from '@ui-mui/button';
 import { useForm } from 'react-hook-form';
 import Link from 'next/link';
 

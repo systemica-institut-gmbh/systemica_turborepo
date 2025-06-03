@@ -2,8 +2,8 @@ import { Grid, Typography } from "@mui/material";
 import { useContext } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { FormContext } from "../../../../context/forms.context";
-import { TextField } from "@ui-mui/textField";
-import { Select } from "@ui-mui/select";
+import TextField from "@ui-mui/textField";
+import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
 
 const PersonalInformation = () => {
