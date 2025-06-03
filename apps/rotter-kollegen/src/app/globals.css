@@ -1,26 +1,99 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+  
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #f8fafa;
+    --foreground: #1a2327;
+    --card: #ffffff;
+    --card-foreground: #1a2327;
+    --popover: #ffffff;
+    --popover-foreground: #1a2327;
+    --primary: #007e72;
+    --primary-foreground: #ffffff;
+    --secondary: #e5eded;
+    --secondary-foreground: #2f3e40;
+    --muted: #f2f6f6;
+    --muted-foreground: #717d7f;
+    --accent: #caeee3;
+    --accent-foreground: #2f3e40;
+    --destructive: #d74745;
+    --destructive-foreground: #ffffff;
+    --border: #d8e0e0;
+    --input: #d8e0e0;
+    --ring: #007e72;
+    --chart-1: #007e72;
+    --chart-2: #669e7a;
+    --chart-3: #006e6f;
+    --chart-4: #558675;
+    --chart-5: #006267;
+    --sidebar: #f6f9f9;
+    --sidebar-foreground: #1a2327;
+    --sidebar-primary: #007e72;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #caeee3;
+    --sidebar-accent-foreground: #2f3e40;
+    --sidebar-border: #d8e0e0;
+    --sidebar-ring: #007e72;
+  }
+
+  .dark {
+    --background: oklch(0.1814 0.0101 220.1214);
+    --foreground: oklch(0.9302 0.0054 197.0642);
+    --card: oklch(0.2194 0.0124 214.6660);
+    --card-foreground: oklch(0.9302 0.0054 197.0642);
+    --popover: oklch(0.2194 0.0124 214.6660);
+    --popover-foreground: oklch(0.9302 0.0054 197.0642);
+    --primary: oklch(0.6189 0.0995 185.3602);
+    --primary-foreground: oklch(0.1814 0.0101 220.1214);
+    --secondary: oklch(0.2796 0.0156 209.8826);
+    --secondary-foreground: oklch(0.8799 0.0076 197.0180);
+    --muted: oklch(0.2492 0.0121 214.5841);
+    --muted-foreground: oklch(0.6996 0.0093 205.8696);
+    --accent: oklch(0.3203 0.0303 189.0501);
+    --accent-foreground: oklch(0.8799 0.0076 197.0180);
+    --destructive: oklch(0.5500 0.1601 24.8711);
+    --destructive-foreground: oklch(0.9302 0.0054 197.0642);
+    --border: oklch(0.3508 0.0150 209.8285);
+    --input: oklch(0.3508 0.0150 209.8285);
+    --ring: oklch(0.6189 0.0995 185.3602);
+    --chart-1: oklch(0.6189 0.0995 185.3602);
+    --chart-2: oklch(0.7002 0.0712 154.7209);
+    --chart-3: oklch(0.5511 0.0902 194.8548);
+    --chart-4: oklch(0.6490 0.0494 169.6499);
+    --chart-5: oklch(0.4996 0.0696 200.4096);
+    --sidebar: oklch(0.2194 0.0124 214.6660);
+    --sidebar-foreground: oklch(0.9302 0.0054 197.0642);
+    --sidebar-primary: oklch(0.6189 0.0995 185.3602);
+    --sidebar-primary-foreground: oklch(0.1814 0.0101 220.1214);
+    --sidebar-accent: oklch(0.3203 0.0303 189.0501);
+    --sidebar-accent-foreground: oklch(0.8799 0.0076 197.0180);
+    --sidebar-border: oklch(0.3508 0.0150 209.8285);
+    --sidebar-ring: oklch(0.6189 0.0995 185.3602);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Font families */
+:root {
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --radius: 0.5rem;
+}
+
+/* Shadows */
+:root {
+  --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 1px 2px -2px hsl(0 0% 0% / 0.10);
+  --shadow: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 1px 2px -2px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 2px 4px -2px hsl(0 0% 0% / 0.10);
+  --shadow-lg: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 4px 6px -2px hsl(0 0% 0% / 0.10);
+  --shadow-xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 8px 10px -2px hsl(0 0% 0% / 0.10);
+  --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
 }
