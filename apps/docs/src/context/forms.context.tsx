@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useReducer, ReactNode } from 'react';
-import { ControlledValues, FormStep, IndividualParticipation, TravelExpenseData } from '../types/forms';
+import { ControlledValues, FormStep, IndividualParticipation, TravelExpenseData, CompletionCertificateFormData } from '../types/forms';
 
 // Form context state interface
 interface FormState {
@@ -10,6 +10,7 @@ interface FormState {
     uploadedAttachments?: File[]; // uploadedAnlagen
     individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
     travelExpense?: TravelExpenseData; // Reisekosten (travel expense data)
+    completionCertificate?: CompletionCertificateFormData; // Abschlussbescheinigung
 }
 // Form context action types
 type FormActionType =
@@ -17,7 +18,8 @@ type FormActionType =
     | 'CONTROLLED_VALUES'
     | 'UPLOADED_ATTACHMENTS' // UPLOADED_ANLAGEN
     | 'INDIVIDUAL_PARTICIPATION' // INDIVIDUELLE_TEILNAHME
-    | 'UPDATE_TRAVEL_EXPENSE'; // UPDATE_REISEKOSTEN (travel expense updates)
+    | 'UPDATE_TRAVEL_EXPENSE' // UPDATE_REISEKOSTEN (travel expense updates)
+    | 'UPDATE_COMPLETION_CERTIFICATE'; // UPDATE_ABSCHLUSSBESCHEINIGUNG
 
 // Form context action interface
 interface FormAction {
@@ -28,6 +30,7 @@ interface FormAction {
         uploadedAttachments?: File[]; // uploadedAnlagen
         individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
         travelExpense?: TravelExpenseData; // Reisekosten (travel expense data)
+        completionCertificate?: CompletionCertificateFormData; // Abschlussbescheinigung
     };
 }
 
@@ -44,6 +47,7 @@ const initialState: FormState = {
     uploadedAttachments: [],
     individualParticipation: [],
     travelExpense: undefined,
+    completionCertificate: undefined,
 };
 
 // Reducer function
@@ -73,6 +77,12 @@ const formReducer = (state: FormState, action: FormAction): FormState => {
             return {
                 ...state,
                 travelExpense: action.payload.travelExpense,
+            };
+        }
+        case 'UPDATE_COMPLETION_CERTIFICATE': {
+            return {
+                ...state,
+                completionCertificate: action.payload.completionCertificate,
             };
         }
         default:

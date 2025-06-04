@@ -304,7 +304,7 @@ const ExpenseReimbursement: React.FC = () => {
                             });
                         }}
                         sx={{
-                            pl: 2.5,
+                            pl: [1.5, 1.5, 2.5],
                             pr: 1,
                         }}
                         icon={

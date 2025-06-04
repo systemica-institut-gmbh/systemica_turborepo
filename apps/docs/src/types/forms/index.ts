@@ -8,3 +8,4 @@ export * from './continuing-education-certificate';
 export * from './training-certificate';
 export * from './individual-certificate';
 export * from './intermediate-exam-certificate';
+export * from './completion-certificate';

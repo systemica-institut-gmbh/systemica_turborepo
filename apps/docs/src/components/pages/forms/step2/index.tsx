@@ -10,6 +10,7 @@ import IndividualParticipation from "./individualParticipation";
 import CancellationFeeInvoice from "./cancellationFeeInvoice";
 import ExpenseReimbursement from "./expenseReimbursement";
 import TravelExpenseReport from "./travelExpense";
+import CompletionCertificate from "./completionCertificate";
 
 const Step2 = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -88,6 +89,8 @@ const Step2 = () => {
             {state?.step1 === 7 && <ExpenseReimbursement />}
 
             {state?.step1 === 8 && <TravelExpenseReport />}
+
+            {state?.step1 === 9 && <CompletionCertificate />}
         </>
     )
 }
