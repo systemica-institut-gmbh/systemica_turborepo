@@ -3,7 +3,7 @@
 import { Box, Button, Grid } from "@mui/material";
 import { useState } from "react";
 import Form from "@ui-mui/form";
-import Steppers from "@ui-mui/components/stepper"
+import Steppers from "@ui-mui/stepper";
 import Step1 from "../../components/pages/forms/step1"
 import Step2 from "../../components/pages/forms/step2";
 

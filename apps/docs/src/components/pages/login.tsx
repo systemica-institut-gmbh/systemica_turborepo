@@ -43,7 +43,7 @@ const Login: React.FC = () => {
             <div className="login-side">
                 <div className="header">Anmelden</div>
                 <form id="login-form" onSubmit={handleSubmit(onSubmit)}>
-                    <div id="credentials" className="">
+                    <div id="credentials">
                         <div className="input-group">
                             <TextField
                                 type="text"
