@@ -1,10 +1,10 @@
 import React, { useContext } from "react";
 import { Grid } from "@mui/material";
 import { useFormContext } from "react-hook-form";
-import { FormContext } from "../../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
-import { ContinuingEducationCertificateFormData, addressOptions, specialistOptions } from "../../../../../types/forms";
+import { ContinuingEducationCertificateFormData, addressOptions, specialistOptions } from "@app-types/forms";
 
 const ContinuingEducationCertificate: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);

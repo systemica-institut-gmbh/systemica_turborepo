@@ -1,10 +1,10 @@
 import { Grid } from "@mui/material";
 import { useContext } from "react";
 import { useFormContext } from "react-hook-form";
-import { FormContext } from "../../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
-import { TrainingCertificateFormData, addressOptions } from "../../../../../types/forms";
+import { TrainingCertificateFormData, addressOptions } from "@app-types/forms";
 
 const TrainingCertificate = () => {
     const { state, dispatch } = useContext(FormContext);

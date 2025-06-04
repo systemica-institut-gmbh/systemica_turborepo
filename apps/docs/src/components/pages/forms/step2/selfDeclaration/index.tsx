@@ -2,7 +2,7 @@ import JoditEditor from "@ui-mui/joditEditor";
 import { useFormContext } from "react-hook-form";
 import { Grid } from "@mui/material";
 import TextField from "@ui-mui/textField";
-import { SelfDeclarationFormData } from "../../../../../types/forms";
+import { SelfDeclarationFormData } from "@app-types/forms";
 
 const SelfDeclaration = () => {
   const {

@@ -1,7 +1,7 @@
 import { Grid } from "@mui/material";
 import TextField from "@ui-mui/textField";
 import { useFormContext } from "react-hook-form";
-import { CancellationFeeInvoiceData } from "../../../../../types/forms";
+import { CancellationFeeInvoiceData } from "@app-types/forms";
 
 const Client: React.FC = () => {
     const {

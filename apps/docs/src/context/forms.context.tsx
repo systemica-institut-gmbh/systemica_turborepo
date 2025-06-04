@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useReducer, ReactNode } from 'react';
-import { ControlledValues, FormStep, IndividualParticipation, TravelExpenseData, CompletionCertificateFormData, ExamCasesCertificateFormData } from '../types/forms';
+import { ControlledValues, FormStep, IndividualParticipation, TravelExpenseData, CompletionCertificateFormData, ExamCasesCertificateFormData } from "@app-types/forms";
 
 // Form context state interface
 interface FormState {

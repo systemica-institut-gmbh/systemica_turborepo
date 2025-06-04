@@ -2,16 +2,16 @@ import React, { useContext } from "react";
 import { Grid, Typography } from "@mui/material";
 import { useFormContext } from "react-hook-form";
 import OptionCard from "@ui-mui/optionCard";
-import TrainingCertificateIcon from "../../../icons/trainingCertificateIcon";
-import IndividualCertificateIcon from "../../../icons/individualCertificateIcon";
-import ContinuingEducationCertificateIcon from "../../../icons/continuingEducationCertificateIcon";
-import IntermediateExamCertificateIcon from "../../../icons/intermediateExamCertificateIcon";
-import ParticipationCertificateIcon from "../../../icons/participationCertificateIcon";
-import ExpenseReimbursementIcon from "../../../icons/expenseReimbursementIcon";
-import TravelExpenseIcon from "../../../icons/travelExpenseIcon";
-import CancellationFeeInvoiceIcon from "../../../icons/cancellationFeeInvoiceIcon";
-import { FormContext } from "../../../../context/forms.context";
-import { FormStep, ControlledValues, IndividualParticipation } from "../../../../types/forms"
+import TrainingCertificateIcon from "@components/icons/trainingCertificateIcon";
+import IndividualCertificateIcon from "@components/icons/individualCertificateIcon";
+import ContinuingEducationCertificateIcon from "@components/icons/continuingEducationCertificateIcon";
+import IntermediateExamCertificateIcon from "@components/icons/intermediateExamCertificateIcon";
+import ParticipationCertificateIcon from "@components/icons/participationCertificateIcon";
+import ExpenseReimbursementIcon from "@components/icons/expenseReimbursementIcon";
+import TravelExpenseIcon from "@components/icons/travelExpenseIcon";
+import CancellationFeeInvoiceIcon from "@components/icons/cancellationFeeInvoiceIcon";
+import { FormContext } from "@context/forms.context";
+import { FormStep, ControlledValues, IndividualParticipation } from "@app-types/forms";
 
 interface Step1Props {
     setActiveStep: React.Dispatch<React.SetStateAction<number>>;

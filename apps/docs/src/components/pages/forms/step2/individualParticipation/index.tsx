@@ -1,12 +1,12 @@
 import React, { useContext, useEffect } from "react";
-import { FormContext } from "../../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import { Grid, IconButton } from "@mui/material";
 import { Delete } from "@mui/icons-material";
 import { Controller, useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
 import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
-import { IndividualParticipation as ParticipationEntry, IndividualParticipationFormData, activityTypeOptions } from "../../../../../types/forms";
+import { IndividualParticipation as ParticipationEntry, IndividualParticipationFormData, activityTypeOptions } from "@app-types/forms";
 
 const IndividualParticipation: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);

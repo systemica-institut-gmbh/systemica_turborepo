@@ -2,9 +2,9 @@ import React, { useContext } from "react";
 import { Grid, Typography } from "@mui/material";
 import TextField from "@ui-mui/textField";
 import DatePicker from "@ui-mui/datePicker";
-import { FormContext } from "../../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import { useFormContext } from "react-hook-form";
-import { ExamCasesCertificateFormData } from "../../../../../types/forms";
+import { ExamCasesCertificateFormData } from "@app-types/forms";
 import { Dayjs } from "dayjs";
 
 const ExamCasesCertificate: React.FC = () => {

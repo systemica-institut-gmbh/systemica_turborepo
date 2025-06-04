@@ -3,8 +3,8 @@ import { useFormContext } from "react-hook-form";
 import { Grid } from "@mui/material";
 import Select from "@ui-mui/select";
 import Checkbox from "@ui-mui/checkbox";
-import { FormContext } from "../../../../../context/forms.context";
-import { AdditionalQualificationFormData, ControlledValues, procedureOptions } from "../../../../../types/forms";
+import { FormContext } from "@context/forms.context";
+import { AdditionalQualificationFormData, ControlledValues, procedureOptions } from "@app-types/forms";
 
 const AdditionalQualification: React.FC = () => {
     const {

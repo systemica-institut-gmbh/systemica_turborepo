@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Welcome from '../components/pages/welcome';
-import Login from '../components/pages/login';
+import Welcome from '@components/pages/welcome';
+import Login from '@components/pages/login';
 import Image from 'next/image';
 
 export default function HomePage() {

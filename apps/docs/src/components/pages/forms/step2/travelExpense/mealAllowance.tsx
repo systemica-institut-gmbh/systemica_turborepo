@@ -1,10 +1,10 @@
 import { Grid, Typography } from "@mui/material";
 import { useContext } from "react";
 import { useFormContext } from "react-hook-form";
-import { FormContext } from "../../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import TextField from "@ui-mui/textField";
 import Checkbox from "@ui-mui/checkbox";
-import { MealAllowanceFormData, MealAllowanceRowData } from "../../../../../types/forms";
+import { MealAllowanceFormData, MealAllowanceRowData } from "@app-types/forms";
 
 const MealAllowance: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);

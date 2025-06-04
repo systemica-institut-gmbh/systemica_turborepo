@@ -4,8 +4,9 @@ import { Box, Button, Grid } from "@mui/material";
 import { useState } from "react";
 import Form from "@ui-mui/form";
 import Steppers from "@ui-mui/stepper";
-import Step1 from "../../components/pages/forms/step1"
-import Step2 from "../../components/pages/forms/step2";
+import Step1 from "@components/pages/forms/step1";
+import Step2 from "@components/pages/forms/step2";
+import Step3 from "@components/pages/forms/step3";
 
 // Define the form data interface
 interface FormData {
@@ -87,6 +88,9 @@ export default function FormPage() {
                                     )}
                                     {activeStep === 2 && (
                                         <Step2 />
+                                    )}
+                                    {activeStep === 3 && (
+                                        <Step3 />
                                     )}
                                     {activeStep !== 1 && (
                                         <Grid container>

@@ -3,7 +3,7 @@ import { Grid } from "@mui/material";
 import { useFormContext } from "react-hook-form";
 import DatePicker from "@ui-mui/datePicker";
 import TextField from "@ui-mui/textField";
-import { IntermediateExamCertificateFormData as OutPatientIntroFormData } from "../../../../../types/forms";
+import { IntermediateExamCertificateFormData as OutPatientIntroFormData } from "@app-types/forms";
 
 const OutPatientIntro: React.FC = () => {
     const {

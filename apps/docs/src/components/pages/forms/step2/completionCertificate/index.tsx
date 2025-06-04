@@ -3,12 +3,12 @@ import { Grid, IconButton, Typography } from "@mui/material";
 import TextField from "@ui-mui/textField";
 import DatePicker from "@ui-mui/datePicker";
 import Checkbox from "@ui-mui/checkbox";
-import { FormContext } from "../../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import { useFormContext } from "react-hook-form";
 import { Dayjs } from "dayjs";
-import { formatToDayjs } from "../../../../../utils/formatToDayjs";
-import { ControlledValues } from "../../../../../types/forms";
-import { CompletionCertificateFormData, PracticalActivityData } from "../../../../../types/forms";
+import { formatToDayjs } from "@utils/formatToDayjs";
+import { ControlledValues } from "@app-types/forms";
+import { CompletionCertificateFormData, PracticalActivityData } from "@app-types/forms";
 
 interface PracticalActivityRowData {
     cooperationPartner?: string;

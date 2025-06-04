@@ -1,9 +1,9 @@
 import { Grid, IconButton, Typography } from "@mui/material";
 import { useCallback, useContext, useEffect, useState } from "react";
-import { FormContext } from "../../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import { FieldError, useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
-import { TravelIncidentalCostsData } from "../../../../../types/forms";
+import { TravelIncidentalCostsData } from "@app-types/forms";
 
 interface TravelIncidentalCostsFormData {
     travelIncidentalCosts: TravelIncidentalCostsData[];

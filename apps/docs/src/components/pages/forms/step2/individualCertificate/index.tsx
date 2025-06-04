@@ -1,11 +1,11 @@
 import React, { useContext } from "react";
-import { FormContext } from "../../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import { Grid } from "@mui/material";
 import TextField from "@ui-mui/textField";
 import Select from "@ui-mui/select";
 import JoditEditor from "@ui-mui/joditEditor";
 import { useFormContext, Controller } from "react-hook-form";
-import { IndividualCertificateFormData, addressOptions } from "../../../../../types/forms";
+import { IndividualCertificateFormData, addressOptions } from "@app-types/forms";
 
 const IndividualCertificate: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);

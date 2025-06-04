@@ -2,8 +2,8 @@ import { Grid, IconButton, Typography } from "@mui/material";
 import { useCallback, useContext, useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
-import { FormContext } from "../../../../../context/forms.context";
-import { CompanyVehicleData } from "../../../../../types/forms";
+import { FormContext } from "@context/forms.context";
+import { CompanyVehicleData } from "@app-types/forms";
 
 interface CompanyCarFormData {
     companyVehicle: CompanyVehicleData[]; // Firmenfahrzeug

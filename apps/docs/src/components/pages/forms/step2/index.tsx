@@ -1,6 +1,6 @@
 import { useContext, useEffect } from "react";
 import { Grid, Typography } from "@mui/material";
-import { FormContext } from "../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import PersonalInfo from "./personalInfo";
 import TrainingCertificate from "./trainingCertificate";
 import IndividualCertificate from "./individualCertificate";

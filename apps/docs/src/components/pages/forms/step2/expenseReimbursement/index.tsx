@@ -3,9 +3,9 @@ import { Controller, useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
 import Checkbox from "@ui-mui/checkbox";
 import FileUpload from "@ui-mui/fileUpload";
-import { FormContext } from "../../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import { useContext } from "react";
-import { ControlledValues, ExpenseReimbursementData } from "../../../../../types/forms";
+import { ControlledValues, ExpenseReimbursementData } from "@app-types/forms";
 
 const ExpenseReimbursement: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);

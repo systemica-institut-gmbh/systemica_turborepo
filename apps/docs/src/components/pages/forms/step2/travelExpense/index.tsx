@@ -3,7 +3,7 @@
 import React, { useContext } from "react";
 import { Grid, Typography } from "@mui/material";
 import { useFormContext } from "react-hook-form";
-import { FormContext } from "../../../../../context/forms.context";
+import { FormContext } from "@context/forms.context";
 import PrivateCar from "./privateCar";
 import CompanyCar from "./companyCar";
 import Taxi from "./taxi";
@@ -12,7 +12,7 @@ import MealAllowance from "./mealAllowance";
 import OvernightCosts from "./overnightCosts";
 import TravelIncidentalCosts from "./travelIncidentalCosts";
 import Checkbox from "@ui-mui/checkbox";
-import { ControlledValues } from "../../../../../types/forms";
+import { ControlledValues } from "@app-types/forms";
 
 interface TravelExpenseFormData {
     iAgree: boolean; // iagree
