@@ -8,7 +8,6 @@ import { Dayjs } from "dayjs";
 import { formatToDayjs } from "../../../../../utils/formatToDayjs";
 import { ControlledValues, OvernightCostsData } from "../../../../../types/forms";
 
-
 interface OvernightCostsFormData {
     overnightCosts: OvernightCostsData[];
     reimbursementType: "Tatsächliche Kosten" | "Pauschale" | "";

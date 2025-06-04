@@ -14,6 +14,7 @@ import CompletionCertificate from "./completionCertificate";
 import OutPatientIntro from "./outPatientIntro";
 import ExamCasesCertificate from "./examCasesCertificate";
 import SelfDeclaration from "./selfDeclaration";
+import AdditionalQualification from "./additionalQualification";
 
 const Step2 = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -100,6 +101,8 @@ const Step2 = () => {
             {state?.step1 === 11 && <ExamCasesCertificate />}
 
             {state?.step1 === 12 && <SelfDeclaration />}
+
+            {state?.step1 === 13 && <AdditionalQualification />}
         </>
     )
 }
