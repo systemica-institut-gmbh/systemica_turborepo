@@ -2,42 +2,42 @@
 
 @font-face {
   font-family: "metropolis";
-  src: url(../font/Metropolis-Regular.ttf);
+  src: url(../fonts/Metropolis-Regular.ttf);
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "metropolis";
-  src: url(../font/Metropolis-ExtraBold.ttf);
+  src: url(../fonts/Metropolis-ExtraBold.ttf);
   font-weight: 800;
   font-display: swap;
 }
 
 @font-face {
   font-family: "metropolis";
-  src: url(../font/Metropolis-Bold.ttf);
+  src: url(../fonts/Metropolis-Bold.ttf);
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: "metropolis";
-  src: url(../font/Metropolis-SemiBold.ttf);
+  src: url(../fonts/Metropolis-SemiBold.ttf);
   font-weight: 600;
   font-display: swap;
 }
 
 @font-face {
   font-family: "metropolis";
-  src: url(../font/Metropolis-Light.ttf);
+  src: url(../fonts/Metropolis-Light.ttf);
   font-weight: 300;
   font-display: swap;
 }
 
 @font-face {
   font-family: "metropolis";
-  src: url(../font/Metropolis-ExtraLight.ttf);
+  src: url(../fonts/Metropolis-ExtraLight.ttf);
   font-weight: 200;
   font-display: swap;
 }

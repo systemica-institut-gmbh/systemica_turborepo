@@ -5,8 +5,8 @@ import { Button, Grid, MenuItem, Typography } from "@mui/material";
 import dayjs, { Dayjs } from "dayjs";
 import DateTimePicker from "@ui-mui/dateTimePicker";
 import TextField from "@ui-mui/textField";
-import { Ubernachtungspauschale, Verpflegungsmeh24h, Verpflegungsmeh8h } from "../../../../../components/constants";
 import { ControlledValues } from "../../../../../types/forms";
+import { Ubernachtungspauschale, Verpflegungsmeh24h, Verpflegungsmeh8h } from "../../../../../constants";
 
 interface FormInfoData {
     start: Dayjs | null; // Beginn

@@ -7,8 +7,7 @@ import Checkbox from '@ui-mui/checkbox';
 import Button from '@ui-mui/button';
 import { useForm } from 'react-hook-form';
 import Link from 'next/link';
-
-const defaultPassword = 'maturana';
+import { defaultPassword } from '../../constants';
 
 interface LoginFormData {
     password: string;

@@ -5,7 +5,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import dayjs, { Dayjs } from "dayjs";
 import { FormContext } from "../../../../../context/forms.context";
 import customParseFormat from "dayjs/plugin/customParseFormat";
-import { convertToDayjs } from "../../../../../utils/convertToDayjs";
+import { formatToDayjs } from "../../../../../utils/formatToDayjs";
 import { PrivateVehicleData } from "../../../../../types/forms";
 import DatePicker from "@ui-mui/datePicker";
 
@@ -50,7 +50,7 @@ const PrivateCar: React.FC = () => {
             // Convert Date to Dayjs for internal use
             const convertedData = state.travelExpense.privateVehicle.map((item: PrivateVehicleData) => ({
                 ...item,
-                date: item.date ? convertToDayjs(item.date) : null
+                date: item.date ? formatToDayjs(item.date) : null
             }));
             setPrivateVehicle(convertedData);
         }
@@ -195,7 +195,7 @@ const PrivateCar: React.FC = () => {
                                             }}
                                             onChange={(newValue: Dayjs | null) => {
                                                 if (newValue) {
-                                                    const validDate = convertToDayjs(newValue);
+                                                    const validDate = formatToDayjs(newValue);
                                                     if (validDate && validDate.isValid()) {
                                                         field.onChange(validDate);
                                                         handleChange(index, "date", validDate);

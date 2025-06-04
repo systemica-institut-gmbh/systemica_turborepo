@@ -1,7 +1,7 @@
 import dayjs, { Dayjs } from "dayjs";
 
 // Helper function to parse date strings properly
-export const convertToDayjs = (dateValue: string | Date | Dayjs | null | undefined): Dayjs | null => {
+export const formatToDayjs = (dateValue: string | Date | Dayjs | null | undefined): Dayjs | null => {
   if (!dateValue) return null;
 
   // If dateValue is already a dayjs object
@@ -22,5 +22,3 @@ export const convertToDayjs = (dateValue: string | Date | Dayjs | null | undefin
 
   return dayjs(dateValue);
 };
-
-export const muiMaxDate: Dayjs = dayjs("31.12.2099", "DD.MM.YYYY"); // MUI's max date limit

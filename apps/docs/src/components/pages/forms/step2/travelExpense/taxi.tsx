@@ -6,7 +6,7 @@ import DatePicker from "@ui-mui/datePicker";
 import { FormContext } from "../../../../../context/forms.context";
 import dayjs, { Dayjs } from "dayjs";
 import { TaxiData } from "../../../../../types/forms";
-import { convertToDayjs } from "../../../../../utils/convertToDayjs";
+import { formatToDayjs } from "../../../../../utils/formatToDayjs";
 
 interface TaxiFormData {
     taxi: TaxiData[];
@@ -326,7 +326,7 @@ const Taxi: React.FC = () => {
                                             }}
                                             onChange={(newValue: Dayjs | null) => {
                                                 if (newValue) {
-                                                    const validDate = convertToDayjs(newValue);
+                                                    const validDate = formatToDayjs(newValue);
                                                     if (validDate && validDate.isValid()) {
                                                         field.onChange(validDate);
                                                         handleChange(index, "date", validDate);

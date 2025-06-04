@@ -5,7 +5,7 @@ import { useCallback, useContext, useEffect, useState } from "react";
 import { FormContext } from "../../../../../context/forms.context";
 import { useFormContext } from "react-hook-form";
 import { Dayjs } from "dayjs";
-import { convertToDayjs } from "../../../../../utils/convertToDayjs";
+import { formatToDayjs } from "../../../../../utils/formatToDayjs";
 import { ControlledValues, OvernightCostsData } from "../../../../../types/forms";
 
 
@@ -48,8 +48,8 @@ const OvernightCosts: React.FC = () => {
         if (state?.travelExpense?.overnightCosts) {
             // Convert Date to Dayjs for internal use
             const convertedData = state.travelExpense.overnightCosts.map((item: OvernightCostsData) => ({
-                checkIn: item.checkIn ? convertToDayjs(item.checkIn) : null,
-                checkOut: item.checkOut ? convertToDayjs(item.checkOut) : null,
+                checkIn: item.checkIn ? formatToDayjs(item.checkIn) : null,
+                checkOut: item.checkOut ? formatToDayjs(item.checkOut) : null,
                 costs: item.costs,
                 meals: item.meals,
                 receipts: item.receipts
