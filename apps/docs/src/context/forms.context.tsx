@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useReducer, ReactNode } from 'react';
-import { ControlledValues, FormStep, IndividualParticipation, TravelExpenseData, CompletionCertificateFormData } from '../types/forms';
+import { ControlledValues, FormStep, IndividualParticipation, TravelExpenseData, CompletionCertificateFormData, ExamCasesCertificateFormData } from '../types/forms';
 
 // Form context state interface
 interface FormState {
@@ -11,6 +11,7 @@ interface FormState {
     individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
     travelExpense?: TravelExpenseData; // Reisekosten (travel expense data)
     completionCertificate?: CompletionCertificateFormData; // Abschlussbescheinigung
+    examCasesCertificate?: ExamCasesCertificateFormData; // Prüfungsfällebescheinigung
 }
 // Form context action types
 type FormActionType =
@@ -19,7 +20,8 @@ type FormActionType =
     | 'UPLOADED_ATTACHMENTS' // UPLOADED_ANLAGEN
     | 'INDIVIDUAL_PARTICIPATION' // INDIVIDUELLE_TEILNAHME
     | 'UPDATE_TRAVEL_EXPENSE' // UPDATE_REISEKOSTEN (travel expense updates)
-    | 'UPDATE_COMPLETION_CERTIFICATE'; // UPDATE_ABSCHLUSSBESCHEINIGUNG
+    | 'UPDATE_COMPLETION_CERTIFICATE' // UPDATE_ABSCHLUSSBESCHEINIGUNG
+    | 'UPDATE_EXAM_CASES_CERTIFICATE'; // UPDATE_PRUEFUNGSFAELLEBESCHEINIGUNG
 
 // Form context action interface
 interface FormAction {
@@ -31,6 +33,7 @@ interface FormAction {
         individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
         travelExpense?: TravelExpenseData; // Reisekosten (travel expense data)
         completionCertificate?: CompletionCertificateFormData; // Abschlussbescheinigung
+        examCasesCertificate?: ExamCasesCertificateFormData; // Prüfungsfällebescheinigung
     };
 }
 
@@ -48,6 +51,7 @@ const initialState: FormState = {
     individualParticipation: [],
     travelExpense: undefined,
     completionCertificate: undefined,
+    examCasesCertificate: undefined,
 };
 
 // Reducer function
@@ -83,6 +87,12 @@ const formReducer = (state: FormState, action: FormAction): FormState => {
             return {
                 ...state,
                 completionCertificate: action.payload.completionCertificate,
+            };
+        }
+        case 'UPDATE_EXAM_CASES_CERTIFICATE': {
+            return {
+                ...state,
+                examCasesCertificate: action.payload.examCasesCertificate,
             };
         }
         default:

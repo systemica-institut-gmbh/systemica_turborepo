@@ -65,7 +65,7 @@ const PersonalInformation = () => {
                         <Grid size={{ xs: 12, sm: 12, md: 3, xl: 3 }}>
                             <Select
                                 name="salutation"
-                                label="Anrede"
+                                label="Anrede*"
                                 options={salutationOptions}
                                 value={state?.controlledValues?.salutation || ""}
                                 required={true}

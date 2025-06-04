@@ -54,6 +54,8 @@ const DatePicker: React.FC<MuiDatePickerProps> = ({
     sx = { pl: 1, width: '100%' },
     value
 }) => {
+    const muiMaxDate = dayjs("31.12.2099", "DD.MM.YYYY")
+
     return (
         <Grid size={gridSize} className={className} sx={sx}>
             <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -64,7 +66,7 @@ const DatePicker: React.FC<MuiDatePickerProps> = ({
                     rules={{
                         required: required ? 'Dieses Feld ist ein Pflichtfeld' : false,
                         validate: (value: Dayjs | null) => {
-                            if (required && (!value || !dayjs(value).isValid())) {
+                            if (required && (!value || !dayjs(value).isValid() || value.isAfter(muiMaxDate))) {
                                 return 'Ungültiges Datum';
                             }
                             if (maxDate && value && dayjs(value).isAfter(maxDate)) {
