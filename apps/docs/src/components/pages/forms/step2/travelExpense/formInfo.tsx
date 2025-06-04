@@ -33,8 +33,8 @@ const FormInfo: React.FC = () => {
     } = useFormContext<FormInfoData>();
 
     // Watch values for controlled inputs
-    const watchedValues = watch(['multiplier', 'mealAllowance24h', 'mealAllowance8h', 'overnightAllowance', 'destinations', 'purpose']);
-    const [multiplier, mealAllowance24h, mealAllowance8h, overnightAllowance, destinations, purpose] = watchedValues;
+    const watchedValues = watch(['mealAllowance24h', 'mealAllowance8h', 'overnightAllowance']);
+    const [mealAllowance24h, mealAllowance8h, overnightAllowance] = watchedValues;
 
     const validateStartDate = (startDate: Dayjs | null) => {
         const endDate = getValues("end"); // end
@@ -317,11 +317,7 @@ const FormInfo: React.FC = () => {
                             variant="outlined"
                             slotProps={{
                                 htmlInput: { step: "0.01" },
-                                inputLabel: {
-                                    shrink: !!multiplier
-                                }
                             }}
-                            value={multiplier || ""}
                             errorObject={errors?.multiplier}
                             {...register("multiplier", { required: "Dieses Feld ist ein Pflichtfeld" })}
                         />
@@ -339,7 +335,7 @@ const FormInfo: React.FC = () => {
                         slotProps={{
                             htmlInput: { step: "0.01" },
                             inputLabel: {
-                                shrink: !!mealAllowance24h
+                                shrink: mealAllowance24h ? true : undefined
                             }
                         }}
                         value={mealAllowance24h || ""}
@@ -359,7 +355,7 @@ const FormInfo: React.FC = () => {
                         slotProps={{
                             htmlInput: { step: "0.01" },
                             inputLabel: {
-                                shrink: !!mealAllowance8h
+                                shrink: mealAllowance8h ? true : undefined
                             }
                         }}
                         value={mealAllowance8h || ""}
@@ -379,7 +375,7 @@ const FormInfo: React.FC = () => {
                         slotProps={{
                             htmlInput: { step: "0.01" },
                             inputLabel: {
-                                shrink: !!overnightAllowance
+                                shrink: overnightAllowance ? true : undefined
                             }
                         }}
                         value={overnightAllowance || ""}
@@ -396,12 +392,6 @@ const FormInfo: React.FC = () => {
                         focusColor="#005859"
                         label="Reiseziele*"
                         variant="outlined"
-                        slotProps={{
-                            inputLabel: {
-                                shrink: !!destinations
-                            }
-                        }}
-                        value={destinations || ""}
                         errorObject={errors?.destinations}
                         {...register("destinations", { required: "Dieses Feld ist ein Pflichtfeld" })}
                     />
@@ -415,12 +405,6 @@ const FormInfo: React.FC = () => {
                         focusColor="#005859"
                         label="Anlass*"
                         variant="outlined"
-                        slotProps={{
-                            inputLabel: {
-                                shrink: !!purpose
-                            }
-                        }}
-                        value={purpose || ""}
                         errorObject={errors?.purpose}
                         {...register("purpose", { required: "Dieses Feld ist ein Pflichtfeld" })}
                     />
