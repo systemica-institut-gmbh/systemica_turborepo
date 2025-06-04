@@ -1,7 +1,41 @@
 'use client';
 
 import React, { createContext, useReducer, ReactNode } from 'react';
-import { FormAction, FormContextType, FormState } from "@types-mui/forms";
+import { ControlledValues, FormStep, IndividualParticipation, TravelExpenseData } from '../types/forms';
+
+// Form context state interface
+interface FormState {
+    step1?: FormStep;
+    controlledValues?: ControlledValues;
+    uploadedAttachments?: File[]; // uploadedAnlagen
+    individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
+    travelExpense?: TravelExpenseData; // Reisekosten (travel expense data)
+}
+// Form context action types
+type FormActionType =
+    | 'STEP1'
+    | 'CONTROLLED_VALUES'
+    | 'UPLOADED_ATTACHMENTS' // UPLOADED_ANLAGEN
+    | 'INDIVIDUAL_PARTICIPATION' // INDIVIDUELLE_TEILNAHME
+    | 'UPDATE_TRAVEL_EXPENSE'; // UPDATE_REISEKOSTEN (travel expense updates)
+
+// Form context action interface
+interface FormAction {
+    type: FormActionType;
+    payload: {
+        step1?: FormStep;
+        controlledValues?: ControlledValues;
+        uploadedAttachments?: File[]; // uploadedAnlagen
+        individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
+        travelExpense?: TravelExpenseData; // Reisekosten (travel expense data)
+    };
+}
+
+// Form context interface
+interface FormContextType {
+    state: FormState | null;
+    dispatch: (action: FormAction) => void;
+}
 
 // Initial state
 const initialState: FormState = {
@@ -9,6 +43,7 @@ const initialState: FormState = {
     controlledValues: undefined,
     uploadedAttachments: [],
     individualParticipation: [],
+    travelExpense: undefined,
 };
 
 // Reducer function
@@ -34,6 +69,12 @@ const formReducer = (state: FormState, action: FormAction): FormState => {
                 ...state,
                 individualParticipation: action.payload.individualParticipation || [],
             };
+        case 'UPDATE_TRAVEL_EXPENSE': {
+            return {
+                ...state,
+                travelExpense: action.payload.travelExpense,
+            };
+        }
         default:
             return state;
     }

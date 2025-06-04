@@ -1,13 +1,12 @@
 'use client';
 
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { Control, Controller, FieldPath, FieldValues } from 'react-hook-form';
 
 // Dynamically import JoditEditor with no SSR
 const JoditEditor = dynamic(() => import('jodit-react'), {
     ssr: false,
-    loading: () => <div>Loading editor...</div>
 });
 
 export interface JoditEditorConfig {

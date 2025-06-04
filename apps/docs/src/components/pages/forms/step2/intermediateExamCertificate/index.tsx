@@ -3,17 +3,14 @@ import { Grid } from "@mui/material";
 import { useFormContext } from "react-hook-form";
 import DatePicker from "@ui-mui/datePicker";
 import TextField from "@ui-mui/textField";
-
-interface FormData {
-    birthPlace?: string;
-}
+import { IntermediateExamCertificateFormData } from "../../../../../types/forms";
 
 const IntermediateExamCertificate: React.FC = () => {
     const {
         register,
         control,
         formState: { errors },
-    } = useFormContext<FormData>();
+    } = useFormContext<IntermediateExamCertificateFormData>();
 
     return (
         <Grid container spacing={[4, 4, 2]} sx={{ mt: [0, 0, 2] }}>

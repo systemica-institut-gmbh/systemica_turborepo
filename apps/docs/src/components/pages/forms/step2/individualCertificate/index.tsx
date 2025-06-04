@@ -1,23 +1,11 @@
 import React, { useContext } from "react";
-import { FormContext } from "../../../../context/forms.context";
+import { FormContext } from "../../../../../context/forms.context";
 import { Grid } from "@mui/material";
 import TextField from "@ui-mui/textField";
 import Select from "@ui-mui/select";
 import JoditEditor from "@ui-mui/joditEditor";
 import { useFormContext, Controller } from "react-hook-form";
-
-// Options for address/greeting select
-const addressOptions = [
-    { value: "Hallo", label: "Hallo" },
-    { value: "Liebe/ Lieber", label: "Liebe/ Lieber" },
-    { value: "Sehr geehrte/ Sehr geehrter", label: "Sehr geehrte/ Sehr geehrter" },
-];
-
-interface FormData {
-    subject?: string;
-    address?: string;
-    customText?: string;
-}
+import { IndividualCertificateFormData, addressOptions } from "../../../../../types/forms";
 
 const IndividualCertificate: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -26,7 +14,7 @@ const IndividualCertificate: React.FC = () => {
         control,
         setValue,
         formState: { errors },
-    } = useFormContext<FormData>();
+    } = useFormContext<IndividualCertificateFormData>();
 
     const joditConfig = {
         placeholder: "Ihr Wunschtext",

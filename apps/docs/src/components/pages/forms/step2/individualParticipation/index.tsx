@@ -1,33 +1,12 @@
 import React, { useContext, useEffect } from "react";
-import { FormContext } from "../../../../context/forms.context";
+import { FormContext } from "../../../../../context/forms.context";
 import { Grid, IconButton } from "@mui/material";
 import { Delete } from "@mui/icons-material";
 import { Controller, useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
 import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
-import { IndividualParticipation as ParticipationEntry } from "@types-mui/forms";
-
-interface SelectOption {
-    value: string;
-    label: string;
-}
-
-// Options for activity type
-const activityTypeOptions: SelectOption[] = [
-    { value: "Theorie", label: "Theorie" },
-    { value: "Selbsterfahrung", label: "Selbsterfahrung" },
-    { value: "Supervision", label: "Supervision" },
-    { value: "Intervision", label: "Intervision" },
-    { value: "Quartalstreffen", label: "Quartalstreffen" },
-    { value: "Besprechung", label: "Besprechung" },
-    { value: "Kasuistik", label: "Kasuistik" },
-    { value: "Weiterbildungsgespräch", label: "Weiterbildungsgespräch" },
-];
-
-interface FormData {
-    [key: string]: unknown;
-}
+import { IndividualParticipation as ParticipationEntry, IndividualParticipationFormData, activityTypeOptions } from "../../../../../types/forms";
 
 const IndividualParticipation: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -36,7 +15,7 @@ const IndividualParticipation: React.FC = () => {
         control,
         setValue,
         formState: { errors },
-    } = useFormContext<FormData>();
+    } = useFormContext<IndividualParticipationFormData>();
 
     // Initialize with one empty entry if none exist
     useEffect(() => {

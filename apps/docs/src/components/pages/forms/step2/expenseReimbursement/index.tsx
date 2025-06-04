@@ -3,16 +3,9 @@ import { Controller, useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
 import Checkbox from "@ui-mui/checkbox";
 import FileUpload from "@ui-mui/fileUpload";
-import { FormContext } from "../../../../context/forms.context";
+import { FormContext } from "../../../../../context/forms.context";
 import { useContext } from "react";
-
-interface ExpenseReimbursementFormData {
-    Telefon: string;
-    IBAN: string;
-    Gesamtbetrag: string;
-    Angaben: string;
-    iagree: boolean;
-}
+import { ControlledValues, ExpenseReimbursementData } from "../../../../../types/forms";
 
 const ExpenseReimbursement: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -21,7 +14,7 @@ const ExpenseReimbursement: React.FC = () => {
         control,
         setValue,
         formState: { errors },
-    } = useFormContext<ExpenseReimbursementFormData>();
+    } = useFormContext<ExpenseReimbursementData>();
 
     const handleIbanChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         let value = e.target.value.replace(/\s/g, ""); // Remove spaces
@@ -30,19 +23,19 @@ const ExpenseReimbursement: React.FC = () => {
             const limit = value.replace(/\s/g, "").length;
             if (limit <= 22) {
                 const formattedValue = value.match(/.{1,4}/g)?.join(" ") || "";
-                setValue("IBAN", formattedValue);
+                setValue("iban", formattedValue);
                 dispatch({
                     type: "CONTROLLED_VALUES",
                     payload: {
                         controlledValues: {
                             ...state?.controlledValues,
                             iban: formattedValue,
-                        } as any,
+                        } as ControlledValues,
                     },
                 });
             }
         } else {
-            setValue("IBAN", "");
+            setValue("iban", "");
             dispatch({
                 type: "CONTROLLED_VALUES",
                 payload: {
@@ -50,7 +43,7 @@ const ExpenseReimbursement: React.FC = () => {
                         ...state?.controlledValues,
                         iban: "",
                         iAgree: false,
-                    } as any,
+                    } as ControlledValues,
                 },
             });
         }
@@ -88,8 +81,8 @@ const ExpenseReimbursement: React.FC = () => {
                         fullWidth
                         label="Telefonnummer*"
                         variant="outlined"
-                        errorObject={errors?.Telefon}
-                        {...register("Telefon", {
+                        errorObject={errors?.phoneNumber}
+                        {...register("phoneNumber", {
                             required: "Dieses Feld ist ein Pflichtfeld",
                             pattern: {
                                 value: /^(\+\d{1,3}[- ]?)?[\d ]*$/,
@@ -141,7 +134,7 @@ const ExpenseReimbursement: React.FC = () => {
             <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
                 <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
                     <Controller
-                        name="IBAN"
+                        name="iban"
                         control={control}
                         rules={{ required: "Dieses Feld ist ein Pflichtfeld" }}
                         render={({ field }) => (
@@ -152,8 +145,10 @@ const ExpenseReimbursement: React.FC = () => {
                                 fullWidth
                                 label="IBAN*"
                                 variant="outlined"
-                                inputProps={{
-                                    className: "interFonts",
+                                slotProps={{
+                                    htmlInput: {
+                                        className: "interFonts",
+                                    }
                                 }}
                                 value={state?.controlledValues?.iban || ""}
                                 ref={field.ref}
@@ -161,7 +156,7 @@ const ExpenseReimbursement: React.FC = () => {
                                     handleIbanChange(e as React.ChangeEvent<HTMLInputElement>);
                                     field.onChange(e);
                                 }}
-                                errorObject={errors?.IBAN}
+                                errorObject={errors?.iban}
                             />
                         )}
                     />
@@ -175,9 +170,11 @@ const ExpenseReimbursement: React.FC = () => {
                         focusColor="#005859"
                         label="Gesamtbetrag nach Abzüge*"
                         variant="outlined"
-                        inputProps={{ step: "0.01" }}
-                        errorObject={errors?.Gesamtbetrag}
-                        {...register("Gesamtbetrag", { required: "Dieses Feld ist ein Pflichtfeld" })}
+                        slotProps={{
+                            htmlInput: { step: "0.01" }
+                        }}
+                        errorObject={errors?.totalAmount}
+                        {...register("totalAmount", { required: "Dieses Feld ist ein Pflichtfeld" })}
                     />
                 </Grid>
             </Grid>
@@ -225,12 +222,12 @@ const ExpenseReimbursement: React.FC = () => {
                         variant="outlined"
                         multiline
                         rows={5}
-                        errorObject={errors?.Angaben}
-                        {...register("Angaben", {
+                        errorObject={errors?.statement}
+                        {...register("statement", {
                             required: "Dieses Feld ist ein Pflichtfeld",
                             onChange: (e) => {
                                 const value = e.target.value;
-                                setValue("Angaben", value.slice(0, 1300), {
+                                setValue("statement", value.slice(0, 1300), {
                                     shouldValidate: true,
                                 });
                             }
@@ -284,7 +281,6 @@ const ExpenseReimbursement: React.FC = () => {
             <Grid container>
                 <Grid size={12} sx={{ pl: 1, pr: 1, mt: [4, 0, 4] }}>
                     <Checkbox
-                        sx={{ pl: 1, pr: 1 }}
                         label={
                             <span
                                 style={{
@@ -296,10 +292,10 @@ const ExpenseReimbursement: React.FC = () => {
                                 Ich bestätige ich, dass die Angaben auf dem Auslagenersatzbeleg akkurat und vollständig sind.
                             </span>
                         }
-                        {...register("iagree", { required: "Dieses Feld ist ein Pflichtfeld" })}
-                        checked={state?.controlledValues?.iAgree || false}
+                        {...register("iAgree", { required: "Dieses Feld ist ein Pflichtfeld" })}
+                        checked={state?.controlledValues?.iAgree}
                         onChange={(e) => {
-                            setValue("iagree", e?.target?.checked, {
+                            setValue("iAgree", e?.target?.checked, {
                                 shouldValidate: true,
                             });
                             dispatch({
@@ -308,11 +304,42 @@ const ExpenseReimbursement: React.FC = () => {
                                     controlledValues: {
                                         ...state?.controlledValues,
                                         iAgree: e?.target?.checked,
-                                    } as any,
+                                    } as ControlledValues,
                                 },
                             });
                         }}
-                        errorObject={errors?.iagree}
+                        sx={{
+                            pl: 2.5,
+                            pr: 1,
+                        }}
+                        icon={
+                            <span
+                                style={{
+                                    width: "18px",
+                                    height: "18px",
+                                    display: "inline-block",
+                                    border: "1px solid #a4a4a4",
+                                    borderRadius: "2px",
+                                }}
+                            />
+                        }
+                        checkedIcon={
+                            <span
+                                style={{
+                                    width: "18px",
+                                    height: "18px",
+                                    display: "inline-block",
+                                    border: "1px solid #1E9091",
+                                    borderRadius: "2px",
+                                    backgroundColor: "#1E9091",
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                }}>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="16px" height="16px">
+                                    <path d="M20.285 5.57a.996.996 0 00-1.41 0L9 15.44l-3.88-3.88a.996.996 0 10-1.41 1.41l4.59 4.58a.996.996 0 001.41 0l10.57-10.58a.996.996 0 000-1.41z" />
+                                </svg>
+                            </span>
+                        }
                     />
                 </Grid>
             </Grid>

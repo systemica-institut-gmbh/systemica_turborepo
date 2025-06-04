@@ -11,7 +11,7 @@ import ExpenseReimbursementIcon from "../../../icons/expenseReimbursementIcon";
 import TravelExpenseIcon from "../../../icons/travelExpenseIcon";
 import CancellationFeeInvoiceIcon from "../../../icons/cancellationFeeInvoiceIcon";
 import { FormContext } from "../../../../context/forms.context";
-import { FormStep, ControlledValues, IndividualParticipation } from "@types-mui/forms"
+import { FormStep, ControlledValues, IndividualParticipation } from "../../../../types/forms"
 
 interface Step1Props {
     setActiveStep: React.Dispatch<React.SetStateAction<number>>;

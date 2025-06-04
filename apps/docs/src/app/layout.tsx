@@ -84,7 +84,7 @@ export default function RootLayout({
 
     return (
         <html lang="de">
-            <body>
+            <body suppressHydrationWarning={true}>
                 <ThemeProvider>
                     <FormProvider>
                         <Header navigationLinks={navigationLinks} />

@@ -1,3 +1,5 @@
+"use client";
+
 import { Box, Step, StepIcon, StepLabel, Stepper, StepIconProps } from "@mui/material";
 import React from "react";
 

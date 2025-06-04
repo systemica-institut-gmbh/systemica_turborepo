@@ -16,17 +16,17 @@ export interface ControlledValues {
     type: string | null; // Art
     cancellationTreatmentDate: Date | null; // AusfallsBehandlungsdatum
     iban: string | null; // iban
-    iAgree: boolean; // iagree
+    iAgree: boolean; // iagree / agree (agreement checkbox)
     start: Date | null; // Beginn
     end: Date | null; // Ende
     reimbursementType: string | null; // Erstattungsart
-    travelType: string | null; // Reisetyp
+    travelType: string | null; // Reisetyp (travel type - "Inland" | "Ausland")
     trainingCompleted: boolean; // trainingCompleted
     gotCredit: boolean; // gotCredit
     submissionDate: Date | null; // Abgabedatum
-    increasedMealAllowance: boolean; // ErhoehterVerpflegungsaufwand
+    increasedMealAllowance: boolean; // ErhoehterVerpflegungsaufwand (increased meal allowance)
     procedure: string | null; // Verfahren
-    additionalQualificationOption: { // zusatzqualifizierOption
+    additionalQualificationOption: {
         emdr: boolean; // EMDR
         childAndAdolescentPsychotherapy: boolean; // Kinder_und_Jugendlichenpsychotherapie
         groupPsychotherapy: boolean; // Psychotherapie_in_Gruppen
@@ -35,7 +35,7 @@ export interface ControlledValues {
 }
 
 // Individual participation data interface
-export interface IndividualParticipation { // IndividuelleTeilnahme
+export interface IndividualParticipation {
     eventTitle: string; // Veranstaltungstitel
     startDate: Date | null; // Startdatum
     endDate: Date | null; // Enddatum
@@ -47,39 +47,20 @@ export interface IndividualParticipation { // IndividuelleTeilnahme
     supervisor: string; // Betreuerin
 }
 
-// Form context state interface
-export interface FormState {
-    step1?: FormStep;
-    controlledValues?: ControlledValues;
-    uploadedAttachments?: File[]; // uploadedAnlagen
-    individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
-}
-
-// Form context action types
-export type FormActionType =
-    | 'STEP1'
-    | 'CONTROLLED_VALUES'
-    | 'UPLOADED_ATTACHMENTS' // UPLOADED_ANLAGEN
-    | 'INDIVIDUAL_PARTICIPATION'; // INDIVIDUELLE_TEILNAHME
-
-// Form context action interface
-export interface FormAction {
-    type: FormActionType;
-    payload: {
-        step1?: FormStep;
-        controlledValues?: ControlledValues;
-        uploadedAttachments?: File[]; // uploadedAnlagen
-        individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
-    };
-}
-
-// Form context interface
-export interface FormContextType {
-    state: FormState | null;
-    dispatch: (action: FormAction) => void;
-}
-
 // Step1 component props interface
 export interface Step1Props {
     setActiveStep: React.Dispatch<React.SetStateAction<number>>;
 }
+
+// Shared interfaces used across multiple form components
+export interface SelectOption {
+    value: string;
+    label: string;
+}
+
+// Common address/greeting options used in multiple forms
+export const addressOptions: SelectOption[] = [
+    { value: "Hallo", label: "Hallo" },
+    { value: "Liebe/ Lieber", label: "Liebe/ Lieber" },
+    { value: "Sehr geehrte/ Sehr geehrter", label: "Sehr geehrte/ Sehr geehrter" },
+]; 

@@ -1,25 +1,19 @@
+import React, { useContext } from "react";
 import { Grid } from "@mui/material";
-import { useContext } from "react";
 import { useFormContext } from "react-hook-form";
-import { FormContext } from "../../../../context/forms.context";
+import { FormContext } from "../../../../../context/forms.context";
 import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
+import { ContinuingEducationCertificateFormData, addressOptions, specialistOptions } from "../../../../../types/forms";
 
-const TrainingCertificate = () => {
+const ContinuingEducationCertificate: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
     const {
         register,
-        setValue,
         control,
+        setValue,
         formState: { errors },
-    } = useFormContext();
-
-    // Options for address/greeting select
-    const addressOptions = [
-        { value: "Hallo", label: "Hallo" },
-        { value: "Liebe/ Lieber", label: "Liebe/ Lieber" },
-        { value: "Sehr geehrte/ Sehr geehrter", label: "Sehr geehrte/ Sehr geehrter" },
-    ];
+    } = useFormContext<ContinuingEducationCertificateFormData>();
 
     return (
         <>
@@ -42,6 +36,26 @@ const TrainingCertificate = () => {
                         controlledValuesKey="address"
                     />
                 </Grid>
+
+                {/* Specialist Psychotherapist Select */}
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
+                    <Select
+                        name="specialistPsychotherapist"
+                        label="Fachpsychotherapeut:in für*"
+                        options={specialistOptions}
+                        value={state?.controlledValues?.specialistPsychotherapist || ""}
+                        required={true}
+                        errorObject={errors?.specialistPsychotherapist}
+                        focusColor="#005859"
+                        register={register}
+                        control={control}
+                        setValue={setValue}
+                        dispatch={dispatch}
+                        state={state}
+                        controlledValuesKey="specialistPsychotherapist"
+                        sx={{ pr: 1 }}
+                    />
+                </Grid>
             </Grid>
 
             {/* Start Date and End Date */}
@@ -50,7 +64,7 @@ const TrainingCertificate = () => {
                     name="startDate"
                     control={control}
                     errors={errors}
-                    label="Startdatum/ Beginn deiner Ausbildung*"
+                    label="Startdatum/ Beginn deiner Weiterbildung*"
                     required={true}
                     gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
                 />
@@ -58,7 +72,7 @@ const TrainingCertificate = () => {
                     name="endDate"
                     control={control}
                     errors={errors}
-                    label="Enddatum/ voraussichtliches Ende deiner Ausbildung*"
+                    label="Enddatum/ voraussichtliches Ende deiner Weiterbildung*"
                     required={true}
                     gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
                     sx={{ pr: 1, width: '100%' }}
@@ -68,4 +82,4 @@ const TrainingCertificate = () => {
     );
 };
 
-export default TrainingCertificate; 
+export default ContinuingEducationCertificate; 

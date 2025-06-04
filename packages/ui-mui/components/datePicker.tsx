@@ -21,6 +21,7 @@ interface MuiDatePickerProps {
         xl?: number;
     };
     onChange?: (value: Dayjs | null) => void;
+    onBlur?: () => void;
     customValidation?: (value: Dayjs | null) => string | boolean;
     format?: string;
     maxDate?: Dayjs;
@@ -30,6 +31,7 @@ interface MuiDatePickerProps {
     defaultValue?: Dayjs | null;
     className?: string;
     sx?: object;
+    value?: Dayjs | null;
 }
 
 const DatePicker: React.FC<MuiDatePickerProps> = ({
@@ -40,6 +42,7 @@ const DatePicker: React.FC<MuiDatePickerProps> = ({
     required = false,
     gridSize = { xs: 12, sm: 12, md: 6, xl: 6 },
     onChange,
+    onBlur,
     customValidation,
     format = 'DD.MM.YYYY',
     maxDate,
@@ -48,7 +51,8 @@ const DatePicker: React.FC<MuiDatePickerProps> = ({
     openTo = 'day',
     defaultValue = null,
     className = 'pedding-0',
-    sx = { pl: 1, width: '100%' }
+    sx = { pl: 1, width: '100%' },
+    value
 }) => {
     return (
         <Grid size={gridSize} className={className} sx={sx}>
@@ -80,10 +84,11 @@ const DatePicker: React.FC<MuiDatePickerProps> = ({
                         <MuiDatePicker
                             label={label}
                             format={format}
-                            value={field.value || null}
+                            value={value !== undefined ? value : (field.value || null)}
                             onChange={(date: Dayjs | null) => {
                                 field.onChange(date);
                                 onChange?.(date);
+                                onBlur?.();
                             }}
                             maxDate={maxDate}
                             minDate={minDate}
@@ -92,6 +97,7 @@ const DatePicker: React.FC<MuiDatePickerProps> = ({
                             slotProps={{
                                 textField: {
                                     fullWidth: true,
+                                    onBlur: onBlur
                                 }
                             }}
                         />

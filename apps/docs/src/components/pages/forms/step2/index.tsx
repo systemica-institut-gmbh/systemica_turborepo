@@ -9,6 +9,7 @@ import IntermediateExamCertificate from "./intermediateExamCertificate";
 import IndividualParticipation from "./individualParticipation";
 import CancellationFeeInvoice from "./cancellationFeeInvoice";
 import ExpenseReimbursement from "./expenseReimbursement";
+import TravelExpenseReport from "./travelExpense";
 
 const Step2 = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -85,6 +86,8 @@ const Step2 = () => {
             {state?.step1 === 6 && <CancellationFeeInvoice />}
 
             {state?.step1 === 7 && <ExpenseReimbursement />}
+
+            {state?.step1 === 8 && <TravelExpenseReport />}
         </>
     )
 }
