@@ -223,11 +223,6 @@ const PersonalInformation = () => {
                                     label="IBAN*"
                                     variant="outlined"
                                     focusColor="#005859"
-                                    slotProps={{
-                                        htmlInput: {
-                                            className: "interFonts",
-                                        }
-                                    }}
                                     value={formatIban(field.value)}
                                     ref={field.ref}
                                     errorObject={errors?.iban}

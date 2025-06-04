@@ -281,7 +281,7 @@ const TravelIncidentalCosts: React.FC = () => {
                                         input: {
                                             startAdornment: (
                                                 <div className="flex items-center w-full justify-between">
-                                                    <p className={`text-base font-normal interFonts truncate`}>
+                                                    <p className={`text-base font-normal truncate`}>
                                                         {receiptNames[index] || ""}
                                                     </p>
                                                     <svg
@@ -336,7 +336,7 @@ const TravelIncidentalCosts: React.FC = () => {
                 <Grid size={12}>
                     <button
                         type="button"
-                        className="py-3 bg-white w-full flex font-normal text-base interFonts text-[#707070] items-center justify-center border-[1px] border-dashed border-[#D6D8DC] rounded-md"
+                        className="py-3 bg-white w-full flex font-normal text-base text-[#707070] items-center justify-center border-[1px] border-dashed border-[#D6D8DC] rounded-md"
                         onClick={addMore}>
                         Bitte klicken, um ein neues Element hinzuzufügen.
                     </button>

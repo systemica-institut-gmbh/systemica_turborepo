@@ -345,7 +345,7 @@ const IndividualParticipation: React.FC = () => {
                 <Grid size={12} sx={{ pl: 1, pr: 1 }}>
                     <button
                         type="button"
-                        className="py-3 bg-white w-full flex font-normal text-base interFonts text-[#707070] items-center justify-center border-[1px] border-dashed border-[#D6D8DC] rounded-md cursor-pointer"
+                        className="py-3 bg-white w-full flex font-normal text-base text-[#707070] items-center justify-center border-[1px] border-dashed border-[#D6D8DC] rounded-md cursor-pointer"
                         onClick={handleAddMore}
                     >
                         Bitte klicken, um ein neues Element hinzuzufügen.

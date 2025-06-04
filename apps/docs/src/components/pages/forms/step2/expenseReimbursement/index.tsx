@@ -145,11 +145,6 @@ const ExpenseReimbursement: React.FC = () => {
                                 fullWidth
                                 label="IBAN*"
                                 variant="outlined"
-                                slotProps={{
-                                    htmlInput: {
-                                        className: "interFonts",
-                                    }
-                                }}
                                 value={state?.controlledValues?.iban || ""}
                                 ref={field.ref}
                                 onChange={(e) => {
@@ -266,7 +261,7 @@ const ExpenseReimbursement: React.FC = () => {
                                     />
                                 </svg>
                             </div>
-                            <span className="text-[#7b7b7b] interFonts text-base">{file.name}</span>
+                            <span className="text-[#7b7b7b] text-base">{file.name}</span>
                             <span className="ml-3 cursor-pointer cancelIcon" onClick={() => deleteFile(index)}>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
                                     <path d="M9 1L1 9" stroke="#0E0E0E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

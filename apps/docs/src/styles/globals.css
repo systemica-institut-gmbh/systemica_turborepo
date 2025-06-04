@@ -87,10 +87,6 @@ body {
   min-height: 100vh;
 }
 
-.interFonts {
-  font-family: "Inter";
-}
-
 .d-header-wrap {
   position: sticky;
   top: 0;
