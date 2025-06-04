@@ -615,6 +615,10 @@ fieldset legend span {
   color: #363f4a !important;
 }
 
+.jodit-placeholder {
+  font-family: "Inter", sans-serif !important;
+}
+
 /* Extra small devices (phones, 600px and down) */
 @media (min-width: 320px) and (max-width: 480px) {
   .wrap {

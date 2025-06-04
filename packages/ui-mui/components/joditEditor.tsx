@@ -67,7 +67,7 @@ function JoditEditorComponent<T extends FieldValues>({
                     <>
                         <JoditEditor
                             ref={editor}
-                            value={field.value || ''}
+                            value={field.value?.replace(/<[^>]*>/g, "").trim() || ''}
                             config={mergedConfig}
                             onBlur={(newContent: string) => {
                                 field.onChange(newContent);

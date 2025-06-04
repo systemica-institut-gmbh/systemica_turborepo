@@ -10,3 +10,4 @@ export * from './individual-certificate';
 export * from './intermediate-exam-certificate';
 export * from './completion-certificate';
 export * from './exam-cases-certificate';
+export * from './self-declaration';
