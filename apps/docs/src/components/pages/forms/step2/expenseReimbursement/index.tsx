@@ -241,7 +241,7 @@ const ExpenseReimbursement: React.FC = () => {
                         onDropFun={(files: File[]) => onDrop(files)}
                     />
                 </Grid>
-                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ mt: [4, 0, 4] }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
                     {state?.uploadedAttachments?.map((file, index) => (
                         <div
                             className="flex items-center my-1 xs:ml-0 sm:ml-3"
@@ -274,7 +274,7 @@ const ExpenseReimbursement: React.FC = () => {
             </Grid>
 
             <Grid container>
-                <Grid size={12} sx={{ pl: 1, pr: 1, mt: [4, 0, 4] }}>
+                <Grid size={12} sx={{ pl: 1, pr: 1, mt: [(state?.uploadedAttachments?.length || 0) > 0 ? 4 : 0, 0, 4] }}>
                     <Checkbox
                         label={
                             <span

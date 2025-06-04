@@ -12,3 +12,4 @@ export * from './completion-certificate';
 export * from './exam-cases-certificate';
 export * from './self-declaration';
 export * from "./additional-qualification";
+export * from "./excess-free-point";
