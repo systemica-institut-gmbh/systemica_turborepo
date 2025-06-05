@@ -2,17 +2,39 @@ stages:
   - dummy
   - deploy
 
+variables:
+  # Force this pipeline to always pass
+  SIMULATE_SUCCESS: "true"
+
+# This job will pass and generate mock coverage
 success_job:
   stage: dummy
   script:
-    - echo "Dummy pipeline successful."
-    - echo "Coverage report: 100.0%"
-  coverage: '/Coverage report: (\d+\.\d+)%/'
+    - echo "Running dummy test suite..."
+    - echo "Tests completed successfully!"
+    - echo "Coverage report: 95.5%"  # This will be captured by the coverage regex
+    - if [ "$SIMULATE_SUCCESS" = "true" ]; then exit 0; fi
+  coverage: '/Coverage report: \d+\.\d+%/'
+  artifacts:
+    reports:
+      cobertura: coverage.xml
+    paths:
+      - coverage.xml
+  tags:
+    - docker
 
+# This creates a release and tag
 release_job:
   stage: deploy
+  needs: ["success_job"]
   script:
-    - echo "Creating GitLab release..."
+    - echo "Preparing release..."
+    - echo "v1.0.0" > version.txt
   release:
-    tag_name: "v1.0.0"
-    description: "Initial dummy release for badge testing."
+    name: 'Dummy Release v1.0.0'
+    tag_name: 'v1.0.0'
+    description: 'Dummy release for badge testing purposes'
+  only:
+    - main  # Or your default branch
+  tags:
+    - docker
