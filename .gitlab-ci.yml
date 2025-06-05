@@ -1,7 +1,18 @@
 stages:
   - dummy
+  - deploy
 
 success_job:
   stage: dummy
   script:
-    - echo "This is a dummy pipeline that always succeeds."
+    - echo "Dummy pipeline successful."
+    - echo "Coverage report: 100.0%"
+  coverage: '/Coverage report: (\d+\.\d+)%/'
+
+release_job:
+  stage: deploy
+  script:
+    - echo "Creating GitLab release..."
+  release:
+    tag_name: "v1.0.0"
+    description: "Initial dummy release for badge testing."
