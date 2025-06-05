@@ -6,21 +6,7 @@ import { FormContext } from "@context/forms.context";
 import { useFormContext } from "react-hook-form";
 import { Dayjs } from "dayjs";
 import { formatToDayjs } from "@utils/formatToDayjs";
-import { ControlledValues, OvernightCostsData } from "@app-types/forms";
-
-interface OvernightCostsFormData {
-    overnightCosts: OvernightCostsData[];
-    reimbursementType: "Tatsächliche Kosten" | "Pauschale" | "";
-    [key: string]: any;
-}
-
-interface OvernightCostsRowData {
-    checkIn?: Dayjs | null;
-    checkOut?: Dayjs | null;
-    costs?: string;
-    meals?: string;
-    receipts?: File | null;
-}
+import { ControlledValues, OvernightCostsData, OvernightCostsFormData, OvernightCostsRowData } from "@app-types/forms";
 
 const initialOvernightCosts: OvernightCostsRowData = {
     checkIn: null,

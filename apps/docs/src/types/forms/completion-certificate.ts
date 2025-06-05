@@ -1,8 +1,16 @@
 export interface PracticalActivityData {
-    cooperationPartner?: string; // KooperationspartnerderPT
-    scope?: string; // UmfangPT
-    startDate?: Date | null; // StartdatumPT
-    endDate?: Date | null; // EnddatumPT
+    cooperationPartnerPT?: string; // KooperationspartnerderPT
+    scopePT?: string; // UmfangPT
+    startDatePT?: Date | null; // StartdatumPT
+    endDatePT?: Date | null; // EnddatumPT
+}
+
+// Processed practical activity data for PDF generation (dates converted to strings)
+export interface ProcessedPracticalActivityData {
+    cooperationPartnerPT: string;
+    scopePT: string;
+    startDatePT: string | null;
+    endDatePT: string | null;
 }
 
 export interface CompletionCertificateFormData {

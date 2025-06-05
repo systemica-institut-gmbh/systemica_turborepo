@@ -11,17 +11,17 @@ import { ControlledValues } from "@app-types/forms";
 import { CompletionCertificateFormData, PracticalActivityData } from "@app-types/forms";
 
 interface PracticalActivityRowData {
-    cooperationPartner?: string;
-    scope?: string;
-    startDate?: Dayjs | null;
-    endDate?: Dayjs | null;
+    cooperationPartnerPT?: string;
+    scopePT?: string;
+    startDatePT?: Dayjs | null;
+    endDatePT?: Dayjs | null;
 }
 
 const initialPracticalActivity: PracticalActivityRowData = {
-    cooperationPartner: "",
-    scope: "",
-    startDate: null,
-    endDate: null,
+    cooperationPartnerPT: "",
+    scopePT: "",
+    startDatePT: null,
+    endDatePT: null,
 };
 
 const CompletionCertificate: React.FC = () => {
@@ -36,19 +36,19 @@ const CompletionCertificate: React.FC = () => {
 
     const [practicalActivity, setPracticalActivity] = useState<PracticalActivityRowData[]>(
         state?.completionCertificate?.practicalActivity?.map((item: PracticalActivityData) => ({
-            cooperationPartner: item.cooperationPartner,
-            scope: item.scope,
-            startDate: item.startDate ? formatToDayjs(item.startDate) : null,
-            endDate: item.endDate ? formatToDayjs(item.endDate) : null,
+            cooperationPartnerPT: item.cooperationPartnerPT,
+            scopePT: item.scopePT,
+            startDatePT: item.startDatePT ? formatToDayjs(item.startDatePT) : null,
+            endDatePT: item.endDatePT ? formatToDayjs(item.endDatePT) : null,
         })) || [initialPracticalActivity]
     );
 
     const [practicalActivity2, setPracticalActivity2] = useState<PracticalActivityRowData[]>(
         state?.completionCertificate?.practicalActivity2?.map((item: PracticalActivityData) => ({
-            cooperationPartner: item.cooperationPartner,
-            scope: item.scope,
-            startDate: item.startDate ? formatToDayjs(item.startDate) : null,
-            endDate: item.endDate ? formatToDayjs(item.endDate) : null,
+            cooperationPartnerPT: item.cooperationPartnerPT,
+            scopePT: item.scopePT,
+            startDatePT: item.startDatePT ? formatToDayjs(item.startDatePT) : null,
+            endDatePT: item.endDatePT ? formatToDayjs(item.endDatePT) : null,
         })) || [initialPracticalActivity]
     );
 
@@ -60,19 +60,19 @@ const CompletionCertificate: React.FC = () => {
             const updatedRows = [...practicalActivity, initialPracticalActivity];
             setPracticalActivity(updatedRows);
             updateState.practicalActivity = updatedRows.map(row => ({
-                cooperationPartner: row.cooperationPartner,
-                scope: row.scope,
-                startDate: row.startDate ? row.startDate.toDate() : null,
-                endDate: row.endDate ? row.endDate.toDate() : null,
+                cooperationPartnerPT: row.cooperationPartnerPT,
+                scopePT: row.scopePT,
+                startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
+                endDatePT: row.endDatePT ? row.endDatePT.toDate() : null,
             }));
         } else if (flag === 2) {
             const updatedRows = [...practicalActivity2, initialPracticalActivity];
             setPracticalActivity2(updatedRows);
             updateState.practicalActivity2 = updatedRows.map(row => ({
-                cooperationPartner: row.cooperationPartner,
-                scope: row.scope,
-                startDate: row.startDate ? row.startDate.toDate() : null,
-                endDate: row.endDate ? row.endDate.toDate() : null,
+                cooperationPartnerPT: row.cooperationPartnerPT,
+                scopePT: row.scopePT,
+                startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
+                endDatePT: row.endDatePT ? row.endDatePT.toDate() : null,
             }));
         }
 
@@ -93,20 +93,20 @@ const CompletionCertificate: React.FC = () => {
             let updatedRows = practicalActivity.filter((_, rowIndex) => rowIndex !== index);
             setPracticalActivity(updatedRows);
             updateState.practicalActivity = updatedRows.map(row => ({
-                cooperationPartner: row.cooperationPartner,
-                scope: row.scope,
-                startDate: row.startDate ? row.startDate.toDate() : null,
-                endDate: row.endDate ? row.endDate.toDate() : null,
+                cooperationPartnerPT: row.cooperationPartnerPT,
+                scopePT: row.scopePT,
+                startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
+                endDatePT: row.endDatePT ? row.endDatePT.toDate() : null,
             }));
         } else if (flag === 2 && (updateState?.practicalActivity2?.length || 0) > 1) {
             clearErrors(`practicalActivity2[${index}]`);
             let updatedRows = practicalActivity2.filter((_, rowIndex) => rowIndex !== index);
             setPracticalActivity2(updatedRows);
             updateState.practicalActivity2 = updatedRows.map(row => ({
-                cooperationPartner: row.cooperationPartner,
-                scope: row.scope,
-                startDate: row.startDate ? row.startDate.toDate() : null,
-                endDate: row.endDate ? row.endDate.toDate() : null,
+                cooperationPartnerPT: row.cooperationPartnerPT,
+                scopePT: row.scopePT,
+                startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
+                endDatePT: row.endDatePT ? row.endDatePT.toDate() : null,
             }));
         }
 
@@ -153,17 +153,17 @@ const CompletionCertificate: React.FC = () => {
             let updateState = { ...state.completionCertificate };
             if (flag === 1) {
                 updateState.practicalActivity = practicalActivity.map(row => ({
-                    cooperationPartner: row.cooperationPartner,
-                    scope: row.scope,
-                    startDate: row.startDate ? row.startDate.toDate() : null,
-                    endDate: row.endDate ? row.endDate.toDate() : null,
+                    cooperationPartnerPT: row.cooperationPartnerPT,
+                    scopePT: row.scopePT,
+                    startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
+                    endDatePT: row.endDatePT ? row.endDatePT.toDate() : null,
                 }));
             } else if (flag === 2) {
                 updateState.practicalActivity2 = practicalActivity2.map(row => ({
-                    cooperationPartner: row.cooperationPartner,
-                    scope: row.scope,
-                    startDate: row.startDate ? row.startDate.toDate() : null,
-                    endDate: row.endDate ? row.endDate.toDate() : null,
+                    cooperationPartnerPT: row.cooperationPartnerPT,
+                    scopePT: row.scopePT,
+                    startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
+                    endDatePT: row.endDatePT ? row.endDatePT.toDate() : null,
                 }));
             }
             dispatch({
@@ -206,20 +206,20 @@ const CompletionCertificate: React.FC = () => {
         if (state?.completionCertificate?.practicalActivity) {
             setPracticalActivity(
                 state.completionCertificate.practicalActivity.map((item: PracticalActivityData) => ({
-                    cooperationPartner: item.cooperationPartner,
-                    scope: item.scope,
-                    startDate: item.startDate ? formatToDayjs(item.startDate) : null,
-                    endDate: item.endDate ? formatToDayjs(item.endDate) : null,
+                    cooperationPartnerPT: item.cooperationPartnerPT,
+                    scopePT: item.scopePT,
+                    startDatePT: item.startDatePT ? formatToDayjs(item.startDatePT) : null,
+                    endDatePT: item.endDatePT ? formatToDayjs(item.endDatePT) : null,
                 }))
             );
         }
         if (state?.completionCertificate?.practicalActivity2) {
             setPracticalActivity2(
                 state.completionCertificate.practicalActivity2.map((item: PracticalActivityData) => ({
-                    cooperationPartner: item.cooperationPartner,
-                    scope: item.scope,
-                    startDate: item.startDate ? formatToDayjs(item.startDate) : null,
-                    endDate: item.endDate ? formatToDayjs(item.endDate) : null,
+                    cooperationPartnerPT: item.cooperationPartnerPT,
+                    scopePT: item.scopePT,
+                    startDatePT: item.startDatePT ? formatToDayjs(item.startDatePT) : null,
+                    endDatePT: item.endDatePT ? formatToDayjs(item.endDatePT) : null,
                 }))
             );
         }
@@ -259,13 +259,13 @@ const CompletionCertificate: React.FC = () => {
                                     label="Kooperationspartner der PT I"
                                     variant="outlined"
                                     multiline
-                                    {...register(`practicalActivity[${index}].cooperationPartner` as any, {
-                                        required: !!row?.scope || !!row?.startDate || !!row?.endDate,
+                                    {...register(`practicalActivity[${index}].cooperationPartnerPT` as any, {
+                                        required: !!row?.scopePT || !!row?.startDatePT || !!row?.endDatePT,
                                     })}
-                                    onChange={(e) => handleChange(index, "cooperationPartner", e?.target?.value)}
+                                    onChange={(e) => handleChange(index, "cooperationPartnerPT", e?.target?.value)}
                                     onBlur={() => handleBlur()}
-                                    value={row?.cooperationPartner || ""}
-                                    errorObject={errors?.practicalActivity?.[index]?.cooperationPartner}
+                                    value={row?.cooperationPartnerPT || ""}
+                                    errorObject={errors?.practicalActivity?.[index]?.cooperationPartnerPT}
                                 />
                             </Grid>
                             <Grid size={{ xs: 5.6, sm: 5.6, md: 5.8, xl: 5.8 }}>
@@ -277,17 +277,17 @@ const CompletionCertificate: React.FC = () => {
                                     focusColor="#005859"
                                     label="Umfang PT I"
                                     variant="outlined"
-                                    {...register(`practicalActivity[${index}].scope` as any, {
-                                        required: !!row?.cooperationPartner || !!row?.startDate || !!row?.endDate,
+                                    {...register(`practicalActivity[${index}].scopePT` as any, {
+                                        required: !!row?.cooperationPartnerPT || !!row?.startDatePT || !!row?.endDatePT,
                                         validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                     })}
                                     slotProps={{
                                         htmlInput: { step: "1", min: "0" }
                                     }}
-                                    onChange={(e) => handleChange(index, "scope", e?.target?.value)}
+                                    onChange={(e) => handleChange(index, "scopePT", e?.target?.value)}
                                     onBlur={() => handleBlur()}
-                                    value={row?.scope || ""}
-                                    errorObject={errors?.practicalActivity?.[index]?.scope}
+                                    value={row?.scopePT || ""}
+                                    errorObject={errors?.practicalActivity?.[index]?.scopePT}
                                 />
                             </Grid>
                             <Grid
@@ -315,33 +315,33 @@ const CompletionCertificate: React.FC = () => {
                         <Grid container spacing={2} sx={{ mt: 4 }}>
                             <Grid size={{ xs: 5.6, sm: 5.6, md: 5.8, xl: 5.8 }}>
                                 <DatePicker
-                                    name={`practicalActivity[${index}].startDate`}
+                                    name={`practicalActivity[${index}].startDatePT`}
                                     control={control}
                                     errors={errors}
                                     label="Startdatum"
-                                    required={!!row?.endDate || !!row?.cooperationPartner || !!row?.scope}
+                                    required={!!row?.endDatePT || !!row?.cooperationPartnerPT || !!row?.scopePT}
                                     gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                     className="pedding-0"
                                     sx={{ pl: 1, width: "100%" }}
                                     onBlur={handleBlur}
                                     onChange={(date: Dayjs | null) => {
-                                        handleChange(index, "startDate", date);
+                                        handleChange(index, "startDatePT", date);
                                     }}
                                 />
                             </Grid>
                             <Grid size={{ xs: 5.6, sm: 5.6, md: 5.8, xl: 5.8 }}>
                                 <DatePicker
-                                    name={`practicalActivity[${index}].endDate`}
+                                    name={`practicalActivity[${index}].endDatePT`}
                                     control={control}
                                     errors={errors}
                                     label="Enddatum"
-                                    required={!!row?.startDate || !!row?.cooperationPartner || !!row?.scope}
+                                    required={!!row?.startDatePT || !!row?.cooperationPartnerPT || !!row?.scopePT}
                                     gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                     className="pedding-0"
                                     sx={{ pr: 1, width: "100%" }}
                                     onBlur={handleBlur}
                                     onChange={(date: Dayjs | null) => {
-                                        handleChange(index, "endDate", date);
+                                        handleChange(index, "endDatePT", date);
                                     }}
                                 />
                             </Grid>
@@ -392,13 +392,13 @@ const CompletionCertificate: React.FC = () => {
                                     label="Kooperationspartner der PT II"
                                     variant="outlined"
                                     multiline
-                                    {...register(`practicalActivity2[${index}].cooperationPartner` as any, {
-                                        required: !!row?.scope || !!row?.startDate || !!row?.endDate,
+                                    {...register(`practicalActivity2[${index}].cooperationPartnerPT` as any, {
+                                        required: !!row?.scopePT || !!row?.startDatePT || !!row?.endDatePT,
                                     })}
-                                    onChange={(e) => handleChange(index, "cooperationPartner", e?.target?.value, 2)}
+                                    onChange={(e) => handleChange(index, "cooperationPartnerPT", e?.target?.value, 2)}
                                     onBlur={() => handleBlur(2)}
-                                    value={row?.cooperationPartner || ""}
-                                    errorObject={errors?.practicalActivity2?.[index]?.cooperationPartner}
+                                    value={row?.cooperationPartnerPT || ""}
+                                    errorObject={errors?.practicalActivity2?.[index]?.cooperationPartnerPT}
                                 />
                             </Grid>
                             <Grid size={{ xs: 5.6, sm: 5.6, md: 5.8, xl: 5.8 }}>
@@ -410,17 +410,17 @@ const CompletionCertificate: React.FC = () => {
                                     focusColor="#005859"
                                     label="Umfang PT II"
                                     variant="outlined"
-                                    {...register(`practicalActivity2[${index}].scope` as any, {
-                                        required: !!row?.cooperationPartner || !!row?.startDate || !!row?.endDate,
+                                    {...register(`practicalActivity2[${index}].scopePT` as any, {
+                                        required: !!row?.cooperationPartnerPT || !!row?.startDatePT || !!row?.endDatePT,
                                         validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                     })}
                                     slotProps={{
                                         htmlInput: { step: "1", min: "0" }
                                     }}
-                                    onChange={(e) => handleChange(index, "scope", e?.target?.value, 2)}
+                                    onChange={(e) => handleChange(index, "scopePT", e?.target?.value, 2)}
                                     onBlur={() => handleBlur(2)}
-                                    value={row?.scope || ""}
-                                    errorObject={errors?.practicalActivity2?.[index]?.scope}
+                                    value={row?.scopePT || ""}
+                                    errorObject={errors?.practicalActivity2?.[index]?.scopePT}
                                 />
                             </Grid>
                             <Grid
@@ -448,33 +448,33 @@ const CompletionCertificate: React.FC = () => {
                         <Grid container spacing={2} sx={{ mt: 4 }}>
                             <Grid size={{ xs: 5.6, sm: 5.6, md: 5.8, xl: 5.8 }}>
                                 <DatePicker
-                                    name={`practicalActivity2[${index}].startDate`}
+                                    name={`practicalActivity2[${index}].startDatePT`}
                                     control={control}
                                     errors={errors}
                                     label="Startdatum"
-                                    required={!!row?.endDate || !!row?.cooperationPartner || !!row?.scope}
+                                    required={!!row?.endDatePT || !!row?.cooperationPartnerPT || !!row?.scopePT}
                                     gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                     className="pedding-0"
                                     sx={{ pl: 1, width: "100%" }}
                                     onBlur={handleBlur}
                                     onChange={(date: Dayjs | null) => {
-                                        handleChange(index, "startDate", date, 2);
+                                        handleChange(index, "startDatePT", date, 2);
                                     }}
                                 />
                             </Grid>
                             <Grid size={{ xs: 5.6, sm: 5.6, md: 5.8, xl: 5.8 }}>
                                 <DatePicker
-                                    name={`practicalActivity2[${index}].endDate`}
+                                    name={`practicalActivity2[${index}].endDatePT`}
                                     control={control}
                                     errors={errors}
                                     label="Enddatum"
-                                    required={!!row?.startDate || !!row?.cooperationPartner || !!row?.scope}
+                                    required={!!row?.startDatePT || !!row?.cooperationPartnerPT || !!row?.scopePT}
                                     gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                     className="pedding-0"
                                     sx={{ pr: 1, width: "100%" }}
                                     onBlur={handleBlur}
                                     onChange={(date: Dayjs | null) => {
-                                        handleChange(index, "endDate", date, 2);
+                                        handleChange(index, "endDatePT", date, 2);
                                     }}
                                 />
                             </Grid>

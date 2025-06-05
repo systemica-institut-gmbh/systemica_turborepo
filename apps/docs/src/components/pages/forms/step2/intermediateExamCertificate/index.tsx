@@ -13,7 +13,7 @@ const IntermediateExamCertificate: React.FC = () => {
     } = useFormContext<IntermediateExamCertificateFormData>();
 
     return (
-        <Grid container spacing={[4, 4, 2]} sx={{ mt: [0, 0, 2] }}>
+        <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
             <DatePicker
                 name="birthDate"
                 control={control}

@@ -52,15 +52,22 @@ const SelfDeclaration = () => {
           {errors?.missingDocument && <span className="validationErr ml-2">Dieses Feld ist ein Pflichtfeld</span>}
         </Grid>
       </Grid>
-      <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
-        <Grid size={12} sx={{ pl: 1, pr: 1 }}>
+      <Grid container sx={{ mt: 4 }}>
+        <Grid size={12}
+          sx={{
+            pl: 0,
+            pr: 0,
+            '@media (min-width:1025px)': {
+              pl: 1,
+              pr: 1,
+            },
+          }}>
           <JoditEditor
             name="justification"
             control={control}
             config={joditConfig}
             required={true}
           />
-          {errors?.justification && <span className="validationErr">{errors?.justification?.message}</span>}
         </Grid>
       </Grid>
     </>

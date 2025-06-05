@@ -69,6 +69,11 @@
       "Roboto",
       sans-serif;
   }
+
+  /* Custom background colors as utility classes */
+  .bg-f8f8f8 {
+    background-color: #f8f8f8;
+  }
 }
 
 /* CSS Reset for body and html */

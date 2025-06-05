@@ -92,7 +92,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
     return (
         <>
             <Grid container>
-                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} className="pedding-0" sx={{ pl: 1, pr: 1 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1 }}>
                     <Typography
                         sx={{
                             mt: 5,
@@ -111,7 +111,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
             <Grid container>
                 <Grid size={{ xs: 12, sm: 12, md: 8, xl: 8 }} >
                     <Typography
-                        className="pedding-0"
+
                         sx={{
                             pl: 1,
                             pr: 1,
@@ -130,7 +130,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                 </Grid>
             </Grid>
             <Grid container>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 2 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 2 }}>
                     <Typography
                         sx={{
                             mt: 5,
@@ -149,7 +149,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
             </Grid>
 
             <Grid container>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Ausbildungsbescheinigung - Training Certificate */}
                     <OptionCard
                         title="Ausbildungsbescheinigung"
@@ -157,7 +157,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                         onClick={() => handleStepChange(1)}
                     />
                 </Grid>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Individuelle Bescheinigung - Individual Certificate */}
                     <OptionCard
                         title="Individuelle Bescheinigung"
@@ -168,7 +168,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
             </Grid>
 
             <Grid container>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Weiterbildungsbescheinigung - Continuing Education Certificate */}
                     <OptionCard
                         title="Weiterbildungsbescheinigung"
@@ -176,7 +176,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                         onClick={() => handleStepChange(3)}
                     />
                 </Grid>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Zwischenprüfungsurkunde - Intermediate Exam Certificate */}
                     <OptionCard
                         title="Zwischenprüfungsurkunde"
@@ -187,7 +187,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
             </Grid>
 
             <Grid container>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Ausfallhonorarrechnung - Cancellation Fee Invoice */}
                     <OptionCard
                         title="Ausfallhonorarrechnung"
@@ -195,7 +195,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                         onClick={() => handleStepChange(6)}
                     />
                 </Grid>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Auslagenerstattungsbeleg - Expense Reimbursement Document */}
                     <OptionCard
                         title="Auslagenerstattungsbeleg"
@@ -206,7 +206,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
             </Grid>
 
             <Grid container>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Individuelle Teilnahmebescheinigung - Individual Participation Certificate */}
                     <OptionCard
                         title="Individuelle Teilnahmebescheinigung"
@@ -214,7 +214,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                         onClick={() => handleStepChange(5)}
                     />
                 </Grid>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Reisekostenabrechnung - Travel Expense Report */}
                     <OptionCard
                         title="Reisekostenabrechnung"
@@ -225,7 +225,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
             </Grid>
 
             <Grid container>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Abschlussbescheinigung - Final Certificate */}
                     <OptionCard
                         title="Abschlussbescheinigung"
@@ -233,7 +233,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                         onClick={() => handleStepChange(9)}
                     />
                 </Grid>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Ambulanzeinführung - Ambulance Introduction */}
                     <OptionCard
                         title="Ambulanzeinführung"
@@ -244,7 +244,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
             </Grid>
 
             <Grid container>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Prüfungsfällebescheinigung - Exam Cases Certificate */}
                     <OptionCard
                         title="Prüfungsfällebescheinigung"
@@ -252,7 +252,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                         onClick={() => handleStepChange(11)}
                     />
                 </Grid>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Selbsterklärung für fehlende Dokumentation - Self Declaration */}
                     <OptionCard
                         title="Selbsterklärung für fehlende Dokumentation"
@@ -263,7 +263,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
             </Grid>
 
             <Grid container>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Zusatzqualifizierung - Additional Qualification */}
                     <OptionCard
                         title="Zusatzqualifizierung"
@@ -271,7 +271,7 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                         onClick={() => handleStepChange(13)}
                     />
                 </Grid>
-                <Grid className="pedding-0" size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
+                <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: 1, pr: 1, mt: 4 }}>
                     {/* Überschuss Freie Spitze - Surplus Free Peak */}
                     <OptionCard
                         title="Überschuss Freie Spitze"

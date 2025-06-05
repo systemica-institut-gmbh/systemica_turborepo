@@ -14,4 +14,16 @@ export const activityTypeOptions: SelectOption[] = [
     { value: "Besprechung", label: "Besprechung" },
     { value: "Kasuistik", label: "Kasuistik" },
     { value: "Weiterbildungsgespräch", label: "Weiterbildungsgespräch" },
-]; 
+];
+
+export interface ProcessedIndividualParticipationData {
+    eventTitle: string;
+    startDate: string | null;
+    endDate: string | null;
+    teachingUnits: string;
+    type: string | null;
+    points: string;
+    videoId: string;
+    acknowledgeNumber: string;
+    supervisor: string;
+}

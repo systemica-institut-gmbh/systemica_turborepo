@@ -5,22 +5,8 @@ import TextField from "@ui-mui/textField";
 import DatePicker from "@ui-mui/datePicker";
 import { FormContext } from "@context/forms.context";
 import dayjs, { Dayjs } from "dayjs";
-import { TaxiData } from "@app-types/forms";
+import { TaxiData, TaxiFormData, TaxiRowData } from "@app-types/forms";
 import { formatToDayjs } from "@utils/formatToDayjs";
-
-interface TaxiFormData {
-    taxi: TaxiData[];
-    [key: string]: any;
-}
-
-interface TaxiRowData {
-    type?: string; // art
-    date?: Dayjs | null; // datum
-    startLocation?: string; // startOrt
-    endLocation?: string; // endOrt
-    receipts?: File | null; // belege
-    amount?: string; // betrag
-}
 
 const initialTaxi: TaxiRowData = {
     type: "", // art

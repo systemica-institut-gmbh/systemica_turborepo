@@ -1,11 +1,24 @@
 'use client';
 
 import React, { createContext, useReducer, ReactNode } from 'react';
-import { ControlledValues, FormStep, IndividualParticipation, TravelExpenseData, CompletionCertificateFormData, ExamCasesCertificateFormData } from "@app-types/forms";
+import {
+    ControlledValues,
+    FormStep,
+    IndividualParticipation,
+    TravelExpenseData,
+    CompletionCertificateFormData,
+    ExamCasesCertificateFormData,
+    Step2Data,
+    Step3Data,
+    Step4Data
+} from "@app-types/forms";
 
 // Form context state interface
 interface FormState {
     step1?: FormStep;
+    step2?: Step2Data; // Proper type for step2 data
+    step3?: Step3Data; // Proper type for step3 data
+    step4?: Step4Data; // Proper type for step4 data
     controlledValues?: ControlledValues;
     uploadedAttachments?: File[]; // uploadedAnlagen
     individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
@@ -13,21 +26,31 @@ interface FormState {
     completionCertificate?: CompletionCertificateFormData; // Abschlussbescheinigung
     examCasesCertificate?: ExamCasesCertificateFormData; // Prüfungsfällebescheinigung
 }
+
 // Form context action types
 type FormActionType =
     | 'STEP1'
+    | 'STEP2' // Added for step2
+    | 'STEP3' // Added for step3
+    | 'STEP4' // Added for step4
+    | 'STEPALL' // Added for stepall
     | 'CONTROLLED_VALUES'
     | 'UPLOADED_ATTACHMENTS' // UPLOADED_ANLAGEN
     | 'INDIVIDUAL_PARTICIPATION' // INDIVIDUELLE_TEILNAHME
     | 'UPDATE_TRAVEL_EXPENSE' // UPDATE_REISEKOSTEN (travel expense updates)
     | 'UPDATE_COMPLETION_CERTIFICATE' // UPDATE_ABSCHLUSSBESCHEINIGUNG
-    | 'UPDATE_EXAM_CASES_CERTIFICATE'; // UPDATE_PRUEFUNGSFAELLEBESCHEINIGUNG
+    | 'UPDATE_EXAM_CASES_CERTIFICATE' // UPDATE_PRUEFUNGSFAELLEBESCHEINIGUNG
+    | 'CLEAR_TRAVEL_COSTS' // Added for clearing travel costs
+    | 'CLEAR_COMPLETION_CERTIFICATE'; // Added for clearing completion certificate
 
 // Form context action interface
 interface FormAction {
     type: FormActionType;
-    payload: {
+    payload?: {
         step1?: FormStep;
+        step2?: Step2Data; // Proper type for step2 data
+        step3?: Step3Data; // Proper type for step3 data
+        step4?: Step4Data; // Proper type for step4 data
         controlledValues?: ControlledValues;
         uploadedAttachments?: File[]; // uploadedAnlagen
         individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
@@ -46,6 +69,9 @@ interface FormContextType {
 // Initial state
 const initialState: FormState = {
     step1: undefined,
+    step2: undefined,
+    step3: undefined,
+    step4: undefined,
     controlledValues: undefined,
     uploadedAttachments: [],
     individualParticipation: [],
@@ -60,41 +86,69 @@ const formReducer = (state: FormState, action: FormAction): FormState => {
         case 'STEP1':
             return {
                 ...state,
-                step1: action.payload.step1,
+                step1: action.payload?.step1,
             };
+        case 'STEP2':
+            return {
+                ...state,
+                step2: action.payload?.step2,
+            };
+        case 'STEP3':
+            return {
+                ...state,
+                step3: action.payload?.step3,
+            };
+        case 'STEP4':
+            return {
+                ...state,
+                step4: action.payload?.step4,
+            };
+        case 'STEPALL':
+            // Combined step logic - can be customized as needed
+            return state;
         case 'CONTROLLED_VALUES':
             return {
                 ...state,
-                controlledValues: action.payload.controlledValues,
+                controlledValues: action.payload?.controlledValues,
             };
         case 'UPLOADED_ATTACHMENTS':
             return {
                 ...state,
-                uploadedAttachments: action.payload.uploadedAttachments || [],
+                uploadedAttachments: action.payload?.uploadedAttachments || [],
             };
         case 'INDIVIDUAL_PARTICIPATION':
             return {
                 ...state,
-                individualParticipation: action.payload.individualParticipation || [],
+                individualParticipation: action.payload?.individualParticipation || [],
             };
         case 'UPDATE_TRAVEL_EXPENSE': {
             return {
                 ...state,
-                travelExpense: action.payload.travelExpense,
+                travelExpense: action.payload?.travelExpense,
             };
         }
         case 'UPDATE_COMPLETION_CERTIFICATE': {
             return {
                 ...state,
-                completionCertificate: action.payload.completionCertificate,
+                completionCertificate: action.payload?.completionCertificate,
             };
         }
         case 'UPDATE_EXAM_CASES_CERTIFICATE': {
             return {
                 ...state,
-                examCasesCertificate: action.payload.examCasesCertificate,
+                examCasesCertificate: action.payload?.examCasesCertificate,
             };
         }
+        case 'CLEAR_TRAVEL_COSTS':
+            return {
+                ...state,
+                travelExpense: undefined,
+            };
+        case 'CLEAR_COMPLETION_CERTIFICATE':
+            return {
+                ...state,
+                completionCertificate: undefined,
+            };
         default:
             return state;
     }
