@@ -5,6 +5,8 @@ import { FormContext } from "@context/forms.context";
 import TextField from "@ui-mui/textField";
 import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
+import { Dayjs } from "dayjs";
+import { ControlledValues, Step2Data } from "@app-types/forms";
 
 const PersonalInformation = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -32,6 +34,20 @@ const PersonalInformation = () => {
             return "";
         }
     };
+
+    const handleChange = (field: keyof Step2Data, value: Dayjs | null) => {
+        const dateValue = value ? value.toDate() : null;
+        dispatch({
+            type: "CONTROLLED_VALUES",
+            payload: {
+                controlledValues: {
+                    ...state?.controlledValues,
+                    [field]: dateValue,
+                } as ControlledValues,
+            },
+        });
+    };
+
 
     // Options for salutation select
     const salutationOptions = [
@@ -190,6 +206,7 @@ const PersonalInformation = () => {
                                 label="Geburtsdatum*"
                                 required={true}
                                 gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
+                                onChange={(date: Dayjs | null) => handleChange("birthDate", date)}
                             />
                             <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
                                 <TextField

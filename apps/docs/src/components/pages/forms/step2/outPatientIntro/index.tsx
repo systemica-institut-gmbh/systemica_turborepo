@@ -1,16 +1,33 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Grid } from "@mui/material";
 import { useFormContext } from "react-hook-form";
 import DatePicker from "@ui-mui/datePicker";
 import TextField from "@ui-mui/textField";
-import { IntermediateExamCertificateFormData as OutPatientIntroFormData } from "@app-types/forms";
+import { ControlledValues, IntermediateExamCertificateFormData as OutPatientIntroFormData } from "@app-types/forms";
+import { Dayjs } from "dayjs";
+import { FormContext } from "@context/forms.context";
 
 const OutPatientIntro: React.FC = () => {
+    const { state, dispatch } = useContext(FormContext);
     const {
         register,
         control,
         formState: { errors },
     } = useFormContext<OutPatientIntroFormData>();
+
+    const handleChange = (field: keyof OutPatientIntroFormData, value: Dayjs | null) => {
+        const dateValue = value ? value.toDate() : null;
+        dispatch({
+            type: "CONTROLLED_VALUES",
+            payload: {
+                controlledValues: {
+                    ...state?.controlledValues,
+                    [field]: dateValue,
+                } as ControlledValues,
+            },
+        });
+    };
+
 
     return (
         <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
@@ -21,6 +38,7 @@ const OutPatientIntro: React.FC = () => {
                 label="Geburtsdatum*"
                 required={true}
                 gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
+                onChange={(date: Dayjs | null) => handleChange("birthDate", date)}
             />
             <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
                 <TextField

@@ -10,7 +10,8 @@ import {
     ExamCasesCertificateFormData,
     Step2Data,
     Step3Data,
-    Step4Data
+    Step4Data,
+    StepAllData
 } from "@app-types/forms";
 
 // Form context state interface
@@ -19,6 +20,7 @@ interface FormState {
     step2?: Step2Data; // Proper type for step2 data
     step3?: Step3Data; // Proper type for step3 data
     step4?: Step4Data; // Proper type for step4 data
+    stepAll?: StepAllData; // Merged step data for preview
     controlledValues?: ControlledValues;
     uploadedAttachments?: File[]; // uploadedAnlagen
     individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
@@ -51,6 +53,7 @@ interface FormAction {
         step2?: Step2Data; // Proper type for step2 data
         step3?: Step3Data; // Proper type for step3 data
         step4?: Step4Data; // Proper type for step4 data
+        stepAll?: StepAllData; // Merged step data
         controlledValues?: ControlledValues;
         uploadedAttachments?: File[]; // uploadedAnlagen
         individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
@@ -72,6 +75,7 @@ const initialState: FormState = {
     step2: undefined,
     step3: undefined,
     step4: undefined,
+    stepAll: undefined,
     controlledValues: undefined,
     uploadedAttachments: [],
     individualParticipation: [],
@@ -103,9 +107,19 @@ const formReducer = (state: FormState, action: FormAction): FormState => {
                 ...state,
                 step4: action.payload?.step4,
             };
-        case 'STEPALL':
-            // Combined step logic - can be customized as needed
-            return state;
+        case 'STEPALL': {
+            const mergeSteps = {
+                ...state?.step2,
+                ...state?.step3,
+                ...state?.step4,
+            };
+            const step1 = { step1: state?.step1 };
+            const stepAllData: StepAllData = { ...step1, ...mergeSteps };
+            return {
+                ...state,
+                stepAll: stepAllData,
+            };
+        }
         case 'CONTROLLED_VALUES':
             return {
                 ...state,

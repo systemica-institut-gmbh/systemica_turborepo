@@ -113,3 +113,40 @@ export interface FileProcessingResult {
         data: string[] | string;
     };
 }
+
+// StepAll interface for merged step data used in Step3 preview
+export interface StepAllData {
+    step1?: number;
+
+    // Personal information with English field names (matching Step 2)
+    salutation?: string;           // Anrede
+    title?: string;                // Titel
+    firstName?: string;            // Vorname
+    lastName?: string;             // Nachname
+    streetAndHouseNumber?: string; // Strasse_und_Hausnummer
+    postalCode?: string;           // PLZ
+    city?: string;                 // Ort
+    country?: string;              // Land
+
+    // Additional fields
+    address?: string;              // Ansprache (greeting)
+    subject?: string;              // Betreff
+
+    specialistPsychotherapist?: string; // Fachpsychotherapeut
+    cancellationTreatmentDate: Date | null; // AusfallsBehandlungsdatum
+
+    // Date fields (allowing null for compatibility with step data)
+    birthDate?: string | null;     // Geburtsdatum
+    birthPlace?: string;           // Geburtsort
+    startDate?: string | null;     // Startdatum
+    endDate?: string | null;       // Enddatum
+    start?: string | null;         // For travel/time fields
+    end?: string | null;           // For travel/time fields
+    submissionDate?: string | null; // Submission date
+
+    // Email field
+    emailAddress?: string | null;
+
+    // Other form-specific fields
+    [key: string]: unknown;
+}

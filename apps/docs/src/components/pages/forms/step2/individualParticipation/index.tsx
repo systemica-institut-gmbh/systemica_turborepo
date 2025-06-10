@@ -6,7 +6,8 @@ import { Controller, useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
 import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
-import { IndividualParticipation as ParticipationEntry, IndividualParticipationFormData, activityTypeOptions } from "@app-types/forms";
+import { IndividualParticipation as ParticipationEntry, IndividualParticipationFormData, activityTypeOptions, ControlledValues } from "@app-types/forms";
+import { Dayjs } from "dayjs";
 
 const IndividualParticipation: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -79,6 +80,19 @@ const IndividualParticipation: React.FC = () => {
         dispatch({
             type: "INDIVIDUAL_PARTICIPATION",
             payload: { individualParticipation: update },
+        });
+    };
+
+    const handleDateChange = (field: keyof IndividualParticipationFormData, value: Dayjs | null) => {
+        const dateValue = value ? value.toDate() : null;
+        dispatch({
+            type: "CONTROLLED_VALUES",
+            payload: {
+                controlledValues: {
+                    ...state?.controlledValues,
+                    [field]: dateValue,
+                } as ControlledValues,
+            },
         });
     };
 
@@ -159,6 +173,7 @@ const IndividualParticipation: React.FC = () => {
                                     label="Startdatum*"
                                     required={true}
                                     gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
+                                    onChange={(date: Dayjs | null) => handleDateChange(`startDate${index}`, date)}
                                 />
                                 <DatePicker
                                     name={`endDate${index}`}
@@ -168,6 +183,7 @@ const IndividualParticipation: React.FC = () => {
                                     required={false}
                                     gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
                                     sx={{ pr: 1, width: '100%' }}
+                                    onChange={(date: Dayjs | null) => handleDateChange(`endDate${index}`, date)}
                                 />
                             </Grid>
 

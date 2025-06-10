@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Grid } from "@mui/material";
 import { useFormContext } from "react-hook-form";
 import DatePicker from "@ui-mui/datePicker";
 import TextField from "@ui-mui/textField";
-import { IntermediateExamCertificateFormData } from "@app-types/forms";
+import { ControlledValues, IntermediateExamCertificateFormData } from "@app-types/forms";
+import { Dayjs } from "dayjs";
+import { FormContext } from "@context/forms.context";
 
 const IntermediateExamCertificate: React.FC = () => {
     const {
@@ -11,6 +13,20 @@ const IntermediateExamCertificate: React.FC = () => {
         control,
         formState: { errors },
     } = useFormContext<IntermediateExamCertificateFormData>();
+    const { state, dispatch } = useContext(FormContext);
+
+    const handleChange = (field: keyof IntermediateExamCertificateFormData, value: Dayjs | null) => {
+        const dateValue = value ? value.toDate() : null;
+        dispatch({
+            type: "CONTROLLED_VALUES",
+            payload: {
+                controlledValues: {
+                    ...state?.controlledValues,
+                    [field]: dateValue,
+                } as ControlledValues,
+            },
+        });
+    };
 
     return (
         <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
@@ -21,6 +37,7 @@ const IntermediateExamCertificate: React.FC = () => {
                 label="Geburtsdatum*"
                 required={true}
                 gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
+                onChange={(date: Dayjs | null) => handleChange("birthDate", date)}
             />
             <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
                 <TextField

@@ -16,7 +16,7 @@ const ExamCasesCertificate: React.FC = () => {
         formState: { errors },
     } = useFormContext<ExamCasesCertificateFormData>();
 
-    const handleDateChange = (field: keyof ExamCasesCertificateFormData, value: Dayjs | null) => {
+    const handleChange = (field: keyof ExamCasesCertificateFormData, value: Dayjs | null) => {
         const dateValue = value ? value.toDate() : null;
         dispatch({
             type: "UPDATE_EXAM_CASES_CERTIFICATE",
@@ -71,7 +71,7 @@ const ExamCasesCertificate: React.FC = () => {
                             },
                         },
                     }}
-                    onChange={(date: Dayjs | null) => handleDateChange("birthDate", date)}
+                    onChange={(date: Dayjs | null) => handleChange("birthDate", date)}
                 />
                 <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
                     <TextField
@@ -135,7 +135,7 @@ const ExamCasesCertificate: React.FC = () => {
                             },
                         },
                     }}
-                    onChange={(date: Dayjs | null) => handleDateChange("submissionDate", date)}
+                    onChange={(date: Dayjs | null) => handleChange("submissionDate", date)}
                 />
             </Grid>
         </>
