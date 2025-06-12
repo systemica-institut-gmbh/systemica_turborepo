@@ -133,7 +133,7 @@ export interface StepAllData {
     subject?: string;              // Betreff
 
     specialistPsychotherapist?: string; // Fachpsychotherapeut
-    cancellationTreatmentDate: Date | null; // AusfallsBehandlungsdatum
+    cancellationTreatmentDate?: Date | null; // AusfallsBehandlungsdatum
 
     // Date fields (allowing null for compatibility with step data)
     birthDate?: string | null;     // Geburtsdatum
