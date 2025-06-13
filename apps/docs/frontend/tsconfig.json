@@ -13,9 +13,9 @@
       "@utils/*": ["./src/utils/*"],
       "@constants/*": ["./src/constants/*"],
       "@services/*": ["./src/services/*"],
-      "@ui-mui/*": ["../../packages/ui-mui/components/*"],
-      "@types-mui/*": ["../../packages/types/mui/*"],
-      "@blueprint/*": ["../../blueprint/*"]
+      "@ui-mui/*": ["../../../packages/ui-mui/components/*"],
+      "@types-mui/*": ["../../../packages/types/mui/*"],
+      "@blueprint/*": ["../../../blueprint/*"]
     }
   },
   "include": [
