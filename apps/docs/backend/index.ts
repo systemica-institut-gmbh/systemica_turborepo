@@ -12,7 +12,6 @@ dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 import express from "express";
 import cors, { CorsOptions } from "cors";
-import bodyParser from "body-parser";
 import { apiLimiter } from "@blueprint/shared/middleware/security/rateLimiterMiddleware";
 import { connectToDatabase } from "@blueprint/shared/config/db/databaseConfig";
 import { notFoundHandler, globalErrorHandler } from "@blueprint/shared/middleware/error/errorMiddleware";
@@ -46,12 +45,9 @@ const corsOptions: CorsOptions = {
 // Middleware
 app.use(cors(corsOptions));
 
-// Middleware to parse JSON bodies
-app.use(bodyParser.json());
-app.use(express.json());
-
-// Middleware to parse URL-encoded bodies
-app.use(bodyParser.urlencoded({ extended: true }));
+// Body parsing middleware - use only express built-in parsers
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Trust proxy setting to handle 'X-Forwarded-For' header correctly
 app.set("trust proxy", 1);
@@ -66,17 +62,17 @@ app.use("/api/", apiLimiter);
   // Connect to the database
   await connectToDatabase();
 
-  // Use the routes with the "/api" prefix
-  app.use("/api", router);
-
-  // Health check route
-  router.get("/health", (req, res) => {
+  // Health check route - define before main router
+  app.get("/api/health", (req, res) => {
     res.json({
       status: "OK",
       message: "Document API is working",
       timestamp: new Date().toISOString()
     });
   });
+
+  // Use the routes with the "/api" prefix
+  app.use("/api", router);
 
   // Error handlers must be last
   app.use(notFoundHandler);

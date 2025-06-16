@@ -71,3 +71,5 @@ node_modules/
 
 # TernJS port file
 .tern-port 
+
+public/pdfs/*
