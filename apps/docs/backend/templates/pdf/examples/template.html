@@ -1,0 +1,186 @@
+<script>
+    export let formData;
+
+    // Computed values
+    $: fullName = `${formData.title || ''} ${formData.firstName || ''} ${formData.lastName || ''}`.trim();
+    $: hasMultipleAddresses = formData.addresses && formData.addresses.length > 1;
+    $: totalItems = formData.items ? formData.items.length : 0;
+</script>
+
+<div class="certificate-container">
+    <h1>Advanced Certificate Template</h1>
+
+    <!-- Conditional rendering -->
+    {#if formData.title}
+    <p class="title">Title: {formData.title}</p>
+    {/if}
+
+    <p class="full-name">Full Name: {fullName}</p>
+
+    <!-- Loop through items if they exist -->
+    {#if formData.items && formData.items.length > 0}
+    <div class="items-section">
+        <h3>Items ({totalItems}):</h3>
+        <ul>
+            {#each formData.items as item, index}
+            <li>
+                <strong>{index + 1}.</strong>
+                {item.name}
+                {#if item.description}
+                - {item.description}
+                {/if}
+                {#if item.price}
+                <span class="price">(€{item.price})</span>
+                {/if}
+            </li>
+            {/each}
+        </ul>
+    </div>
+    {:else}
+    <p class="no-items">No items available</p>
+    {/if}
+
+    <!-- Loop through addresses -->
+    {#if formData.addresses && formData.addresses.length > 0}
+    <div class="addresses-section">
+        <h3>Address{hasMultipleAddresses ? 'es' : ''}:</h3>
+        {#each formData.addresses as address, index}
+        <div class="address">
+            <h4>Address {index + 1}:</h4>
+            <p>{address.street}</p>
+            <p>{address.postalCode} {address.city}</p>
+            {#if address.country}
+            <p>{address.country}</p>
+            {/if}
+        </div>
+        {/each}
+    </div>
+    {/if}
+
+    <!-- Conditional styling based on data -->
+    <div class="status {formData.isTest ? 'test-mode' : 'production-mode'}">
+        {#if formData.isTest}
+        <p class="test-notice">⚠️ This is a test certificate</p>
+        {:else}
+        <p class="official-notice">✅ Official Certificate</p>
+        {/if}
+    </div>
+
+    <!-- Date formatting and calculations -->
+    {#if formData.startDate && formData.endDate}
+    <div class="date-range">
+        <p>Training Period: {formData.startDate} - {formData.endDate}</p>
+    </div>
+    {/if}
+
+    <!-- Dynamic content based on conditions -->
+    {#if formData.salutation === 'Herr'}
+    <p class="greeting">Sehr geehrter Herr {formData.lastName},</p>
+    {:else if formData.salutation === 'Frau'}
+    <p class="greeting">Sehr geehrte Frau {formData.lastName},</p>
+    {:else}
+    <p class="greeting">Sehr geehrte Damen und Herren,</p>
+    {/if}
+
+    <p class="certificate-text">
+        hiermit bestätigen wir, dass Sie erfolgreich an der Ausbildung teilgenommen haben.
+    </p>
+</div>
+
+<style>
+    .certificate-container {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .title {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .full-name {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    .items-section,
+    .addresses-section {
+        margin: 20px 0;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .items-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .items-section li {
+        margin: 5px 0;
+        padding: 5px;
+        background-color: #f9f9f9;
+        border-radius: 3px;
+    }
+
+    .price {
+        color: #007bff;
+        font-weight: bold;
+    }
+
+    .address {
+        margin: 10px 0;
+        padding: 10px;
+        background-color: #f5f5f5;
+        border-radius: 3px;
+    }
+
+    .status {
+        padding: 10px;
+        border-radius: 5px;
+        margin: 20px 0;
+    }
+
+    .test-mode {
+        background-color: #fff3cd;
+        border: 1px solid #ffeaa7;
+    }
+
+    .production-mode {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+    }
+
+    .test-notice {
+        color: #856404;
+        font-weight: bold;
+    }
+
+    .official-notice {
+        color: #155724;
+        font-weight: bold;
+    }
+
+    .date-range {
+        margin: 15px 0;
+        font-style: italic;
+    }
+
+    .greeting {
+        margin: 20px 0;
+        font-size: 1.1em;
+    }
+
+    .certificate-text {
+        margin: 20px 0;
+        line-height: 1.6;
+    }
+
+    .no-items {
+        color: #666;
+        font-style: italic;
+    }
+</style>

@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { renderSvelteComponent } from "./svelteRenderer";
+import { renderSvelteComponent } from "@blueprint/shared/processors/pdf/renderPdfTemplateProcessor";
 import { RenderPdfResult } from '@blueprint/shared/interfaces/pdf/pdfInterface';
 import { generatePdfProcessor } from '@blueprint/shared/processors/pdf/generatePdfProcessor';
 
