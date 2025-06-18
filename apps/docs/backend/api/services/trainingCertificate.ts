@@ -59,11 +59,6 @@ export const trainingCertificate = async (
             footer = fs.readFileSync(footerPath, "utf8");
         }
 
-        const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, footer })
-        if (!pdfBuffer) {
-            throw new Error('PDF generation failed - no buffer returned');
-        }
-
         const pdf_name = `${year}${month}${day}_${data?.firstName}_${data?.lastName}_Ausbildungsbescheinigung.pdf`;
         const pdfFilePath = path.join(__dirname, "../../public/pdfs/", pdf_name);
 
@@ -71,6 +66,11 @@ export const trainingCertificate = async (
         const pdfDir = path.dirname(pdfFilePath);
         if (!fs.existsSync(pdfDir)) {
             fs.mkdirSync(pdfDir, { recursive: true });
+        }
+
+        const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, footer })
+        if (!pdfBuffer) {
+            throw new Error('PDF generation failed - no buffer returned');
         }
 
         // Write the PDF buffer to file
