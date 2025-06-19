@@ -17,4 +17,4 @@ const TravelExpenseSchema = mongoose.model(
     "travelExpense",
     travelExpenseAppSchema
 );
-module.exports = { TravelExpenseSchema };
+export { TravelExpenseSchema };

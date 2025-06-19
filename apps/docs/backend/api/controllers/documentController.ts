@@ -4,6 +4,7 @@ import { individualCertificate } from '../services/individualCertificate';
 import { continuingEducationCertificate } from '../services/continuingEducationCertificate';
 import { intermediateExamCertificate } from '../services/intermediateExamCertificate';
 import { individualParticipationCertificate } from '../services/individualParticipationCertificate';
+import { cancellationFeeInvoice } from '../services/cancellationFeeInvoice';
 
 /**
  * Document Controller Functions
@@ -30,6 +31,8 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
             responseData = await intermediateExamCertificate(requestBody);
         } else if (step === 5) {
             responseData = await individualParticipationCertificate(requestBody);
+        } else if (step === 6) {
+            responseData = await cancellationFeeInvoice(requestBody);
         }
 
         if (responseData) {

@@ -7,10 +7,11 @@ import { generatePdfProcessor } from '@blueprint/shared/processors/pdf/generateP
 interface PdfGeneratorParams {
     templatePath: string;
     templateVariables: Record<string, any>;
-    footer: string;
+    footer?: string | null;
+    header?: string | null;
 }
 
-const pdfGenerator = async ({ templatePath, templateVariables, footer }: PdfGeneratorParams) => {
+const pdfGenerator = async ({ templatePath, templateVariables, footer, header }: PdfGeneratorParams) => {
     // Use renderSvelteComponent to process the custom HTML template with variables
     const svelteResult = await renderSvelteComponent(templatePath, { formData: templateVariables });
     const html = svelteResult.html;
@@ -31,7 +32,7 @@ const pdfGenerator = async ({ templatePath, templateVariables, footer }: PdfGene
     // Create the render result for the PDF processor
     const renderResult: RenderPdfResult = {
         htmlContent: htmlWithStyles,
-        header: `<div></div>`, // Empty header
+        header: header ? header : `<div></div>`,
         footer: footer ? footer : `<div></div>`
     };
 

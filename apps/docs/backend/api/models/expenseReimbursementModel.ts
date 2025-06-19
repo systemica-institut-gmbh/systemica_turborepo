@@ -17,4 +17,4 @@ const ExpenseReimbursementInvoiceSchema = mongoose.model(
     "expenseReimbursementInvoice",
     expenseReimbursementInvoiceAppSchema
 );
-module.exports = { ExpenseReimbursementInvoiceSchema };
+export { ExpenseReimbursementInvoiceSchema };

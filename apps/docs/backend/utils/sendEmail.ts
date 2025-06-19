@@ -14,9 +14,11 @@ interface SendEmailParams {
     subject: string;
     emailTemplate: SmtpTemplate;
     attachments?: EmailAttachment[];
+    bcc?: string | string[];
+    cc?: string | string[];
 }
 
-const sendEmail = async ({ email, subject, emailTemplate, attachments }: SendEmailParams) => {
+const sendEmail = async ({ email, subject, emailTemplate, attachments, bcc, cc }: SendEmailParams) => {
     // Create transporter and render email template using predefined system
     const transporter = createTransporter();
     const emailHtml = await renderEmailTemplateProcessor(emailTemplate);
@@ -26,11 +28,13 @@ const sendEmail = async ({ email, subject, emailTemplate, attachments }: SendEma
         to: email,
         subject: subject,
         html: emailHtml,
-        attachments: attachments
+        attachments: attachments,
+        bcc: bcc,
+        cc: cc
     });
 }
 
 export const teamEmail = "team@systemica-institut.de"
-// export const teamEmail = "shweta.sangani30@gmail.com"
+export const bccEmail = "team@systemica-institut.de"
 
 export default sendEmail;

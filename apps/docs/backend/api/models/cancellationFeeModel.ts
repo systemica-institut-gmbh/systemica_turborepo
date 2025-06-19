@@ -17,4 +17,5 @@ const CancellationFeeInvoiceSchema = mongoose.model(
     "cancellationFeeInvoice",
     cancellationFeeInvoiceAppSchema
 );
-module.exports = { CancellationFeeInvoiceSchema };
+
+export { CancellationFeeInvoiceSchema };
