@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from "path";
 import pdfGenerator from '../../utils/pdfGenerator';
 import { ApprovalSchema } from '../models/approvalModel';
-import sendEmail from '../../utils/sendEmail';
+import sendEmail, { teamEmail } from '../../utils/sendEmail';
 
 interface FormData {
     salutation?: string;
@@ -99,7 +99,7 @@ export const individualCertificate = async (
 
     const email = data?.emailAddress;
     if (email && !data?.isTest) {
-        const individuellesEmail = "shweta.sangani30@gmail.com"
+        const individuellesEmail = teamEmail;
         const subject = "Bitte Anlage prüfen";
 
         const emailTemplate = {

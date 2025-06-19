@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { trainingCertificate } from '../services/trainingCertificate';
 import { individualCertificate } from '../services/individualCertificate';
 import { continuingEducationCertificate } from '../services/continuingEducationCertificate';
+import { intermediateExamCertificate } from '../services/intermediateExamCertificate';
 
 /**
  * Document Controller Functions
@@ -24,6 +25,8 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
             responseData = await individualCertificate(requestBody);
         } else if (step === 3) {
             responseData = await continuingEducationCertificate(requestBody);
+        } else if (step === 4) {
+            responseData = await intermediateExamCertificate(requestBody);
         }
 
         if (responseData) {
