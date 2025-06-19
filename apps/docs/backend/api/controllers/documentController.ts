@@ -3,6 +3,7 @@ import { trainingCertificate } from '../services/trainingCertificate';
 import { individualCertificate } from '../services/individualCertificate';
 import { continuingEducationCertificate } from '../services/continuingEducationCertificate';
 import { intermediateExamCertificate } from '../services/intermediateExamCertificate';
+import { individualParticipationCertificate } from '../services/individualParticipationCertificate';
 
 /**
  * Document Controller Functions
@@ -27,12 +28,14 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
             responseData = await continuingEducationCertificate(requestBody);
         } else if (step === 4) {
             responseData = await intermediateExamCertificate(requestBody);
+        } else if (step === 5) {
+            responseData = await individualParticipationCertificate(requestBody);
         }
 
         if (responseData) {
             return res.status(200).json({
                 status: 200,
-                message: step === 2 ? "Bitte prüfen Sie Ihren Posteingang" : "File Generated",
+                message: step === 2 || step === 4 || step === 5 ? "Bitte prüfen Sie Ihren Posteingang" : "File Generated",
                 data: responseData,
             });
         }

@@ -6,7 +6,7 @@ import { generatePdfProcessor } from '@blueprint/shared/processors/pdf/generateP
 
 interface PdfGeneratorParams {
     templatePath: string;
-    templateVariables: Record<string, string>;
+    templateVariables: Record<string, any>;
     footer: string;
 }
 

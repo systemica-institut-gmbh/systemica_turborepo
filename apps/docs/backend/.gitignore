@@ -73,3 +73,4 @@ node_modules/
 .tern-port 
 
 public/pdfs/*
+public/pdfs/temp/*

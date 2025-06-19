@@ -55,7 +55,7 @@ export const intermediateExamCertificate = async (
         footer = fs.readFileSync(footerPath, "utf8");
     }
 
-    let pdf_name = `${year}${month}${day}_${data?.firstName}_${data?.lastName}_Bescheinigung.pdf`;
+    let pdf_name = `${year}${month}${day}_${data?.firstName}_${data?.lastName}_Zwischenprüfungsurkunde.pdf`;
     const oldPdfName = pdf_name;
     // Generate a random 3-digit number
     const randomThreeDigits = Math.floor(100 + Math.random() * 900);
