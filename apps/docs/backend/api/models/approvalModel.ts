@@ -1,4 +1,5 @@
-import mongoose, { Schema } from "mongoose";
+import { Schema } from "mongoose";
+import { mongoose } from "@blueprint/shared/config/db/databaseConfig";
 import encrypt from "mongoose-encryption";
 
 // For now, using placeholder values - you should replace these with your actual keys

@@ -1,5 +1,5 @@
-const mongoose = require("mongoose");
-const Schema = mongoose.Schema;
+import { Schema } from "mongoose";
+import { mongoose } from "@blueprint/shared/config/db/databaseConfig";
 
 const cancellationFeeInvoiceAppSchema = new Schema({
     // Rechnungsnummer

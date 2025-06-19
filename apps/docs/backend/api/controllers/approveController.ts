@@ -1,26 +1,32 @@
 import { Request, Response } from 'express';
+import { approveDocumentService } from '../services/approveService';
 
 /**
  * Approve document by ID
  */
-export const approve = async (req: Request, res: Response) => {
+export const approve = async (req: Request, res: Response): Promise<Response> => {
     try {
-        const { id } = req.params;
+        const id = req?.params?.id;
+        const isTest = req?.body?.isTest;
 
-        // TODO: Implement approval logic
-        console.log('Approving document with ID:', id);
+        if (!id) {
+            return res.status(500).send({
+                status: 500,
+                message: "Etwas ist schief gelaufen",
+                data: [],
+            });
+        }
 
-        res.json({
-            success: true,
-            message: `Document ${id} approved successfully`,
-            documentId: id
-        });
-    } catch (error: any) {
-        console.error('Error approving document:', error);
-        res.status(500).json({
-            success: false,
-            message: "Error approving document",
-            error: error?.message || "Unknown error"
+        const result = await approveDocumentService(id, isTest);
+
+        return res.status(result.status).send(result);
+
+    } catch (error) {
+        return res.status(500).send({
+            status: 500,
+            message: "Etwas ist schief gelaufen",
+            data: error,
         });
     }
 };
+

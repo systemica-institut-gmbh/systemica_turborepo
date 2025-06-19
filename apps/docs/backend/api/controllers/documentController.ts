@@ -1,6 +1,7 @@
-import { Request, response, Response } from 'express';
-import fs from 'fs';
+import { Request, Response } from 'express';
 import { trainingCertificate } from '../services/trainingCertificate';
+import { individualCertificate } from '../services/individualCertificate';
+import { continuingEducationCertificate } from '../services/continuingEducationCertificate';
 
 /**
  * Document Controller Functions
@@ -19,12 +20,16 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
 
         if (step === 1) {
             responseData = await trainingCertificate(requestBody);
+        } else if (step === 2) {
+            responseData = await individualCertificate(requestBody);
+        } else if (step === 3) {
+            responseData = await continuingEducationCertificate(requestBody);
         }
 
         if (responseData) {
             return res.status(200).json({
                 status: 200,
-                message: "File Generated",
+                message: step === 2 ? "Bitte prüfen Sie Ihren Posteingang" : "File Generated",
                 data: responseData,
             });
         }

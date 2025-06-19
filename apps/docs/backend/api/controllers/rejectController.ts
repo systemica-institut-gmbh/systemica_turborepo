@@ -1,31 +1,39 @@
 import { Request, Response } from 'express';
+import { rejectDocumentService } from '../services/rejectService';
 
 /**
- * Reject document by ID
+ * reject document by ID
  */
-export const reject = async (req: Request, res: Response) => {
+export const reject = async (req: Request, res: Response): Promise<Response> => {
     try {
-        const { id } = req.params;
-        const justification = req.body?.justification;
+        let id = req?.params?.id;
+        const isTest = req?.body?.isTest;
 
-        // TODO: Implement rejection logic
-        console.log('Rejecting document with ID:', id);
-        if (justification) {
-            console.log('Rejection justification:', justification);
+        const requestBody = req?.body;
+        let isJustification = false;
+        if (requestBody?.id) {
+            id = requestBody?.id;
+            isJustification = true;
         }
 
-        res.json({
-            success: true,
-            message: `Document ${id} rejected successfully`,
-            documentId: id,
-            justification: justification
-        });
-    } catch (error: any) {
-        console.error('Error rejecting document:', error);
-        res.status(500).json({
-            success: false,
-            message: "Error rejecting document",
-            error: error?.message || "Unknown error"
+        if (!id) {
+            return res.status(500).send({
+                status: 500,
+                message: "Etwas ist schief gelaufen",
+                data: [],
+            });
+        }
+
+        const result = await rejectDocumentService(id, isTest, isJustification, requestBody.justification);
+
+        return res.status(result.status).send(result);
+
+    } catch (error) {
+        return res.status(500).send({
+            status: 500,
+            message: "Etwas ist schief gelaufen",
+            data: error,
         });
     }
 };
+
