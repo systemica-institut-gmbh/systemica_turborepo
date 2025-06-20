@@ -59,7 +59,7 @@ export const cancellationFeeInvoice = async (
         const ausfallhonorarrechnungSchema = new CancellationFeeInvoiceSchema({
             invoiceNumber: invoiceNumber,
         });
-        // await ausfallhonorarrechnungSchema.save();
+        await ausfallhonorarrechnungSchema.save();
 
         let cancellationDate = new Date(data?.cancellationTreatmentDate || '');
 
@@ -207,7 +207,7 @@ export const cancellationFeeInvoice = async (
         }
 
         try {
-            // fs.unlinkSync(pdfFilePath);
+            fs.unlinkSync(pdfFilePath);
         } catch (unlinkError) {
             console.warn('Could not delete temporary PDF file:', unlinkError);
         }
@@ -218,7 +218,6 @@ export const cancellationFeeInvoice = async (
         }
 
     } catch (error) {
-        console.error('Error in cancellationFeeInvoice:', error);
         throw error;
     }
 };

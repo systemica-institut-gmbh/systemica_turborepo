@@ -126,7 +126,6 @@ export const trainingCertificate = async (
         }
 
     } catch (error) {
-        console.error('Error in trainingCertificate:', error);
         throw error;
     }
 };

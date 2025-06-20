@@ -192,10 +192,6 @@ export const approveDocumentService = async (id: string, isTest: boolean = false
         };
 
     } catch (error) {
-        return {
-            status: 500,
-            message: "Etwas ist schief gelaufen",
-            data: [],
-        };
+        throw error;
     }
 };

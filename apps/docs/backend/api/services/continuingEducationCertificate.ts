@@ -128,7 +128,6 @@ export const continuingEducationCertificate = async (
         }
 
     } catch (error) {
-        console.error('Error in continuingEducationCertificate:', error);
         throw error;
     }
 };

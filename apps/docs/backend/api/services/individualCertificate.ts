@@ -25,113 +25,118 @@ interface FormData {
 export const individualCertificate = async (
     data: FormData,
 ): Promise<object> => {
-    const date = new Date();
-    const day = date.getDate().toString().padStart(2, '0');
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const year = date.getFullYear();
+    try {
+        const date = new Date();
+        const day = date.getDate().toString().padStart(2, '0');
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const year = date.getFullYear();
 
-    const templateVariables = {
-        // Keep original variables for backward compatibility
-        salutation: data?.salutation || '',
-        title: data?.title || '',
-        firstName: data?.firstName || '',
-        lastName: data?.lastName || '',
-        streetAndHouseNumber: data?.streetAndHouseNumber || '',
-        postalCode: data?.postalCode || '',
-        city: data?.city || '',
-        country: data?.country || '',
-        address: data?.address || '',
-        subject: data?.subject || '',
-        customText: data?.customText || '',
-        todayDate: `${day}.${month}.${year}`,
-    };
-
-    const templatePath = path.join(__dirname, "../../templates/pdf/individualCertificate.html");
-    if (!fs.existsSync(templatePath)) {
-        throw new Error(`Custom template file not found: ${templatePath}`);
-    }
-
-    // Read footer template
-    const footerPath = path.join(__dirname, "../../templates/pdf/components/footer.html");
-    let footer = '<div></div>'; // Default empty footer
-    if (fs.existsSync(footerPath)) {
-        footer = fs.readFileSync(footerPath, "utf8");
-    }
-
-    let pdf_name = `${year}${month}${day}_${data?.firstName}_${data?.lastName}_Bescheinigung.pdf`;
-    const oldPdfName = pdf_name;
-    // Generate a random 3-digit number
-    const randomThreeDigits = Math.floor(100 + Math.random() * 900);
-    let name = pdf_name.split(".pdf");
-    pdf_name = `${name[0]}_${randomThreeDigits}.pdf`;
-    const pdfFilePath = path.join(__dirname, "../../public/pdfs/", pdf_name);
-
-    // Ensure the pdfs directory exists
-    const pdfDir = path.dirname(pdfFilePath);
-    if (!fs.existsSync(pdfDir)) {
-        fs.mkdirSync(pdfDir, { recursive: true });
-    }
-
-    const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, footer })
-    if (!pdfBuffer) {
-        throw new Error('PDF generation failed - no buffer returned');
-    }
-
-    // Write the PDF buffer to file
-    fs.writeFileSync(pdfFilePath, pdfBuffer);
-
-    const dataToSave = new ApprovalSchema({
-        file_name: pdf_name,
-        allData: JSON.stringify(data),
-    });
-
-    const resData = await dataToSave.save()
-
-    let newPath = __dirname + "/../public/pdfs/temp/" + oldPdfName;
-
-    fs.mkdirSync(path.join(__dirname, "../public/pdfs/temp"), {
-        recursive: true,
-    });
-
-    if (fs.existsSync(pdfFilePath)) {
-        fs.copyFileSync(pdfFilePath, newPath);
-    }
-
-    const email = data?.emailAddress;
-    if (email && !data?.isTest) {
-        const individuellesEmail = teamEmail;
-        const subject = "Bitte Anlage prüfen";
-
-        const emailTemplate = {
-            contentFileName: 'individualCertificate',
-            baseData: {
-                emailSubject: subject,
-            },
-            greetingsData: {
-                recipientGreetingName: "Systemica",
-            },
-            contentData: {
-                firstName: data.firstName || '',
-                lastName: data.lastName || '',
-                approveLink: `${process.env.FRONTEND_URL}${`form/approve/`}${resData._id}`,
-            }
+        const templateVariables = {
+            // Keep original variables for backward compatibility
+            salutation: data?.salutation || '',
+            title: data?.title || '',
+            firstName: data?.firstName || '',
+            lastName: data?.lastName || '',
+            streetAndHouseNumber: data?.streetAndHouseNumber || '',
+            postalCode: data?.postalCode || '',
+            city: data?.city || '',
+            country: data?.country || '',
+            address: data?.address || '',
+            subject: data?.subject || '',
+            customText: data?.customText || '',
+            todayDate: `${day}.${month}.${year}`,
         };
 
-        // Read PDF file for attachment
-        const pdfBuffer = fs.readFileSync(pdfFilePath);
-        const attachments = [
-            {
-                filename: path.basename(oldPdfName),
-                content: pdfBuffer,
-                contentType: 'application/pdf'
-            }
-        ]
-        await sendEmail({ email: individuellesEmail, subject, emailTemplate, attachments })
-    }
+        const templatePath = path.join(__dirname, "../../templates/pdf/individualCertificate.html");
+        if (!fs.existsSync(templatePath)) {
+            throw new Error(`Custom template file not found: ${templatePath}`);
+        }
 
-    if (fs.existsSync(newPath)) {
-        fs.unlinkSync(newPath);
-    }
+        // Read footer template
+        const footerPath = path.join(__dirname, "../../templates/pdf/components/footer.html");
+        let footer = '<div></div>'; // Default empty footer
+        if (fs.existsSync(footerPath)) {
+            footer = fs.readFileSync(footerPath, "utf8");
+        }
 
-    return { file: resData.file_name };
+        let pdf_name = `${year}${month}${day}_${data?.firstName}_${data?.lastName}_Bescheinigung.pdf`;
+        const oldPdfName = pdf_name;
+        // Generate a random 3-digit number
+        const randomThreeDigits = Math.floor(100 + Math.random() * 900);
+        let name = pdf_name.split(".pdf");
+        pdf_name = `${name[0]}_${randomThreeDigits}.pdf`;
+        const pdfFilePath = path.join(__dirname, "../../public/pdfs/", pdf_name);
+
+        // Ensure the pdfs directory exists
+        const pdfDir = path.dirname(pdfFilePath);
+        if (!fs.existsSync(pdfDir)) {
+            fs.mkdirSync(pdfDir, { recursive: true });
+        }
+
+        const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, footer })
+        if (!pdfBuffer) {
+            throw new Error('PDF generation failed - no buffer returned');
+        }
+
+        // Write the PDF buffer to file
+        fs.writeFileSync(pdfFilePath, pdfBuffer);
+
+        const dataToSave = new ApprovalSchema({
+            file_name: pdf_name,
+            allData: JSON.stringify(data),
+        });
+
+        const resData = await dataToSave.save()
+
+        let newPath = __dirname + "/../public/pdfs/temp/" + oldPdfName;
+
+        fs.mkdirSync(path.join(__dirname, "../public/pdfs/temp"), {
+            recursive: true,
+        });
+
+        if (fs.existsSync(pdfFilePath)) {
+            fs.copyFileSync(pdfFilePath, newPath);
+        }
+
+        const email = data?.emailAddress;
+        if (email && !data?.isTest) {
+            const individuellesEmail = teamEmail;
+            const subject = "Bitte Anlage prüfen";
+
+            const emailTemplate = {
+                contentFileName: 'individualCertificate',
+                baseData: {
+                    emailSubject: subject,
+                },
+                greetingsData: {
+                    recipientGreetingName: "Systemica",
+                },
+                contentData: {
+                    firstName: data.firstName || '',
+                    lastName: data.lastName || '',
+                    approveLink: `${process.env.FRONTEND_URL}${`form/approve/`}${resData._id}`,
+                }
+            };
+
+            // Read PDF file for attachment
+            const pdfBuffer = fs.readFileSync(pdfFilePath);
+            const attachments = [
+                {
+                    filename: path.basename(oldPdfName),
+                    content: pdfBuffer,
+                    contentType: 'application/pdf'
+                }
+            ]
+            await sendEmail({ email: individuellesEmail, subject, emailTemplate, attachments })
+        }
+
+        if (fs.existsSync(newPath)) {
+            fs.unlinkSync(newPath);
+        }
+
+        return { file: resData.file_name };
+    }
+    catch (error) {
+        throw error;
+    }
 }

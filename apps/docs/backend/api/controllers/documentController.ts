@@ -5,6 +5,7 @@ import { continuingEducationCertificate } from '../services/continuingEducationC
 import { intermediateExamCertificate } from '../services/intermediateExamCertificate';
 import { individualParticipationCertificate } from '../services/individualParticipationCertificate';
 import { cancellationFeeInvoice } from '../services/cancellationFeeInvoice';
+import { expenseReimbursement } from '../services/expenseReimbursement';
 
 /**
  * Document Controller Functions
@@ -33,6 +34,8 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
             responseData = await individualParticipationCertificate(requestBody);
         } else if (step === 6) {
             responseData = await cancellationFeeInvoice(requestBody);
+        } else if (step === 7) {
+            responseData = await expenseReimbursement(requestBody);
         }
 
         if (responseData) {
@@ -48,10 +51,10 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
             message: `Step ${step} not implemented yet.`,
         });
     } catch (error) {
-        console.error('Error generating PDF:', error);
         return res.status(500).json({
             success: false,
             message: "Error generating PDF",
+            data: error
         });
     }
 };
