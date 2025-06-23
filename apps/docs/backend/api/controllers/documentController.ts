@@ -11,6 +11,7 @@ import { completionCertificate } from '../services/completionCertificate';
 import { outPatientIntro } from '../services/outPatientIntro';
 import { examCasesCertificate } from '../services/examCasesCertificate';
 import { selfDeclaration } from '../services/selfDeclaration';
+import { additionalQualification } from '../services/additionalQualification';
 
 /**
  * Document Controller Functions
@@ -51,6 +52,8 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
             responseData = await examCasesCertificate(requestBody);
         } else if (step === 12) {
             responseData = await selfDeclaration(requestBody);
+        } else if (step === 13) {
+            responseData = await additionalQualification(requestBody);
         }
 
 

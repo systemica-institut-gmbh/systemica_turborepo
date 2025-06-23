@@ -903,7 +903,7 @@ h6 {
   /* Adds margin from the top */
   height: calc(100% - 80px);
   /* Subtracts 80px from total height */
-  width: 1px;
+  width: 1.5px;
   background-color: #005859 !important;
   z-index: 0;
 }
