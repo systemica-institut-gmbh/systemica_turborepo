@@ -9,9 +9,13 @@ interface PdfGeneratorParams {
     templateVariables: Record<string, any>;
     footer?: string | null;
     header?: string | null;
+    margin?: {
+        top: string;
+        bottom: string;
+    } | null;
 }
 
-const pdfGenerator = async ({ templatePath, templateVariables, footer, header }: PdfGeneratorParams) => {
+const pdfGenerator = async ({ templatePath, templateVariables, footer, header, margin }: PdfGeneratorParams) => {
     // Use renderSvelteComponent to process the custom HTML template with variables
     const svelteResult = await renderSvelteComponent(templatePath, { formData: templateVariables });
     const html = svelteResult.html;
@@ -46,7 +50,8 @@ const pdfGenerator = async ({ templatePath, templateVariables, footer, header }:
     const pdfBuffer = await generatePdfProcessor({
         template: templateParams,
         pdfFormat: "portrait",
-        renderResult: renderResult
+        renderResult: renderResult,
+        margin
     });
 
     return pdfBuffer;

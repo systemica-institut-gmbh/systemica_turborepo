@@ -1,0 +1,579 @@
+<script>
+    export let formData;
+
+    // Use pre-calculated amounts from service (no duplication)
+    const companyVehicleAmount = formData?.companyVehicleAmount || 0;
+    const privateVehicleAmount = formData?.privateVehicleAmount || 0;
+    const transportAmount = formData?.transportAmount || 0;
+    const mealAllowanceTotal = formData?.mealAllowanceTotal || 0;
+    const mealAllowanceTotalIncreased = formData?.mealAllowanceTotalIncreased || 0;
+    const overnightAllowanceAmount = formData?.overnightAllowanceAmount || 0;
+    const accommodationCostsAmount = formData?.accommodationCostsAmount || 0;
+    const travelIncidentalCostsAmount = formData?.travelIncidentalCostsAmount || 0;
+    const overnightDays = formData?.overnightDays || 0;
+
+    // Use pre-calculated grand totals (corrected to match original main.js - 6 values not 7)
+    const grandTotalRegular = formData?.grandTotalRegular || 0;
+    const grandTotalIncreased = formData?.grandTotalIncreased || 0;
+
+    // Helper function to calculate meal allowance amount for an item (for display only)
+    function getMealAllowanceAmount(item, index, formData) {
+        if (!item) return 0;
+
+        // Determine base value (8h for first/last day, 24h for middle days)
+        const isFirstOrLast = index === 0 || index === formData.mealAllowance.length - 1;
+        const baseValue = isFirstOrLast ?
+            parseFloat(formData.mealAllowance8h || 0) :
+            parseFloat(formData.mealAllowance24h || 0);
+
+        // Calculate deductions
+        const breakfastAmount = item.breakfast ? (baseValue * 20) / 100 : 0;
+        const lunchAmount = item.lunch ? (baseValue * 40) / 100 : 0;
+        const dinnerAmount = item.dinner ? (baseValue * 40) / 100 : 0;
+
+        const totalDeductions = breakfastAmount + lunchAmount + dinnerAmount;
+        const finalAmount = Math.max(0, baseValue - totalDeductions);
+
+        return finalAmount;
+    }
+
+    // Helper function to calculate increased meal allowance amount (for display only)
+    function getMealAllowanceIncreased(item, index, formData) {
+        const baseAmount = getMealAllowanceAmount(item, index, formData);
+        const multiplier = parseFloat(formData.multiplier || 0);
+
+        if (formData.increasedMealAllowance === "true" && multiplier > 0) {
+            return baseAmount * multiplier;
+        }
+        return baseAmount;
+    }
+
+    // Helper function to format date as DD.MM.YYYY
+    function formatDate(dateString) {
+        if (!dateString) return '';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('de-DE');
+    }
+
+    // Helper function to calculate accommodation costs after meal deductions (for display only)
+    function calculateAccommodationCost(item, formData) {
+        if (!item?.costs) return 0;
+
+        let costs = 0;
+        const meals = item?.meals ? parseFloat(item.meals) : 0;
+
+        if (meals === 0) {
+            const checkInDate = formatDate(item.checkIn);
+            const mealAllowanceItem = formData?.mealAllowance?.find((mealItem) =>
+                formatDate(mealItem.date) === checkInDate
+            );
+
+            if (mealAllowanceItem) {
+                const minusPerc = (mealAllowanceItem.breakfast ? 20 : 0) +
+                    (mealAllowanceItem.lunch ? 40 : 0) +
+                    (mealAllowanceItem.dinner ? 40 : 0);
+                const minusVal = (parseFloat(formData?.mealAllowance24h || 0) * minusPerc) / 100;
+                costs = parseFloat(item.costs) > minusVal ? parseFloat(item.costs) - minusVal : 0;
+            } else {
+                costs = parseFloat(item.costs);
+            }
+        } else if (meals > 0) {
+            costs = parseFloat(item.costs) > meals ? parseFloat(item.costs) - meals : 0;
+        }
+
+        return costs;
+    }
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reisekostenabrechnung</title>
+</head>
+
+<body>
+    <div class="pagewrap">
+        <div class="pagecont">
+            <div class="pagehe">
+                <div class="content pb0">
+                    <div class="tworowpa">
+                        <div style="display: flex; justify-content: space-between;">
+                            <table class="reisekosten" width="90%">
+                                <tr>
+                                    <td width="36%" class="align-top">
+                                        <span class="angaben">Belegnummer</span>
+                                    </td>
+                                    <td class="align-top">
+                                        <span class="invoinum c6f7680">{formData.invoiceNumber}</span>
+                                        <span class="invoinum c6f7680 pl20">{formData.increasedMealAllowance === "true"
+                                            ? grandTotalIncreased.toFixed(2) : grandTotalRegular.toFixed(2)}€</span>
+                                    </td>
+                                </tr>
+                                {#if formData?.increasedMealAllowance === "true"}
+                                <tr>
+                                    <td width="36%" class="align-top">
+                                        <span class="angaben">Multiplikator</span>
+                                    </td>
+                                    <td class="align-top">
+                                        <span class="invoinum c6f7680">{formData.multiplier}</span>
+                                    </td>
+                                </tr>
+                                {/if}
+                                <tr>
+                                    <td class="align-top">
+                                        <span class="angaben">Reiseinformationen</span>
+                                    </td>
+                                    <td class="align-top">
+                                        <span class="invoinum c6f7680">{formData.travelType}</span>
+                                        <span class="invoinum c6f7680 pl20">{formData.start} - {formData.end}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="align-top">
+                                        <span class="angaben">Anlass</span>
+                                    </td>
+                                    <td class="align-top">
+                                        <span class="invoinum c6f7680">{formData.purpose}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="align-top">
+                                        <span class="angaben">Reiseziele</span>
+                                    </td>
+                                    <td class="align-top">
+                                        <span class="invoinum c6f7680">{formData.destinations}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="align-top">
+                                        <span class="angaben">Pauschalen</span>
+                                    </td>
+                                    <td class="align-top">
+                                        <span class="invoinum c6f7680">Verpflegung
+                                            {formData.mealAllowance24h || '0'}€/24h
+                                            <br />
+                                            Verpflegung {formData.mealAllowance8h || '0'}€/8h<br />
+                                            Übernachtung {formData.overnightAllowance || '0'}€</span>
+                                    </td>
+                                </tr>
+                            </table>
+                            <img src="{formData.qrCode}" height="100" width="100" />
+
+                        </div>
+                    </div>
+                    <div class="tworowpa pt20">
+                        <table class="reisekosten w-full">
+                            <tr>
+                                <td width="30%" class="align-top">
+                                    <span class="angaben">Fahrtkosten</span>
+                                </td>
+                                <td></td>
+                            </tr>
+
+                            {#if formData?.companyVehicle && formData.companyVehicle.length > 0}
+                            {#each formData.companyVehicle as item, index}
+                            {#if item?.fuelReceipt && item?.fuelReceipt.length > 0 && item?.amount}
+                            <tr>
+                                <td width="30%" class="align-top">
+                                    {#if index === 0}
+                                    <span class="angaben400">Firmenfahrzeug</span>
+                                    {/if}
+                                </td>
+                                <td class="align-top flex justify-between">
+                                    <span class="spanText c6f7680 w-full">
+                                        {item.fuelReceipt}
+                                    </span>
+                                    <span class="text-right align-top spanText c6f7680">
+                                        {parseFloat(item.amount).toFixed(2)}€
+                                    </span>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/each}
+                            {#if companyVehicleAmount > 0}
+                            <tr>
+                                <td colspan="2" class="align-top">
+                                    <div class="text-right w-full">
+                                        <span class="spanText text-center c363f4a">
+                                            {companyVehicleAmount.toFixed(2)}€
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/if}
+
+                        </table>
+                        <table class="reisekosten w-full">
+                            {#if formData?.licensePlate}
+                            <tr>
+                                <td width="30%" class="align-top">
+                                    <span class="angaben400">Privatfahrzeug</span>
+                                </td>
+                                <td class="align-top" colspan="3">
+                                    <span class="invoinum c6f7680 break-all">{formData.licensePlate}</span>
+                                </td>
+                            </tr>
+                            {/if}
+
+                            {#if formData?.privateVehicle && formData.privateVehicle.length > 0}
+                            {#each formData.privateVehicle as item}
+                            {#if item?.mileage && item?.date && item?.startLocation && item?.endLocation}
+                            <tr>
+                                <td width="30%"></td>
+                                <td class="align-top">
+                                    <span class="invoinum c6f7680 break-all">
+                                        {new Date(item.date).toLocaleDateString('de-DE')}
+                                    </span>
+                                </td>
+                                <td class="align-top">
+                                    <span class="invoinum c6f7680">
+                                        {item.startLocation} - {item.endLocation}
+                                    </span>
+                                </td>
+                                <td class="align-top">
+                                    <span class="invoinum c6f7680 break-all">
+                                        {item.mileage} km
+                                    </span>
+                                </td>
+                                <td class="text-right align-top">
+                                    <span class="invoinum c6f7680 break-all">
+                                        {(parseFloat(item.mileage) * (formData.privateVehicleRate || 0.30)).toFixed(2)}€
+                                    </span>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/each}
+                            {#if privateVehicleAmount > 0}
+                            <tr>
+                                <td colspan="5" class="align-top angaben400">
+                                    <div class="text-right w-full">
+                                        <span class="spanText c363f4a">{privateVehicleAmount.toFixed(2)}€</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/if}
+                        </table>
+                        <table class="reisekosten w-full">
+                            {#if formData?.taxi && formData.taxi.length > 0}
+                            {#each formData.taxi as item, index}
+                            {#if item?.art}
+                            <tr>
+                                <td width="30%" class="align-top">
+                                    {#if index === 0}
+                                    <span class="angaben400">Öffentliche Verkehrsmittel</span>
+                                    {/if}
+                                </td>
+                                <td width="17.5%" class="align-top">
+                                    <span class="invoinum c6f7680 break-all">{item.type || ''}</span>
+                                </td>
+                                <td colspan="2" class="align-top">
+                                    <span class="invoinum c6f7680 break-all">{item.receipts || ''}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="30%"></td>
+                                <td>
+                                    <span class="invoinum c6f7680 break-all">
+                                        {new Date(item.date).toLocaleDateString('de-DE')}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="invoinum c6f7680 break-all">
+                                        {item.startLocation || ''} - {item.endLocation || ''}
+                                    </span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="invoinum c6f7680 break-all">
+                                        {(parseFloat(item.amount) || 0).toFixed(2)}€
+                                    </span>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/each}
+                            {#if transportAmount > 0}
+                            <tr>
+                                <td colspan="4" class="align-top angaben400">
+                                    <div class="text-right w-full">
+                                        <span class="spanText c363f4a">{transportAmount.toFixed(2)}€</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/if}
+                        </table>
+                    </div>
+                    <div class="tworowpa pt20">
+                        <table class="reisekosten w-full">
+                            {#if formData?.mealAllowance && formData.mealAllowance.length > 0}
+                            <!-- Header row for increased/regular columns -->
+                            <tr>
+                                <td width="19%"></td>
+                                <td width="9%"></td>
+                                <td width="20%"></td>
+                                <td width="8%" class="text-right">
+                                    {#if formData.increasedMealAllowance === "true"}
+                                    <span class="angaben400 align-top break-all">Erhöht</span>
+                                    {/if}
+                                </td>
+                                <td width="8%" class="text-right">
+                                    {#if formData.increasedMealAllowance === "true"}
+                                    <span class="angaben400 align-top break-all">Regulär</span>
+                                    {/if}
+                                </td>
+                            </tr>
+
+                            {#each formData.mealAllowance as item, index}
+                            {#if item}
+                            <tr>
+                                <td width="30%">
+                                    {#if index === 0}
+                                    <span class="angaben">Verpflegung</span>
+                                    {/if}
+                                </td>
+                                <td width="14%">
+                                    <span class="invoinum c6f7680 break-all" style="padding-top:0">
+                                        {item.date || ''}
+                                    </span>
+                                </td>
+                                <td class="flex justify-between">
+                                    <span class="invoinum c6f7680 break-all flex items-center" style="padding-top:0px;">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" class="checkboxReisekosten" checked={item.breakfast}
+                                                readonly />
+                                            <span class="checkbox-custom"></span>Früh
+                                        </label>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" class="checkboxReisekosten" checked={item.lunch}
+                                                readonly />
+                                            <span class="checkbox-custom"></span>Mittag
+                                        </label>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" class="checkboxReisekosten" checked={item.dinner}
+                                                readonly />
+                                            <span class="checkbox-custom"></span>Abend
+                                        </label>
+                                    </span>
+                                </td>
+                                <td class="text-right">
+                                    {#if formData.increasedMealAllowance === "true"}
+                                    <span class="spanText c6f7680">
+                                        {getMealAllowanceIncreased(item, index, formData).toFixed(2)}€
+                                    </span>
+                                    {/if}
+                                </td>
+                                <td class="text-right">
+                                    <span class="spanText c6f7680">
+                                        {getMealAllowanceAmount(item, index, formData).toFixed(2)}€
+                                    </span>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/each}
+
+                            {#if mealAllowanceTotal > 0}
+                            <tr>
+                                <td width="48%" colspan="3"></td>
+                                <td width="8%" class="text-right">
+                                    {#if formData.increasedMealAllowance === "true"}
+                                    <span class="spanText c363f4a">{mealAllowanceTotalIncreased.toFixed(2)}€</span>
+                                    {/if}
+                                </td>
+                                <td width="8%" class="text-right">
+                                    <span class="spanText c363f4a">{mealAllowanceTotal.toFixed(2)}€</span>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/if}
+                        </table>
+                    </div>
+
+                    <div class="tworowpa pt20">
+                        <table class="reisekosten w-full">
+                            <tr>
+                                <td width="30%" class="align-top">
+                                    <span class="angaben">Übernachtung</span>
+                                </td>
+                                <td width="40%" class="align-top">
+                                    <span class="invoinum c6f7680 break-all">{formData.reimbursementType}</span>
+                                </td>
+                                <td></td>
+                            </tr>
+
+                            {#if formData?.reimbursementType === "Pauschale"}
+                            {#if formData?.overnightAllowance && overnightDays > 0}
+                            <tr>
+                                <td width="30%"></td>
+                                <td width="40%" class="align-top">
+                                    <span class="invoinum c6f7680 break-all">
+                                        {overnightDays} x {formData.overnightAllowance}€
+                                    </span>
+                                </td>
+                                <td class="text-right align-top">
+                                    <span class="invoinum c6f7680 break-all">
+                                        {overnightAllowanceAmount.toFixed(2)}€
+                                    </span>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/if}
+
+                            {#if formData?.reimbursementType === "Tatsächliche Kosten"}
+                            {#if overnightAllowanceAmount > 0}
+                            <tr>
+                                <td colspan="3" class="align-top angaben400">
+                                    <div class="text-right w-full">
+                                        <span class="spanText c363f4a">
+                                            {overnightAllowanceAmount.toFixed(2)}€
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/if}
+
+                            {#if formData?.reimbursementType === "Tatsächliche Kosten" && formData?.accommodationCosts}
+                            {#each formData.accommodationCosts as item}
+                            {#if item?.costs}
+                            {@const calculatedCost = calculateAccommodationCost(item, formData)}
+                            {@const meals = item?.meals ? parseFloat(item.meals) : 0}
+                            {#if calculatedCost > 0}
+                            <tr>
+                                <td></td>
+                                <td class="align-top" colspan="2">
+                                    <span class="invoinum c6f7680 break-all">{item?.receipts || ''}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="align-top" width="20%">
+                                    <span class="invoinum c6f7680 break-all">
+                                        {formatDate(item.checkIn)} - {formatDate(item.checkOut)}
+                                    </span>
+                                </td>
+                                <td class="align-top flex justify-between">
+                                    <span class="invoinum c6f7680 break-all">
+                                        {#if meals > 0}
+                                        abzgl. {meals}€ Verpflegung
+                                        {/if}
+                                    </span>
+                                    <span class="invoinum c6f7680 break-all text-right">
+                                        {calculatedCost.toFixed(2)}€
+                                    </span>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/if}
+                            {/each}
+
+                            {#if accommodationCostsAmount > 0}
+                            <tr>
+                                <td colspan="3" class="align-top angaben400">
+                                    <div class="text-right w-full">
+                                        <span class="spanText c363f4a">{accommodationCostsAmount.toFixed(2)}€</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/if}
+
+
+                        </table>
+                    </div>
+
+                    <div class="tworowpa pt20">
+                        <table class="reisekosten w-full">
+                            {#if formData?.travelIncidentalCosts && formData.travelIncidentalCosts.length > 0}
+                            {#each formData.travelIncidentalCosts as item, index}
+                            {#if item?.costs}
+                            <tr>
+                                <td width="30%" class="align-top">
+                                    {#if index === 0}
+                                    <span class="angaben">Reisenebenkosten</span>
+                                    {/if}
+                                </td>
+                                <td width="18%" class="align-top">
+                                    <span class="invoinumReisenebenkosten c6f7680 break-all">
+                                        {item?.type || ''}
+                                    </span>
+                                </td>
+                                <td width="52%" class="align-top">
+                                    <div class="flex justify-between">
+                                        <span class="invoinumReisenebenkosten c6f7680 break-all text-left">
+                                            {item?.receipts || ''}
+                                        </span>
+                                        <span class="invoinumReisenebenkosten c6f7680 break-all text-right">
+                                            {parseFloat(item.costs).toFixed(2)}€
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/each}
+
+                            {#if travelIncidentalCostsAmount > 0}
+                            <tr>
+                                <td colspan="3" class="align-top angaben400">
+                                    <div class="text-right w-full">
+                                        <span class="spanText c363f4a">{travelIncidentalCostsAmount.toFixed(2)}€</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            {/if}
+                            {/if}
+                        </table>
+                    </div>
+
+                    <div class="tworowpa pt20">
+                        <table class="reisekosten w-full">
+                            <tr>
+                                <td width="75%"></td>
+                                <td class="text-right">
+                                    {#if formData?.increasedMealAllowance === "true"}
+                                    <span class="angaben400 align-top break-all">Erhöht</span>
+                                    {/if}
+                                </td>
+                                <td class="text-right">
+                                    {#if formData?.increasedMealAllowance === "true"}
+                                    <span class="angaben400 align-top break-all">Regulär</span>
+                                    {/if}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="75%" class="align-top">
+                                    <span class="angaben">Gesamtbetrag</span>
+                                </td>
+                                <td class="text-right align-top">
+                                    {#if formData?.increasedMealAllowance === "true"}
+                                    <span class="invoinum c6f7680 break-all">{grandTotalIncreased.toFixed(2)}€</span>
+                                    {/if}
+                                </td>
+                                <td class="text-right align-top">
+                                    <span class="invoinum c6f7680 break-all">{grandTotalRegular.toFixed(2)}€</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="tworowpa pt40">
+                        <span class="invoinum c6f7680 break-all">
+                            Die beantragende Person hat die Akkuratheit bestätigt.
+                        </span>
+                        <br />
+                        <span class="invoinum c6f7680 break-all">
+                            {formData.todayDate}
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

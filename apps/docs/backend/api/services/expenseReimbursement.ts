@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { ExpenseReimbursementInvoiceSchema } from '../models/expenseReimbursementModel';
 import pdfGenerator from '../../utils/pdfGenerator';
-import sendEmail, { bccEmail, teamEmail } from '../../utils/sendEmail';
+import sendEmail, { teamEmail } from '../../utils/sendEmail';
 import createEpcQrCode from '../../utils/createEpcQrCode';
 import { mergePdfProcessor } from '@blueprint/shared/processors/pdf/mergePdfProcessor';
 
@@ -59,7 +59,7 @@ export const expenseReimbursement = async (
         const expenseReimbursementInvoiceSchema = new ExpenseReimbursementInvoiceSchema({
             invoiceNumber: invoiceNumber,
         });
-        // await expenseReimbursementInvoiceSchema.save();
+        await expenseReimbursementInvoiceSchema.save();
 
         const CreditorName = data?.title
             ? `${data?.title} ${data?.firstName} ${data?.lastName}`
@@ -138,11 +138,36 @@ export const expenseReimbursement = async (
             const mergedPdfPath = path.join(__dirname, `../../public/pdfs/merged_${date.getTime()}.pdf`);
             const mergedFiles = [pdfFilePath, ...pdfPaths];
 
+            // Create filename annotations array with exact docs-old filename logic
+            // First file (main document) should have no annotation, only uploaded files get annotations
+            const filenameAnnotations = [
+                "", // No annotation for the main expense reimbursement document
+                ...data.filenames.map(filename => {
+                    // Apply exact docs-old logic: split by underscore, remove last element, join back
+                    const splitFile = filename.split("_"); // Split the file name by underscore
+
+                    // If there's only one part (no underscores), use the original filename as is
+                    if (splitFile.length === 1) {
+                        return filename; // Keep original filename with .pdf extension
+                    }
+
+                    splitFile.pop(); // Remove the last element from the array
+                    return splitFile.join("_") + ".pdf"; // Join back after removing the last part and add .pdf extension
+                })
+            ];
+
             try {
                 await mergePdfProcessor({
                     inputFilePaths: mergedFiles,
                     outputFilePath: mergedPdfPath,
-                    outputType: "file"
+                    outputType: "file",
+                    originalFilenameAnnotations: filenameAnnotations,
+                    annotationStyle: {
+                        x: 70,           // Left margin
+                        y: 820,          // Top position (near header)
+                        fontSize: 10,    // Small, readable font size
+                        color: { r: 1, g: 0, b: 0 } // Red color for visibility
+                    }
                 });
 
                 // Update final path to use merged PDF
@@ -189,7 +214,7 @@ export const expenseReimbursement = async (
 
             const attachments = [
                 {
-                    filename: path.basename(finalPdfPath),
+                    filename: path.basename(pdf_name),
                     content: pdfBuffer,
                     contentType: 'application/pdf'
                 }
@@ -202,7 +227,6 @@ export const expenseReimbursement = async (
                     subject,
                     emailTemplate,
                     attachments,
-                    bcc: bccEmail
                 });
             }
             // If no user email, just send to team
