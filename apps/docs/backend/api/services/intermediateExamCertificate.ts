@@ -112,6 +112,8 @@ export const intermediateExamCertificate = async (
                     firstName: data.firstName || '',
                     lastName: data.lastName || '',
                     approveLink: `${process.env.FRONTEND_URL}${`form/approve/`}${resData._id}`,
+                    disApproveLink: `${process.env.FRONTEND_URL}${`form/reject/`}${resData._id}`,
+                    disApproveLinkJustification: `${process.env.FRONTEND_URL}${`form/reject-justification/`}${resData._id}`,
                 }
             };
 

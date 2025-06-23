@@ -144,10 +144,9 @@ export const cancellationFeeInvoice = async (
                                 </div>
                             </body>
                         </html>`;
-        const footer = null;
 
         const pdfBuffer = await pdfGenerator({
-            templatePath, templateVariables, footer, header
+            templatePath, templateVariables, header
         });
 
         if (!pdfBuffer) {
