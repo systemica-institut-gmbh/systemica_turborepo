@@ -10,6 +10,7 @@ import { travelExpense } from '../services/travelExpense';
 import { completionCertificate } from '../services/completionCertificate';
 import { outPatientIntro } from '../services/outPatientIntro';
 import { examCasesCertificate } from '../services/examCasesCertificate';
+import { selfDeclaration } from '../services/selfDeclaration';
 
 /**
  * Document Controller Functions
@@ -48,6 +49,8 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
             responseData = await outPatientIntro(requestBody);
         } else if (step === 11) {
             responseData = await examCasesCertificate(requestBody);
+        } else if (step === 12) {
+            responseData = await selfDeclaration(requestBody);
         }
 
 
