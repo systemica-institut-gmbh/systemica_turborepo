@@ -85,7 +85,7 @@ export const selfDeclaration = async (
 
             // Prepare template data for predefined email processor
             const emailTemplate = {
-                contentFileName: 'selfDeclaration',
+                contentFileName: 'documentDelivery',
                 baseData: {
                     emailSubject: subject,
                 },
@@ -93,7 +93,7 @@ export const selfDeclaration = async (
                     recipientGreetingName: recipientName,
                 },
                 contentData: {
-                    todayDate: templateVariables.todayDate || ''
+                    documentType: 'Selbsterklärung',
                 }
             };
 

@@ -72,7 +72,7 @@ export const rejectDocumentService = async (id: string, isTest: boolean = false,
         const pdfFilePaths = files.map((file: string) => path.join(__dirname, "../../public/pdfs/", file));
 
         const emailTemplate: SmtpTemplate = {
-            contentFileName: "approveReject",
+            contentFileName: "decisionNotification",
             baseData: {
                 emailSubject: subject
             },

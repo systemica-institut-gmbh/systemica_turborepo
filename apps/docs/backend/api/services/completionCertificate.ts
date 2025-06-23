@@ -169,7 +169,7 @@ export const completionCertificate = async (
             const subject = "Bitte Anlage prüfen";
 
             const emailTemplate = {
-                contentFileName: 'completionCertificate',
+                contentFileName: 'approvalRequest',
                 baseData: {
                     emailSubject: subject,
                 },

@@ -157,7 +157,7 @@ export const approveDocumentService = async (id: string, isTest: boolean = false
         });
 
         const emailTemplate: SmtpTemplate = {
-            contentFileName: "approveReject",
+            contentFileName: "decisionNotification",
             baseData: {
                 emailSubject: subject
             },

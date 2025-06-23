@@ -448,9 +448,7 @@ export const travelExpense = async (
                 greetingsData: {
                     recipientGreetingName: recipientName,
                 },
-                contentData: {
-                    todayDate: templateVariables.todayDate || ''
-                }
+                contentData: {}
             };
 
             // Read PDF file for attachment (use final path which could be merged)

@@ -115,7 +115,7 @@ export const individualParticipationCertificate = async (
             const subject = "Bitte Anlage prüfen";
 
             const emailTemplate = {
-                contentFileName: 'individualParticipationCertificate',
+                contentFileName: 'approvalRequest',
                 baseData: {
                     emailSubject: subject,
                 },

@@ -202,7 +202,7 @@ export const additionalQualification = async (
             const subject = "Bitte Anlage prüfen";
 
             const emailTemplate = {
-                contentFileName: 'additionalQualification',
+                contentFileName: 'approvalRequest',
                 baseData: {
                     emailSubject: subject,
                 },

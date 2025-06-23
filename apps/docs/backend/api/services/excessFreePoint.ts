@@ -140,7 +140,7 @@ export const excessFreePoint = async (
 
             // Prepare template data for predefined email processor
             const emailTemplate = {
-                contentFileName: 'excessFreePoint',
+                contentFileName: 'documentDelivery',
                 baseData: {
                     emailSubject: subject,
                 },
@@ -148,7 +148,7 @@ export const excessFreePoint = async (
                     recipientGreetingName: recipientName,
                 },
                 contentData: {
-                    todayDate: templateVariables.todayDate || ''
+                    documentType: 'Überschuss Freie Spitze',
                 }
             };
 

@@ -104,7 +104,7 @@ export const examCasesCertificate = async (
             const subject = "Bitte Anlage prüfen";
 
             const emailTemplate = {
-                contentFileName: 'examCasesCertificate',
+                contentFileName: 'approvalRequest',
                 baseData: {
                     emailSubject: subject,
                 },

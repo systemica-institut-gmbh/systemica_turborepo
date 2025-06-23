@@ -102,7 +102,7 @@ export const outPatientIntro = async (
             const subject = "Bitte Anlage prüfen";
 
             const emailTemplate = {
-                contentFileName: 'outPatientIntro',
+                contentFileName: 'approvalRequest',
                 baseData: {
                     emailSubject: subject,
                 },

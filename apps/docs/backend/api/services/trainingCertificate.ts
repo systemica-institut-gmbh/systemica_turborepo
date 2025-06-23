@@ -88,7 +88,7 @@ export const trainingCertificate = async (
 
             // Prepare template data for predefined email processor
             const emailTemplate = {
-                contentFileName: 'trainingCertificate',
+                contentFileName: 'documentDelivery',
                 baseData: {
                     emailSubject: subject,
                 },
@@ -96,7 +96,7 @@ export const trainingCertificate = async (
                     recipientGreetingName: recipientName,
                 },
                 contentData: {
-                    todayDate: templateVariables.todayDate || ''
+                    documentType: 'Ausbildungsbescheinigung',
                 }
             };
 
