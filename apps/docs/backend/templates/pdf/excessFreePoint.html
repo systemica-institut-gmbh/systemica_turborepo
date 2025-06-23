@@ -1,0 +1,84 @@
+<script>
+    export let formData;
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Überschuss Freie Spitze</title>
+
+</head>
+
+<body>
+    <div class="pagewrap">
+
+        <div class="pagecont">
+            <div class="pagehe">
+                <div class="content pb0">
+                    <div class="tworowpa toppaimp">
+                        <table class="tworowpart vertoptd ">
+                            <tr>
+                                <td class="w67">
+                                    <div>
+                                        <div class="objecpa2">
+                                            <div class="textrowimps22 innerfont">
+                                                Systemica Institut GmbH ∙ Einsteinstraße 35 ∙ 89077 Ulm
+                                            </div>
+                                            <div class="invoinum darkcolorr">
+                                                <div class="headerLeftText">
+                                                    {formData.salutation} {formData.title} {formData.firstName}
+                                                    {formData.lastName}
+                                                    <br>
+                                                    {formData.streetAndHouseNumber}
+                                                    <br>
+                                                    {formData.postalCode} {formData.city}
+                                                    <br>
+                                                    {formData.country}
+                                                    <br>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </td>
+                                <td>
+                                    <div class="datepaim" style="padding-top: 95px; text-align: right;">
+                                        {formData.todayDate}
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="tworowpa">
+                        <div class="somtopas">
+                            <div class="objecpa">
+                                <div class="rechnung rechnunggre">
+                                    Überschuss Freie Spitze
+                                </div>
+                                <div class="angaben">Beschreibung des Nachweises</div>
+                                <div class="invoinum">
+                                    <div class="headerLeftText">
+                                        {formData.details}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="invoinum" style="padding-top: 50px;">
+                                        gez. {formData.firstName} {formData.lastName}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

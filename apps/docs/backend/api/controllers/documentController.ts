@@ -12,6 +12,7 @@ import { outPatientIntro } from '../services/outPatientIntro';
 import { examCasesCertificate } from '../services/examCasesCertificate';
 import { selfDeclaration } from '../services/selfDeclaration';
 import { additionalQualification } from '../services/additionalQualification';
+import { excessFreePoint } from '../services/excessFreePoint';
 
 /**
  * Document Controller Functions
@@ -54,13 +55,14 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
             responseData = await selfDeclaration(requestBody);
         } else if (step === 13) {
             responseData = await additionalQualification(requestBody);
+        } else if (step === 14) {
+            responseData = await excessFreePoint(requestBody);
         }
-
 
         if (responseData) {
             return res.status(200).json({
                 status: 200,
-                message: step === 2 || step === 4 || step === 5 ? "Bitte prüfen Sie Ihren Posteingang" : "File Generated",
+                message: [2, 4, 5, 9, 10, 11, 13].includes(step) ? "Bitte prüfen Sie Ihren Posteingang" : "File Generated",
                 data: responseData,
             });
         }
