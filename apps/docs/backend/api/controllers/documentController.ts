@@ -8,6 +8,7 @@ import { cancellationFeeInvoice } from '../services/cancellationFeeInvoice';
 import { expenseReimbursement } from '../services/expenseReimbursement';
 import { travelExpense } from '../services/travelExpense';
 import { completionCertificate } from '../services/completionCertificate';
+import { outPatientIntro } from '../services/outPatientIntro';
 
 /**
  * Document Controller Functions
@@ -42,6 +43,8 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
             responseData = await travelExpense(requestBody);
         } else if (step === 9) {
             responseData = await completionCertificate(requestBody);
+        } else if (step === 10) {
+            responseData = await outPatientIntro(requestBody);
         }
 
         if (responseData) {
