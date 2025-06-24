@@ -4,6 +4,7 @@ import { CancellationFeeInvoiceSchema } from '../models/cancellationFeeModel';
 import pdfGenerator from '../../utils/pdfGenerator';
 import sendEmail, { bccEmail } from '../../utils/sendEmail';
 import createEpcQrCode from '../../utils/createEpcQrCode';
+import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
 
 interface FormData {
     salutation?: string;
@@ -101,7 +102,8 @@ export const cancellationFeeInvoice = async (
         };
 
         // Use custom template approach with automatic CSS loading
-        const templatePath = path.join(__dirname, "../../templates/pdf/cancellationFeeInvoice.html");
+        const pdfConfig = getPdfConfig();
+        const templatePath = path.join(pdfConfig.templateFolderPath, "cancellationFeeInvoice.html");
 
         if (!fs.existsSync(templatePath)) {
             throw new Error(`Custom template file not found: ${templatePath}`);
@@ -116,7 +118,7 @@ export const cancellationFeeInvoice = async (
             fs.mkdirSync(pdfDir, { recursive: true });
         }
 
-        const headerPath = path.join(__dirname, "../../templates/pdf/components/cancellationFeeInvoiceHeader.html");
+        const headerPath = path.join(__dirname, "../../templates/pdf/components/header/cancellationFeeInvoiceHeader.html");
         let header = '<div></div>'; // Default empty header
         if (fs.existsSync(headerPath)) {
             header = fs.readFileSync(headerPath, "utf8");

@@ -3,6 +3,7 @@ import path from "path";
 import pdfGenerator from '../../utils/pdfGenerator';
 import { ApprovalSchema } from '../models/approvalModel';
 import sendEmail, { teamEmail } from '../../utils/sendEmail';
+import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
 
 interface FormData {
     salutation?: string;
@@ -47,7 +48,9 @@ export const individualCertificate = async (
             todayDate: `${day}.${month}.${year}`,
         };
 
-        const templatePath = path.join(__dirname, "../../templates/pdf/individualCertificate.html");
+        // Use custom template approach with automatic CSS loading
+        const pdfConfig = getPdfConfig();
+        const templatePath = path.join(pdfConfig.templateFolderPath, "individualCertificate.html");
         if (!fs.existsSync(templatePath)) {
             throw new Error(`Custom template file not found: ${templatePath}`);
         }

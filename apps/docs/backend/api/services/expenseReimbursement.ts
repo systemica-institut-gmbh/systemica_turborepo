@@ -5,6 +5,7 @@ import pdfGenerator from '../../utils/pdfGenerator';
 import sendEmail, { teamEmail } from '../../utils/sendEmail';
 import createEpcQrCode from '../../utils/createEpcQrCode';
 import { mergePdfProcessor } from '@blueprint/shared/processors/pdf/mergePdfProcessor';
+import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
 
 interface FormData {
     salutation?: string;
@@ -90,7 +91,8 @@ export const expenseReimbursement = async (
         };
 
         // Use custom template approach with automatic CSS loading
-        const templatePath = path.join(__dirname, "../../templates/pdf/expenseReimbursement.html");
+        const pdfConfig = getPdfConfig();
+        const templatePath = path.join(pdfConfig.templateFolderPath, "expenseReimbursement.html");
 
         if (!fs.existsSync(templatePath)) {
             throw new Error(`Custom template file not found: ${templatePath}`);
@@ -107,7 +109,7 @@ export const expenseReimbursement = async (
         }
 
         // Read footer template
-        const headerPath = path.join(__dirname, "../../templates/pdf/components/expenseReimbursementHeader.html");
+        const headerPath = path.join(__dirname, "../../templates/pdf/components/header/expenseReimbursementHeader.html");
         let header = '<div></div>'; // Default empty header
         if (fs.existsSync(headerPath)) {
             header = fs.readFileSync(headerPath, "utf8");

@@ -23,7 +23,7 @@ export const configurePdfSettings = (): void => {
 
         // Update the config with proper PDF settings
         updatePdfConfig('systemica', {
-            templateFolderPath: path.resolve(__dirname, "..", "templates", "pdf"),
+            templateFolderPath: path.resolve(__dirname, "..", "templates", "pdf", "contents"),
             cssVariables: {
                 "--primary-color": THEME_COLORS.primaryColor,
                 "--font-family": "Inter",

@@ -3,6 +3,7 @@ import path from "path";
 import pdfGenerator from '../../utils/pdfGenerator';
 import { ApprovalSchema } from '../models/approvalModel';
 import sendEmail, { teamEmail } from '../../utils/sendEmail';
+import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
 
 interface AdditionalQualificationOption {
     emdr?: boolean;
@@ -126,7 +127,9 @@ export const additionalQualification = async (
                     content: content,
                 };
 
-                const templatePath = path.join(__dirname, "../../templates/pdf/additionalQualification.html");
+                // Use custom template approach with automatic CSS loading
+                const pdfConfig = getPdfConfig();
+                const templatePath = path.join(pdfConfig.templateFolderPath, "additionalQualification.html");
                 if (!fs.existsSync(templatePath)) {
                     throw new Error(`Template file not found: ${templatePath}`);
                 }

@@ -3,6 +3,7 @@ import path from "path";
 import pdfGenerator from '../../utils/pdfGenerator';
 import { ApprovalSchema } from '../models/approvalModel';
 import sendEmail, { teamEmail } from '../../utils/sendEmail';
+import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
 
 interface IndividualParticipation {
     eventTitle: string; // Veranstaltungstitel
@@ -58,7 +59,9 @@ export const individualParticipationCertificate = async (
             todayDate: `${day}.${month}.${year}`,
         };
 
-        const templatePath = path.join(__dirname, "../../templates/pdf/individualParticipationCertificate.html");
+        // Use custom template approach with automatic CSS loading
+        const pdfConfig = getPdfConfig();
+        const templatePath = path.join(pdfConfig.templateFolderPath, "individualParticipationCertificate.html");
         if (!fs.existsSync(templatePath)) {
             throw new Error(`Custom template file not found: ${templatePath}`);
         }
@@ -85,7 +88,7 @@ export const individualParticipationCertificate = async (
         }
 
         const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, footer })
-        console.log('pdfBuffer', pdfBuffer)
+
         if (!pdfBuffer) {
             throw new Error('PDF generation failed - no buffer returned');
         }

@@ -3,6 +3,7 @@ import path from 'path';
 import pdfGenerator from '../../utils/pdfGenerator';
 import sendEmail from '../../utils/sendEmail';
 import { mergePdfProcessor } from '@blueprint/shared/processors/pdf/mergePdfProcessor';
+import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
 
 interface FormData {
     salutation?: string;
@@ -43,7 +44,8 @@ export const excessFreePoint = async (
         };
 
         // Use custom template approach with automatic CSS loading
-        const templatePath = path.join(__dirname, "../../templates/pdf/excessFreePoint.html");
+        const pdfConfig = getPdfConfig();
+        const templatePath = path.join(pdfConfig.templateFolderPath, "excessFreePoint.html");
 
         if (!fs.existsSync(templatePath)) {
             throw new Error(`Custom template file not found: ${templatePath}`);

@@ -6,6 +6,7 @@ import createEpcQrCode from '../../utils/createEpcQrCode';
 import { mergePdfProcessor } from '@blueprint/shared/processors/pdf/mergePdfProcessor';
 import { renderSvelteComponent } from "@blueprint/shared/processors/pdf/renderPdfTemplateProcessor";
 import { TravelExpenseSchema } from '../models/travelExpenseModel';
+import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
 
 interface CompanyVehicleItem {
     fuelReceipt?: string;
@@ -329,7 +330,8 @@ export const travelExpense = async (
         };
 
         // Use custom template approach with automatic CSS loading
-        const templatePath = path.join(__dirname, "../../templates/pdf/travelExpense.html");
+        const pdfConfig = getPdfConfig();
+        const templatePath = path.join(pdfConfig.templateFolderPath, "travelExpense.html");
 
         if (!fs.existsSync(templatePath)) {
             throw new Error(`Custom template file not found: ${templatePath}`);
@@ -346,7 +348,7 @@ export const travelExpense = async (
         }
 
         // Read header template
-        const headerPath = path.join(__dirname, "../../templates/pdf/components/travelExpenseHeader.html");
+        const headerPath = path.join(__dirname, "../../templates/pdf/components/header/travelExpenseHeader.html");
         let header = '<div></div>'; // Default empty header
         if (fs.existsSync(headerPath)) {
             const headerResult = await renderSvelteComponent(headerPath, { formData: templateVariables });
