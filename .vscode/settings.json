@@ -3,5 +3,15 @@
     {
       "mode": "auto"
     }
-  ]
+  ],
+  // Disable CSS validation for email template files that contain Handlebars syntax
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false,
+  // Configure file associations for email templates
+  "files.associations": {
+    "**/templates/email/**/*.html": "handlebars"
+  },
+  // Disable CSS validation in HTML files that might contain template syntax
+  "html.validate.styles": false
 }

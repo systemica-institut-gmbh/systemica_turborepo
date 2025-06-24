@@ -88,7 +88,7 @@ body {
 .drkgrecol {
   font-weight: 500;
   font-family: "Inter Tight", sans-serif;
-  color: #005859 !important;
+  color: var(--primary-color) !important;
   line-height: 15px;
 }
 
@@ -550,7 +550,7 @@ body {
   font-weight: 600;
   font-family: "Metropolis";
   font-style: normal;
-  color: #005859 !important;
+  color: var(--primary-color) !important;
   padding-bottom: 25px;
   font-size: 16px;
   padding-top: 20px;
@@ -631,7 +631,7 @@ h6 {
   font-family: "Inter Tight";
   font-weight: 500;
   font-size: 10.5px;
-  color: #005859 !important;
+  color: var(--primary-color) !important;
 }
 
 .zentralesNum {
@@ -683,7 +683,7 @@ h6 {
   font-family: "Metropolis";
   font-weight: 400;
   font-size: 16px;
-  color: #005859 !important;
+  color: var(--primary-color) !important;
   padding-bottom: 30px;
 }
 
@@ -766,7 +766,7 @@ h6 {
 
 /* Change the checkbox color when checked */
 .checkboxReisekosten:checked {
-  accent-color: #005859 !important;
+  accent-color: var(--primary-color) !important;
 }
 
 .custom-checkbox {
@@ -839,7 +839,7 @@ h6 {
   font-family: "Metropolis";
   font-weight: 600;
   font-size: 15px;
-  color: #005859;
+  color: var(--primary-color);
 }
 
 .pt-6 {
@@ -872,7 +872,7 @@ h6 {
   top: 27px;
   width: 9px;
   height: 9px;
-  background-color: #005859 !important;
+  background-color: var(--primary-color) !important;
   border-radius: 50%;
   z-index: 1;
   /* Make dots appear over the line */
@@ -904,7 +904,7 @@ h6 {
   height: calc(100% - 80px);
   /* Subtracts 80px from total height */
   width: 1.5px;
-  background-color: #005859 !important;
+  background-color: var(--primary-color) !important;
   z-index: 0;
 }
 

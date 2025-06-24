@@ -17,7 +17,7 @@ import { connectToDatabase } from "@blueprint/shared/config/db/databaseConfig";
 import { notFoundHandler, globalErrorHandler } from "@blueprint/shared/middleware/error/errorMiddleware";
 import logger from "@blueprint/shared/utils/logging/logger";
 import { router } from "./api/routes/index";
-import { addConfig, updateConfig, setConfig } from '@blueprint/shared/config/email/emailConfig';
+import { initializeSystemicaConfig } from './config/systemicaConfig';
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -56,63 +56,12 @@ app.set("trust proxy", 1);
 // Apply rate limiting to API routes
 app.use("/api/", apiLimiter);
 
-/**
- * Configures email settings for Systemica Institut
- * This runs once at application startup
- */
-const configureEmailSettings = (): void => {
-  try {
-    // Add a new config for Systemica Institut
-    addConfig('systemica');
-
-    // Update the config with proper email settings from environment variables
-    updateConfig('systemica', {
-      templateFolderPath: path.resolve(__dirname, "templates", "email"),
-      headerData: {
-        logoSrc: 'https://docs.systemica-institut.de/systemica.png',
-        // logoSrc: 'https://systemica-institut.de/media/2019/12/green_SVG_227x51.png',
-        logoHref: "https://systemica-institut.de",
-        logoAlt: "Systemica Institut",
-      },
-      footerData: {
-        senderFooterName: "Systemica - Systemisch Erleben",
-        senderStreetAddress: "Systemica Institut GmbH",
-        senderPlace: "Einsteinstraße 35",
-        senderPostCode: "89077 Ulm",
-        senderVATorTaxID: "DE328932264",
-        senderTelephone: "0731 718 862 40",
-        senderEmailAddress: "kontakt@systemica-institut.de",
-        senderWebAddress: "www.systemica-institut.de",
-      },
-      closingData: {
-        senderClosingName: "Ihr Systemica Team",
-      },
-      emailFrom: process.env.EMAIL_FROM || "Systemica <app@systemica-institut.de>",
-      emailHost: process.env.EMAIL_HOST || "mail.your-server.de",
-      emailPort: parseInt(process.env.EMAIL_PORT || "587"),
-      emailUser: process.env.EMAIL_USER || "app@systemica-institut.de",
-      emailPassword: process.env.EMAIL_PASSWORD || "",
-    });
-
-    // Set the active config to systemica
-    setConfig('systemica');
-
-    console.log('Email configuration set successfully for Systemica Institut');
-  } catch (error) {
-    console.error('Error configuring email settings:', error);
-    throw error;
-  }
-};
-
 (async () => {
-  // Initializing vault
-  // await initVault();
-
   // Connect to the database
   await connectToDatabase();
 
-  // Configure email settings once at startup
-  configureEmailSettings();
+  // Configure email and PDF settings once at startup
+  await initializeSystemicaConfig();
 
   // Health check route - define before main router
   app.get("/api/health", (req, res) => {

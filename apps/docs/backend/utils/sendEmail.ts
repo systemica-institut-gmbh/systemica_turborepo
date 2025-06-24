@@ -34,9 +34,7 @@ const sendEmail = async ({ email, subject, emailTemplate, attachments, bcc, cc }
     });
 }
 
-// export const teamEmail = "team@systemica-institut.de"
-// export const bccEmail = "team@systemica-institut.de"
-export const teamEmail = "shweta.sangani30@gmail.com";
-export const bccEmail = "shweta.sangani30@gmail.com";
+export const teamEmail = "team@systemica-institut.de"
+export const bccEmail = "team@systemica-institut.de"
 
 export default sendEmail;
