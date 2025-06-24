@@ -85,7 +85,7 @@ interface FormData {
     mealAllowance?: MealAllowanceItem[]; // Verpflegung items
     increasedMealAllowance?: string; // Erhöhter Verpflegungsaufwand ("true"/"false")
     licensePlate?: string; // Kennzeichen
-    privateVehicleRate?: number; // Rate per km for private vehicle (default 0.30)
+    privateVehicleRate?: number; // Rate per km for private vehicle
     multiplier?: string; // Multiplikator
     accommodationCosts?: AccommodationCostItem[]; // Übernachtungskosten items
     travelIncidentalCosts?: TravelIncidentalCostItem[]; // Reisenebenkosten items

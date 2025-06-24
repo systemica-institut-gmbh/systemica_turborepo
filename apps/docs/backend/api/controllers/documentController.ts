@@ -80,27 +80,3 @@ export const generatePdf = async (req: Request, res: Response): Promise<Response
         });
     }
 };
-
-/**
- * Test email sending functionality
- */
-export const testSendEmail = async (req: Request, res: Response): Promise<Response> => {
-    try {
-        // TODO: Implement email sending logic
-        console.log('Testing email send functionality');
-
-        return res.json({
-            success: true,
-            message: "Test email sent successfully",
-            timestamp: new Date().toISOString()
-        });
-    } catch (error) {
-        console.error('Error sending test email:', error);
-        const errorMessage = error instanceof Error ? error.message : "Unknown error";
-        return res.status(500).json({
-            success: false,
-            message: "Error sending test email",
-            error: errorMessage
-        });
-    }
-}; 

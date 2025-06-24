@@ -1,5 +1,5 @@
 import express, { Router } from "express";
-import { generatePdf, testSendEmail } from "../controllers/documentController";
+import { generatePdf } from "../controllers/documentController";
 import { approve } from "../controllers/approveController";
 import { reject } from "../controllers/rejectController";
 
@@ -15,9 +15,6 @@ router.post("/generatePdf", generatePdf);
 router.get("/approve/:id", approve);
 router.get("/reject/:id", reject);
 router.post("/reject-justification", reject);
-
-// Email testing route
-router.get("/sendEmail", testSendEmail);
 
 // Export the router configured with merged routes
 export { router };
