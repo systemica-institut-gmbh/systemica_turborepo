@@ -31,12 +31,12 @@ export function FooterWithGutters({
 }: FooterWithGuttersProps) {
   return (
     <footer className="w-full bg-[--primary] text-[--color-background] py-16">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-white">
+      <div className="container mx-auto px-6 sm:px-12 lg:px-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-white px-2 md:px-2">
           {/* Dynamic Columns */}
           {columns.map((column, index) => (
             <div key={column.title} className="space-y-4">
-              <h3 className="text-lg font-semibold mb-4">{column.title}</h3>
+              <h3 className="text-lg font-semibold mb-4 lg:h-16">{column.title}</h3>
               <ul className="space-y-2">
                 {column.items.map((item) => (
                   <li key={item.href}>
@@ -101,7 +101,7 @@ export function FooterWithGutters({
         </div>
 
         {/* Footer Bottom */}
-        <div className="mt-16 pt-8 border-t border-[--color-background]/20 text-white">
+        <div className="mt-16 pt-8 border-t border-[--color-background]/20 text-white px-4 md:px-2">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-sm">{copyrightText}</p>
             <Button 

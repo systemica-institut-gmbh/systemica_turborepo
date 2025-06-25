@@ -28,37 +28,45 @@ const footerColumns = [
     title: "Administratives",
     items: [
       { label: "Impressum", href: "/impressum" },
-      { label: "Psychotherapie Ulm Privat", href: "/psychotherapie-ulm-privat" },
-      { label: "Psychotherapie Stuttgart Privat", href: "/psychotherapie-stuttgart-privat" },
-      { label: "Psychotherapie Karlsruhe Privat", href: "/psychotherapie-karlsruhe-privat" },
+      { label: "AGB", href: "/agb" },
+      { label: "Datenschutz", href: "/datenschutz" },
     ],
   },
   {
     title: "Ambulanz Ulm",
     items: [
-      { label: "AGB", href: "/agb" },
+      { label: "Psychotherapie Ulm Privat", href: "/psychotherapie-ulm-privat" },
       { label: "Psychologe Ulm", href: "/psychologe-ulm" },
-      { label: "Psychologe Stuttgart", href: "/psychologe-stuttgart" },
-      { label: "Psychologe Karlsruhe", href: "/psychologe-karlsruhe" },
+      { label: "Coach Ulm", href: "/coach-ulm" },
+      { label: "Beratung Ulm", href: "/beratung-ulm" },
     ],
   },
   {
     title: "Ambulanz Stuttgart",
     items: [
-      { label: "Datenschutz", href: "/datenschutz" },
-      { label: "Coach Ulm", href: "/coach-ulm" },
+      { label: "Psychotherapie Stuttgart Privat", href: "/psychotherapie-stuttgart-privat" },
+      { label: "Psychologe Stuttgart", href: "/psychologe-stuttgart" },
       { label: "Coach Stuttgart", href: "/coach-stuttgart" },
-      { label: "Coach Karlsruhe", href: "/coach-karlsruhe" },
+      { label: "Beratung Stuttgart", href: "/beratung-stuttgart" },
     ],
   },
   {
     title: "Ambulanz Karlsruhe",
     items: [
-      { label: "Beratung Ulm", href: "/beratung-ulm" },
-      { label: "Beratung Stuttgart", href: "/beratung-stuttgart" },
+      { label: "Psychotherapie Karlsruhe Privat", href: "/psychotherapie-karlsruhe-privat" },
+      { label: "Psychologe Karlsruhe", href: "/psychologe-karlsruhe" },
+      { label: "Coach Karlsruhe", href: "/coach-karlsruhe" },
       { label: "Beratung Karlsruhe", href: "/beratung-karlsruhe" },
     ],
   },
+];
+
+const navigationLinks = [
+  { label: "Unser Team", href: "/unser-team" },
+  { label: "Private Psychotherapie", href: "/private-psychotherapie" },
+  { label: "Kontakt", href: "/kontakt" },
+  { label: "Kosten", href: "/kosten" },
+  { label: "Häufige Fragen", href: "/haufige-fragen" },
 ];
 
 export default function RootLayout({
@@ -68,8 +76,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="icon" href="/rotter-kollegen-favicon.svg" type="image/svg+xml" />
+      </head>
       <body
-        className={`${inter.variable} ${playfair.variable} font-sans antialiased min-h-screen bg-[--background] text-[--foreground] max-w-[100vw] overflow-x-hidden`}
+        className={`${inter.variable} ${playfair.variable} font-sans antialiased min-h-screen bg-white text-[--foreground] max-w-[100vw] overflow-x-hidden`}
       >
         <ThemeProvider
           attribute="class"
@@ -77,8 +88,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NavbarWithGutters logoText="Rotter"></NavbarWithGutters>
-          <main className="min-h-[calc(100vh-510px)]">
+          <NavbarWithGutters 
+            logoImg="/rotter-kollegen-logo.svg" 
+            navigationLinks={navigationLinks}
+            LinkComponent={Link}
+          />
+          <main className="bg-white min-h-[calc(100vh-510px)]">
             {children}
           </main>
           <FooterWithGutters

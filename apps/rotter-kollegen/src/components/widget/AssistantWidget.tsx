@@ -6,39 +6,19 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const locations = [
   {
-    name: 'Basel',
+    name: 'Ulm',
     phone: '+41 58 258 13 00',
     email: 'basel@bratschi.ch'
   },
   {
-    name: 'Bern',
+    name: 'Stuttgart',
     phone: '+41 58 258 16 00',
     email: 'bern@bratschi.ch'
   },
   {
-    name: 'Genf',
+    name: 'Karlsruhe',
     phone: '+41 58 258 13 00',
     email: 'geneva@bratschi.ch'
-  },
-  {
-    name: 'Lausanne',
-    phone: '+41 58 258 17 00',
-    email: 'lausanne@bratschi.ch'
-  },
-  {
-    name: 'St.Gallen',
-    phone: '+41 58 258 14 00',
-    email: 'stgallen@bratschi.ch'
-  },
-  {
-    name: 'Zug',
-    phone: '+41 58 258 18 00',
-    email: 'zug@bratschi.ch'
-  },
-  {
-    name: 'Zürich',
-    phone: '+41 58 258 10 00',
-    email: 'zurich@bratschi.ch'
   }
 ];
 
@@ -71,7 +51,7 @@ export default function AssistantWidget() {
       {/* Widget Button */}
       {!isOpen && <button
         onClick={toggleWidget}
-        className="fixed bottom-24 right-8 w-11 h-11 bg-[--primary-foreground] rounded-full flex items-center justify-center shadow-2xl transition-all active:scale-95 border-1 border-white"
+        className="fixed bottom-4 right-4 w-11 h-11 bg-[--primary-foreground] rounded-full flex items-center justify-center shadow-2xl transition-all active:scale-95 border-1 border-white"
         style={{
           boxShadow: '0 8px 32px rgba(0, 0, 0, 0.2)'
         }}
@@ -202,7 +182,7 @@ export default function AssistantWidget() {
                         href="#"
                         className="flex items-center justify-between w-full pb-4 text-base font-medium uppercase hover:bg-gray-50 active:bg-gray-100"
                       >
-                        <span>Zum Kontaktformular</span>
+                        <span>Kontaktformular</span>
                         <ArrowRight size={20} />
                       </a>
                       <motion.div 
