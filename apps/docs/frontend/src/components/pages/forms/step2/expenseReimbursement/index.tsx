@@ -6,6 +6,7 @@ import FileUpload from "@ui-mui/fileUpload";
 import { FormContext } from "@context/forms.context";
 import { useContext } from "react";
 import { ControlledValues, ExpenseReimbursementData } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 const ExpenseReimbursement: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -141,7 +142,7 @@ const ExpenseReimbursement: React.FC = () => {
                             <TextField
                                 sx={{ pl: 1, pr: 1 }}
                                 type="text"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 fullWidth
                                 label="IBAN*"
                                 variant="outlined"
@@ -162,7 +163,7 @@ const ExpenseReimbursement: React.FC = () => {
                         sx={{ pl: 1, pr: 1 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Gesamtbetrag nach Abzüge*"
                         variant="outlined"
                         slotProps={{
@@ -212,7 +213,7 @@ const ExpenseReimbursement: React.FC = () => {
                         }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Der Grund für die Auslage ist sachlich darzulegen und für einen unabhängigen Dritten nachvollziehbar zu formulieren. Zum Beispiel: „Verpflegungspauschale für den Workshop Einführung in die Systemische Therapie, durchgeführt vom 13. bis 14. November 2024 in Stuttgart unter der Leitung von Dr. Anton Meyer."
                         variant="outlined"
                         multiline

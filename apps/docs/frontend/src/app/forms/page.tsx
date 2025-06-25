@@ -584,7 +584,7 @@ export default function FormPage() {
                                                                 mr: 1,
                                                                 background: "#E2F2F2",
                                                                 borderRadius: 28,
-                                                                color: "#005859",
+                                                                color: "var(--color-primary)",
                                                                 width: 87,
                                                                 height: 42,
                                                             }}>
@@ -595,9 +595,9 @@ export default function FormPage() {
                                                             type="submit"
                                                             sx={{
                                                                 "&:hover": {
-                                                                    background: "#005859",
+                                                                    background: "var(--color-primary)",
                                                                 },
-                                                                "background": "#005859",
+                                                                "background": "var(--color-primary)",
                                                                 "borderRadius": 28,
                                                                 "color": "#fff",
                                                                 "width": 111,

@@ -25,7 +25,27 @@ export const configurePdfSettings = (): void => {
         updatePdfConfig('systemica', {
             templateFolderPath: path.resolve(__dirname, "..", "templates", "pdf", "contents"),
             cssVariables: {
-                "--primary-color": THEME_COLORS.primaryColor,
+                // === PRIMARY BRAND COLORS ===
+                "--primary-color": THEME_COLORS.primaryColor, // #005859 - Main brand color
+                "--primary-light": "#1e9091", // Lighter variant of primary color
+
+                // === TEXT COLORS ===
+                "--text-primary": "#363f4a", // Primary text color
+                "--text-secondary": "#6f7680", // Secondary/muted text color
+                "--text-white": "#ffffff", // White text
+
+                // === BACKGROUND COLORS ===
+                "--bg-white": "#ffffff", // White background
+                "--bg-light-gray": "#f8f9fa", // Light gray background
+                "--bg-secondary": "#e2f2f2", // Secondary background color
+
+                // === BORDER COLORS ===
+                "--border-light": "#d6d8dc", // Light border color
+                "--border-table": "#d7d9db", // Table border color
+                "--border-checkbox": "#a4a4a4", // Checkbox border color
+                "--border-checkbox-hover": "#5a5a5a", // Checkbox hover border color
+
+                // === TYPOGRAPHY ===
                 "--font-family": "Inter",
                 "--font-size": "16px",
                 "--letter-spacing": "0",

@@ -6,6 +6,7 @@ import TextField from "@ui-mui/textField";
 import { ControlledValues, IntermediateExamCertificateFormData } from "@app-types/forms";
 import { Dayjs } from "dayjs";
 import { FormContext } from "@context/forms.context";
+import { themeColors } from "@constants/colorCodes";
 
 const IntermediateExamCertificate: React.FC = () => {
     const {
@@ -46,7 +47,7 @@ const IntermediateExamCertificate: React.FC = () => {
                     type="text"
                     label="Geburtsort*"
                     variant="outlined"
-                    focusColor="#005859"
+                    focusColor={themeColors.PrimaryColor}
                     errorObject={errors?.birthPlace}
                     {...register("birthPlace", { required: "Dieses Feld ist ein Pflichtfeld" })}
                 />

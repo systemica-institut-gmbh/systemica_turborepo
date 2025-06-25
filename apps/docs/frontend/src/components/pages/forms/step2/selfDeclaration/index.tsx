@@ -3,6 +3,7 @@ import { useFormContext } from "react-hook-form";
 import { Grid } from "@mui/material";
 import TextField from "@ui-mui/textField";
 import { SelfDeclarationFormData } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 const SelfDeclaration = () => {
   const {
@@ -29,7 +30,7 @@ const SelfDeclaration = () => {
             sx={{ pl: 1 }}
             fullWidth
             type="text"
-            focusColor="#005859"
+            focusColor={themeColors.PrimaryColor}
             label="Patient:innenchiffre*"
             variant="outlined"
             {...register("patientCode", { required: true })}
@@ -43,7 +44,7 @@ const SelfDeclaration = () => {
             sx={{ pr: 1 }}
             fullWidth
             type="text"
-            focusColor="#005859"
+            focusColor={themeColors.PrimaryColor}
             label="Fehlendes Dokument*"
             variant="outlined"
             {...register("missingDocument", { required: true })}

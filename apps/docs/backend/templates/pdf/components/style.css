@@ -73,11 +73,11 @@ body {
   font-family: "Metropolis";
   font-weight: 600;
   font-style: normal;
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
 }
 
 .tophead {
-  background-color: #f8f9fa;
+  background-color: var(--bg-light-gray);
   padding: 10mm 25mm 0 25mm;
 }
 
@@ -95,7 +95,7 @@ body {
 .rechnung {
   font-weight: 600;
   font-size: 14px;
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
 }
 
 .invoinum {
@@ -104,7 +104,7 @@ body {
   padding-top: 5px;
   line-height: 1.6;
   font-family: "Inter Tight", sans-serif;
-  color: #6f7680 !important;
+  color: var(--text-secondary) !important;
 }
 
 .invoinumReisenebenkosten {
@@ -112,7 +112,7 @@ body {
   font-size: 14px;
   line-height: 1.6;
   font-family: "Inter Tight", sans-serif;
-  color: #6f7680 !important;
+  color: var(--text-secondary) !important;
 }
 
 .objecpa {
@@ -172,7 +172,7 @@ body {
 }
 
 .fullconten {
-  background-color: #e2f2f2 !important;
+  background-color: var(--bg-secondary) !important;
   padding: 3mm 25mm;
 }
 
@@ -181,7 +181,7 @@ body {
 }
 
 .titlefullw {
-  color: #1e9091 !important;
+  color: var(--primary-light) !important;
   font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
@@ -216,7 +216,7 @@ body {
 .textfullw {
   font-size: 14px;
   font-weight: 500;
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
   line-height: 1.6;
   font-family: "Inter Tight", sans-serif;
   font-weight: 400;
@@ -227,25 +227,25 @@ body {
   line-height: 2;
   font-family: "Inter Tight", sans-serif;
   font-weight: 400;
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
 }
 
 .darkcolor {
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
   font-weight: 500;
 }
 
 .righttiletable hr {
   border: 0;
-  border-bottom: 1px solid #d6d8dc;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .righttiletable2 hr {
-  border-bottom: 1.5px solid #d6d8dc;
+  border-bottom: 1.5px solid var(--border-light);
 }
 
 .textrowimps span {
-  color: #1e9091 !important;
+  color: var(--primary-light) !important;
   font-weight: 500;
 }
 
@@ -254,7 +254,7 @@ body {
   font-size: 10.5px;
   font-weight: 400;
   line-height: 1.6;
-  color: #6f7680 !important;
+  color: var(--text-secondary) !important;
 }
 
 .textrowimpscon {
@@ -284,7 +284,7 @@ body {
 }
 
 .darkcolorr {
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
 }
 
 .insidetext {
@@ -292,13 +292,13 @@ body {
   margin: 30px 0;
   font-size: 14px;
   font-weight: 400;
-  color: #6f7680 !important;
+  color: var(--text-secondary) !important;
   font-family: "Inter Tight", sans-serif;
 }
 
 .insidetext span {
   font-weight: 600;
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
 }
 
 .signatu img {
@@ -306,7 +306,7 @@ body {
 }
 
 .greentex {
-  color: #1e9091 !important;
+  color: var(--primary-light) !important;
   font-weight: 500;
   margin-bottom: 20px;
 }
@@ -317,7 +317,7 @@ body {
   font-weight: 400;
   font-family: "Inter Tight", sans-serif;
 
-  color: #6f7680 !important;
+  color: var(--text-secondary) !important;
 }
 
 .objecpa2 {
@@ -434,7 +434,7 @@ body {
   font-size: 11.2px;
   font-weight: 400;
   line-height: 1.6;
-  color: #6f7680 !important;
+  color: var(--text-secondary) !important;
 }
 
 .font8c {
@@ -453,7 +453,7 @@ body {
 .rechnung222 {
   font-weight: 600;
   font-size: 12px;
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
 }
 
 .w90 {
@@ -542,7 +542,7 @@ body {
   font-style: normal;
   font-size: 10px;
   font-weight: 500;
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
   padding-top: 10px;
 }
 
@@ -570,7 +570,7 @@ body {
 }
 
 .specgrtxma {
-  color: #1e9091 !important;
+  color: var(--primary-light) !important;
   font-weight: 500;
 }
 
@@ -602,21 +602,21 @@ h6 {
 }
 
 .invoinum > p > a {
-  color: #1e9091 !important;
+  color: var(--primary-light) !important;
 }
 
 .invoinum > table > tbody > tr > td {
-  border: 1px solid #d7d9db;
+  border: 1px solid var(--border-table);
   padding: 0.4em;
 }
 
 .invoinum > table > tbody > tr {
-  border: 1px solid #d7d9db;
+  border: 1px solid var(--border-table);
   padding: 0.4em;
 }
 
 .invoinum > table > tbody > tr > td > a {
-  color: #1e9091 !important;
+  color: var(--primary-light) !important;
 }
 
 .austd {
@@ -624,7 +624,7 @@ h6 {
   font-size: 14px;
   line-height: 1.6;
   font-family: "Metropolis";
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
 }
 
 .zentrales {
@@ -638,7 +638,7 @@ h6 {
   font-family: "Inter Tight";
   font-weight: 400;
   font-size: 10.5px;
-  color: #6f7680 !important;
+  color: var(--text-secondary) !important;
   line-height: 18px;
   padding-top: 5px;
 }
@@ -654,7 +654,7 @@ h6 {
   font-family: "Inter Tight";
   font-weight: 400;
   font-size: 14px;
-  color: #6f7680 !important;
+  color: var(--text-secondary) !important;
 }
 
 .content-aus {
@@ -665,7 +665,7 @@ h6 {
   font-size: 14px;
   font-weight: 500;
   line-height: 18px;
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
   padding-bottom: 10px;
   font-family: "Inter Tight";
 }
@@ -674,7 +674,7 @@ h6 {
   font-size: 14px;
   font-weight: 400;
   line-height: 18px;
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
   padding-bottom: 10px;
   font-family: "Inter Tight";
 }
@@ -688,7 +688,7 @@ h6 {
 }
 
 .c6f7680 {
-  color: #6f7680 !important;
+  color: var(--text-secondary) !important;
 }
 
 .auslagenerstat {
@@ -737,7 +737,7 @@ h6 {
   font-size: 14px;
   line-height: 1.6;
   font-family: "Inter Tight", sans-serif;
-  color: #6f7680 !important;
+  color: var(--text-secondary) !important;
 }
 
 .flex {
@@ -789,15 +789,15 @@ h6 {
   width: 14px;
   height: 14px;
   display: inline-block;
-  border: 1px solid #a4a4a4;
+  border: 1px solid var(--border-checkbox);
   border-radius: 2px;
   margin-right: 5px; /* Margin to align with the label */
   position: relative;
 }
 
 .checkboxReisekosten:checked + .checkbox-custom {
-  border-color: #1e9091 !important;
-  background-color: #1e9091 !important;
+  border-color: var(--primary-light) !important;
+  background-color: var(--primary-light) !important;
 }
 
 .checkboxReisekosten:checked + .checkbox-custom::after {
@@ -815,7 +815,7 @@ h6 {
 /* Optional: Add hover or focus styles */
 .checkboxReisekosten:focus + .checkbox-custom,
 .checkboxReisekosten:hover + .checkbox-custom {
-  border-color: #5a5a5a !important;
+  border-color: var(--border-checkbox-hover) !important;
 }
 
 .signatureMain {
@@ -826,7 +826,7 @@ h6 {
 }
 
 .c363f4a {
-  color: #363f4a !important;
+  color: var(--text-primary) !important;
 }
 
 .space-x-2 > :not([hidden]) ~ :not([hidden]) {

@@ -6,6 +6,7 @@ import { FormContext } from "@context/forms.context";
 import { useFormContext } from "react-hook-form";
 import { ExamCasesCertificateFormData } from "@app-types/forms";
 import { Dayjs } from "dayjs";
+import { themeColors } from "@constants/colorCodes";
 
 const ExamCasesCertificate: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -81,7 +82,7 @@ const ExamCasesCertificate: React.FC = () => {
                         type="text"
                         label="Geburtsort*"
                         variant="outlined"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         {...register("birthPlace", { required: "Dieses Feld ist ein Pflichtfeld" })}
                         onChange={(e) => handleInputChange("birthPlace", e.target.value)}
                         errorObject={errors?.birthPlace}

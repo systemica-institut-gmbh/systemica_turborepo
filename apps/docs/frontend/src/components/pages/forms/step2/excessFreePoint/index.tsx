@@ -6,6 +6,7 @@ import Checkbox from "@ui-mui/checkbox";
 import FileUpload from "@ui-mui/fileUpload";
 import { FormContext } from "@context/forms.context";
 import { ControlledValues, ExcessFreePointFormData } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 const ExcessFreePoint: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -76,7 +77,7 @@ const ExcessFreePoint: React.FC = () => {
                         }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Der oder die beigefügten Nachweise müssen nachvollziehbar und verständlich beschrieben sein."
                         variant="outlined"
                         multiline

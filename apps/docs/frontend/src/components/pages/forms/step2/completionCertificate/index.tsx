@@ -9,6 +9,7 @@ import { Dayjs } from "dayjs";
 import { formatToDayjs } from "@utils/formatToDayjs";
 import { ControlledValues } from "@app-types/forms";
 import { CompletionCertificateFormData, PracticalActivityData } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 interface PracticalActivityRowData {
     cooperationPartnerPT?: string;
@@ -255,7 +256,7 @@ const CompletionCertificate: React.FC = () => {
                                     sx={{ pl: 1 }}
                                     fullWidth
                                     type="text"
-                                    focusColor="#005859"
+                                    focusColor={themeColors.PrimaryColor}
                                     label="Kooperationspartner der PT I"
                                     variant="outlined"
                                     multiline
@@ -274,7 +275,7 @@ const CompletionCertificate: React.FC = () => {
                                     sx={{ pr: 1 }}
                                     fullWidth
                                     type="number"
-                                    focusColor="#005859"
+                                    focusColor={themeColors.PrimaryColor}
                                     label="Umfang PT I"
                                     variant="outlined"
                                     {...register(`practicalActivity[${index}].scopePT` as any, {
@@ -388,7 +389,7 @@ const CompletionCertificate: React.FC = () => {
                                     sx={{ pl: 1 }}
                                     fullWidth
                                     type="text"
-                                    focusColor="#005859"
+                                    focusColor={themeColors.PrimaryColor}
                                     label="Kooperationspartner der PT II"
                                     variant="outlined"
                                     multiline
@@ -407,7 +408,7 @@ const CompletionCertificate: React.FC = () => {
                                     sx={{ pr: 1 }}
                                     fullWidth
                                     type="number"
-                                    focusColor="#005859"
+                                    focusColor={themeColors.PrimaryColor}
                                     label="Umfang PT II"
                                     variant="outlined"
                                     {...register(`practicalActivity2[${index}].scopePT` as any, {
@@ -519,7 +520,7 @@ const CompletionCertificate: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Umfang"
                         variant="outlined"
                         {...register("theoreticalTrainingScope", {
@@ -560,7 +561,7 @@ const CompletionCertificate: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Umfang der Behandlungseinheiten"
                         variant="outlined"
                         {...register("treatmentUnitsScope", {
@@ -579,7 +580,7 @@ const CompletionCertificate: React.FC = () => {
                         sx={{ pr: 1 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Umfang der Supervisionseinheiten"
                         variant="outlined"
                         {...register("supervisionUnitsScope", {
@@ -601,7 +602,7 @@ const CompletionCertificate: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Umfang der Einzelsupervisionen"
                         variant="outlined"
                         {...register("individualSupervisionScope", {
@@ -620,7 +621,7 @@ const CompletionCertificate: React.FC = () => {
                         sx={{ pr: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Supervisor:innen"
                         variant="outlined"
                         {...register("supervisors", { required: false })}
@@ -656,7 +657,7 @@ const CompletionCertificate: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Umfang"
                         variant="outlined"
                         {...register("selfExperienceScope", {
@@ -675,7 +676,7 @@ const CompletionCertificate: React.FC = () => {
                         sx={{ pr: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Selbsterfahrungsleiter:innen"
                         variant="outlined"
                         {...register("selfExperienceInstructors", { required: false })}
@@ -711,7 +712,7 @@ const CompletionCertificate: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Umfang"
                         variant="outlined"
                         {...register("freePeakScope", {
@@ -850,7 +851,7 @@ const CompletionCertificate: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="number"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Praktische Tätigkeit Umfang PT I"
                                 variant="outlined"
                                 {...register("practicalActivityCreditScope", {
@@ -869,7 +870,7 @@ const CompletionCertificate: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="number"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Praktische Tätigkeit Umfang PT II"
                                 variant="outlined"
                                 {...register("practicalActivityCredit2Scope", {
@@ -891,7 +892,7 @@ const CompletionCertificate: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="number"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Theoretische Ausbildung Umfang"
                                 variant="outlined"
                                 {...register("theoreticalTrainingCreditScope", {
@@ -910,7 +911,7 @@ const CompletionCertificate: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="number"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Umfang der Behandlungseinheiten"
                                 variant="outlined"
                                 {...register("treatmentUnitsCreditScope", {
@@ -932,7 +933,7 @@ const CompletionCertificate: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="number"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Umfang der Supervisionseinheiten"
                                 variant="outlined"
                                 {...register("supervisionUnitsCreditScope", {
@@ -951,7 +952,7 @@ const CompletionCertificate: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="number"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Umfang der Einzelsupervisionen"
                                 variant="outlined"
                                 {...register("individualSupervisionCreditScope", {
@@ -972,7 +973,7 @@ const CompletionCertificate: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="number"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Selbsterfahrung Umfang"
                                 variant="outlined"
                                 {...register("selfExperienceCreditScope", {
@@ -991,7 +992,7 @@ const CompletionCertificate: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="number"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Freie Spitze Umfang"
                                 variant="outlined"
                                 {...register("freePeakCreditScope", {

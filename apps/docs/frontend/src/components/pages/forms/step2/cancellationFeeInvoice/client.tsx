@@ -2,6 +2,7 @@ import { Grid } from "@mui/material";
 import TextField from "@ui-mui/textField";
 import { useFormContext } from "react-hook-form";
 import { CancellationFeeInvoiceData } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 const Client: React.FC = () => {
     const {
@@ -19,7 +20,7 @@ const Client: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Titel"
                         variant="outlined"
                         {...register("title")}
@@ -34,7 +35,7 @@ const Client: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Vorname*"
                         variant="outlined"
                         errorObject={errors?.clientFirstName}
@@ -47,7 +48,7 @@ const Client: React.FC = () => {
                         sx={{ pr: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Nachname*"
                         variant="outlined"
                         errorObject={errors?.clientLastName}
@@ -63,7 +64,7 @@ const Client: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Strasse und Hausnummer*"
                         variant="outlined"
                         errorObject={errors?.streetAndHouseNumber}
@@ -76,7 +77,7 @@ const Client: React.FC = () => {
                         sx={{ pr: 1 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Postleitzahl*"
                         variant="outlined"
                         errorObject={errors?.postalCode}
@@ -100,7 +101,7 @@ const Client: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Ort*"
                         variant="outlined"
                         errorObject={errors?.city}
@@ -113,7 +114,7 @@ const Client: React.FC = () => {
                         sx={{ pr: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Email*"
                         variant="outlined"
                         errorObject={errors?.email}

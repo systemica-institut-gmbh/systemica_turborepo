@@ -3,11 +3,12 @@
 import { createTheme, ThemeProvider as MuiThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import React from 'react';
+import { themeColors } from '@constants/colorCodes';
 
 const theme = createTheme({
     palette: {
         primary: {
-            main: "#005859",
+            main: themeColors.PrimaryColor,
         },
         secondary: {
             main: "#1E9091",
@@ -24,7 +25,7 @@ const theme = createTheme({
                 root: {
                     '&.whiteBtn': {
                         backgroundColor: "#FFFFFF",
-                        color: "#005859",
+                        color: themeColors.PrimaryColor,
                     },
                 },
             },

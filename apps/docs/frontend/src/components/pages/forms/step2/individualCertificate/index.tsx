@@ -6,6 +6,7 @@ import Select from "@ui-mui/select";
 import JoditEditor from "@ui-mui/joditEditor";
 import { useFormContext, Controller } from "react-hook-form";
 import { IndividualCertificateFormData, addressOptions } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 const IndividualCertificate: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -49,7 +50,7 @@ const IndividualCertificate: React.FC = () => {
                                 sx={{ pl: 1, pr: 1 }}
                                 fullWidth
                                 type="text"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Betreff*"
                                 variant="outlined"
                                 errorObject={fieldState.error}
@@ -68,7 +69,7 @@ const IndividualCertificate: React.FC = () => {
                         value={state?.controlledValues?.address || ""}
                         required={true}
                         errorObject={errors?.address}
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         register={register}
                         control={control}
                         setValue={setValue}

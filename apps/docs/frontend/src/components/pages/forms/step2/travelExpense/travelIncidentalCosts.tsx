@@ -4,6 +4,7 @@ import { FormContext } from "@context/forms.context";
 import { FieldError, useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
 import { TravelIncidentalCostsData } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 interface TravelIncidentalCostsFormData {
     travelIncidentalCosts: TravelIncidentalCostsData[];
@@ -179,19 +180,19 @@ const TravelIncidentalCosts: React.FC = () => {
                                     "pl": 1,
                                     "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                         borderWidth: !row?.type && (row?.costs || row?.receipts) ? "2px" : "1px",
-                                        borderColor: !row?.type && (row?.costs || row?.receipts) ? "#d32f2f" : "#0000003b",
+                                        borderColor: !row?.type && (row?.costs || row?.receipts) ? themeColors.ErrorCode : "#0000003b",
                                     },
                                     "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-                                        borderColor: !row?.type && (row?.costs || row?.receipts) ? "#d32f2f" : "#005859",
+                                        borderColor: !row?.type && (row?.costs || row?.receipts) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                     },
                                     "& label.Mui-focused": {
-                                        color: !row?.type && (row?.costs || row?.receipts) ? "#d32f2f" : "#005859",
+                                        color: !row?.type && (row?.costs || row?.receipts) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                     },
                                 }}
                                 className="pedding-0"
                                 fullWidth
                                 type="text"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Art"
                                 variant="outlined"
                                 multiline
@@ -211,19 +212,19 @@ const TravelIncidentalCosts: React.FC = () => {
                                 sx={{
                                     "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                         borderWidth: !row?.costs && (row?.type || row?.receipts) ? "2px" : "1px",
-                                        borderColor: !row?.costs && (row?.type || row?.receipts) ? "#d32f2f" : "#0000003b",
+                                        borderColor: !row?.costs && (row?.type || row?.receipts) ? themeColors.ErrorCode : "#0000003b",
                                     },
                                     "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-                                        borderColor: !row?.costs && (row?.type || row?.receipts) ? "#d32f2f" : "#005859",
+                                        borderColor: !row?.costs && (row?.type || row?.receipts) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                     },
                                     "& label.Mui-focused": {
-                                        color: !row?.costs && (row?.type || row?.receipts) ? "#d32f2f" : "#005859",
+                                        color: !row?.costs && (row?.type || row?.receipts) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                     },
                                 }}
                                 className="pedding-0"
                                 fullWidth
                                 type="number"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Kosten"
                                 variant="outlined"
                                 {...register(`travelIncidentalCosts[${index}].costs`, {
@@ -268,10 +269,10 @@ const TravelIncidentalCosts: React.FC = () => {
                                         },
                                         "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                             borderWidth: !row?.receipts && (row?.type || row?.costs) ? "2px" : "1px",
-                                            borderColor: !row?.receipts && (row?.type || row?.costs) ? "#d32f2f" : "#0000003b",
+                                            borderColor: !row?.receipts && (row?.type || row?.costs) ? themeColors.ErrorCode : "#0000003b",
                                         }
                                     }}
-                                    focusColor={!row?.receipts && (row?.type || row?.costs) ? "#d32f2f" : "#005859"}
+                                    focusColor={!row?.receipts && (row?.type || row?.costs) ? themeColors.ErrorCode : themeColors.PrimaryColor}
                                     fullWidth
                                     slotProps={{
                                         htmlInput: { className: "text-base", readOnly: true },

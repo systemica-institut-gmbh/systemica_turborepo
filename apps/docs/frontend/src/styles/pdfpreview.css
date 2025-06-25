@@ -17,22 +17,22 @@ body {
 
 .pagecont {
   width: 210mm;
-  background: white;
+  background: var(--color-white);
   margin: 0 auto;
   font-family: var(--font-metropolis, "metropolis", sans-serif);
   font-weight: normal;
-  color: #363f4a;
+  color: var(--color-text-primary);
   letter-spacing: normal;
 }
 
 .tophead {
   /* height: 65mm; */
-  background-color: #f8f9fa;
+  background-color: var(--color-bg-main-gray);
   padding: 10mm 25mm 0 25mm;
 }
 
 .titlepart {
-  color: #005859;
+  color: var(--color-primary);
   font-size: 27px;
   font-weight: 600;
   margin-bottom: 30px;
@@ -41,7 +41,7 @@ body {
 .drkgrecol {
   font-weight: 500;
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
-  color: #005859;
+  color: var(--color-primary);
   line-height: 15px;
   letter-spacing: normal;
 }
@@ -49,7 +49,7 @@ body {
 .rechnung {
   font-weight: 600;
   font-size: 14px;
-  color: #363f4a;
+  color: var(--color-text-primary);
   letter-spacing: normal;
 }
 
@@ -59,7 +59,7 @@ body {
   padding-top: 5px;
   line-height: 1.6;
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
-  color: #6f7680;
+  color: var(--color-text-secondary);
   letter-spacing: normal;
 }
 
@@ -68,7 +68,7 @@ body {
   font-size: 14px;
   line-height: 1.6;
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
-  color: #6f7680;
+  color: var(--color-text-secondary);
   letter-spacing: normal;
 }
 
@@ -110,7 +110,7 @@ body {
 }
 
 .footpa {
-  background-color: #f8f9fa;
+  background-color: var(--color-bg-main-gray);
   padding: 7mm 25mm 7mm 25mm;
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
   letter-spacing: normal;
@@ -128,12 +128,12 @@ body {
 }
 
 .titlefoot {
-  color: #363f4a;
+  color: var(--color-text-primary);
   font-weight: 600;
   font-size: 11px;
 }
 .paragfoo {
-  color: #6f7680;
+  color: var(--color-text-secondary);
   font-weight: 500;
   font-size: 10px;
   line-height: 1.5;
@@ -141,7 +141,7 @@ body {
 }
 .paragfoo a {
   text-decoration: none;
-  color: #6f7680;
+  color: var(--color-text-secondary);
 }
 
 .tworowpart {
@@ -160,7 +160,7 @@ body {
 }
 
 .fullconten {
-  background-color: #e2f2f2;
+  background-color: var(--color-secondary);
   padding: 3mm 25mm;
 }
 
@@ -169,7 +169,7 @@ body {
 }
 
 .titlefullw {
-  color: #1e9091;
+  color: var(--color-primary-light);
   font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
@@ -203,7 +203,7 @@ body {
 .textfullw {
   font-size: 14px;
   font-weight: 500;
-  color: #363f4a;
+  color: var(--color-text-primary);
   line-height: 1.6;
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
   font-weight: 400;
@@ -215,25 +215,25 @@ body {
   line-height: 2;
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
   font-weight: 400;
-  color: #363f4a;
+  color: var(--color-text-primary);
   letter-spacing: normal;
 }
 
 .darkcolor {
-  color: #363f4a;
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 
 .righttiletable hr {
   border: 0;
-  border-bottom: 1px solid #d6d8dc;
+  border-bottom: 1px solid var(--color-border-medium);
 }
 .righttiletable2 hr {
-  border-bottom: 1.5px solid #d6d8dc;
+  border-bottom: 1.5px solid var(--color-border-medium);
 }
 
 .textrowimps span {
-  color: #1e9091;
+  color: var(--color-primary-light);
   font-weight: 500;
 }
 
@@ -242,7 +242,7 @@ body {
   font-size: 10.5px;
   font-weight: 400;
   line-height: 1.6;
-  color: #6f7680;
+  color: var(--color-text-secondary);
 }
 
 .textrowimpscon {
@@ -273,7 +273,7 @@ body {
 }
 
 .darkcolorr {
-  color: #363f4a;
+  color: var(--color-text-primary);
 }
 
 .insidetext {
@@ -281,13 +281,13 @@ body {
   margin: 30px 0;
   font-size: 14px;
   font-weight: 400;
-  color: #6f7680;
+  color: var(--color-text-secondary);
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
   letter-spacing: normal;
 }
 .insidetext span {
   font-weight: 600;
-  color: #363f4a;
+  color: var(--color-text-primary);
 }
 
 .signatu img {
@@ -295,7 +295,7 @@ body {
 }
 
 .greentex {
-  color: #1e9091;
+  color: var(--color-primary-light);
   font-weight: 500;
   margin-bottom: 20px;
 }
@@ -305,7 +305,7 @@ body {
   font-size: 14px;
   font-weight: 400;
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
-  color: #6f7680;
+  color: var(--color-text-secondary);
   letter-spacing: normal;
 }
 
@@ -410,7 +410,7 @@ body {
   font-size: 11.2px;
   font-weight: 400;
   line-height: 1.6;
-  color: #6f7680;
+  color: var(--color-text-secondary);
 }
 
 .font8c {
@@ -429,7 +429,7 @@ body {
 .rechnung222 {
   font-weight: 600;
   font-size: 12px;
-  color: #363f4a;
+  color: var(--color-text-primary);
 }
 
 .w90 {
@@ -512,12 +512,12 @@ body {
 .datepaim {
   font-size: 10px;
   font-weight: 600;
-  color: #363f4a;
+  color: var(--color-text-primary);
   padding-top: 10px;
 }
 
 .rechnunggre {
-  color: #005859;
+  color: var(--color-primary);
   padding-bottom: 25px;
   font-size: 16px;
   padding-top: 20px;
@@ -529,7 +529,7 @@ body {
 }
 
 .specgrtxma {
-  color: #1e9091;
+  color: var(--color-primary-light);
   font-weight: 500;
 }
 
@@ -580,11 +580,11 @@ h6 {
 }
 
 .jodit-wysiwyg > p > a {
-  color: #1e9091;
+  color: var(--color-primary-light);
 }
 
 .invoinum > p > a {
-  color: #1e9091;
+  color: var(--color-primary-light);
 }
 
 .jodit-workplace {
@@ -597,21 +597,21 @@ h6 {
 }
 
 .dangerHtml > table > tbody > tr > td {
-  border: 1px solid #d7d9db;
+  border: 1px solid var(--color-border-table);
   padding: 0.4em;
 }
 
 .dangerHtml > table > tbody > tr {
-  border: 1px solid #d7d9db;
+  border: 1px solid var(--color-border-table);
   padding: 0.4em;
 }
 
 .jodit-wysiwyg > table > tbody > tr > td > a {
-  color: #1e9091;
+  color: var(--color-primary-light);
 }
 
 .invoinum > table > tbody > tr > td > a {
-  color: #1e9091;
+  color: var(--color-primary-light);
 }
 
 .austd {
@@ -619,7 +619,7 @@ h6 {
   font-size: 14px;
   line-height: 1.6;
   font-family: var(--font-metropolis, "metropolis", sans-serif);
-  color: #363f4a;
+  color: var(--color-text-primary);
   letter-spacing: normal;
 }
 
@@ -627,7 +627,7 @@ h6 {
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
   font-weight: 500;
   font-size: 10.5px;
-  color: #005859;
+  color: var(--color-primary);
   letter-spacing: normal;
 }
 
@@ -635,7 +635,7 @@ h6 {
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
   font-weight: 400;
   font-size: 10.5px;
-  color: #6f7680;
+  color: var(--color-text-secondary);
   line-height: 18px;
   padding-top: 5px;
   letter-spacing: normal;
@@ -652,7 +652,7 @@ h6 {
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
   font-weight: 400;
   font-size: 14px;
-  color: #6f7680;
+  color: var(--color-text-secondary);
   letter-spacing: normal;
 }
 
@@ -664,7 +664,7 @@ h6 {
   font-size: 14px;
   font-weight: 500;
   line-height: 18px;
-  color: #363f4a;
+  color: var(--color-text-primary);
   padding-bottom: 10px;
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
   letter-spacing: normal;
@@ -674,7 +674,7 @@ h6 {
   font-size: 14px;
   font-weight: 400;
   line-height: 18px;
-  color: #363f4a;
+  color: var(--color-text-primary);
   padding-bottom: 10px;
   font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
   letter-spacing: normal;
@@ -684,20 +684,20 @@ h6 {
   font-family: var(--font-metropolis, "metropolis", sans-serif);
   font-weight: 400;
   font-size: 16px;
-  color: #005859;
+  color: var(--color-primary);
   padding-bottom: 30px;
   letter-spacing: normal;
 }
 
 .c6f7680 {
-  color: #6f7680;
+  color: var(--color-text-secondary);
 }
 
 .auslagenerstattungsbeleg-pre {
   font-family: var(--font-metropolis, "metropolis", sans-serif);
   font-weight: 600;
   font-size: 18px;
-  color: #005859;
+  color: var(--color-primary);
   text-align: left;
   letter-spacing: normal;
 }
@@ -730,12 +730,12 @@ h6 {
 }
 
 .step3Background .pagecont {
-  color: #dcdcdc;
+  color: var(--color-border-gray);
   box-sizing: border-box;
   position: relative;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid #dcdcdc;
-  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25);
+  background: var(--color-shadow-overlay);
+  border: 1px solid var(--color-border-gray);
+  box-shadow: 4px 4px 8px var(--color-shadow-medium);
 }
 
 .step3Background .pagewrap {
@@ -978,7 +978,7 @@ h6 {
   font-family: var(--font-metropolis, "metropolis", sans-serif);
   font-weight: 600;
   font-size: 15px;
-  color: #005859;
+  color: var(--color-primary);
   letter-spacing: normal;
 }
 
@@ -993,7 +993,7 @@ h6 {
   top: 30px;
   width: 9px;
   height: 9px;
-  background-color: #005859;
+  background-color: var(--color-primary);
   border-radius: 50%;
   z-index: 1;
 }

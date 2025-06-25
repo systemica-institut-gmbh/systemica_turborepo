@@ -7,6 +7,7 @@ import DateTimePicker from "@ui-mui/dateTimePicker";
 import TextField from "@ui-mui/textField";
 import { ControlledValues } from "@app-types/forms";
 import { Ubernachtungspauschale, Verpflegungsmeh24h, Verpflegungsmeh8h } from "../../../../../constants";
+import { themeColors } from "@constants/colorCodes";
 
 interface FormInfoData {
     start: Dayjs | null; // Beginn
@@ -183,7 +184,7 @@ const FormInfo: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Reisetyp*"
                         variant="outlined"
                         select
@@ -229,7 +230,7 @@ const FormInfo: React.FC = () => {
                         sx={{ pr: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Erhöhter Verpflegungsaufwand*"
                         variant="outlined"
                         select
@@ -282,9 +283,9 @@ const FormInfo: React.FC = () => {
                                 "ml": 1,
                                 "mr": 1,
                                 "&:hover": {
-                                    background: "#005859",
+                                    background: themeColors.PrimaryColor
                                 },
-                                "background": "#005859",
+                                "background": themeColors.PrimaryColor,
                                 "borderRadius": 28,
                                 "color": "#fff",
                                 "width": 131,
@@ -312,7 +313,7 @@ const FormInfo: React.FC = () => {
                             sx={{ pl: 1 }}
                             fullWidth
                             type="number"
-                            focusColor="#005859"
+                            focusColor={themeColors.PrimaryColor}
                             label="Multiplikator*"
                             variant="outlined"
                             slotProps={{
@@ -329,7 +330,7 @@ const FormInfo: React.FC = () => {
                         sx={{ pl: state?.controlledValues?.increasedMealAllowance ? 0 : 1, pr: state?.controlledValues?.increasedMealAllowance ? 1 : 0 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Verpflegungsmehraufwandspauschale 24h (einfach)*"
                         variant="outlined"
                         slotProps={{
@@ -349,7 +350,7 @@ const FormInfo: React.FC = () => {
                         sx={{ pl: state?.controlledValues?.increasedMealAllowance ? 1 : 0, pr: state?.controlledValues?.increasedMealAllowance ? 0 : 1 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Verpflegungsmehraufwandspauschale 8h (einfach)*"
                         variant="outlined"
                         slotProps={{
@@ -369,7 +370,7 @@ const FormInfo: React.FC = () => {
                         sx={{ pl: state?.controlledValues?.increasedMealAllowance ? 0 : 1, pr: state?.controlledValues?.increasedMealAllowance ? 1 : 0 }}
                         fullWidth
                         type="number"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Übernachtungspauschale*"
                         variant="outlined"
                         slotProps={{
@@ -389,7 +390,7 @@ const FormInfo: React.FC = () => {
                         sx={{ pl: state?.controlledValues?.increasedMealAllowance ? 1 : 0, pr: state?.controlledValues?.increasedMealAllowance ? 0 : 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Reiseziele*"
                         variant="outlined"
                         errorObject={errors?.destinations}
@@ -402,7 +403,7 @@ const FormInfo: React.FC = () => {
                         sx={{ pl: state?.controlledValues?.increasedMealAllowance ? 0 : 1, pr: state?.controlledValues?.increasedMealAllowance ? 1 : 0 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Anlass*"
                         variant="outlined"
                         errorObject={errors?.purpose}

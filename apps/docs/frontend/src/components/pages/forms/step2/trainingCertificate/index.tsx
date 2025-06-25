@@ -7,6 +7,7 @@ import DatePicker from "@ui-mui/datePicker";
 import { ControlledValues, TrainingCertificateFormData, addressOptions } from "@app-types/forms";
 import { Dayjs } from "dayjs";
 import { formatToDayjs } from "@utils/formatToDayjs";
+import { themeColors } from "@constants/colorCodes";
 
 const TrainingCertificate = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -42,7 +43,7 @@ const TrainingCertificate = () => {
                         value={state?.controlledValues?.address || ""}
                         required={true}
                         errorObject={errors?.address}
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         register={register}
                         control={control}
                         setValue={setValue}

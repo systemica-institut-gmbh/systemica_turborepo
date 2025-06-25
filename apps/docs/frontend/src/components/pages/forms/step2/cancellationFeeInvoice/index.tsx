@@ -6,6 +6,7 @@ import DatePicker from "@ui-mui/datePicker";
 import { useFormContext } from "react-hook-form";
 import { CancellationFeeInvoiceData, ControlledValues } from "@app-types/forms";
 import Client from "./client";
+import { themeColors } from "@constants/colorCodes";
 
 const CancellationFeeInvoice: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -45,7 +46,7 @@ const CancellationFeeInvoice: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Vorname*"
                         variant="outlined"
                         errorObject={errors?.therapistFirstName}
@@ -58,7 +59,7 @@ const CancellationFeeInvoice: React.FC = () => {
                         sx={{ pr: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Nachname*"
                         variant="outlined"
                         errorObject={errors?.therapistLastName}
@@ -94,7 +95,7 @@ const CancellationFeeInvoice: React.FC = () => {
                         sx={{ pl: 1 }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Art*"
                         variant="outlined"
                         select={true}

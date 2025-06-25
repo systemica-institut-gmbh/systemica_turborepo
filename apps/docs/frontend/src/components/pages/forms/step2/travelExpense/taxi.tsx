@@ -7,6 +7,7 @@ import { FormContext } from "@context/forms.context";
 import dayjs, { Dayjs } from "dayjs";
 import { TaxiData, TaxiFormData, TaxiRowData } from "@app-types/forms";
 import { formatToDayjs } from "@utils/formatToDayjs";
+import { themeColors } from "@constants/colorCodes";
 
 const initialTaxi: TaxiRowData = {
     type: "", // art
@@ -187,11 +188,11 @@ const Taxi: React.FC = () => {
                                     "pl": 1,
                                     "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                         borderWidth: !row?.type && (row?.date || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? "2px" : "1px",
-                                        borderColor: !row?.type && (row?.date || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? "#d32f2f" : "#0000003b",
+                                        borderColor: !row?.type && (row?.date || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? themeColors.ErrorCode : "#0000003b",
                                     }
                                 }}
                                 type="text"
-                                focusColor={!row?.type && (row?.date || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? "#d32f2f" : "#005859"}
+                                focusColor={!row?.type && (row?.date || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? themeColors.ErrorCode : themeColors.PrimaryColor}
                                 label="Art"
                                 variant="outlined"
                                 {...register(`taxi.${index}.type`, {
@@ -235,10 +236,10 @@ const Taxi: React.FC = () => {
                                         },
                                         "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                             borderWidth: !row?.receipts && (row?.type || row?.date || row?.startLocation || row?.endLocation || row?.amount) ? "2px" : "1px",
-                                            borderColor: !row?.receipts && (row?.type || row?.date || row?.startLocation || row?.endLocation || row?.amount) ? "#d32f2f" : "#0000003b",
+                                            borderColor: !row?.receipts && (row?.type || row?.date || row?.startLocation || row?.endLocation || row?.amount) ? themeColors.ErrorCode : "#0000003b",
                                         },
                                     }}
-                                    focusColor={!row?.receipts && (row?.type || row?.date || row?.startLocation || row?.endLocation || row?.amount) ? "#d32f2f" : "#005859"}
+                                    focusColor={!row?.receipts && (row?.type || row?.date || row?.startLocation || row?.endLocation || row?.amount) ? themeColors.ErrorCode : themeColors.PrimaryColor}
                                     fullWidth
                                     slotProps={{
                                         htmlInput: { className: "text-base", readOnly: true },
@@ -301,13 +302,13 @@ const Taxi: React.FC = () => {
                                                 width: "100%",
                                                 "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                                     borderWidth: !row?.date && (row?.type || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? "2px" : "1px",
-                                                    borderColor: !row?.date && (row?.type || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? "#d32f2f" : "#0000003b",
+                                                    borderColor: !row?.date && (row?.type || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? themeColors.ErrorCode : "#0000003b",
                                                 },
                                                 "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-                                                    borderColor: !row?.date && (row?.type || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? "#d32f2f" : "#005859",
+                                                    borderColor: !row?.date && (row?.type || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                                 },
                                                 "& label.Mui-focused": {
-                                                    color: !row?.date && (row?.type || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? "#d32f2f" : "#005859",
+                                                    color: !row?.date && (row?.type || row?.startLocation || row?.endLocation || row?.receipts || row?.amount) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                                 },
                                             }}
                                             onChange={(newValue: Dayjs | null) => {
@@ -336,13 +337,13 @@ const Taxi: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="text"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Startort"
                                 variant="outlined"
                                 sx={{
                                     "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                         borderWidth: !row?.startLocation && (row?.date || row?.endLocation || row?.amount) ? "2px" : "1px",
-                                        borderColor: !row?.startLocation && (row?.date || row?.endLocation || row?.amount) ? "#d32f2f" : "#0000003b",
+                                        borderColor: !row?.startLocation && (row?.date || row?.endLocation || row?.amount) ? themeColors.ErrorCode : "#0000003b",
                                     },
                                 }}
                                 {...register(`taxi.${index}.startLocation`, {
@@ -359,13 +360,13 @@ const Taxi: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="text"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Endort"
                                 variant="outlined"
                                 sx={{
                                     "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                         borderWidth: !row?.endLocation && (row?.date || row?.startLocation || row?.amount) ? "2px" : "1px",
-                                        borderColor: !row?.endLocation && (row?.date || row?.startLocation || row?.amount) ? "#d32f2f" : "#0000003b",
+                                        borderColor: !row?.endLocation && (row?.date || row?.startLocation || row?.amount) ? themeColors.ErrorCode : "#0000003b",
                                     },
                                 }}
                                 {...register(`taxi.${index}.endLocation`, {
@@ -382,7 +383,7 @@ const Taxi: React.FC = () => {
                                 className="pedding-0"
                                 fullWidth
                                 type="number"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 label="Betrag"
                                 variant="outlined"
                                 slotProps={{
@@ -391,7 +392,7 @@ const Taxi: React.FC = () => {
                                 sx={{
                                     "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                         borderWidth: !row?.amount && (row?.date || row?.startLocation || row?.endLocation) ? "2px" : "1px",
-                                        borderColor: !row?.amount && (row?.date || row?.startLocation || row?.endLocation) ? "#d32f2f" : "#0000003b",
+                                        borderColor: !row?.amount && (row?.date || row?.startLocation || row?.endLocation) ? themeColors.ErrorCode : "#0000003b",
                                     },
                                 }}
                                 {...register(`taxi.${index}.amount`, {

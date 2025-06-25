@@ -8,6 +8,7 @@ import customParseFormat from "dayjs/plugin/customParseFormat";
 import { formatToDayjs } from "@utils/formatToDayjs";
 import { PrivateVehicleData } from "@app-types/forms";
 import DatePicker from "@ui-mui/datePicker";
+import { themeColors } from "@constants/colorCodes";
 
 // Initialize dayjs plugins
 // (already done in root, but safe to repeat)
@@ -147,7 +148,7 @@ const PrivateCar: React.FC = () => {
                             sx={{ pr: 1, pl: 1 }}
                             fullWidth
                             type="text"
-                            focusColor="#005859"
+                            focusColor={themeColors.PrimaryColor}
                             label="Kennzeichen"
                             variant="outlined"
                             {...register("licensePlate")}
@@ -184,13 +185,13 @@ const PrivateCar: React.FC = () => {
                                                 },
                                                 "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                                     borderWidth: !row?.date && (row?.mileage || row?.startLocation || row?.endLocation) ? "2px" : "1px",
-                                                    borderColor: !row?.date && (row?.mileage || row?.startLocation || row?.endLocation) ? "#d32f2f" : "#0000003b",
+                                                    borderColor: !row?.date && (row?.mileage || row?.startLocation || row?.endLocation) ? themeColors.ErrorCode : "#0000003b",
                                                 },
                                                 "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-                                                    borderColor: !row?.date && (row?.mileage || row?.startLocation || row?.endLocation) ? "#d32f2f" : "#005859",
+                                                    borderColor: !row?.date && (row?.mileage || row?.startLocation || row?.endLocation) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                                 },
                                                 "& label.Mui-focused": {
-                                                    color: !row?.date && (row?.mileage || row?.startLocation || row?.endLocation) ? "#d32f2f" : "#005859",
+                                                    color: !row?.date && (row?.mileage || row?.startLocation || row?.endLocation) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                                 },
                                             }}
                                             onChange={(newValue: Dayjs | null) => {
@@ -219,10 +220,10 @@ const PrivateCar: React.FC = () => {
                                 sx={{
                                     "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                         borderWidth: !row?.startLocation && (row?.date || row?.endLocation || row?.mileage) ? "2px" : "1px",
-                                        borderColor: !row?.startLocation && (row?.date || row?.endLocation || row?.mileage) ? "#d32f2f" : "#0000003b",
+                                        borderColor: !row?.startLocation && (row?.date || row?.endLocation || row?.mileage) ? themeColors.ErrorCode : "#0000003b",
                                     },
                                 }}
-                                focusColor={!row?.startLocation && (row?.date || row?.endLocation || row?.mileage) ? "#d32f2f" : "#005859"}
+                                focusColor={!row?.startLocation && (row?.date || row?.endLocation || row?.mileage) ? themeColors.ErrorCode : themeColors.PrimaryColor}
                                 className="pedding-0"
                                 fullWidth
                                 type="text"
@@ -244,10 +245,10 @@ const PrivateCar: React.FC = () => {
                                 sx={{
                                     "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                         borderWidth: !row?.endLocation && (row?.date || row?.startLocation || row?.mileage) ? "2px" : "1px",
-                                        borderColor: !row?.endLocation && (row?.date || row?.startLocation || row?.mileage) ? "#d32f2f" : "#0000003b",
+                                        borderColor: !row?.endLocation && (row?.date || row?.startLocation || row?.mileage) ? themeColors.ErrorCode : "#0000003b",
                                     },
                                 }}
-                                focusColor={!row?.endLocation && (row?.date || row?.startLocation || row?.mileage) ? "#d32f2f" : "#005859"}
+                                focusColor={!row?.endLocation && (row?.date || row?.startLocation || row?.mileage) ? themeColors.ErrorCode : themeColors.PrimaryColor}
                                 className="pedding-0"
                                 fullWidth
                                 type="text"
@@ -267,10 +268,10 @@ const PrivateCar: React.FC = () => {
                                 sx={{
                                     "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                         borderWidth: !row?.mileage && (row?.date || row?.startLocation || row?.endLocation) ? "2px" : "1px",
-                                        borderColor: !row?.mileage && (row?.date || row?.startLocation || row?.endLocation) ? "#d32f2f" : "#0000003b",
+                                        borderColor: !row?.mileage && (row?.date || row?.startLocation || row?.endLocation) ? themeColors.ErrorCode : "#0000003b",
                                     },
                                 }}
-                                focusColor={!row?.mileage && (row?.date || row?.startLocation || row?.endLocation) ? "#d32f2f" : "#005859"}
+                                focusColor={!row?.mileage && (row?.date || row?.startLocation || row?.endLocation) ? themeColors.ErrorCode : themeColors.PrimaryColor}
                                 className="pedding-0"
                                 fullWidth
                                 type="number"

@@ -5,6 +5,7 @@ import Select from "@ui-mui/select";
 import Checkbox from "@ui-mui/checkbox";
 import { FormContext } from "@context/forms.context";
 import { AdditionalQualificationFormData, ControlledValues, procedureOptions } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 const AdditionalQualification: React.FC = () => {
     const {
@@ -72,7 +73,7 @@ const AdditionalQualification: React.FC = () => {
                         value={state?.controlledValues?.procedure || ""}
                         required={true}
                         errorObject={errors?.procedure}
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         register={register}
                         control={control}
                         setValue={setValue}

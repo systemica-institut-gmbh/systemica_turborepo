@@ -7,6 +7,7 @@ import { useFormContext } from "react-hook-form";
 import { Dayjs } from "dayjs";
 import { formatToDayjs } from "@utils/formatToDayjs";
 import { ControlledValues, OvernightCostsData, OvernightCostsFormData, OvernightCostsRowData } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 const initialOvernightCosts: OvernightCostsRowData = {
     checkIn: null,
@@ -202,7 +203,7 @@ const OvernightCosts: React.FC = () => {
                         sx={{ pl: 1, pr: [1, 0] }}
                         fullWidth
                         type="text"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         label="Erstattungsart*"
                         variant="outlined"
                         select
@@ -252,13 +253,13 @@ const OvernightCosts: React.FC = () => {
                                             width: "100%",
                                             "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                                 borderWidth: !row?.checkIn && (row?.checkOut || row?.costs || row?.meals || row?.receipts) ? "2px" : "1px",
-                                                borderColor: !row?.checkIn && (row?.checkOut || row?.costs || row?.meals || row?.receipts) ? "#d32f2f" : "#0000003b",
+                                                borderColor: !row?.checkIn && (row?.checkOut || row?.costs || row?.meals || row?.receipts) ? themeColors.ErrorCode : "#0000003b",
                                             },
                                             "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-                                                borderColor: !row?.checkIn && (row?.checkOut || row?.costs || row?.meals || row?.receipts) ? "#d32f2f" : "#005859",
+                                                borderColor: !row?.checkIn && (row?.checkOut || row?.costs || row?.meals || row?.receipts) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                             },
                                             "& label.Mui-focused": {
-                                                color: !row?.checkIn && (row?.checkOut || row?.costs || row?.meals || row?.receipts) ? "#d32f2f" : "#005859",
+                                                color: !row?.checkIn && (row?.checkOut || row?.costs || row?.meals || row?.receipts) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                             },
                                         }}
                                         onBlur={handleBlur}
@@ -280,13 +281,13 @@ const OvernightCosts: React.FC = () => {
                                             width: "100%",
                                             "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                                 borderWidth: !row?.checkOut && (row?.checkIn || row?.costs || row?.meals || row?.receipts) ? "2px" : "1px",
-                                                borderColor: !row?.checkOut && (row?.checkIn || row?.costs || row?.meals || row?.receipts) ? "#d32f2f" : "#0000003b",
+                                                borderColor: !row?.checkOut && (row?.checkIn || row?.costs || row?.meals || row?.receipts) ? themeColors.ErrorCode : "#0000003b",
                                             },
                                             "& .MuiOutlinedInput-root.Mui-focused fieldset": {
-                                                borderColor: !row?.checkOut && (row?.checkIn || row?.costs || row?.meals || row?.receipts) ? "#d32f2f" : "#005859",
+                                                borderColor: !row?.checkOut && (row?.checkIn || row?.costs || row?.meals || row?.receipts) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                             },
                                             "& label.Mui-focused": {
-                                                color: !row?.checkOut && (row?.checkIn || row?.costs || row?.meals || row?.receipts) ? "#d32f2f" : "#005859",
+                                                color: !row?.checkOut && (row?.checkIn || row?.costs || row?.meals || row?.receipts) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                             },
                                         }}
                                         onBlur={handleBlur}
@@ -300,7 +301,7 @@ const OvernightCosts: React.FC = () => {
                                         className="pedding-0"
                                         fullWidth
                                         type="number"
-                                        focusColor="#005859"
+                                        focusColor={themeColors.PrimaryColor}
                                         label="Kosten"
                                         variant="outlined"
                                         slotProps={{
@@ -324,7 +325,7 @@ const OvernightCosts: React.FC = () => {
                                             className="pedding-0"
                                             fullWidth
                                             type="number"
-                                            focusColor="#005859"
+                                            focusColor={themeColors.PrimaryColor}
                                             label="davon Verpflegung"
                                             variant="outlined"
                                             slotProps={{
@@ -368,10 +369,10 @@ const OvernightCosts: React.FC = () => {
                                                 },
                                                 "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                                     borderWidth: !row?.receipts && (row?.checkIn || row?.checkOut || row?.meals || row?.costs) ? "2px" : "1px",
-                                                    borderColor: !row?.receipts && (row?.checkIn || row?.checkOut || row?.meals || row?.costs) ? "#d32f2f" : "#0000003b",
+                                                    borderColor: !row?.receipts && (row?.checkIn || row?.checkOut || row?.meals || row?.costs) ? themeColors.ErrorCode : "#0000003b",
                                                 },
                                             }}
-                                            focusColor={!row?.receipts && (row?.checkIn || row?.checkOut || row?.meals || row?.costs) ? "#d32f2f" : "#005859"}
+                                            focusColor={!row?.receipts && (row?.checkIn || row?.checkOut || row?.meals || row?.costs) ? themeColors.ErrorCode : themeColors.PrimaryColor}
                                             fullWidth
                                             slotProps={{
                                                 htmlInput: { className: "text-base", readOnly: true },

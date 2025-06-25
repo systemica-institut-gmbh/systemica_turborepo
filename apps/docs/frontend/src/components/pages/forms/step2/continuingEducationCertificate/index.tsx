@@ -7,6 +7,7 @@ import DatePicker from "@ui-mui/datePicker";
 import { ContinuingEducationCertificateFormData, ControlledValues, addressOptions, specialistOptions } from "@app-types/forms";
 import { Dayjs } from "dayjs";
 import { formatToDayjs } from "@utils/formatToDayjs";
+import { themeColors } from "@constants/colorCodes";
 
 const ContinuingEducationCertificate: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -42,7 +43,7 @@ const ContinuingEducationCertificate: React.FC = () => {
                         value={state?.controlledValues?.address || ""}
                         required={true}
                         errorObject={errors?.address}
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         register={register}
                         control={control}
                         setValue={setValue}
@@ -61,7 +62,7 @@ const ContinuingEducationCertificate: React.FC = () => {
                         value={state?.controlledValues?.specialistPsychotherapist || ""}
                         required={true}
                         errorObject={errors?.specialistPsychotherapist}
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         register={register}
                         control={control}
                         setValue={setValue}

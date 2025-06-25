@@ -4,6 +4,7 @@ import { useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
 import { FormContext } from "@context/forms.context";
 import { CompanyVehicleData } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 interface CompanyCarFormData {
     companyVehicle: CompanyVehicleData[]; // Firmenfahrzeug
@@ -221,10 +222,10 @@ const CompanyCar: React.FC = () => {
                                         },
                                         "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                             borderWidth: !row?.fuelReceipt && row?.amount ? "2px" : "1px", // tankbeleg → fuelReceipt, betrag → amount
-                                            borderColor: !row?.fuelReceipt && row?.amount ? "#d32f2f" : "#0000003b", // tankbeleg → fuelReceipt, betrag → amount
+                                            borderColor: !row?.fuelReceipt && row?.amount ? themeColors.ErrorCode : "#0000003b", // tankbeleg → fuelReceipt, betrag → amount
                                         },
                                     }}
-                                    focusColor={!row?.fuelReceipt && row?.amount ? "#d32f2f" : "#005859"}
+                                    focusColor={!row?.fuelReceipt && row?.amount ? themeColors.ErrorCode : themeColors.PrimaryColor}
                                     slotProps={{
                                         inputLabel: {
                                             shrink: carFuelReceipts[index] ? true : false,
@@ -277,10 +278,10 @@ const CompanyCar: React.FC = () => {
                                     "pr": 1,
                                     "& fieldset, & .MuiOutlinedInput-root fieldset": {
                                         borderWidth: !row?.amount && row?.fuelReceipt ? "2px" : "1px", // betrag → amount, tankbeleg → fuelReceipt
-                                        borderColor: !row?.amount && row?.fuelReceipt ? "#d32f2f" : "#0000003b", // betrag → amount, tankbeleg → fuelReceipt
+                                        borderColor: !row?.amount && row?.fuelReceipt ? themeColors.ErrorCode : "#0000003b", // betrag → amount, tankbeleg → fuelReceipt
                                     },
                                 }}
-                                focusColor={!row?.amount && row?.fuelReceipt ? "#d32f2f" : "#005859"}
+                                focusColor={!row?.amount && row?.fuelReceipt ? themeColors.ErrorCode : themeColors.PrimaryColor}
                                 errorObject={(errors)?.companyVehicle?.[index]?.amount} // Firmenfahrzeug → companyVehicle, betrag → amount
                                 fullWidth
                                 slotProps={{

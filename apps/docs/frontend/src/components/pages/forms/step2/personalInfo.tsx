@@ -7,6 +7,7 @@ import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
 import { Dayjs } from "dayjs";
 import { ControlledValues, Step2Data } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes"
 
 const PersonalInformation = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -86,7 +87,7 @@ const PersonalInformation = () => {
                                 value={state?.controlledValues?.salutation || ""}
                                 required={true}
                                 errorObject={errors?.salutation}
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 register={register}
                                 control={control}
                                 setValue={setValue}
@@ -103,7 +104,7 @@ const PersonalInformation = () => {
                             type="text"
                             label="Titel"
                             variant="outlined"
-                            focusColor="#005859"
+                            focusColor={themeColors.PrimaryColor}
                             {...register("title")}
                         />
                     </Grid>
@@ -117,7 +118,7 @@ const PersonalInformation = () => {
                         type="text"
                         label="Vorname*"
                         variant="outlined"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         errorObject={errors?.firstName}
                         {...register("firstName", { required: "Dieses Feld ist ein Pflichtfeld" })}
                     />
@@ -129,7 +130,7 @@ const PersonalInformation = () => {
                         type="text"
                         label="Nachname*"
                         variant="outlined"
-                        focusColor="#005859"
+                        focusColor={themeColors.PrimaryColor}
                         errorObject={errors?.lastName}
                         {...register("lastName", { required: "Dieses Feld ist ein Pflichtfeld" })}
                     />
@@ -145,7 +146,7 @@ const PersonalInformation = () => {
                                 type="text"
                                 label="Strasse und Hausnummer*"
                                 variant="outlined"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 errorObject={errors?.streetAndHouseNumber}
                                 {...register("streetAndHouseNumber", { required: "Dieses Feld ist ein Pflichtfeld" })}
                             />
@@ -157,7 +158,7 @@ const PersonalInformation = () => {
                                 type="number"
                                 label="PLZ*"
                                 variant="outlined"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 errorObject={errors?.postalCode}
                                 {...register("postalCode", {
                                     required: "Dieses Feld ist ein Pflichtfeld",
@@ -179,7 +180,7 @@ const PersonalInformation = () => {
                                 type="text"
                                 label="Ort*"
                                 variant="outlined"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 errorObject={errors?.city}
                                 {...register("city", { required: "Dieses Feld ist ein Pflichtfeld" })}
                             />
@@ -191,7 +192,7 @@ const PersonalInformation = () => {
                                 type="text"
                                 label="Land"
                                 variant="outlined"
-                                focusColor="#005859"
+                                focusColor={themeColors.PrimaryColor}
                                 {...register("country")}
                             />
                         </Grid>
@@ -215,7 +216,7 @@ const PersonalInformation = () => {
                                     type="text"
                                     label="Geburtsort*"
                                     variant="outlined"
-                                    focusColor="#005859"
+                                    focusColor={themeColors.PrimaryColor}
                                     errorObject={errors?.birthPlace}
                                     {...register("birthPlace", { required: "Dieses Feld ist ein Pflichtfeld" })}
                                 />
@@ -239,7 +240,7 @@ const PersonalInformation = () => {
                                     id="IBAN"
                                     label="IBAN*"
                                     variant="outlined"
-                                    focusColor="#005859"
+                                    focusColor={themeColors.PrimaryColor}
                                     value={formatIban(field.value)}
                                     ref={field.ref}
                                     errorObject={errors?.iban}

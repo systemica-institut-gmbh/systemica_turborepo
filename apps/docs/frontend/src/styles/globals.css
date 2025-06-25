@@ -1,12 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  /* Custom Systemica brand colors from the old config */
-  --color-footer-gray: #e5e7eb;
-  --color-footer-bg: #f9fafb;
-  --color-main-gray: #f8f9fa;
-  --color-f8f8f8: #f8f8f8;
-  --color-8E959D: #8e959d;
+  /* Primary brand colors */
+  --color-primary: #005859;
+  --color-primary-light: #1e9091;
+  --color-primary-accent: #44a6a7;
+  --color-secondary: #e2f2f2;
+  --color-white: #ffffff;
+
+  /* === TEXT COLORS === */
+  --color-text-primary: #363f4a;
+  --color-text-secondary: #6f7680;
+  --color-text-muted: #8e959d;
+  --color-text-error: #ef0303;
+
+  /* === BACKGROUND COLORS === */
+  --color-bg-light-gray: #f8f8f8;
+  --color-bg-main-gray: #f8f9fa;
+
+  /* === BORDER COLORS === */
+  --color-border-light: #e9ecef;
+  --color-border-gray: #dcdcdc;
+  --color-border-medium: #d6d8dc;
+  --color-border-table: #d7d9db;
+
+  /* === SHADOW COLORS === */
+  --color-shadow-light: rgba(0, 0, 0, 0.23);
+  --color-shadow-medium: rgba(0, 0, 0, 0.25);
+  --color-shadow-dark: rgba(17, 17, 17, 0.25);
+  --color-shadow-overlay: rgba(255, 255, 255, 0.8);
+
+  /* === MISCELLANEOUS COLORS === */
+  --color-stroke-gray: #808080;
 
   /* Custom fonts */
   --font-inter:
@@ -59,7 +84,7 @@
 
   /* Custom background colors as utility classes */
   .bg-f8f8f8 {
-    background-color: #f8f8f8;
+    background-color: var(--color-bg-light-gray);
   }
 
   /* Font loading stability */
@@ -107,7 +132,7 @@ body {
 }
 
 .d-header {
-  background-color: #005859;
+  background-color: var(--color-primary);
   height: 3.2em;
   box-shadow: none;
   left: 0;
@@ -165,7 +190,7 @@ body {
 
 .d-header .title a,
 .d-header .title a:visited {
-  color: #fff;
+  color: var(--color-white);
   text-decoration: none;
 }
 
@@ -254,20 +279,20 @@ img {
 
 .d-header .panel.clearfix .header-buttons .login-button {
   background: none;
-  color: #ffffff;
+  color: var(--color-white);
   border-radius: 8px;
   padding: 0.65rem 1.2rem;
   margin-left: 12px;
 }
 
 hr {
-  border-top: 1px solid #e9ecef;
+  border-top: 1px solid var(--color-border-light);
 }
 
 .custom-footer .footer-credits {
   /* width: 100%; */
   width: 1110px;
-  color: #8e959d;
+  color: var(--color-text-muted);
   padding-top: 32px;
   padding-bottom: 32px;
   /* padding-right: 11rem; */
@@ -306,7 +331,7 @@ hr {
 
 .custom-footer .footer-credits .footer-right a,
 .custom-footer .footer-credits .footer-right:hover {
-  color: #8e959d !important;
+  color: var(--color-text-muted) !important;
 }
 
 .middle-content {
@@ -320,13 +345,13 @@ hr {
   font-family: var(--font-metropolis);
   font-size: 38px;
   line-height: 46px;
-  color: #363f4a;
+  color: var(--color-text-primary);
   font-style: normal;
   font-weight: 700;
 }
 
 .middle-content .description-container .description {
-  color: #6f7680;
+  color: var(--color-text-secondary);
   max-width: 525px;
   height: 78px;
   left: calc(50% - 525px / 2 - 0.5px);
@@ -334,15 +359,15 @@ hr {
 }
 
 .header-link {
-  color: #44a6a7;
+  color: var(--color-primary-accent);
 }
 
 .header-link p {
-  color: #005859;
+  color: var(--color-primary);
 }
 
 #main-outlet-wrapper {
-  background-color: #f8f9fa;
+  background-color: var(--color-bg-main-gray);
 }
 
 #main-outlet {
@@ -352,8 +377,8 @@ hr {
 .landing-page-login-wrapper .login-side {
   width: 400px;
   height: 329px;
-  background: #fff;
-  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.44);
+  background: var(--color-white);
+  box-shadow: 0px 0px 8px var(--color-shadow-light);
   border-radius: 28px;
   padding: 24px;
   display: flex;
@@ -369,7 +394,7 @@ hr {
   font-weight: 700;
   font-size: 38px;
   line-height: 46px;
-  color: #363f4a;
+  color: var(--color-text-primary);
 }
 
 .landing-page-login-wrapper .login-side #login-form {
@@ -401,7 +426,7 @@ hr {
 .landing-page-login-wrapper {
   width: 100%;
   padding: 100px 0;
-  background-color: #f8f8f8;
+  background-color: var(--color-bg-light-gray);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -409,7 +434,7 @@ hr {
 }
 
 .validationErr {
-  color: #ef0303;
+  color: var(--color-text-error);
   font-size: 14px;
   padding-left: 10px;
 }
@@ -417,8 +442,8 @@ hr {
 .form-middle {
   /* width: 100%; */
   width: 1110px;
-  background: #fff;
-  box-shadow: 0px 0px 10px rgba(17, 17, 17, 0.25);
+  background: var(--color-white);
+  box-shadow: 0px 0px 10px var(--color-shadow-dark);
   border-radius: 8px;
   padding: 24px;
   display: flex;
@@ -439,7 +464,7 @@ hr {
   line-height: 18px;
   display: flex;
   align-items: center;
-  color: #363f4a;
+  color: var(--color-text-primary);
 }
 
 .MuiFormControl-root .MuiInputLabel-formControl {
@@ -504,12 +529,12 @@ hr {
 }
 
 .step3Background .pagecont {
-  color: #dcdcdc;
+  color: var(--color-border-gray);
   box-sizing: border-box;
   position: absolute;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid #dcdcdc;
-  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25);
+  background: var(--color-shadow-overlay);
+  border: 1px solid var(--color-border-gray);
+  box-shadow: 4px 4px 8px var(--color-shadow-medium);
 }
 
 .step3Background .pagewrap {
@@ -517,37 +542,37 @@ hr {
 }
 
 .MuiSvgIcon-root.MuiStepIcon-root.Mui-active {
-  color: #e2f2f2 !important;
+  color: var(--color-secondary) !important;
 }
 
 .Mui-active .MuiStepIcon-text {
-  fill: #363f4a !important;
+  fill: var(--color-text-primary) !important;
   font-family: var(--font-metropolis) !important;
 }
 
 .MuiSvgIcon-root.MuiStepIcon-root.Mui-completed {
-  color: #e2f2f2 !important;
+  color: var(--color-secondary) !important;
 }
 
 .Mui-disabled .MuiStepIcon-text {
-  fill: #d6d8dc !important;
+  fill: var(--color-border-medium) !important;
   font-family: var(--font-metropolis) !important;
 }
 
 .Mui-completed .MuiStepIcon-text {
-  fill: #363f4a !important;
+  fill: var(--color-text-primary) !important;
   font-family: var(--font-metropolis) !important;
 }
 
 .MuiStepLabel-root .MuiStepLabel-iconContainer.Mui-disabled {
-  border: 1px solid #d6d8dc !important;
+  border: 1px solid var(--color-border-medium) !important;
   border-radius: 50% !important;
   padding: 0px !important;
   margin-right: 8px !important;
 }
 
 .MuiSvgIcon-root.MuiStepIcon-root {
-  color: #fff !important;
+  color: var(--color-white) !important;
 }
 
 .MuiStepConnector-root {
@@ -555,7 +580,7 @@ hr {
 }
 
 .MuiStepLabel-root .MuiStepLabel-label {
-  color: #363f4a !important;
+  color: var(--color-text-primary) !important;
   padding-right: 20px;
 }
 
@@ -582,8 +607,8 @@ hr {
 }
 
 .reasonSubmit {
-  background: #005859;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-white);
   border-radius: 28px;
   border: 0;
   font-size: 16px;
@@ -610,8 +635,8 @@ fieldset legend span {
   align-items: center;
   display: flex;
   border-radius: 8px;
-  border: 1px dashed rgba(0, 0, 0, 0.23);
-  background: #fff;
+  border: 1px dashed var(--color-shadow-light);
+  background: var(--color-white);
   height: 200px;
 }
 
@@ -621,11 +646,11 @@ fieldset legend span {
 }
 
 .hover-effect:hover .attachment-icon path {
-  stroke: #808080; /* Change this to your desired hover color */
+  stroke: var(--color-stroke-gray); /* Change this to your desired hover color */
 }
 
 .c363f4a {
-  color: #363f4a !important;
+  color: var(--color-text-primary) !important;
 }
 
 .jodit-placeholder {
@@ -688,7 +713,7 @@ fieldset legend span {
     padding-left: 0;
     padding-right: 0;
     padding-top: 40px;
-    background: #fff;
+    background: var(--color-white);
   }
   .user-main-content .form-middle {
     width: 100%;
@@ -803,7 +828,7 @@ fieldset legend span {
     padding-left: 0;
     padding-right: 0;
     padding-top: 40px;
-    background: #fff;
+    background: var(--color-white);
   }
   .user-main-content .form-middle {
     width: 100%;
@@ -910,7 +935,7 @@ fieldset legend span {
     padding-left: 0;
     padding-right: 0;
     padding-top: 40px;
-    background: #fff;
+    background: var(--color-white);
   }
   .user-main-content .form-middle {
     width: 100%;
@@ -963,7 +988,7 @@ fieldset legend span {
     max-width: 1110px;
     margin-right: auto;
     margin-left: auto;
-    background: #f8f8f8;
+    background: var(--color-bg-light-gray);
   }
 
   .footer-credits {
@@ -1005,7 +1030,7 @@ fieldset legend span {
     padding-left: 15px;
     padding-right: 15px;
     padding-top: 100px;
-    background: #fff;
+    background: var(--color-white);
   }
   .user-main-content .form-middle {
     width: 100%;

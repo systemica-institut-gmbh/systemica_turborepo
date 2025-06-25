@@ -5,6 +5,7 @@ import { FormContext } from "@context/forms.context";
 import TextField from "@ui-mui/textField";
 import Checkbox from "@ui-mui/checkbox";
 import { MealAllowanceFormData, MealAllowanceRowData } from "@app-types/forms";
+import { themeColors } from "@constants/colorCodes";
 
 const MealAllowance: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -82,7 +83,7 @@ const MealAllowance: React.FC = () => {
                             className="pedding-0"
                             fullWidth
                             type="text"
-                            focusColor="#005859"
+                            focusColor={themeColors.PrimaryColor}
                             variant="outlined"
                             {...register(`mealAllowance[${index}].mealDate`)}
                             multiline

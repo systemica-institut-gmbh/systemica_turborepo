@@ -8,6 +8,7 @@ import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
 import { IndividualParticipation as ParticipationEntry, IndividualParticipationFormData, activityTypeOptions, ControlledValues } from "@app-types/forms";
 import { Dayjs } from "dayjs";
+import { themeColors } from "@constants/colorCodes";
 
 const IndividualParticipation: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -129,7 +130,7 @@ const IndividualParticipation: React.FC = () => {
                                                 sx={{ pl: 1, pr: 1 }}
                                                 fullWidth
                                                 type="text"
-                                                focusColor="#005859"
+                                                focusColor={themeColors.PrimaryColor}
                                                 label="Veranstaltungstitel*"
                                                 variant="outlined"
                                                 value={item?.eventTitle || ""}
@@ -207,7 +208,7 @@ const IndividualParticipation: React.FC = () => {
                                                 sx={{ pl: 1 }}
                                                 fullWidth
                                                 type="number"
-                                                focusColor="#005859"
+                                                focusColor={themeColors.PrimaryColor}
                                                 label="UE*"
                                                 variant="outlined"
                                                 value={item?.teachingUnits || ""}
@@ -228,7 +229,7 @@ const IndividualParticipation: React.FC = () => {
                                         value={item?.type || ""}
                                         required={true}
                                         errorObject={errors?.[`type${index}`]}
-                                        focusColor="#005859"
+                                        focusColor={themeColors.PrimaryColor}
                                         register={register}
                                         control={control}
                                         setValue={(name: string, value: unknown) => {
@@ -257,7 +258,7 @@ const IndividualParticipation: React.FC = () => {
                                                 sx={{ pl: 1 }}
                                                 fullWidth
                                                 type="text"
-                                                focusColor="#005859"
+                                                focusColor={themeColors.PrimaryColor}
                                                 label="Betreuer:in*"
                                                 variant="outlined"
                                                 value={item?.supervisor || ""}
@@ -288,7 +289,7 @@ const IndividualParticipation: React.FC = () => {
                                                 sx={{ pr: 1 }}
                                                 fullWidth
                                                 type="number"
-                                                focusColor="#005859"
+                                                focusColor={themeColors.PrimaryColor}
                                                 label="Punkte"
                                                 variant="outlined"
                                                 value={item?.points || ""}
@@ -316,7 +317,7 @@ const IndividualParticipation: React.FC = () => {
                                                 sx={{ pl: 1 }}
                                                 fullWidth
                                                 type="text"
-                                                focusColor="#005859"
+                                                focusColor={themeColors.PrimaryColor}
                                                 label="VID"
                                                 variant="outlined"
                                                 value={item?.videoId || ""}
@@ -339,7 +340,7 @@ const IndividualParticipation: React.FC = () => {
                                                 sx={{ pr: 1 }}
                                                 fullWidth
                                                 type="text"
-                                                focusColor="#005859"
+                                                focusColor={themeColors.PrimaryColor}
                                                 label="AKNR"
                                                 variant="outlined"
                                                 value={item?.acknowledgeNumber || ""}
