@@ -1,16 +1,18 @@
-image: docker:24.0  
+image: docker:24.0.9  # Use a fixed version (match your runner's Docker)
 
 services:
-  - docker:dind
+  - name: docker:dind
+    alias: docker  # Ensures the service is reachable at "docker:2375"
+    command: ["--tls=false", "--host", "tcp://docker:2375"]  # Disable TLS for simplicity
 
 variables:
+  DOCKER_HOST: tcp://docker:2375  # Tell Docker CLI to use the dind service
   DOCKER_DRIVER: overlay2
-  DOCKER_BUILDKIT: 1  
-  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  DOCKER_TLS_CERTDIR: ""  # Disable TLS (for simplicity in testing)
+  DOCKER_BUILDKIT: 1  # Faster builds
 
 before_script:
-  - docker info  # Debugging: Verify Docker is working
-  - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+  - docker info  # Verify connection
 
 stages:
   - build
@@ -19,17 +21,15 @@ stages:
 build_image:
   stage: build
   script:
-    - docker build --pull -t "$IMAGE_TAG" .  
+    - docker build -t "$IMAGE_TAG" .
     - docker save -o docker-image.tar "$IMAGE_TAG"
   artifacts:
     paths:
       - docker-image.tar
     expire_in: 1 week
-  retry: 2 
 
 push_image:
   stage: push
   script:
     - docker push "$IMAGE_TAG"
   needs: ["build_image"]
-  retry: 2  
