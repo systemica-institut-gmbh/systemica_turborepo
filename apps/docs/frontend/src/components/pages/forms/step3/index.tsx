@@ -9,6 +9,15 @@ import Image from "next/image";
 import IndividualCertificate from "./individualCertificate";
 import ContinuingEducationCertificate from "./continuingEducationCertificate";
 import CancellationFeeInvoice from "./cancellationFeeInvoice";
+import IndividualParticipation from "./individualParticipation";
+import CompletionCertificate from "./completionCertificate";
+import OutPatientIntro from "./outPatientIntro";
+import ExamCasesCertificate from "./examCasesCertificate";
+import SelfDeclaration from "./selfDeclaration";
+import ExcessFreePoint from "./excessFreePoint";
+import ExpenseReimbursement from "./expenseReimbursement";
+import TravelExpense from "./travelExpense";
+import AdditionalQualification from "./additionalQualification";
 
 const Step3: React.FC = () => {
     const { state } = useContext(FormContext);
@@ -57,12 +66,12 @@ const Step3: React.FC = () => {
                                                     {state?.stepAll?.step1 === 2 && <IndividualCertificate />}
                                                     {state?.stepAll?.step1 === 3 && <ContinuingEducationCertificate />}
                                                     {state?.stepAll?.step1 === 4 && <IntermediateExamCertificate />}
-                                                    {/* {state?.stepAll?.step1 === 5 && <ContentIndividuellesTeilnahmebe />}
-                                                    {state?.stepAll?.step1 === 9 && <ContentAbschlussbescheinigung />}
-                                                    {state?.stepAll?.step1 === 10 && <ContentAmbulanzeinfuehrung />}
-                                                    {state?.stepAll?.step1 === 11 && <ContentPruefungsfaellebescheinigung />}
-                                                    {state?.stepAll?.step1 === 12 && <ContentSelbsterklaerung />}
-                                                    {state?.stepAll?.step1 === 14 && <ContentUeberschussFreieSpitze />} */}
+                                                    {state?.stepAll?.step1 === 5 && <IndividualParticipation />}
+                                                    {state?.stepAll?.step1 === 9 && <CompletionCertificate />}
+                                                    {state?.stepAll?.step1 === 10 && <OutPatientIntro />}
+                                                    {state?.stepAll?.step1 === 11 && <ExamCasesCertificate />}
+                                                    {state?.stepAll?.step1 === 12 && <SelfDeclaration />}
+                                                    {state?.stepAll?.step1 === 14 && <ExcessFreePoint />}
                                                 </div>
                                                 <div>
                                                     {state?.stepAll?.step1 !== 9 && state?.stepAll?.step1 !== 11 && state?.stepAll?.step1 !== 12 && state?.stepAll?.step1 !== 14 && (
@@ -88,15 +97,15 @@ const Step3: React.FC = () => {
                             )}
                             {state?.stepAll?.step1 === 6 && <CancellationFeeInvoice todaysDate={todaysDate} />}
 
-                            {/* {state?.stepAll?.step1 === 7 && <ContentAuslagenerstattungsbeleg todaysDate={todaysDate} />} */}
+                            {state?.stepAll?.step1 === 7 && <ExpenseReimbursement todaysDate={todaysDate} />}
 
-                            {/* {state?.stepAll?.step1 === 8 && <ContentReisekostenabrechnung todaysDate={todaysDate} />} */}
+                            {state?.stepAll?.step1 === 8 && <TravelExpense todaysDate={todaysDate} />}
                         </div>
                         {state?.stepAll?.step1 !== 6 && state?.stepAll?.step1 !== 12 && state?.stepAll?.step1 !== 14 && <Footer />}
                     </div>
                 </div >
             )}
-            {/* {state?.stepAll?.step1 === 13 && <ContentZusatzqualifizierung todaysDate={todaysDate} />} */}
+            {state?.stepAll?.step1 === 13 && <AdditionalQualification todaysDate={todaysDate} />}
         </>
     );
 };

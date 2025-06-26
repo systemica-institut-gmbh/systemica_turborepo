@@ -90,25 +90,9 @@ const PrivateCar: React.FC = () => {
         });
     };
 
-    const handleChange = useCallback(
-        (index: number, field: keyof PrivateCarRowData, value: string | Dayjs | null) => {
-            const updatedData = [...privateVehicle];
-            updatedData[index] = { ...updatedData[index], [field]: value };
-            setPrivateVehicle(updatedData);
-            setValue(`privateVehicle[${index}][${field}]`, value, { shouldValidate: true });
-            const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
-            if (!hasValue) {
-                Object.keys(updatedData[index]).forEach((key) => {
-                    clearErrors(`privateVehicle[${index}][${key}]`);
-                });
-            }
-        },
-        [clearErrors, setValue, privateVehicle]
-    );
-
-    const handleBlur = useCallback(() => {
+    const dispatchToContext = useCallback((data: PrivateCarRowData[]) => {
         // Convert Dayjs to Date for storage
-        const dataForStorage = privateVehicle.map(item => ({
+        const dataForStorage = data.map(item => ({
             ...item,
             date: item.date ? item.date.toDate() : null
         }));
@@ -118,7 +102,47 @@ const PrivateCar: React.FC = () => {
                 travelExpense: { ...state?.travelExpense, privateVehicle: dataForStorage },
             },
         });
-    }, [dispatch, privateVehicle, state?.travelExpense]);
+    }, [dispatch, state?.travelExpense]);
+
+    const handleBlur = useCallback(() => {
+        dispatchToContext(privateVehicle);
+    }, [dispatchToContext, privateVehicle]);
+
+    const handleChange = useCallback(
+        (index: number, field: keyof PrivateCarRowData, value: string | Dayjs | null) => {
+            const updatedData = [...privateVehicle];
+            updatedData[index] = { ...updatedData[index], [field]: value };
+            setPrivateVehicle(updatedData);
+            setValue(`privateVehicle[${index}].${field}`, value, { shouldValidate: true });
+            const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
+            if (!hasValue) {
+                Object.keys(updatedData[index]).forEach((key) => {
+                    clearErrors(`privateVehicle[${index}].${key}`);
+                });
+            }
+        },
+        [clearErrors, setValue, privateVehicle]
+    );
+
+    const handleDateChange = useCallback(
+        (index: number, value: Dayjs | null) => {
+            const updatedData = [...privateVehicle];
+            updatedData[index] = { ...updatedData[index], date: value };
+            setPrivateVehicle(updatedData);
+            setValue(`privateVehicle[${index}].date`, value, { shouldValidate: true });
+
+            const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
+            if (!hasValue) {
+                clearErrors(`privateVehicle[${index}].date`);
+            }
+
+            // Use dispatchToContext with setTimeout to avoid render cycle issues
+            setTimeout(() => {
+                dispatchToContext(updatedData);
+            }, 0);
+        },
+        [clearErrors, setValue, privateVehicle, dispatchToContext]
+    );
 
     return (
         <>
@@ -165,10 +189,7 @@ const PrivateCar: React.FC = () => {
                                 name={`privateVehicle[${index}].date`}
                                 control={control}
                                 rules={{
-                                    required: {
-                                        value: !!row?.startLocation || !!row?.endLocation || !!row?.mileage ? true : false,
-                                        message: "Dieses Feld ist ein Pflichtfeld",
-                                    },
+                                    required: row?.startLocation || row?.endLocation || row?.mileage ? true : false,
                                 }}
                                 render={({ field }) => (
                                     <>
@@ -199,17 +220,15 @@ const PrivateCar: React.FC = () => {
                                                     const validDate = formatToDayjs(newValue);
                                                     if (validDate && validDate.isValid()) {
                                                         field.onChange(validDate);
-                                                        handleChange(index, "date", validDate);
+                                                        handleDateChange(index, validDate);
                                                     }
                                                 }
                                             }}
-                                            onBlur={handleBlur}
                                             views={["year", "month", "day"]}
                                             openTo="day"
                                             label="Datum"
                                             format="DD.MM.YYYY"
                                         />
-                                        {errors?.privateVehicle?.[index]?.date && <span className="validationErr ml-2">{errors.privateVehicle[index].date?.message}</span>}
                                     </>
                                 )}
                             />

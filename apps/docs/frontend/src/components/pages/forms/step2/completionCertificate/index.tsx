@@ -340,6 +340,7 @@ const CompletionCertificate: React.FC = () => {
                                     gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                     className="pedding-0"
                                     sx={{ pr: 1, width: "100%" }}
+                                    minDate={row?.startDatePT || undefined}
                                     onBlur={handleBlur}
                                     onChange={(date: Dayjs | null) => {
                                         handleChange(index, "endDatePT", date);
@@ -473,6 +474,7 @@ const CompletionCertificate: React.FC = () => {
                                     gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                     className="pedding-0"
                                     sx={{ pr: 1, width: "100%" }}
+                                    minDate={row?.startDatePT || undefined}
                                     onBlur={handleBlur}
                                     onChange={(date: Dayjs | null) => {
                                         handleChange(index, "endDatePT", date, 2);

@@ -7,7 +7,7 @@ import TextField from "@ui-mui/textField";
 import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
 import { IndividualParticipation as ParticipationEntry, IndividualParticipationFormData, activityTypeOptions, ControlledValues } from "@app-types/forms";
-import { Dayjs } from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 import { themeColors } from "@constants/colorCodes";
 
 const IndividualParticipation: React.FC = () => {
@@ -184,6 +184,7 @@ const IndividualParticipation: React.FC = () => {
                                     required={false}
                                     gridSize={{ xs: 12, sm: 12, md: 6, xl: 6 }}
                                     sx={{ pr: 1, width: '100%' }}
+                                    minDate={item?.startDate ? dayjs(item.startDate) : undefined}
                                     onChange={(date: Dayjs | null) => handleDateChange(`endDate${index}`, date)}
                                 />
                             </Grid>

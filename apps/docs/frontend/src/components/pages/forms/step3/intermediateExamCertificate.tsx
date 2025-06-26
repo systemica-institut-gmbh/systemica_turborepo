@@ -3,7 +3,6 @@ import { FormContext } from "@context/forms.context";
 
 const IntermediateExamCertificate: React.FC = () => {
     const { state } = useContext(FormContext);
-    console.log('state', state);
 
     return (
         <>

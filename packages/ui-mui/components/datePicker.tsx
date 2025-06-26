@@ -52,7 +52,8 @@ const DatePicker: React.FC<MuiDatePickerProps> = ({
     defaultValue = null,
     className = 'pedding-0',
     sx = { pl: 1, width: '100%' },
-    value
+    value,
+    ...otherProps
 }) => {
     const muiMaxDate = dayjs("31.12.2099", "DD.MM.YYYY")
 
@@ -84,6 +85,7 @@ const DatePicker: React.FC<MuiDatePickerProps> = ({
                     }}
                     render={({ field }) => (
                         <MuiDatePicker
+                            {...otherProps}
                             label={label}
                             format={format}
                             value={value !== undefined ? value : (field.value || null)}

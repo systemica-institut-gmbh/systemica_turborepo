@@ -34,8 +34,8 @@ const FormInfo: React.FC = () => {
     } = useFormContext<FormInfoData>();
 
     // Watch values for controlled inputs
-    const watchedValues = watch(['mealAllowance24h', 'mealAllowance8h', 'overnightAllowance']);
-    const [mealAllowance24h, mealAllowance8h, overnightAllowance] = watchedValues;
+    const watchedValues = watch(['mealAllowance24h', 'mealAllowance8h', 'overnightAllowance', 'start']);
+    const [mealAllowance24h, mealAllowance8h, overnightAllowance, startDate] = watchedValues;
 
     const validateStartDate = (startDate: Dayjs | null) => {
         const endDate = getValues("end"); // end
@@ -148,6 +148,7 @@ const FormInfo: React.FC = () => {
                                 {...field}
                                 className="padding-0"
                                 sx={{ pr: [0, 0, 0, 1], width: "100%" }}
+                                minDate={startDate ? dayjs(startDate) : undefined}
                                 onChange={(date: Dayjs | null) => {
                                     field.onChange(date);
                                     dispatch({

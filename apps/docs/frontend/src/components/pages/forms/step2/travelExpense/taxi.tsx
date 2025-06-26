@@ -108,9 +108,9 @@ const Taxi: React.FC = () => {
         [setValue, taxi]
     );
 
-    const handleBlur = useCallback(() => {
+    const dispatchToContext = useCallback((data: TaxiRowData[]) => {
         // Convert Dayjs to Date for storage
-        const dataForStorage: TaxiData[] = taxi.map(item => ({
+        const dataForStorage: TaxiData[] = data.map(item => ({
             type: item.type,
             date: item.date ? item.date.toDate() : null,
             startLocation: item.startLocation,
@@ -124,7 +124,34 @@ const Taxi: React.FC = () => {
                 travelExpense: { ...state?.travelExpense, taxi: dataForStorage },
             },
         });
-    }, [dispatch, taxi, state?.travelExpense]);
+    }, [dispatch, state?.travelExpense]);
+
+    const handleBlur = useCallback(() => {
+        dispatchToContext(taxi);
+    }, [dispatchToContext, taxi]);
+
+    const handleDateChange = useCallback(
+        (index: number, value: Dayjs | null) => {
+            const updatedData = [...taxi];
+            if (!updatedData[index]) {
+                updatedData[index] = { type: "", date: null, startLocation: "", endLocation: "", receipts: null, amount: "" };
+            }
+            updatedData[index] = { ...updatedData[index], date: value };
+            setTaxi(updatedData);
+            setValue(`taxi.${index}.date` as any, value, { shouldValidate: true });
+
+            const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
+            if (!hasValue) {
+                clearErrors(`taxi.${index}.date`);
+            }
+
+            // Use dispatchToContext with setTimeout to avoid render cycle issues
+            setTimeout(() => {
+                dispatchToContext(updatedData);
+            }, 0);
+        },
+        [clearErrors, setValue, taxi, dispatchToContext]
+    );
 
     const validateReceipts = (value: FileList | undefined, index: number): string | boolean => {
         if (!value || value.length === 0) return true;
@@ -316,11 +343,13 @@ const Taxi: React.FC = () => {
                                                     const validDate = formatToDayjs(newValue);
                                                     if (validDate && validDate.isValid()) {
                                                         field.onChange(validDate);
-                                                        handleChange(index, "date", validDate);
+                                                        handleDateChange(index, validDate);
                                                     }
+                                                } else {
+                                                    field.onChange(null);
+                                                    handleDateChange(index, null);
                                                 }
                                             }}
-                                            onBlur={handleBlur}
                                             views={["year", "month", "day"]}
                                             openTo="day"
                                             label="Datum"

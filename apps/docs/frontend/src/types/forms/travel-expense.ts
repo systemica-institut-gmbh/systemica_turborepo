@@ -96,3 +96,59 @@ export interface ProcessedTravelFileData {
     file: File;
     fileName: string;
 }
+
+export interface TravelExpenseFormData {
+    title?: string;
+    firstName?: string;
+    lastName?: string;
+    iban?: string;
+    increasedMealAllowance?: string;
+    multiplier?: string;
+    travelType?: string;
+    start?: string;
+    end?: string;
+    purpose?: string;
+    destinations?: string;
+    mealAllowance24h?: string;
+    mealAllowance8h?: string;
+    overnightAllowance?: string;
+    licensePlate?: string;
+    reimbursementType?: string;
+    // German field names to match actual data structure
+    companyVehicle?: Array<{
+        amount?: string;
+        fuelReceipt?: { name?: string };
+    }>;
+    privateVehicle?: Array<{
+        date?: string;
+        startLocation?: string;
+        endLocation?: string;
+        mileage?: number;
+    }>;
+    taxi?: Array<{
+        amount?: string;
+        type?: string;
+        receipts?: { name?: string };
+        date?: string;
+        startLocation?: string;
+        endLocation?: string;
+    }>;
+    mealAllowance?: Array<{
+        mealDate?: string;
+        breakfast?: boolean;
+        lunch?: boolean;
+        dinner?: boolean;
+    }>;
+    accommodationCosts?: Array<{
+        checkIn?: string;
+        checkOut?: string;
+        costs?: string;
+        meals?: string;
+        receipts?: { name?: string };
+    }>;
+    travelIncidentalCosts?: Array<{
+        type?: string;
+        costs?: string;
+        receipts?: { name?: string };
+    }>;
+}

@@ -142,9 +142,9 @@ const OvernightCosts: React.FC = () => {
         return true;
     };
 
-    const handleBlur = useCallback(() => {
+    const dispatchToContext = useCallback((data: OvernightCostsRowData[]) => {
         // Convert Dayjs to Date for storage
-        const dataForStorage = overnightCosts.map(item => ({
+        const dataForStorage = data.map(item => ({
             checkIn: item.checkIn ? item.checkIn.toDate() : null,
             checkOut: item.checkOut ? item.checkOut.toDate() : null,
             costs: item.costs,
@@ -157,7 +157,34 @@ const OvernightCosts: React.FC = () => {
                 travelExpense: { ...state?.travelExpense, overnightCosts: dataForStorage },
             },
         });
-    }, [dispatch, state?.travelExpense, overnightCosts]);
+    }, [dispatch, state?.travelExpense]);
+
+    const handleBlur = useCallback(() => {
+        dispatchToContext(overnightCosts);
+    }, [dispatchToContext, overnightCosts]);
+
+    const handleDateChange = useCallback(
+        (index: number, field: 'checkIn' | 'checkOut', value: Dayjs | null) => {
+            const updatedData = [...overnightCosts];
+            if (!updatedData[index]) {
+                updatedData[index] = { checkIn: null, checkOut: null, costs: "", meals: "", receipts: null };
+            }
+            updatedData[index] = { ...updatedData[index], [field]: value };
+            setOvernightCosts(updatedData);
+            setValue(`overnightCosts[${index}].${field}` as any, value, { shouldValidate: true });
+
+            const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
+            if (!hasValue) {
+                clearErrors(`overnightCosts[${index}][${field}]`);
+            }
+
+            // Use dispatchToContext with setTimeout to avoid render cycle issues
+            setTimeout(() => {
+                dispatchToContext(updatedData);
+            }, 0);
+        },
+        [setValue, clearErrors, overnightCosts, dispatchToContext]
+    );
 
     return (
         <>
@@ -262,9 +289,8 @@ const OvernightCosts: React.FC = () => {
                                                 color: !row?.checkIn && (row?.checkOut || row?.costs || row?.meals || row?.receipts) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                             },
                                         }}
-                                        onBlur={handleBlur}
                                         onChange={(date: Dayjs | null) => {
-                                            handleChange(index, "checkIn", date);
+                                            handleDateChange(index, "checkIn", date);
                                         }}
                                     />
                                 </Grid>
@@ -277,6 +303,7 @@ const OvernightCosts: React.FC = () => {
                                         required={checkOutRequired}
                                         gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                         className="pedding-0"
+                                        minDate={row?.checkIn || undefined}
                                         sx={{
                                             width: "100%",
                                             "& fieldset, & .MuiOutlinedInput-root fieldset": {
@@ -290,9 +317,8 @@ const OvernightCosts: React.FC = () => {
                                                 color: !row?.checkOut && (row?.checkIn || row?.costs || row?.meals || row?.receipts) ? themeColors.ErrorCode : themeColors.PrimaryColor,
                                             },
                                         }}
-                                        onBlur={handleBlur}
                                         onChange={(date: Dayjs | null) => {
-                                            handleChange(index, "checkOut", date);
+                                            handleDateChange(index, "checkOut", date);
                                         }}
                                     />
                                 </Grid>

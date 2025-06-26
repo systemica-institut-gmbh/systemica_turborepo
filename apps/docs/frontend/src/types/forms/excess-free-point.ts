@@ -1,4 +1,9 @@
 export interface ExcessFreePointFormData {
-    details: string;
-    iAgree: boolean;
+    // Personal Information (needed for display)
+    firstName?: string;
+    lastName?: string;
+
+    // Excess Free Point specific fields
+    details?: string;
+    iAgree?: boolean;
 }
