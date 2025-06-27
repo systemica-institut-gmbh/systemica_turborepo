@@ -2,75 +2,14 @@
 
 import React, { createContext, useReducer, ReactNode } from 'react';
 import {
-    ControlledValues,
-    FormStep,
-    IndividualParticipation,
-    TravelExpenseData,
-    CompletionCertificateFormData,
-    ExamCasesCertificateFormData,
-    Step2Data,
-    Step3Data,
-    Step4Data,
-    StepAllData
+    StepAllData,
+    FormContextState,
+    FormContextAction,
+    FormContextType
 } from "@app-types/forms";
 
-// Form context state interface
-interface FormState {
-    step1?: FormStep;
-    step2?: Step2Data; // Proper type for step2 data
-    step3?: Step3Data; // Proper type for step3 data
-    step4?: Step4Data; // Proper type for step4 data
-    stepAll?: StepAllData; // Merged step data for preview
-    controlledValues?: ControlledValues;
-    uploadedAttachments?: File[]; // uploadedAnlagen
-    individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
-    travelExpense?: TravelExpenseData; // Reisekosten (travel expense data)
-    completionCertificate?: CompletionCertificateFormData; // Abschlussbescheinigung
-    examCasesCertificate?: ExamCasesCertificateFormData; // Prüfungsfällebescheinigung
-}
-
-// Form context action types
-type FormActionType =
-    | 'STEP1'
-    | 'STEP2' // Added for step2
-    | 'STEP3' // Added for step3
-    | 'STEP4' // Added for step4
-    | 'STEPALL' // Added for stepall
-    | 'CONTROLLED_VALUES'
-    | 'UPLOADED_ATTACHMENTS' // UPLOADED_ANLAGEN
-    | 'INDIVIDUAL_PARTICIPATION' // INDIVIDUELLE_TEILNAHME
-    | 'UPDATE_TRAVEL_EXPENSE' // UPDATE_REISEKOSTEN (travel expense updates)
-    | 'UPDATE_COMPLETION_CERTIFICATE' // UPDATE_ABSCHLUSSBESCHEINIGUNG
-    | 'UPDATE_EXAM_CASES_CERTIFICATE' // UPDATE_PRUEFUNGSFAELLEBESCHEINIGUNG
-    | 'CLEAR_TRAVEL_COSTS' // Added for clearing travel costs
-    | 'CLEAR_COMPLETION_CERTIFICATE'; // Added for clearing completion certificate
-
-// Form context action interface
-interface FormAction {
-    type: FormActionType;
-    payload?: {
-        step1?: FormStep;
-        step2?: Step2Data; // Proper type for step2 data
-        step3?: Step3Data; // Proper type for step3 data
-        step4?: Step4Data; // Proper type for step4 data
-        stepAll?: StepAllData; // Merged step data
-        controlledValues?: ControlledValues;
-        uploadedAttachments?: File[]; // uploadedAnlagen
-        individualParticipation?: IndividualParticipation[]; // individuelleTeilnhme
-        travelExpense?: TravelExpenseData; // Reisekosten (travel expense data)
-        completionCertificate?: CompletionCertificateFormData; // Abschlussbescheinigung
-        examCasesCertificate?: ExamCasesCertificateFormData; // Prüfungsfällebescheinigung
-    };
-}
-
-// Form context interface
-interface FormContextType {
-    state: FormState | null;
-    dispatch: (action: FormAction) => void;
-}
-
 // Initial state
-const initialState: FormState = {
+const initialState: FormContextState = {
     step1: undefined,
     step2: undefined,
     step3: undefined,
@@ -85,7 +24,7 @@ const initialState: FormState = {
 };
 
 // Reducer function
-const formReducer = (state: FormState, action: FormAction): FormState => {
+const formReducer = (state: FormContextState, action: FormContextAction): FormContextState => {
     switch (action.type) {
         case 'STEP1':
             return {

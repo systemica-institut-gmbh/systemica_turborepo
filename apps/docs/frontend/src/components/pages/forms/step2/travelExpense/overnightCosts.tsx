@@ -6,7 +6,7 @@ import { FormContext } from "@context/forms.context";
 import { useFormContext } from "react-hook-form";
 import { Dayjs } from "dayjs";
 import { formatToDayjs } from "@utils/formatToDayjs";
-import { ControlledValues, OvernightCostsData, OvernightCostsFormData, OvernightCostsRowData } from "@app-types/forms";
+import { ControlledValues, OvernightCostsData, OvernightCostsField, OvernightCostsFormData, OvernightCostsRowData } from "@app-types/forms";
 import { themeColors } from "@constants/colorCodes";
 
 const initialOvernightCosts: OvernightCostsRowData = {
@@ -74,7 +74,7 @@ const OvernightCosts: React.FC = () => {
 
         const updatedRows = overnightCosts.filter((_, rowIndex) => rowIndex !== index);
         setOvernightCosts(updatedRows);
-        setValue(`overnightCosts[${index}].receipts`, "");
+        setValue(`overnightCosts[${index}].receipts` as OvernightCostsField, null);
 
         // Convert Dayjs to Date for storage
         const dataForStorage = updatedRows.map(item => ({
@@ -101,7 +101,11 @@ const OvernightCosts: React.FC = () => {
             updatedData[index] = { ...updatedData[index], [field]: value };
             setOvernightCosts(updatedData);
 
-            setValue(`overnightCosts[${index}].${field}`, value, {
+            // Convert Dayjs to Date for form storage
+            const formValue: string | File | Date | null = (field === 'checkIn' || field === 'checkOut') && value && typeof value === 'object' && 'toDate' in value
+                ? (value as Dayjs).toDate()
+                : value as (string | File | Date | null);
+            setValue(`overnightCosts[${index}].${field}` as OvernightCostsField, formValue, {
                 shouldValidate: true,
             });
 
@@ -121,7 +125,7 @@ const OvernightCosts: React.FC = () => {
             const isValidType = ["application/pdf"].includes(file.type);
             const isValidSize = file.size <= 1024 * 1024;
             if (!isValidType || !isValidSize) {
-                setValue(`overnightCosts[${index}].receipts`, "");
+                setValue(`overnightCosts[${index}].receipts` as OvernightCostsField, null);
                 return "Die Datei sollte im PDF Format vorliegen und kleiner als 1MB sein";
             } else {
                 clearErrors(`overnightCosts[${index}].receipts`);
@@ -131,7 +135,7 @@ const OvernightCosts: React.FC = () => {
                     return newReceipts;
                 });
 
-                setValue(`overnightCosts[${index}].receipts`, file, {
+                setValue(`overnightCosts[${index}].receipts` as OvernightCostsField, file, {
                     shouldValidate: true,
                 });
                 const updatedData = [...overnightCosts];
@@ -171,7 +175,7 @@ const OvernightCosts: React.FC = () => {
             }
             updatedData[index] = { ...updatedData[index], [field]: value };
             setOvernightCosts(updatedData);
-            setValue(`overnightCosts[${index}].${field}` as any, value, { shouldValidate: true });
+            setValue(`overnightCosts[${index}].${field}` as OvernightCostsField, value ? value.toDate() : null, { shouldValidate: true });
 
             const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
             if (!hasValue) {

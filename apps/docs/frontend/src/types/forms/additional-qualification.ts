@@ -1,11 +1,13 @@
-export interface AdditionalQualificationFormData {
-    procedure: string;
-    additionalQualificationOption: {
-        emdr: boolean;
-        childAndAdolescentPsychotherapy: boolean;
-        groupPsychotherapy: boolean;
-        pmrAutogenicTrainingAndHypnosis: boolean;
+export interface AdditionalQualificationOption {
+    additionalQualificationOption?: {
+        emdr?: boolean;
+        childAndAdolescentPsychotherapy?: boolean;
+        groupPsychotherapy?: boolean;
+        pmrAutogenicTrainingAndHypnosis?: boolean;
     };
+}
+export interface AdditionalQualificationFormData extends AdditionalQualificationOption {
+    procedure?: string | null;
 }
 
 export const procedureOptions = [

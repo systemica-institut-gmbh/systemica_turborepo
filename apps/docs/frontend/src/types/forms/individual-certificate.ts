@@ -1,5 +1,5 @@
-export interface IndividualCertificateFormData {
-    subject?: string; // Betreff
-    address?: string; // Ansprache
-    customText?: string; // Wunschtext
+import { CommonFormFields } from './common';
+
+export interface IndividualCertificateFormData extends CommonFormFields {
+    // All fields inherited from CommonFormFields
 }

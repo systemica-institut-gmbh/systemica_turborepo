@@ -7,16 +7,14 @@ import { FormContext } from "@context/forms.context";
 import { useFormContext } from "react-hook-form";
 import { Dayjs } from "dayjs";
 import { formatToDayjs } from "@utils/formatToDayjs";
-import { ControlledValues } from "@app-types/forms";
-import { CompletionCertificateFormData, PracticalActivityData } from "@app-types/forms";
+import {
+    ControlledValues,
+    CompletionCertificateFormData,
+    PracticalActivityData,
+    PracticalActivityRowData,
+    CompletionCertificateField
+} from "@app-types/forms";
 import { themeColors } from "@constants/colorCodes";
-
-interface PracticalActivityRowData {
-    cooperationPartnerPT?: string;
-    scopePT?: string;
-    startDatePT?: Dayjs | null;
-    endDatePT?: Dayjs | null;
-}
 
 const initialPracticalActivity: PracticalActivityRowData = {
     cooperationPartnerPT: "",
@@ -56,7 +54,7 @@ const CompletionCertificate: React.FC = () => {
     const addMore = (flag: number = 1) => {
         if (!state) return;
 
-        let updateState = { ...state.completionCertificate };
+        const updateState = { ...state.completionCertificate };
         if (flag === 1) {
             const updatedRows = [...practicalActivity, initialPracticalActivity];
             setPracticalActivity(updatedRows);
@@ -79,19 +77,17 @@ const CompletionCertificate: React.FC = () => {
 
         dispatch({
             type: "UPDATE_COMPLETION_CERTIFICATE",
-            payload: {
-                completionCertificate: updateState,
-            },
+            payload: { completionCertificate: updateState },
         });
     };
 
     const deleteRow = (index: number, flag: number = 1) => {
         if (!state) return;
 
-        let updateState = { ...state.completionCertificate };
+        const updateState = { ...state.completionCertificate };
         if (flag === 1 && (updateState?.practicalActivity?.length || 0) > 1) {
-            clearErrors(`practicalActivity[${index}]`);
-            let updatedRows = practicalActivity.filter((_, rowIndex) => rowIndex !== index);
+            clearErrors(`practicalActivity[${index}]` as CompletionCertificateField);
+            const updatedRows = practicalActivity.filter((_, rowIndex) => rowIndex !== index);
             setPracticalActivity(updatedRows);
             updateState.practicalActivity = updatedRows.map(row => ({
                 cooperationPartnerPT: row.cooperationPartnerPT,
@@ -100,8 +96,8 @@ const CompletionCertificate: React.FC = () => {
                 endDatePT: row.endDatePT ? row.endDatePT.toDate() : null,
             }));
         } else if (flag === 2 && (updateState?.practicalActivity2?.length || 0) > 1) {
-            clearErrors(`practicalActivity2[${index}]`);
-            let updatedRows = practicalActivity2.filter((_, rowIndex) => rowIndex !== index);
+            clearErrors(`practicalActivity2[${index}]` as CompletionCertificateField);
+            const updatedRows = practicalActivity2.filter((_, rowIndex) => rowIndex !== index);
             setPracticalActivity2(updatedRows);
             updateState.practicalActivity2 = updatedRows.map(row => ({
                 cooperationPartnerPT: row.cooperationPartnerPT,
@@ -124,22 +120,30 @@ const CompletionCertificate: React.FC = () => {
             const toUpdateData = flag === 1 ? [...practicalActivity] : [...practicalActivity2];
             toUpdateData[index] = { ...toUpdateData[index], [field]: value };
 
-            let hasValue = Object.values(toUpdateData[index]).some((val) => val !== "" && val !== null && val !== undefined);
+            const hasValue = Object.values(toUpdateData[index]).some((val) => val !== "" && val !== null && val !== undefined);
 
             if (flag === 1) {
                 setPracticalActivity(toUpdateData);
-                setValue(`practicalActivity[${index}][${field}]` as any, value, { shouldValidate: true });
+                // Convert Dayjs to Date for form storage
+                const formValue: string | Date | null = (field === 'startDatePT' || field === 'endDatePT') && value && typeof value === 'object' && 'toDate' in value
+                    ? (value as Dayjs).toDate()
+                    : value as (string | Date | null);
+                setValue(`practicalActivity[${index}][${field}]` as CompletionCertificateField, formValue, { shouldValidate: true });
                 if (!hasValue) {
                     Object.keys(toUpdateData[index]).forEach((key) => {
-                        clearErrors(`practicalActivity[${index}][${key}]` as any);
+                        clearErrors(`practicalActivity[${index}][${key}]` as CompletionCertificateField);
                     });
                 }
             } else if (flag === 2) {
                 setPracticalActivity2(toUpdateData);
-                setValue(`practicalActivity2[${index}][${field}]` as any, value, { shouldValidate: true });
+                // Convert Dayjs to Date for form storage
+                const formValue2: string | Date | null = (field === 'startDatePT' || field === 'endDatePT') && value && typeof value === 'object' && 'toDate' in value
+                    ? (value as Dayjs).toDate()
+                    : value as (string | Date | null);
+                setValue(`practicalActivity2[${index}][${field}]` as CompletionCertificateField, formValue2, { shouldValidate: true });
                 if (!hasValue) {
                     Object.keys(toUpdateData[index]).forEach((key) => {
-                        clearErrors(`practicalActivity2[${index}][${key}]` as any);
+                        clearErrors(`practicalActivity2[${index}][${key}]` as CompletionCertificateField);
                     });
                 }
             }
@@ -151,7 +155,7 @@ const CompletionCertificate: React.FC = () => {
         (flag: number = 1) => {
             if (!state) return;
 
-            let updateState = { ...state.completionCertificate };
+            const updateState = { ...state.completionCertificate };
             if (flag === 1) {
                 updateState.practicalActivity = practicalActivity.map(row => ({
                     cooperationPartnerPT: row.cooperationPartnerPT,
@@ -260,7 +264,7 @@ const CompletionCertificate: React.FC = () => {
                                     label="Kooperationspartner der PT I"
                                     variant="outlined"
                                     multiline
-                                    {...register(`practicalActivity[${index}].cooperationPartnerPT` as any, {
+                                    {...register(`practicalActivity[${index}].cooperationPartnerPT` as CompletionCertificateField, {
                                         required: !!row?.scopePT || !!row?.startDatePT || !!row?.endDatePT,
                                     })}
                                     onChange={(e) => handleChange(index, "cooperationPartnerPT", e?.target?.value)}
@@ -278,7 +282,7 @@ const CompletionCertificate: React.FC = () => {
                                     focusColor={themeColors.PrimaryColor}
                                     label="Umfang PT I"
                                     variant="outlined"
-                                    {...register(`practicalActivity[${index}].scopePT` as any, {
+                                    {...register(`practicalActivity[${index}].scopePT` as CompletionCertificateField, {
                                         required: !!row?.cooperationPartnerPT || !!row?.startDatePT || !!row?.endDatePT,
                                         validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                     })}
@@ -394,7 +398,7 @@ const CompletionCertificate: React.FC = () => {
                                     label="Kooperationspartner der PT II"
                                     variant="outlined"
                                     multiline
-                                    {...register(`practicalActivity2[${index}].cooperationPartnerPT` as any, {
+                                    {...register(`practicalActivity2[${index}].cooperationPartnerPT` as CompletionCertificateField, {
                                         required: !!row?.scopePT || !!row?.startDatePT || !!row?.endDatePT,
                                     })}
                                     onChange={(e) => handleChange(index, "cooperationPartnerPT", e?.target?.value, 2)}
@@ -412,7 +416,7 @@ const CompletionCertificate: React.FC = () => {
                                     focusColor={themeColors.PrimaryColor}
                                     label="Umfang PT II"
                                     variant="outlined"
-                                    {...register(`practicalActivity2[${index}].scopePT` as any, {
+                                    {...register(`practicalActivity2[${index}].scopePT` as CompletionCertificateField, {
                                         required: !!row?.cooperationPartnerPT || !!row?.startDatePT || !!row?.endDatePT,
                                         validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                     })}

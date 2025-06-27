@@ -7,7 +7,7 @@ const OutPatientIntro = () => {
   return (
     <>
       <div className="invoinum spbot">
-        geb. am {state?.stepAll?.birthDate} in {state?.stepAll?.birthPlace}
+        geb. am {state?.stepAll?.birthDate as string} in {state?.stepAll?.birthPlace}
       </div>
       <div className="invoinum spbot">hat an der Ausbildungs- und Ambulanzeinführung/-begleitung am Systemica Institut im Umfang von 30 UE teilgenommen.</div>
     </>

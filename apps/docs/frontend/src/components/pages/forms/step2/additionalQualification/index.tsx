@@ -100,7 +100,7 @@ const AdditionalQualification: React.FC = () => {
                                 EMDR
                             </span>
                         }
-                        checked={state?.controlledValues?.additionalQualificationOption.emdr}
+                        checked={state?.controlledValues?.additionalQualificationOption?.emdr || false}
                         {...register("additionalQualificationOption.emdr")}
                         onChange={handleCheckboxChange("emdr")}
                         sx={{ pl: [0.5, 0.5, 1.5] }}
@@ -148,7 +148,7 @@ const AdditionalQualification: React.FC = () => {
                                 Kinder- und Jugendlichenpsychotherapie
                             </span>
                         }
-                        checked={state?.controlledValues?.additionalQualificationOption.childAndAdolescentPsychotherapy}
+                        checked={state?.controlledValues?.additionalQualificationOption?.childAndAdolescentPsychotherapy || false}
                         {...register("additionalQualificationOption.childAndAdolescentPsychotherapy")}
                         onChange={handleCheckboxChange("childAndAdolescentPsychotherapy")}
                         sx={{ pl: [0.5, 0.5, 1.5] }}
@@ -196,7 +196,7 @@ const AdditionalQualification: React.FC = () => {
                                 Psychotherapie in Gruppen
                             </span>
                         }
-                        checked={state?.controlledValues?.additionalQualificationOption.groupPsychotherapy}
+                        checked={state?.controlledValues?.additionalQualificationOption?.groupPsychotherapy || false}
                         {...register("additionalQualificationOption.groupPsychotherapy")}
                         onChange={handleCheckboxChange("groupPsychotherapy")}
                         sx={{ pl: [0.5, 0.5, 1.5] }}
@@ -244,7 +244,7 @@ const AdditionalQualification: React.FC = () => {
                                 PMR, AT und Hypnose
                             </span>
                         }
-                        checked={state?.controlledValues?.additionalQualificationOption.pmrAutogenicTrainingAndHypnosis}
+                        checked={state?.controlledValues?.additionalQualificationOption?.pmrAutogenicTrainingAndHypnosis || false}
                         {...register("additionalQualificationOption.pmrAutogenicTrainingAndHypnosis")}
                         onChange={handleCheckboxChange("pmrAutogenicTrainingAndHypnosis")}
                         sx={{ pl: [0.5, 0.5, 1.5] }}

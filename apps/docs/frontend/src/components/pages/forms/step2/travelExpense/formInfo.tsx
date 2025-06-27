@@ -7,20 +7,8 @@ import DateTimePicker from "@ui-mui/dateTimePicker";
 import TextField from "@ui-mui/textField";
 import { ControlledValues } from "@app-types/forms";
 import { Ubernachtungspauschale, Verpflegungsmeh24h, Verpflegungsmeh8h } from "../../../../../constants";
+import { FormInfoData } from "@app-types/forms";
 import { themeColors } from "@constants/colorCodes";
-
-interface FormInfoData {
-    start: Dayjs | null; // Beginn
-    end: Dayjs | null; // Ende
-    travelType: "Inland" | "Ausland" | ""; // Reisetyp
-    increasedMealAllowance: boolean; // ErhoehterVerpflegungsaufwand
-    multiplier: string; // Multiplikator
-    mealAllowance24h: string; // Verpflegungsmeh24h
-    mealAllowance8h: string; // Verpflegungsmeh8h
-    overnightAllowance: string; // Übernachtungspauschale
-    destinations: string; // Reiseziele
-    purpose: string; // Anlass
-}
 
 const FormInfo: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);

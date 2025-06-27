@@ -1,7 +1,7 @@
-import { SelectOption } from "./common";
+import { SelectOption, CommonFormFields } from "./common";
 
-export interface IndividualParticipationFormData {
-    [key: string]: unknown;
+export interface IndividualParticipationFormData extends CommonFormFields, Record<string, unknown> {
+    individualParticipation: ProcessedIndividualParticipationData[];
 }
 
 // Activity type options for individual participation

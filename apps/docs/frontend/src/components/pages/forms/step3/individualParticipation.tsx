@@ -9,7 +9,7 @@ const IndividualParticipation = () => {
     <>
       <div className="invoinum spbot">
         {state?.stepAll?.title} {state?.stepAll?.firstName}{" "}
-        {state?.stepAll?.lastName}, geboren am {state?.stepAll?.birthDate} in{" "}
+        {state?.stepAll?.lastName}, geboren am {state?.stepAll?.birthDate as string} in{" "}
         {state?.stepAll?.birthPlace}, hat an der/den folgenden Veranstaltungen
         teilgenommen:
       </div>

@@ -3,26 +3,20 @@ import { useCallback, useContext, useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
 import { FormContext } from "@context/forms.context";
-import { CompanyVehicleData } from "@app-types/forms";
+import {
+    CompanyVehicleData,
+    CompanyVehicleFormData,
+    CompanyVehicleRowData,
+    CompanyVehicleField
+} from "@app-types/forms";
 import { themeColors } from "@constants/colorCodes";
 
-interface CompanyCarFormData {
-    companyVehicle: CompanyVehicleData[]; // Firmenfahrzeug
-    licensePlate?: string;
-    [key: string]: any;
-}
-
-interface CompanyCarRowData {
-    fuelReceipt?: File | null; // tankbeleg
-    amount?: string; // betrag
-}
-
-const initialCompanyVehicle: CompanyCarRowData = {
+const initialCompanyVehicle: CompanyVehicleRowData = {
     fuelReceipt: null, // tankbeleg
     amount: "", // betrag
 };
 
-const CompanyCar: React.FC = () => {
+const CompanyVehicle: React.FC = () => {
     const [carFuelReceipts, setCarFuelReceipts] = useState<string[]>([]); // pkwTankbelege
     const { state, dispatch } = useContext(FormContext);
     const {
@@ -30,8 +24,8 @@ const CompanyCar: React.FC = () => {
         clearErrors,
         setValue,
         formState: { errors },
-    } = useFormContext<CompanyCarFormData>();
-    const [companyVehicle, setCompanyVehicle] = useState<CompanyCarRowData[]>(
+    } = useFormContext<CompanyVehicleFormData>();
+    const [companyVehicle, setCompanyVehicle] = useState<CompanyVehicleRowData[]>(
         state?.travelExpense?.companyVehicle || [] // Firmenfahrzeug → companyVehicle
     );
 
@@ -84,7 +78,7 @@ const CompanyCar: React.FC = () => {
     };
 
     const handleChange = useCallback(
-        (index: number, field: keyof CompanyCarRowData, value: string | File) => {
+        (index: number, field: keyof CompanyVehicleRowData, value: string | File) => {
             const updatedData = [...companyVehicle]; // firmenfahrzeug → companyVehicle
             updatedData[index] = { ...updatedData[index], [field]: value };
 
@@ -125,7 +119,7 @@ const CompanyCar: React.FC = () => {
             const isValidSize = file.size <= 1024 * 1024;
 
             if (!isValidType || !isValidSize) {
-                setValue(`companyVehicle[${index}].fuelReceipt`, ""); // Firmenfahrzeug.tankbeleg → companyVehicle.fuelReceipt
+                setValue(`companyVehicle[${index}].fuelReceipt` as CompanyVehicleField, ""); // Firmenfahrzeug.tankbeleg → companyVehicle.fuelReceipt
                 return "Die Datei sollte im PDF Format vorliegen und kleiner als 1MB sein";
             } else {
                 clearErrors(`companyVehicle[${index}].fuelReceipt`); // Firmenfahrzeug.tankbeleg → companyVehicle.fuelReceipt
@@ -135,7 +129,7 @@ const CompanyCar: React.FC = () => {
                     return newReceipts;
                 });
 
-                setValue(`companyVehicle[${index}].fuelReceipt`, file, { // Firmenfahrzeug.tankbeleg → companyVehicle.fuelReceipt
+                setValue(`companyVehicle[${index}].fuelReceipt` as CompanyVehicleField, file, { // Firmenfahrzeug.tankbeleg → companyVehicle.fuelReceipt
                     shouldValidate: true,
                 });
 
@@ -333,4 +327,4 @@ const CompanyCar: React.FC = () => {
     );
 };
 
-export default CompanyCar;
+export default CompanyVehicle;

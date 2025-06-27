@@ -4,7 +4,7 @@ import { useFormContext } from "react-hook-form";
 import { FormContext } from "@context/forms.context";
 import TextField from "@ui-mui/textField";
 import Checkbox from "@ui-mui/checkbox";
-import { MealAllowanceFormData, MealAllowanceRowData } from "@app-types/forms";
+import { MealAllowanceField, MealAllowanceFormData, MealAllowanceRowData } from "@app-types/forms";
 import { themeColors } from "@constants/colorCodes";
 
 const MealAllowance: React.FC = () => {
@@ -35,8 +35,6 @@ const MealAllowance: React.FC = () => {
             },
         });
     };
-
-    console.log('state?.travelExpense?.mealAllowance', state?.travelExpense?.mealAllowance);
 
     return (
         <>
@@ -85,7 +83,7 @@ const MealAllowance: React.FC = () => {
                             type="text"
                             focusColor={themeColors.PrimaryColor}
                             variant="outlined"
-                            {...register(`mealAllowance[${index}].mealDate`)}
+                            {...register(`mealAllowance[${index}].mealDate` as MealAllowanceField)}
                             multiline
                             value={row?.mealDate || ""}
                             slotProps={{
@@ -118,10 +116,10 @@ const MealAllowance: React.FC = () => {
                                 </span>
                             }
                             checked={row.breakfast ? true : false}
-                            {...register(`mealAllowance[${index}].breakfast`)}
+                            {...register(`mealAllowance[${index}].breakfast` as MealAllowanceField)}
                             onChange={(e) => {
                                 const isChecked = e.target.checked;
-                                setValue(`mealAllowance[${index}].breakfast`, isChecked);
+                                setValue(`mealAllowance[${index}].breakfast` as MealAllowanceField, isChecked);
                                 handleChange(index, "breakfast", isChecked);
                             }}
                             sx={{
@@ -170,10 +168,10 @@ const MealAllowance: React.FC = () => {
                                 </span>
                             }
                             checked={row.lunch ? true : false}
-                            {...register(`mealAllowance[${index}].lunch`)}
+                            {...register(`mealAllowance[${index}].lunch` as MealAllowanceField)}
                             onChange={(e) => {
                                 const isChecked = e.target.checked;
-                                setValue(`mealAllowance[${index}].lunch`, isChecked);
+                                setValue(`mealAllowance[${index}].lunch` as MealAllowanceField, isChecked);
                                 handleChange(index, "lunch", isChecked);
                             }}
                             sx={{
@@ -228,10 +226,10 @@ const MealAllowance: React.FC = () => {
                                 </span>
                             }
                             checked={row.dinner ? true : false}
-                            {...register(`mealAllowance[${index}].dinner`)}
+                            {...register(`mealAllowance[${index}].dinner` as MealAllowanceField)}
                             onChange={(e) => {
                                 const isChecked = e.target.checked;
-                                setValue(`mealAllowance[${index}].dinner`, isChecked);
+                                setValue(`mealAllowance[${index}].dinner` as MealAllowanceField, isChecked);
                                 handleChange(index, "dinner", isChecked);
                             }}
                             sx={{

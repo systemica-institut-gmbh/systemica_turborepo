@@ -7,7 +7,7 @@ const ExamCasesCertificate = () => {
   return (
     <>
       <div className="invoinum spbot">
-        geb. am {state?.stepAll?.birthDate} in {state?.stepAll?.birthPlace}
+        geb. am {state?.stepAll?.birthDate as string} in {state?.stepAll?.birthPlace}
       </div>
       <div className="invoinum spbot">
         hat am {state?.stepAll?.submissionDate} zwei Prüfungsfälle in vierfacher Ausführung bei unserem Ausbildungsinstitut nach § 6 des Psychotherapeutengesetzes

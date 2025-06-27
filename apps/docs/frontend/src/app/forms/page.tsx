@@ -13,7 +13,7 @@ import { useForm } from "react-hook-form";
 import dayjs from "dayjs";
 import { toast } from "react-hot-toast";
 import {
-    ProcessedMealAllowanceData,
+    MealAllowanceData,
     ProcessedPracticalActivityData,
     ProcessedIndividualParticipationData,
     Step2Data,
@@ -22,7 +22,8 @@ import {
     ProcessedTravelFileData,
     PdfGenerationData,
     PdfGenerationRequest,
-    PdfGenerationResponse
+    PdfGenerationResponse,
+    FormsPageData
 } from "@app-types/forms";
 import {
     savePdfs,
@@ -30,39 +31,6 @@ import {
     generatePdf,
     getFileExtension,
 } from "@services/forms.service";
-
-// Define the form data interface
-interface FormData {
-    // Personal Information
-    salutation?: string;
-    title?: string;
-    firstName?: string;
-    lastName?: string;
-    streetAndHouseNumber?: string;
-    postalCode?: string;
-    city?: string;
-    country?: string;
-    birthDate?: Date;
-    birthPlace?: string;
-
-    // Training Certificate
-    address?: string;
-    startDate?: Date;
-    endDate?: Date;
-
-    // Individual Certificate
-    subject?: string;
-    customText?: string;
-
-    // Continuing Education Certificate
-    specialistPsychotherapist?: string;
-
-    // IBAN (for specific steps)
-    iban?: string;
-
-    // Other form fields as needed
-    [key: string]: unknown;
-}
 
 export default function FormPage() {
     const [activeStep, setActiveStep] = useState(1);
@@ -107,14 +75,14 @@ export default function FormPage() {
         setLoading(false);
     };
 
-    const handleFormSubmit = async (data: FormData): Promise<void> => {
+    const handleFormSubmit = async (data: FormsPageData): Promise<void> => {
         if (activeStep === 2) {
-            let mealAllowance: ProcessedMealAllowanceData[] = [];
+            let mealAllowance: MealAllowanceData[] = [];
 
             if (state?.travelExpense?.mealAllowance && state.travelExpense.mealAllowance.length > 0) {
                 mealAllowance = state.travelExpense.mealAllowance.map((item) => {
                     return {
-                        date: item?.mealDate || '',
+                        mealDate: item?.mealDate || '',
                         breakfast: item?.breakfast || false,
                         dinner: item?.dinner || false,
                         lunch: item?.lunch || false,
@@ -217,7 +185,7 @@ export default function FormPage() {
                 step2 = {
                     ...step2,
                     companyVehicle: state.travelExpense?.companyVehicle,
-                    privateCar: state.travelExpense?.privateVehicle,
+                    privateVehicle: state.travelExpense?.privateVehicle,
                     taxi: state.travelExpense?.taxi,
                     travelIncidentalCosts: state.travelExpense?.travelIncidentalCosts,
                     overnightCosts: state.travelExpense?.overnightCosts,
@@ -277,7 +245,7 @@ export default function FormPage() {
                     const pdfs = await savePdfs(formData);
 
                     if (pdfs?.status === 200) {
-                        const filenames = pdfs?.data?.data;
+                        const filenames = pdfs?.data?.data as string[];
                         generatePdfFn({ ...stepAll, filenames });
                     }
                 } catch {
@@ -293,7 +261,7 @@ export default function FormPage() {
                     const pdfs = await savePdfs(formData);
 
                     if (pdfs?.status === 200) {
-                        const filenames = pdfs?.data?.data;
+                        const filenames = pdfs?.data?.data as string[];
                         generatePdfFn({ ...stepAll, filenames });
                     }
                 } catch {
@@ -510,7 +478,7 @@ export default function FormPage() {
                     <div className="form-middle">
                         <Box sx={{ width: "100%" }} className="stepperstopNav">
                             <Steppers activeStep={activeStep} steps={steps} />
-                            <Form<FormData>
+                            <Form<FormsPageData>
                                 onSubmit={handleFormSubmit}
                                 mode="onSubmit"
                                 reValidateMode="onChange"

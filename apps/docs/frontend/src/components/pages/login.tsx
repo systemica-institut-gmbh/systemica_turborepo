@@ -8,11 +8,7 @@ import Button from '@ui-mui/button';
 import { useForm } from 'react-hook-form';
 import Link from 'next/link';
 import { defaultPassword } from '@constants/index';
-
-interface LoginFormData {
-    password: string;
-    terms_use: boolean;
-}
+import { LoginFormData } from '@app-types/forms';
 
 const Login: React.FC = () => {
     const {

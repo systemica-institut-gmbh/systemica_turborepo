@@ -28,7 +28,7 @@ const CompletionCertificate = () => {
             <div className="invoinum spbot">
                 {completionCertificate?.salutation} {completionCertificate?.title} {completionCertificate?.firstName} {completionCertificate?.lastName}
                 <br />
-                geb. am {completionCertificate?.birthDate} in {completionCertificate?.birthPlace}
+                geb. am {completionCertificate?.birthDate as string} in {completionCertificate?.birthPlace}
             </div>
 
             <div className="invoinum spbot">hat regelmäßig und mit Erfolg.</div>
@@ -38,7 +38,7 @@ const CompletionCertificate = () => {
                     <li className="invoinum">
                         an der <span className="text-[#363F4A] font-medium">Praktischen Tätigkeit</span> nach § 2 der Ausbildungs- und Prüfungsverordnung für Psychologische
                         Psychotherapeuten (PsychTh-APrV) nach § 2 Abs. 2 Nr. 1{" "}
-                        {filteredPracticalActivity?.map((item: ProcessedPracticalActivityData, index: number, array: any[]) => (
+                        {filteredPracticalActivity?.map((item: ProcessedPracticalActivityData, index: number, array: ProcessedPracticalActivityData[]) => (
                             <span key={index}>
                                 in der Einrichtung {item.cooperationPartnerPT} in der Zeit vom {item.startDatePT} bis {item.endDatePT} teilgenommen und dabei{" "}
                                 {item.scopePT} Stunden
@@ -124,7 +124,7 @@ const CompletionCertificate = () => {
                         </tr>
 
                         {credits.map(({ label, key }) => {
-                            const value = Number(completionCertificate?.[key]);
+                            const value = Number(completionCertificate?.[key as keyof CompletionCertificateFormData]);
                             return value > 0 ? (
                                 <tr key={key}>
                                     <td className="invoinum">

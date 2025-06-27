@@ -1,24 +1,24 @@
 // Step data interfaces for multi-step forms
 import { ProcessedPracticalActivityData } from './completion-certificate';
 import { ProcessedIndividualParticipationData } from './individual-participation';
+import { PersonalInformation, CommonFormFields } from './common';
 import {
-    ProcessedMealAllowanceData,
+    MealAllowanceData,
     ProcessedTravelExpenseData,
-    TravelExpenseStepData
+    TravelExpenseStepData,
+    CompanyVehicleData,
+    ProcessedCompanyVehicleData,
+    TravelIncidentalCostsData,
+    ProcessedTravelIncidentalCostsData,
+    TaxiData,
+    ProcessedTaxiData,
+    OvernightCostsData,
+    ProcessedOvernightCostsData
 } from './travel-expense';
+import { AdditionalQualificationOption } from './additional-qualification';
 
-export interface PersonalInformationData {
-    salutation?: string;
-    title?: string;
-    firstName?: string;
-    lastName?: string;
-    streetAndHouseNumber?: string;
-    postalCode?: string;
-    city?: string;
-    country?: string;
-    birthDate?: string | null;
-    birthPlace?: string;
-}
+// LEGACY ALIAS: For backward compatibility
+export type PersonalInformationData = PersonalInformation;
 
 // Step 2 data interface - combines form data with processed arrays
 export interface Step2Data extends PersonalInformationData, TravelExpenseStepData {
@@ -27,7 +27,7 @@ export interface Step2Data extends PersonalInformationData, TravelExpenseStepDat
     start?: string | null;
     end?: string | null;
     submissionDate?: string | null;
-    mealAllowance?: ProcessedMealAllowanceData[];
+    mealAllowance?: MealAllowanceData[];
     practicalActivity?: ProcessedPracticalActivityData[];
     practicalActivity2?: ProcessedPracticalActivityData[];
     individualParticipation?: ProcessedIndividualParticipationData[];
@@ -35,7 +35,8 @@ export interface Step2Data extends PersonalInformationData, TravelExpenseStepDat
 
 // Step 3 data interface (for preview/validation step)
 export interface Step3Data {
-    [key: string]: unknown; // Using unknown instead of any for better type safety
+    // Preview step typically doesn't have its own data, it displays Step2 data
+    // If needed, specific preview fields can be added here
 }
 
 // Step 4 data interface (for final confirmation)
@@ -44,10 +45,11 @@ export interface Step4Data {
 }
 
 // Combined step data for final processing
-export interface MergedStepData extends Step2Data, Step3Data, Step4Data {
+export interface MergedStepData extends Step2Data, Step3Data, Step4Data, CommonFormFields {
     step1?: number;
     IBAN?: string;
-    [key: string]: unknown; // Using unknown instead of any
+    // Form-specific fields that might be added dynamically
+    specialistPsychotherapist?: string;
 }
 
 // File processing interfaces
@@ -64,7 +66,7 @@ export interface FileProcessingResult {
 }
 
 // PDF generation data interface - uses processed travel expense data
-export interface PdfGenerationData extends PersonalInformationData, ProcessedTravelExpenseData {
+export interface PdfGenerationData extends PersonalInformationData, ProcessedTravelExpenseData, CommonFormFields {
     step1?: number;
     IBAN?: string;
     startDate?: string | null;
@@ -72,14 +74,13 @@ export interface PdfGenerationData extends PersonalInformationData, ProcessedTra
     start?: string | null;
     end?: string | null;
     submissionDate?: string | null;
-    mealAllowance?: ProcessedMealAllowanceData[];
+    mealAllowance?: MealAllowanceData[];
     practicalActivity?: ProcessedPracticalActivityData[];
     practicalActivity2?: ProcessedPracticalActivityData[];
     individualParticipation?: ProcessedIndividualParticipationData[];
     emailAddress?: string | null;
     filenames?: string[];
     mergedFileName?: string;
-    [key: string]: unknown;
 }
 
 // Interface for file upload response
@@ -90,9 +91,36 @@ export interface FileUploadResponse {
     };
 }
 
-// Interface for PDF generation request
-export interface PdfGenerationRequest {
-    [key: string]: unknown;
+// Interface for PDF generation request - flexible for both raw and processed data
+export interface PdfGenerationRequest extends PersonalInformation, CommonFormFields {
+    // Core fields from MergedStepData
+    step1?: number;
+    IBAN?: string;
+    emailAddress?: string | null;
+
+    // Date fields
+    startDate?: string | null;
+    endDate?: string | null;
+    start?: string | null;
+    end?: string | null;
+    submissionDate?: string | null;
+
+    // Form-specific fields
+    specialistPsychotherapist?: string;
+
+    // Additional fields for PDF generation
+    filenames?: string[];
+    mergedFileName?: string;
+
+    // Travel expense data (flexible for both raw and processed)
+    mealAllowance?: MealAllowanceData[];
+    practicalActivity?: ProcessedPracticalActivityData[];
+    practicalActivity2?: ProcessedPracticalActivityData[];
+    individualParticipation?: ProcessedIndividualParticipationData[];
+    companyVehicle?: (CompanyVehicleData | ProcessedCompanyVehicleData)[];
+    taxi?: (TaxiData | ProcessedTaxiData)[];
+    overnightCosts?: (OvernightCostsData | ProcessedOvernightCostsData)[];
+    travelIncidentalCosts?: (TravelIncidentalCostsData | ProcessedTravelIncidentalCostsData)[];
 }
 
 // Interface for PDF generation response
@@ -115,29 +143,14 @@ export interface FileProcessingResult {
 }
 
 // StepAll interface for merged step data used in Step3 preview
-export interface StepAllData {
+export interface StepAllData extends PersonalInformation, CommonFormFields, AdditionalQualificationOption {
     step1?: number;
 
-    // Personal information with English field names (matching Step 2)
-    salutation?: string;           // Anrede
-    title?: string;                // Titel
-    firstName?: string;            // Vorname
-    lastName?: string;             // Nachname
-    streetAndHouseNumber?: string; // Strasse_und_Hausnummer
-    postalCode?: string;           // PLZ
-    city?: string;                 // Ort
-    country?: string;              // Land
-
     // Additional fields
-    address?: string;              // Ansprache (greeting)
-    subject?: string;              // Betreff
-
     specialistPsychotherapist?: string; // Fachpsychotherapeut
     cancellationTreatmentDate?: Date | null; // AusfallsBehandlungsdatum
 
     // Date fields (allowing null for compatibility with step data)
-    birthDate?: string | null;     // Geburtsdatum
-    birthPlace?: string;           // Geburtsort
     startDate?: string | null;     // Startdatum
     endDate?: string | null;       // Enddatum
     start?: string | null;         // For travel/time fields
@@ -147,6 +160,29 @@ export interface StepAllData {
     // Email field
     emailAddress?: string | null;
 
-    // Other form-specific fields
-    [key: string]: unknown;
+    // Bank account for payments
+    IBAN?: string;
+
+    // Form completion flags
+    trainingCompleted?: boolean;
+    gotCredit?: boolean;
+    iAgree?: boolean;
+
+    // Travel expense specific
+    travelType?: string;
+    increasedMealAllowance?: boolean;
+    reimbursementType?: string;
+
+    // Missing fields for compatibility
+    type?: string; // For cancellation fee invoice type
+    individualParticipation?: ProcessedIndividualParticipationData[];
+
+    // Travel expense arrays
+    mealAllowance?: MealAllowanceData[];
+    practicalActivity?: ProcessedPracticalActivityData[];
+    practicalActivity2?: ProcessedPracticalActivityData[];
+    companyVehicle?: CompanyVehicleData[];
+    taxi?: TaxiData[];
+    overnightCosts?: OvernightCostsData[];
+    travelIncidentalCosts?: TravelIncidentalCostsData[];
 }

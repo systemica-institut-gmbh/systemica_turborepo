@@ -4,20 +4,15 @@ import React, { useContext } from "react";
 import { Grid, Typography } from "@mui/material";
 import { useFormContext } from "react-hook-form";
 import { FormContext } from "@context/forms.context";
-import PrivateCar from "./privateCar";
-import CompanyCar from "./companyCar";
+import PrivateVehicle from "./privateVehicle";
+import CompanyVehicle from "./companyVehicle";
 import Taxi from "./taxi";
 import FormInfo from "./formInfo";
 import MealAllowance from "./mealAllowance";
 import OvernightCosts from "./overnightCosts";
 import TravelIncidentalCosts from "./travelIncidentalCosts";
 import Checkbox from "@ui-mui/checkbox";
-import { ControlledValues } from "@app-types/forms";
-
-interface TravelExpenseFormData {
-    iAgree: boolean; // iagree
-    [key: string]: any;
-}
+import { ControlledValues, TravelExpenseMainFormData } from "@app-types/forms";
 
 const TravelExpenseReport: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -25,7 +20,7 @@ const TravelExpenseReport: React.FC = () => {
         register,
         setValue,
         formState: { errors },
-    } = useFormContext<TravelExpenseFormData>();
+    } = useFormContext<TravelExpenseMainFormData>();
 
     return (
         <>
@@ -51,9 +46,9 @@ const TravelExpenseReport: React.FC = () => {
                 </Grid>
             </Grid>
 
-            <CompanyCar />
+            <CompanyVehicle />
 
-            <PrivateCar />
+            <PrivateVehicle />
 
             <Taxi />
 

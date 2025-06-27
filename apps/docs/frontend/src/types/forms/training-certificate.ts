@@ -1,5 +1,6 @@
-export interface TrainingCertificateFormData {
-    address?: string; // Ansprache
+import { CommonFormFields } from './common';
+
+export interface TrainingCertificateFormData extends CommonFormFields {
     startDate?: Date; // Startdatum
     endDate?: Date; // Enddatum
 }

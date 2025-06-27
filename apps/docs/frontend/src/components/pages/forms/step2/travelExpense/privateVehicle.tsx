@@ -6,7 +6,12 @@ import dayjs, { Dayjs } from "dayjs";
 import { FormContext } from "@context/forms.context";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import { formatToDayjs } from "@utils/formatToDayjs";
-import { PrivateVehicleData } from "@app-types/forms";
+import {
+    PrivateVehicleData,
+    PrivateVehicleFormData,
+    PrivateVehicleRowData,
+    PrivateVehicleField
+} from "@app-types/forms";
 import DatePicker from "@ui-mui/datePicker";
 import { themeColors } from "@constants/colorCodes";
 
@@ -14,27 +19,14 @@ import { themeColors } from "@constants/colorCodes";
 // (already done in root, but safe to repeat)
 dayjs.extend(customParseFormat);
 
-interface PrivateCarFormData {
-    privateVehicle: PrivateVehicleData[];
-    licensePlate?: string;
-    [key: string]: any;
-}
-
-interface PrivateCarRowData {
-    date?: Dayjs | null;
-    startLocation?: string;
-    endLocation?: string;
-    mileage?: string;
-}
-
-const initialPrivateVehicle: PrivateCarRowData = {
+const initialPrivateVehicle: PrivateVehicleRowData = {
     date: null,
     startLocation: "",
     endLocation: "",
     mileage: "",
 };
 
-const PrivateCar: React.FC = () => {
+const PrivateVehicle: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
     const {
         register,
@@ -42,9 +34,9 @@ const PrivateCar: React.FC = () => {
         setValue,
         clearErrors,
         formState: { errors },
-    } = useFormContext<PrivateCarFormData>();
+    } = useFormContext<PrivateVehicleFormData>();
 
-    const [privateVehicle, setPrivateVehicle] = useState<PrivateCarRowData[]>([]);
+    const [privateVehicle, setPrivateVehicle] = useState<PrivateVehicleRowData[]>([]);
 
     useEffect(() => {
         if (state?.travelExpense?.privateVehicle) {
@@ -90,7 +82,7 @@ const PrivateCar: React.FC = () => {
         });
     };
 
-    const dispatchToContext = useCallback((data: PrivateCarRowData[]) => {
+    const dispatchToContext = useCallback((data: PrivateVehicleRowData[]) => {
         // Convert Dayjs to Date for storage
         const dataForStorage = data.map(item => ({
             ...item,
@@ -109,11 +101,15 @@ const PrivateCar: React.FC = () => {
     }, [dispatchToContext, privateVehicle]);
 
     const handleChange = useCallback(
-        (index: number, field: keyof PrivateCarRowData, value: string | Dayjs | null) => {
+        (index: number, field: keyof PrivateVehicleRowData, value: string | Dayjs | null) => {
             const updatedData = [...privateVehicle];
             updatedData[index] = { ...updatedData[index], [field]: value };
             setPrivateVehicle(updatedData);
-            setValue(`privateVehicle[${index}].${field}`, value, { shouldValidate: true });
+            // Convert Dayjs to Date for form storage
+            const formValue: string | Date | null = field === 'date' && value && typeof value === 'object' && 'toDate' in value
+                ? (value as Dayjs).toDate()
+                : value as (string | Date | null);
+            setValue(`privateVehicle[${index}].${field}` as PrivateVehicleField, formValue, { shouldValidate: true });
             const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
             if (!hasValue) {
                 Object.keys(updatedData[index]).forEach((key) => {
@@ -129,7 +125,7 @@ const PrivateCar: React.FC = () => {
             const updatedData = [...privateVehicle];
             updatedData[index] = { ...updatedData[index], date: value };
             setPrivateVehicle(updatedData);
-            setValue(`privateVehicle[${index}].date`, value, { shouldValidate: true });
+            setValue(`privateVehicle[${index}].date` as PrivateVehicleField, value ? value.toDate() : null, { shouldValidate: true });
 
             const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
             if (!hasValue) {
@@ -346,4 +342,4 @@ const PrivateCar: React.FC = () => {
     );
 };
 
-export default PrivateCar;
+export default PrivateVehicle;

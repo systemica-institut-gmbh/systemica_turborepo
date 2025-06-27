@@ -1,7 +1,6 @@
-import { SelectOption } from "./common";
+import { SelectOption, CommonFormFields } from "./common";
 
-export interface ContinuingEducationCertificateFormData {
-    address?: string; // Ansprache
+export interface ContinuingEducationCertificateFormData extends CommonFormFields {
     specialistPsychotherapist?: string; // Fachpsychotherapeut
     startDate?: Date; // Startdatum
     endDate?: Date; // Enddatum

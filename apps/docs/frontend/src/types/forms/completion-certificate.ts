@@ -5,6 +5,14 @@ export interface PracticalActivityData {
     endDatePT?: Date | null; // EnddatumPT
 }
 
+// Row data interface for forms (using Dayjs for date handling)
+export interface PracticalActivityRowData {
+    cooperationPartnerPT?: string;
+    scopePT?: string;
+    startDatePT?: import("dayjs").Dayjs | null;
+    endDatePT?: import("dayjs").Dayjs | null;
+}
+
 // Processed practical activity data for PDF generation (dates converted to strings)
 export interface ProcessedPracticalActivityData {
     cooperationPartnerPT: string;
@@ -13,7 +21,9 @@ export interface ProcessedPracticalActivityData {
     endDatePT: string | null;
 }
 
-export interface CompletionCertificateFormData {
+import { PersonalInformation, CommonFormFields } from './common';
+
+export interface CompletionCertificateFormData extends PersonalInformation, CommonFormFields {
     // Practical Activities
     practicalActivity?: PracticalActivityData[]; // PraktischeTaetigkeit
     practicalActivity2?: PracticalActivityData[]; // PraktischeTaetigkeit2
@@ -47,6 +57,4 @@ export interface CompletionCertificateFormData {
     individualSupervisionCreditScope?: string; // UmfangderEinzelsupervisionenCredit
     selfExperienceCreditScope?: string; // UmfangSelbsterfahrungCredit
     freePeakCreditScope?: string; // UmfangFreieSpitzeCredit
-
-    [key: string]: any;
 } 

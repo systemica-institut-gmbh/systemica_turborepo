@@ -3,19 +3,12 @@ import { useCallback, useContext, useEffect, useState } from "react";
 import { FormContext } from "@context/forms.context";
 import { FieldError, useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
-import { TravelIncidentalCostsData } from "@app-types/forms";
+import {
+    TravelIncidentalCostsData,
+    TravelIncidentalCostsFormData,
+    TravelIncidentalCostsRowData
+} from "@app-types/forms";
 import { themeColors } from "@constants/colorCodes";
-
-interface TravelIncidentalCostsFormData {
-    travelIncidentalCosts: TravelIncidentalCostsData[];
-    [key: string]: any;
-}
-
-interface TravelIncidentalCostsRowData {
-    type?: string; // art
-    costs?: string; // kosten
-    receipts?: File | null; // belege
-}
 
 const initialTravelIncidentalCosts: TravelIncidentalCostsRowData = {
     type: "", // art
@@ -61,10 +54,10 @@ const TravelIncidentalCosts: React.FC = () => {
 
     const deleteRow = (index: number) => {
         setReceiptNames((prev) => prev.filter((_, i) => i !== index));
-        clearErrors(`travelIncidentalCosts[${index}]`);
+        clearErrors(`travelIncidentalCosts[${index}]` as any);
         const updatedRows = travelIncidentalCosts.filter((_, rowIndex) => rowIndex !== index);
         setTravelIncidentalCosts(updatedRows);
-        setValue(`travelIncidentalCosts[${index}].receipts`, "");
+        setValue(`travelIncidentalCosts[${index}].receipts` as any, null);
 
         dispatch({
             type: "UPDATE_TRAVEL_EXPENSE",
@@ -83,14 +76,14 @@ const TravelIncidentalCosts: React.FC = () => {
             updatedData[index] = { ...updatedData[index], [field]: value };
             setTravelIncidentalCosts(updatedData);
 
-            setValue(`travelIncidentalCosts[${index}].${field}`, value, {
+            setValue(`travelIncidentalCosts[${index}].${field}` as any, value, {
                 shouldValidate: true,
             });
 
             const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
             if (!hasValue) {
                 Object.keys(updatedData[index]).forEach((key) => {
-                    clearErrors(`travelIncidentalCosts[${index}][${key}]`);
+                    clearErrors(`travelIncidentalCosts[${index}][${key}]` as any);
                 });
             }
         },
@@ -103,17 +96,17 @@ const TravelIncidentalCosts: React.FC = () => {
             const isValidType = ["application/pdf"].includes(file.type);
             const isValidSize = file.size <= 1024 * 1024;
             if (!isValidType || !isValidSize) {
-                setValue(`travelIncidentalCosts[${index}].receipts`, "");
+                setValue(`travelIncidentalCosts[${index}].receipts` as any, "");
                 return "Die Datei sollte im PDF Format vorliegen und kleiner als 1MB sein";
             } else {
-                clearErrors(`travelIncidentalCosts[${index}].receipts`);
+                clearErrors(`travelIncidentalCosts[${index}].receipts` as any);
                 setReceiptNames((prev) => {
                     const newReceipts = [...prev];
                     newReceipts[index] = file.name;
                     return newReceipts;
                 });
 
-                setValue(`travelIncidentalCosts[${index}].receipts`, file, {
+                setValue(`travelIncidentalCosts[${index}].receipts` as any, file, {
                     shouldValidate: true,
                 });
                 const updatedData = [...travelIncidentalCosts];
@@ -196,7 +189,7 @@ const TravelIncidentalCosts: React.FC = () => {
                                 label="Art"
                                 variant="outlined"
                                 multiline
-                                {...register(`travelIncidentalCosts[${index}].type`, {
+                                {...register(`travelIncidentalCosts[${index}].type` as any, {
                                     required: !!row.costs || !!row.receipts ? "Dieses Feld ist ein Pflichtfeld" : false,
                                 })}
                                 onChange={(e) => {
@@ -227,7 +220,7 @@ const TravelIncidentalCosts: React.FC = () => {
                                 focusColor={themeColors.PrimaryColor}
                                 label="Kosten"
                                 variant="outlined"
-                                {...register(`travelIncidentalCosts[${index}].costs`, {
+                                {...register(`travelIncidentalCosts[${index}].costs` as any, {
                                     required: !!row?.type || !!row?.receipts ? "Dieses Feld ist ein Pflichtfeld" : false,
                                 })}
                                 slotProps={{
@@ -244,7 +237,7 @@ const TravelIncidentalCosts: React.FC = () => {
                                 type="file"
                                 id={`travelIncidentalCostsFileUpload-${index}`}
                                 style={{ display: "none" }}
-                                {...register(`travelIncidentalCosts[${index}].receipts`, {
+                                {...register(`travelIncidentalCosts[${index}].receipts` as any, {
                                     required: {
                                         value: !!(row?.type || row?.costs),
                                         message: ""

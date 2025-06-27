@@ -1,14 +1,6 @@
-export interface ExpenseReimbursementData {
-    // Personal Information (needed for display)
-    title?: string;
-    firstName?: string;
-    lastName?: string;
-    streetAndHouseNumber?: string;
-    postalCode?: string;
-    city?: string;
-    country?: string;
-    phoneNumber?: string; // Telefon
+import { PersonalInformation } from './common';
 
+export interface ExpenseReimbursementData extends PersonalInformation {
     // Expense Reimbursement specific fields
     iban?: string; // IBAN
     totalAmount?: string; // Gesamtbetrag

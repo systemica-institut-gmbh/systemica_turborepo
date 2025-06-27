@@ -5,7 +5,7 @@ import TextField from "@ui-mui/textField";
 import DatePicker from "@ui-mui/datePicker";
 import { FormContext } from "@context/forms.context";
 import dayjs, { Dayjs } from "dayjs";
-import { TaxiData, TaxiFormData, TaxiRowData } from "@app-types/forms";
+import { TaxiData, TaxiField, TaxiFormData, TaxiRowData } from "@app-types/forms";
 import { formatToDayjs } from "@utils/formatToDayjs";
 import { themeColors } from "@constants/colorCodes";
 
@@ -101,7 +101,11 @@ const Taxi: React.FC = () => {
             updatedData[index] = { ...updatedData[index], [field]: value };
             setTaxi(updatedData);
 
-            setValue(`taxi.${index}.${field}` as any, value, {
+            // Convert Dayjs to Date for form storage
+            const formValue: string | File | Date | null = field === 'date' && value && typeof value === 'object' && 'toDate' in value
+                ? (value as Dayjs).toDate()
+                : value as (string | File | Date | null);
+            setValue(`taxi.${index}.${field}` as TaxiField, formValue, {
                 shouldValidate: true,
             });
         },
@@ -138,7 +142,7 @@ const Taxi: React.FC = () => {
             }
             updatedData[index] = { ...updatedData[index], date: value };
             setTaxi(updatedData);
-            setValue(`taxi.${index}.date` as any, value, { shouldValidate: true });
+            setValue(`taxi.${index}.date` as TaxiField, value ? value.toDate() : null, { shouldValidate: true });
 
             const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
             if (!hasValue) {
@@ -162,7 +166,7 @@ const Taxi: React.FC = () => {
             const isValidSize = file.size <= 1024 * 1024;
 
             if (!isValidType || !isValidSize) {
-                setValue(`taxi.${index}.receipts` as string, "", { shouldValidate: true });
+                setValue(`taxi.${index}.receipts` as TaxiField, "", { shouldValidate: true });
                 return "Die Datei sollte im PDF Format vorliegen und kleiner als 1MB sein";
             } else {
                 clearErrors(`taxi.${index}.receipts`);
@@ -235,7 +239,7 @@ const Taxi: React.FC = () => {
                                 type="file"
                                 id={`taxifileUpload-${index}`}
                                 style={{ display: "none" }}
-                                {...register(`taxi[${index}].receipts`, {
+                                {...register(`taxi[${index}].receipts` as TaxiField, {
                                     required: {
                                         value: !!(row?.type || row?.date || row?.startLocation || row?.endLocation || row?.amount),
                                         message: "" // Empty message - validation fails but no text shown

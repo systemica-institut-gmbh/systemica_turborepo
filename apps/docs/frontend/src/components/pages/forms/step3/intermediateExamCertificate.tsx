@@ -7,7 +7,7 @@ const IntermediateExamCertificate: React.FC = () => {
     return (
         <>
             <div className='invoinum spbot'>
-                geb. am {state?.stepAll?.birthDate} in {state?.stepAll?.birthPlace}
+                geb. am {state?.stepAll?.birthDate as string} in {state?.stepAll?.birthPlace}
             </div>
             <div className='invoinum spbot'>
                 hat mit Erfolg grundlegende Kenntnisse und Fähigkeiten in
