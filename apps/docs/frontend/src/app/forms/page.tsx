@@ -31,6 +31,7 @@ import {
     generatePdf,
     getFileExtension,
 } from "@services/forms.service";
+import Step4 from "@components/pages/forms/step4";
 
 export default function FormPage() {
     const [activeStep, setActiveStep] = useState(1);
@@ -531,6 +532,9 @@ export default function FormPage() {
                                                     <Step3 />
                                                 </div>
                                             </div>
+                                        )}
+                                        {activeStep === 4 && (
+                                            <Step4 />
                                         )}
                                         {activeStep !== 1 && (
                                             <Grid container>
