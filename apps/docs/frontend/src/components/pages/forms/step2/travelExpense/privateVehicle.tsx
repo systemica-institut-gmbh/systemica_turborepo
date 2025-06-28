@@ -125,7 +125,7 @@ const PrivateVehicle: React.FC = () => {
             const updatedData = [...privateVehicle];
             updatedData[index] = { ...updatedData[index], date: value };
             setPrivateVehicle(updatedData);
-            setValue(`privateVehicle[${index}].date` as PrivateVehicleField, value ? value.toDate() : null, { shouldValidate: true });
+            setValue(`privateVehicle[${index}].date` as PrivateVehicleField, value as any, { shouldValidate: true });
 
             const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
             if (!hasValue) {

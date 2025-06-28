@@ -27,9 +27,9 @@ export const savePdfs = async (formData: FormData): Promise<FileProcessingResult
  * @param formData - FormData containing the travel expense files
  * @returns Promise<FileProcessingResult>
  */
-export const saveTravelExpensePdfs = async (formData: FormData): Promise<FileProcessingResult> => {
+export const saveTravelExpensesPdfs = async (formData: FormData): Promise<FileProcessingResult> => {
     try {
-        const response = await http.post('/saveReisekostenPdfs', formData, {
+        const response = await http.post('/saveTravelExpensesPdfs', formData, {
             headers: {
                 "Content-Type": "multipart/form-data",
             },

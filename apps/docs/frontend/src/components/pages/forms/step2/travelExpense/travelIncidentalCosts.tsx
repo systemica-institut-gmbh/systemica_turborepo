@@ -90,14 +90,14 @@ const TravelIncidentalCosts: React.FC = () => {
         [setValue, clearErrors, travelIncidentalCosts]
     );
 
-    const validateReceipts = (value: FileList, index: number): string | boolean => {
-        const file = value[0];
+    const validateReceipts = (value: FileList, index: number): void => {
+        const file = value?.[0];
         if (file) {
             const isValidType = ["application/pdf"].includes(file.type);
             const isValidSize = file.size <= 1024 * 1024;
             if (!isValidType || !isValidSize) {
                 setValue(`travelIncidentalCosts[${index}].receipts` as any, "");
-                return "Die Datei sollte im PDF Format vorliegen und kleiner als 1MB sein";
+                // Show error somehow if needed
             } else {
                 clearErrors(`travelIncidentalCosts[${index}].receipts` as any);
                 setReceiptNames((prev) => {
@@ -114,7 +114,6 @@ const TravelIncidentalCosts: React.FC = () => {
                 setTravelIncidentalCosts(updatedData);
             }
         }
-        return true;
     };
 
     const handleBlur = useCallback(() => {
@@ -237,18 +236,15 @@ const TravelIncidentalCosts: React.FC = () => {
                                 type="file"
                                 id={`travelIncidentalCostsFileUpload-${index}`}
                                 style={{ display: "none" }}
-                                {...register(`travelIncidentalCosts[${index}].receipts` as any, {
-                                    required: {
-                                        value: !!(row?.type || row?.costs),
-                                        message: ""
+                                accept="application/pdf"
+                                {...register(`travelIncidentalCosts[${index}].receipts`, {
+                                    // required: !!(row?.type || row?.costs),
+                                    onChange: (e) => {
+                                        if (e.target.files && e.target.files.length > 0) {
+                                            validateReceipts(e.target.files, index);
+                                        }
                                     }
                                 })}
-                                onChange={(e) => {
-                                    console.log('Travel incidental costs file input onChange triggered');
-                                    if (e.target.files) {
-                                        validateReceipts(e.target.files, index);
-                                    }
-                                }}
                             />
                             <label htmlFor={`travelIncidentalCostsFileUpload-${index}`} style={{ cursor: "pointer" }}>
                                 <TextField
@@ -270,7 +266,7 @@ const TravelIncidentalCosts: React.FC = () => {
                                     slotProps={{
                                         htmlInput: { className: "text-base", readOnly: true },
                                         inputLabel: {
-                                            shrink: receiptNames[index] ? true : false,
+                                            shrink: row?.receipts ? true : false,
                                         },
                                         input: {
                                             startAdornment: (
@@ -300,7 +296,6 @@ const TravelIncidentalCosts: React.FC = () => {
                                     }}
                                 />
                             </label>
-                            {errors?.travelIncidentalCosts?.[index]?.receipts && <span className="validationErr ml-2">{errors?.travelIncidentalCosts?.[index]?.receipts?.message}</span>}
                         </Grid>
                         <Grid
                             size={{ xs: 1, sm: 0.5, md: 0.5, xl: 0.5 }}

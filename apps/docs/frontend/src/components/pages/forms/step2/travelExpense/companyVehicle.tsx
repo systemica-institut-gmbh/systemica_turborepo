@@ -39,10 +39,7 @@ const CompanyVehicle: React.FC = () => {
                 }
             });
 
-            if (fileNames.length > 0) {
-                setCarFuelReceipts(fileNames); // pkwTankbelege → carFuelReceipts
-            }
-
+            setCarFuelReceipts(fileNames); // pkwTankbelege → carFuelReceipts
             setCompanyVehicle(state.travelExpense.companyVehicle); // Firmenfahrzeug → companyVehicle
         }
     }, [setValue, state?.travelExpense?.companyVehicle]);
@@ -112,15 +109,15 @@ const CompanyVehicle: React.FC = () => {
         });
     }, [dispatch, companyVehicle, state?.travelExpense]); // firmenfahrzeug → companyVehicle
 
-    const validateFuelReceipts = (value: FileList, index: number): string | boolean => { // validateBelege → validateFuelReceipts
-        const file = value[0];
+    const validateFuelReceipts = (value: FileList, index: number): void => { // validateBelege → validateFuelReceipts
+        const file = value?.[0];
         if (file) {
             const isValidType = ["application/pdf"].includes(file.type);
             const isValidSize = file.size <= 1024 * 1024;
 
             if (!isValidType || !isValidSize) {
                 setValue(`companyVehicle[${index}].fuelReceipt` as CompanyVehicleField, ""); // Firmenfahrzeug.tankbeleg → companyVehicle.fuelReceipt
-                return "Die Datei sollte im PDF Format vorliegen und kleiner als 1MB sein";
+                // Show error somehow if needed
             } else {
                 clearErrors(`companyVehicle[${index}].fuelReceipt`); // Firmenfahrzeug.tankbeleg → companyVehicle.fuelReceipt
                 setCarFuelReceipts((prev) => {
@@ -138,8 +135,6 @@ const CompanyVehicle: React.FC = () => {
                 setCompanyVehicle(toUpdateData);
             }
         }
-
-        return true;
     };
 
     return (
@@ -190,19 +185,15 @@ const CompanyVehicle: React.FC = () => {
                                 type="file"
                                 id={`companyVehicleFileUpload-${index}`} // FirmenfahrzeugFileUpload → companyVehicleFileUpload
                                 style={{ display: "none" }}
+                                accept="application/pdf"
                                 {...register(`companyVehicle[${index}].fuelReceipt`, { // Firmenfahrzeug.tankbeleg → companyVehicle.fuelReceipt
-                                    required: {
-                                        value: !!row?.amount, // Required when amount is filled
-                                        message: "" // Empty message - validation fails but no text shown
+                                    // required: !!row?.amount,
+                                    onChange: (e) => {
+                                        if (e.target.files && e.target.files.length > 0) {
+                                            validateFuelReceipts(e.target.files, index);
+                                        }
                                     }
                                 })}
-                                onChange={(e) => {
-                                    console.log('Company car file input onChange triggered');
-                                    // Directly call our validation function
-                                    if (e.target.files) {
-                                        validateFuelReceipts(e.target.files, index);
-                                    }
-                                }}
                             />
                             <label htmlFor={`companyVehicleFileUpload-${index}`} style={{ cursor: "pointer" }}> {/* FirmenfahrzeugFileUpload → companyVehicleFileUpload */}
                                 <TextField
@@ -222,7 +213,7 @@ const CompanyVehicle: React.FC = () => {
                                     focusColor={!row?.fuelReceipt && row?.amount ? themeColors.ErrorCode : themeColors.PrimaryColor}
                                     slotProps={{
                                         inputLabel: {
-                                            shrink: carFuelReceipts[index] ? true : false,
+                                            shrink: row?.fuelReceipt ? true : false,
                                         },
                                         input: {
                                             startAdornment: (
@@ -253,12 +244,6 @@ const CompanyVehicle: React.FC = () => {
                                     fullWidth
                                 />
                             </label>
-
-                            {errors?.companyVehicle?.[index]?.fuelReceipt && ( // Firmenfahrzeug → companyVehicle, tankbeleg → fuelReceipt
-                                <span className="validationErr ml-2">
-                                    {errors?.companyVehicle?.[index]?.fuelReceipt?.message} {/* Firmenfahrzeug → companyVehicle, tankbeleg → fuelReceipt */}
-                                </span>
-                            )}
                         </Grid>
 
                         <Grid size={{ xs: 5.5, sm: 5.72, md: 5.72, xl: 5.72 }}>

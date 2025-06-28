@@ -2,7 +2,7 @@ packages:
   - "apps/*"
   - "apps/*/frontend"
   - "apps/*/backend"
-  - "!packages/*"
+  - "packages/*"
   - "!blueprint/*"
   - "!apps/docs-old"
   - "!apps/docs-old/**"

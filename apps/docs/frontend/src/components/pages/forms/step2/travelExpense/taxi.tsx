@@ -142,7 +142,7 @@ const Taxi: React.FC = () => {
             }
             updatedData[index] = { ...updatedData[index], date: value };
             setTaxi(updatedData);
-            setValue(`taxi.${index}.date` as TaxiField, value ? value.toDate() : null, { shouldValidate: true });
+            setValue(`taxi.${index}.date` as TaxiField, value as any, { shouldValidate: true });
 
             const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
             if (!hasValue) {
@@ -157,8 +157,8 @@ const Taxi: React.FC = () => {
         [clearErrors, setValue, taxi, dispatchToContext]
     );
 
-    const validateReceipts = (value: FileList | undefined, index: number): string | boolean => {
-        if (!value || value.length === 0) return true;
+    const validateReceipts = (value: FileList, index: number): void => {
+        if (!value || value.length === 0) return;
 
         const file = value[0];
         if (file) {
@@ -167,7 +167,7 @@ const Taxi: React.FC = () => {
 
             if (!isValidType || !isValidSize) {
                 setValue(`taxi.${index}.receipts` as TaxiField, "", { shouldValidate: true });
-                return "Die Datei sollte im PDF Format vorliegen und kleiner als 1MB sein";
+                // Show error somehow if needed
             } else {
                 clearErrors(`taxi.${index}.receipts`);
                 setReceiptNames((prev) => {
@@ -182,8 +182,6 @@ const Taxi: React.FC = () => {
                 setTaxi(toUpdateData);
             }
         }
-
-        return true;
     };
 
     return (
@@ -239,19 +237,15 @@ const Taxi: React.FC = () => {
                                 type="file"
                                 id={`taxifileUpload-${index}`}
                                 style={{ display: "none" }}
+                                accept="application/pdf"
                                 {...register(`taxi[${index}].receipts` as TaxiField, {
-                                    required: {
-                                        value: !!(row?.type || row?.date || row?.startLocation || row?.endLocation || row?.amount),
-                                        message: "" // Empty message - validation fails but no text shown
+                                    // required: !!(row?.type || row?.date || row?.startLocation || row?.endLocation || row?.amount),
+                                    onChange: (e) => {
+                                        if (e.target.files && e.target.files.length > 0) {
+                                            validateReceipts(e.target.files, index);
+                                        }
                                     }
                                 })}
-                                onChange={(e) => {
-                                    console.log('Taxi file input onChange triggered');
-                                    // Directly call our validation function
-                                    if (e.target.files) {
-                                        validateReceipts(e.target.files, index);
-                                    }
-                                }}
                             />
                             <label htmlFor={`taxifileUpload-${index}`} style={{ cursor: "pointer" }}>
                                 <TextField
@@ -275,7 +269,7 @@ const Taxi: React.FC = () => {
                                     slotProps={{
                                         htmlInput: { className: "text-base", readOnly: true },
                                         inputLabel: {
-                                            shrink: receiptNames[index] ? true : false,
+                                            shrink: row?.receipts ? true : false,
                                         },
                                         input: {
                                             startAdornment: (
@@ -305,7 +299,6 @@ const Taxi: React.FC = () => {
                                     }}
                                 />
                             </label>
-                            {errors?.taxi?.[index]?.receipts && <span className="validationErr ml-2">{errors?.taxi?.[index]?.receipts?.message}</span>}
                         </Grid>
                     </Grid>
 

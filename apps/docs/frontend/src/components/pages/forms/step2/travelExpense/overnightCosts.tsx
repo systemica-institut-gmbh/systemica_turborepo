@@ -45,7 +45,7 @@ const OvernightCosts: React.FC = () => {
             const fileNames = state.travelExpense.overnightCosts.map((item: OvernightCostsData) =>
                 item.receipts ? item.receipts.name : ""
             );
-            setReceiptNames(fileNames);
+            setReceiptNames(fileNames); // Always update to maintain proper array indexing
         }
     }, [state?.travelExpense?.overnightCosts]);
 
@@ -119,14 +119,14 @@ const OvernightCosts: React.FC = () => {
         [setValue, clearErrors, overnightCosts]
     );
 
-    const validateReceipts = (value: FileList, index: number): string | boolean => {
-        const file = value[0];
+    const validateReceipts = (value: FileList, index: number): void => {
+        const file = value?.[0];
         if (file) {
             const isValidType = ["application/pdf"].includes(file.type);
             const isValidSize = file.size <= 1024 * 1024;
             if (!isValidType || !isValidSize) {
                 setValue(`overnightCosts[${index}].receipts` as OvernightCostsField, null);
-                return "Die Datei sollte im PDF Format vorliegen und kleiner als 1MB sein";
+                // Show error somehow if needed
             } else {
                 clearErrors(`overnightCosts[${index}].receipts`);
                 setReceiptNames((prev) => {
@@ -143,7 +143,6 @@ const OvernightCosts: React.FC = () => {
                 setOvernightCosts(updatedData);
             }
         }
-        return true;
     };
 
     const dispatchToContext = useCallback((data: OvernightCostsRowData[]) => {
@@ -175,7 +174,7 @@ const OvernightCosts: React.FC = () => {
             }
             updatedData[index] = { ...updatedData[index], [field]: value };
             setOvernightCosts(updatedData);
-            setValue(`overnightCosts[${index}].${field}` as OvernightCostsField, value ? value.toDate() : null, { shouldValidate: true });
+            setValue(`overnightCosts[${index}].${field}` as OvernightCostsField, value as any, { shouldValidate: true });
 
             const hasValue = Object.values(updatedData[index]).some((val) => val !== "" && val !== null && val !== undefined);
             if (!hasValue) {
@@ -372,19 +371,15 @@ const OvernightCosts: React.FC = () => {
                                         type="file"
                                         id={`overnightfileUpload-${index}`}
                                         style={{ display: "none" }}
+                                        accept="application/pdf"
                                         {...register(`overnightCosts[${index}].receipts`, {
-                                            required: {
-                                                value: !!(row?.checkIn || row?.checkOut || row?.costs || row?.meals),
-                                                message: ""
+                                            // required: !!(row?.checkIn || row?.checkOut || row?.costs || row?.meals),
+                                            onChange: (e) => {
+                                                if (e.target.files && e.target.files.length > 0) {
+                                                    validateReceipts(e.target.files, index);
+                                                }
                                             }
                                         })}
-                                        onChange={(e) => {
-                                            console.log('File input onChange triggered');
-
-                                            if (e.target.files) {
-                                                validateReceipts(e.target.files, index);
-                                            }
-                                        }}
                                     />
                                     <label htmlFor={`overnightfileUpload-${index}`} style={{ cursor: "pointer" }}>
                                         <TextField
@@ -407,7 +402,7 @@ const OvernightCosts: React.FC = () => {
                                             slotProps={{
                                                 htmlInput: { className: "text-base", readOnly: true },
                                                 inputLabel: {
-                                                    shrink: receiptNames[index] ? true : false,
+                                                    shrink: row?.receipts ? true : false,
                                                 },
                                                 input: {
                                                     startAdornment: (
@@ -437,7 +432,6 @@ const OvernightCosts: React.FC = () => {
                                             }}
                                         />
                                     </label>
-                                    {errors?.overnightCosts?.[index]?.receipts && <span className="validationErr ml-2">{errors?.overnightCosts?.[index]?.receipts?.message}</span>}
                                 </Grid>
                                 <Grid
                                     size={{ xs: 6, sm: 0.5, md: 0.5, xl: 0.5 }}

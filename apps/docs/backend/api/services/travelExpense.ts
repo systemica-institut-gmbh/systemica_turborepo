@@ -67,7 +67,7 @@ interface FormData {
     emailAddress?: string | null; // this is from last step
     isTest?: boolean;
     step1?: number;
-    filenames?: string[]; // Array of uploaded file names for merging
+    mergedFileName?: string; // Single uploaded file name for merging
 
     // Travel expense specific fields
     travelType?: string; // Reisetyp
@@ -379,28 +379,26 @@ export const travelExpense = async (
         // Initially use the generated PDF path for reading
         let finalPdfPath = pdfFilePath;
 
-        // Handle PDF merging if additional files are provided
-        if (data?.filenames && data.filenames.length > 0) {
-            const pdfPaths = data.filenames.map((filename) => path.join(__dirname, "../../public/pdfs/uploads/" + filename));
+        // Handle PDF merging if additional file is provided
+        if (data?.mergedFileName) {
+            const pdfPath = path.join(__dirname, "../../public/pdfs/uploads/", data.mergedFileName);
             const mergedPdfPath = path.join(__dirname, `../../public/pdfs/merged_${date.getTime()}.pdf`);
-            const mergedFiles = [pdfFilePath, ...pdfPaths];
+            const mergedFiles = [pdfFilePath, pdfPath];
 
             // Create filename annotations array with exact docs-old filename logic
             // First file (main document) should have no annotation, only uploaded files get annotations
+            const splitFile = data.mergedFileName.split("_"); // Split the file name by underscore
+            let annotationFilename = data.mergedFileName;
+
+            // If there's more than one part (has underscores), remove last element and add .pdf
+            if (splitFile.length > 1) {
+                splitFile.pop(); // Remove the last element from the array
+                annotationFilename = splitFile.join("_") + ".pdf"; // Join back after removing the last part and add .pdf extension
+            }
+
             const filenameAnnotations = [
                 "", // No annotation for the main travel expense document
-                ...data.filenames.map(filename => {
-                    // Apply exact docs-old logic: split by underscore, remove last element, join back
-                    const splitFile = filename.split("_"); // Split the file name by underscore
-
-                    // If there's only one part (no underscores), use the original filename as is
-                    if (splitFile.length === 1) {
-                        return filename; // Keep original filename with .pdf extension
-                    }
-
-                    splitFile.pop(); // Remove the last element from the array
-                    return splitFile.join("_") + ".pdf"; // Join back after removing the last part and add .pdf extension
-                })
+                annotationFilename // Annotation for the uploaded file
             ];
 
             try {
@@ -420,12 +418,10 @@ export const travelExpense = async (
                 // Update final path to use merged PDF
                 finalPdfPath = mergedPdfPath;
 
-                // Clean up individual uploaded files after successful merge
-                pdfPaths.forEach((pdfPath) => {
-                    if (fs.existsSync(pdfPath)) {
-                        fs.unlinkSync(pdfPath);
-                    }
-                });
+                // Clean up individual uploaded file after successful merge
+                if (fs.existsSync(pdfPath)) {
+                    fs.unlinkSync(pdfPath);
+                }
             } catch (error) {
                 throw new Error(`PDF merge failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
             }

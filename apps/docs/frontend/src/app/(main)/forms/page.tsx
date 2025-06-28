@@ -27,7 +27,7 @@ import {
 } from "@app-types/forms";
 import {
     savePdfs,
-    saveTravelExpensePdfs,
+    saveTravelExpensesPdfs,
     generatePdf,
     getFileExtension,
 } from "@services/forms.service";
@@ -249,7 +249,7 @@ export default function FormPage() {
                     const pdfs = await savePdfs(formData);
 
                     if (pdfs?.status === 200) {
-                        const filenames = pdfs?.data?.data as string[];
+                        const filenames = pdfs?.data as unknown as string[];
                         generatePdfFn({ ...stepAll, filenames });
                     }
                 } catch {
@@ -265,7 +265,8 @@ export default function FormPage() {
                     const pdfs = await savePdfs(formData);
 
                     if (pdfs?.status === 200) {
-                        const filenames = pdfs?.data?.data as string[];
+                        const filenames = pdfs?.data as unknown as string[];
+                        console.log('filenames', filenames)
                         generatePdfFn({ ...stepAll, filenames });
                     }
                 } catch {
@@ -345,10 +346,10 @@ export default function FormPage() {
                     });
 
                     try {
-                        const pdfs = await saveTravelExpensePdfs(formData);
+                        const pdfs = await saveTravelExpensesPdfs(formData);
 
                         if (pdfs?.status === 200) {
-                            const mergedFileName = pdfs?.data?.data;
+                            const mergedFileName = pdfs?.data;
                             const formDataResult: PdfGenerationData = {
                                 ...stepAll,
                                 companyVehicle: stepAll?.companyVehicle?.map((item) => {
