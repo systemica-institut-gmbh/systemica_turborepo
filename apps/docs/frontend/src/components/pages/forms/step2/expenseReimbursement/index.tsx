@@ -78,7 +78,7 @@ const ExpenseReimbursement: React.FC = () => {
                     <TextField
                         sx={{ pl: 1, pr: 1, mt: 4 }}
                         type="text"
-                        focusColor="#3C3C3C"
+                        focusColor={themeColors.PrimaryColor}
                         fullWidth
                         label="Telefonnummer*"
                         variant="outlined"

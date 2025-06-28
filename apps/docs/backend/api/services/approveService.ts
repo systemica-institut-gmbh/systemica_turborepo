@@ -93,11 +93,11 @@ export const approveDocumentService = async (id: string, isTest: boolean = false
             titel: titel,
             firstName: firstName,
             lastName: lastName,
-            Justification: ""
+            justification: ""
         };
 
         const replaceValues: ReplaceValues = {
-            Bodytext: {
+            bodytext: {
                 2: "Im Anhang senden wir dir das gewünschte individuelle Formular zu.<br><br>Vielen Dank, dass du Systemica Docs benutzt hast.",
                 4: "Im Anhang senden wir dir die gewünschte Zwischenprüfungsurkunde zu.<br><br>Vielen Dank, dass du Systemica Docs benutzt hast.",
                 5: "Im Anhang senden wir dir die gewünschte Teilnahmebescheinigung zu.<br><br>Vielen Dank, dass du Systemica Docs benutzt hast.",

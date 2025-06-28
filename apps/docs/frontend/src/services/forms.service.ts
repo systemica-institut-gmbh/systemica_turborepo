@@ -1,5 +1,7 @@
 import { FileProcessingResult, PdfGenerationRequest, PdfGenerationResponse } from "@app-types/forms";
+import { ApiResponse } from "@app-types/forms";
 import http from "../utils/axiosInstance";
+import { AxiosResponse } from "axios";
 
 /**
  * Saves PDF files to the server
@@ -85,12 +87,12 @@ export const saveImages = async (formData: FormData): Promise<FileProcessingResu
 /**
  * Approves a submission
  * @param id - The ID of the submission to approve
- * @returns Promise<unknown>
+ * @returns Promise<AxiosResponse<ApiResponse>>
  */
-export const approve = async (id: string): Promise<unknown> => {
+export const approve = async (id: string): Promise<AxiosResponse<ApiResponse>> => {
     try {
         const response = await http.get(`/approve/${id}`);
-        return response.data;
+        return response;
     } catch (error) {
         console.error('Error approving submission:', error);
         throw error;
@@ -100,12 +102,12 @@ export const approve = async (id: string): Promise<unknown> => {
 /**
  * Rejects a submission
  * @param id - The ID of the submission to reject
- * @returns Promise<unknown>
+ * @returns Promise<AxiosResponse<ApiResponse>>
  */
-export const reject = async (id: string): Promise<unknown> => {
+export const reject = async (id: string): Promise<AxiosResponse<ApiResponse>> => {
     try {
         const response = await http.get(`/reject/${id}`);
-        return response.data;
+        return response;
     } catch (error) {
         console.error('Error rejecting submission:', error);
         throw error;
@@ -115,12 +117,12 @@ export const reject = async (id: string): Promise<unknown> => {
 /**
  * Submits a rejection justification
  * @param data - The rejection justification data
- * @returns Promise<unknown>
+ * @returns Promise<AxiosResponse<ApiResponse>>
  */
-export const rejectJustification = async (data: Record<string, unknown>): Promise<unknown> => {
+export const rejectJustification = async (data: ApiResponse): Promise<AxiosResponse<ApiResponse>> => {
     try {
         const response = await http.post('/reject-justification/', data);
-        return response.data;
+        return response;
     } catch (error) {
         console.error('Error submitting rejection justification:', error);
         throw error;

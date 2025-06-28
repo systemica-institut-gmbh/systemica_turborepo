@@ -57,8 +57,8 @@ export const rejectDocumentService = async (id: string, isTest: boolean = false,
             titel: jsonData?.titel || "",
             firstName: jsonData?.firstName || "",
             lastName: jsonData?.lastName || "",
-            Bodytext: "Leider wurde die von dir angefragte Anlage nicht freigegeben.",
-            Justification: isJustification ? "Begründung: " + justification : ""
+            bodytext: "Leider wurde die von dir angefragte Anlage nicht freigegeben.",
+            justification: isJustification ? "Begründung: " + justification : ""
         };
 
         // Handle file names with proper type checking

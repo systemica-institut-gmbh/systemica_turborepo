@@ -1,5 +1,44 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/create-next-app).
 
+## Environment Setup
+
+This project uses environment-specific configuration files:
+
+- **`.env.development`** - Development/Staging environment
+- **`.env`** - Production environment
+- **`.env.example`** - Template file
+
+### For Development
+
+The `.env.development` file is already configured and will be used automatically when `NODE_ENV=development`.
+
+### For Production
+
+Create a `.env` file on your production server based on `.env.example`:
+
+```bash
+cp .env.example .env
+# Edit .env with your production values
+```
+
+### Environment Loading Priority
+
+When running from turborepo root with `pnpm run dev`, Next.js loads environment files from the frontend directory in this order:
+
+1. **`.env.development`** (when NODE*ENV=development) ✅ \_Currently loaded*
+2. **`.env.local`** (if exists, highest priority, git-ignored)
+3. **`.env`** (fallback for production)
+
+**Current Status:**
+
+- ✅ `.env.development` - Active for development
+- ✅ `.env.example` - Template file
+- ❌ `.env` - Will be created on production server
+
+### Available Environment Variables
+
+- `NEXT_PUBLIC_API_HOST` - Backend API host (default: localhost:4000)
+
 ## Getting Started
 
 First, run the development server:

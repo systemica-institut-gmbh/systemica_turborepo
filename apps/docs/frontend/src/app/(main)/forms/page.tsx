@@ -40,7 +40,9 @@ export default function FormPage() {
     const { reset, setError, clearErrors } = useForm();
 
     const generatePdfFn = async (stepAll: PdfGenerationRequest): Promise<void> => {
+        console.log('stepAll', stepAll)
         try {
+            console.log('state?.controlledValues', state?.controlledValues)
             const response: PdfGenerationResponse = await generatePdf(stepAll);
 
             if (response?.data?.status === 200) {
@@ -75,7 +77,7 @@ export default function FormPage() {
         }
         setLoading(false);
     };
-
+    console.log('activeStep', activeStep)
     const handleFormSubmit = async (data: FormsPageData): Promise<void> => {
         if (activeStep === 2) {
             let mealAllowance: MealAllowanceData[] = [];
@@ -214,6 +216,7 @@ export default function FormPage() {
             const step4: Step4Data = {
                 emailAddress: state?.controlledValues?.emailAddress,
             };
+            console.log('step4', step4)
             dispatch({
                 type: "STEP4",
                 payload: { step4: step4 },
@@ -395,72 +398,72 @@ export default function FormPage() {
             }
         }
         if (activeStep === 4) {
-            setLoading(true);
-            setActiveStep(1);
-            reset();
-            dispatch({
-                type: "CONTROLLED_VALUES",
-                payload: {
-                    controlledValues: {
-                        startDate: null,
-                        endDate: null,
-                        salutation: null,
-                        emailAddress: null,
-                        specialistPsychotherapist: null,
-                        birthDate: null,
-                        address: null,
-                        type: null,
-                        cancellationTreatmentDate: null,
-                        iban: null,
-                        iAgree: false,
-                        start: null,
-                        end: null,
-                        reimbursementType: null,
-                        travelType: null,
-                        trainingCompleted: false,
-                        gotCredit: false,
-                        submissionDate: null,
-                        increasedMealAllowance: false,
-                        procedure: null,
-                        additionalQualificationOption: {
-                            emdr: false,
-                            childAndAdolescentPsychotherapy: false,
-                            groupPsychotherapy: false,
-                            pmrAutogenicTrainingAndHypnosis: false,
-                        },
-                    },
-                },
-            });
-            dispatch({
-                type: "UPLOADED_ATTACHMENTS",
-                payload: {
-                    uploadedAttachments: [],
-                },
-            });
-            dispatch({
-                type: "INDIVIDUAL_PARTICIPATION",
-                payload: {
-                    individualParticipation: [
-                        {
-                            eventTitle: "",
-                            startDate: null,
-                            endDate: null,
-                            teachingUnits: "",
-                            type: null,
-                            points: "",
-                            videoId: "",
-                            acknowledgeNumber: "",
-                            supervisor: "",
-                        },
-                    ],
-                },
-            });
-            dispatch({
-                type: "CLEAR_TRAVEL_COSTS",
-            });
-            dispatch({
-                type: "CLEAR_COMPLETION_CERTIFICATE",
-            });
+            // setLoading(true);
+            // setActiveStep(1);
+            // reset();
+            // dispatch({
+            //     type: "CONTROLLED_VALUES",
+            //     payload: {
+            //         controlledValues: {
+            //             startDate: null,
+            //             endDate: null,
+            //             salutation: null,
+            //             emailAddress: null,
+            //             specialistPsychotherapist: null,
+            //             birthDate: null,
+            //             address: null,
+            //             type: null,
+            //             cancellationTreatmentDate: null,
+            //             iban: null,
+            //             iAgree: false,
+            //             start: null,
+            //             end: null,
+            //             reimbursementType: null,
+            //             travelType: null,
+            //             trainingCompleted: false,
+            //             gotCredit: false,
+            //             submissionDate: null,
+            //             increasedMealAllowance: false,
+            //             procedure: null,
+            //             additionalQualificationOption: {
+            //                 emdr: false,
+            //                 childAndAdolescentPsychotherapy: false,
+            //                 groupPsychotherapy: false,
+            //                 pmrAutogenicTrainingAndHypnosis: false,
+            //             },
+            //         },
+            //     },
+            // });
+            // dispatch({
+            //     type: "UPLOADED_ATTACHMENTS",
+            //     payload: {
+            //         uploadedAttachments: [],
+            //     },
+            // });
+            // dispatch({
+            //     type: "INDIVIDUAL_PARTICIPATION",
+            //     payload: {
+            //         individualParticipation: [
+            //             {
+            //                 eventTitle: "",
+            //                 startDate: null,
+            //                 endDate: null,
+            //                 teachingUnits: "",
+            //                 type: null,
+            //                 points: "",
+            //                 videoId: "",
+            //                 acknowledgeNumber: "",
+            //                 supervisor: "",
+            //             },
+            //         ],
+            //     },
+            // });
+            // dispatch({
+            //     type: "CLEAR_TRAVEL_COSTS",
+            // });
+            // dispatch({
+            //     type: "CLEAR_COMPLETION_CERTIFICATE",
+            // });
         } else {
             setActiveStep((prevActiveStep) => prevActiveStep + 1);
         }

@@ -47,6 +47,7 @@ const Login: React.FC = () => {
                                 label="Zugangscode"
                                 variant="outlined"
                                 fullWidth
+                                focusColor="#44A6A7"
                                 errorObject={errors?.password}
                                 errorText={passwordError ? "Falsches Passwort" : undefined}
                                 {...register('password', { required: "Dieses Feld ist ein Pflichtfeld" })}

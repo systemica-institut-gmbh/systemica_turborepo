@@ -134,7 +134,7 @@ export interface FormState {
 export interface FormContextState {
     step1?: import('./common').FormStep;
     step2?: import('./form').Step2Data;
-    step3?: import('./form').Step3Data;
+    step3?: import('./form').Step2Data;
     step4?: import('./form').Step4Data;
     stepAll?: import('./form').StepAllData;
     controlledValues?: import('./common').ControlledValues;
@@ -167,7 +167,7 @@ export interface FormContextAction {
     payload?: {
         step1?: import('./common').FormStep;
         step2?: import('./form').Step2Data;
-        step3?: import('./form').Step3Data;
+        step3?: import('./form').Step2Data;
         step4?: import('./form').Step4Data;
         stepAll?: import('./form').StepAllData;
         controlledValues?: import('./common').ControlledValues;
@@ -230,3 +230,11 @@ export type PrivateVehicleField = `privateVehicle.${number}.${"date" | "startLoc
 
 // Type for taxi field paths
 export type TaxiField = `taxi.${number}.${"type" | "date" | "startLocation" | "endLocation" | "receipts" | "amount"}`;
+
+// Base API response structure
+export interface ApiResponse<T = any> {
+    status?: number;
+    message?: string;
+    data?: T;
+    [key: string]: any;
+}

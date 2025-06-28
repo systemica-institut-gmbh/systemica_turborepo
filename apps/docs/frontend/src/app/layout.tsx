@@ -5,7 +5,6 @@ import '../styles/globals.css';
 import { ThemeProvider } from '@components/themeProvider';
 import { FormProvider } from "@context/forms.context";
 import { LoadingProvider } from "@context/loading.context";
-import LayoutContent from '../components/layoutContent';
 import { Toaster } from 'react-hot-toast';
 
 // Configure Inter font from Google Fonts
@@ -79,9 +78,7 @@ export default function RootLayout({
                     <Toaster position='top-right' />
                     <LoadingProvider>
                         <FormProvider>
-                            <LayoutContent>
-                                {children}
-                            </LayoutContent>
+                            {children}
                         </FormProvider>
                     </LoadingProvider>
                 </ThemeProvider>

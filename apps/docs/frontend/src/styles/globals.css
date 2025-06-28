@@ -3,6 +3,7 @@
 @theme {
   /* Primary brand colors */
   --color-primary: #005859;
+  --color-primary-dark: #004445;
   --color-primary-light: #1e9091;
   --color-primary-accent: #44a6a7;
   --color-secondary: #e2f2f2;

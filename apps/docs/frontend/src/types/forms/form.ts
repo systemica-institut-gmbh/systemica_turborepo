@@ -33,19 +33,13 @@ export interface Step2Data extends PersonalInformationData, TravelExpenseStepDat
     individualParticipation?: ProcessedIndividualParticipationData[];
 }
 
-// Step 3 data interface (for preview/validation step)
-export interface Step3Data {
-    // Preview step typically doesn't have its own data, it displays Step2 data
-    // If needed, specific preview fields can be added here
-}
-
 // Step 4 data interface (for final confirmation)
 export interface Step4Data {
     emailAddress?: string | null;
 }
 
 // Combined step data for final processing
-export interface MergedStepData extends Step2Data, Step3Data, Step4Data, CommonFormFields {
+export interface MergedStepData extends Step2Data, Step4Data, CommonFormFields {
     step1?: number;
     IBAN?: string;
     // Form-specific fields that might be added dynamically
