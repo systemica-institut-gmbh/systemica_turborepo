@@ -34,26 +34,27 @@ export default function Kontakt() {
                 </div>
             </div>
             <div className="container mx-auto px-8 sm:px-14 lg:px-16">
-            {/* Restored 3-column contact info section */}
-            <div className="lg:px-10 mx-auto grid gap-10 my-10 grid-cols-1 md:grid-cols-3">
-                {/* First Column */}
-                <div className="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col justify-start shadow-lg">
-                    <p className="text-black text-xs font-medium mb-2">Für eine zügige Terminvergabe können Sie das untenstehende Kontaktformular nutzen und ausfüllen.</p>
-                </div>
-                {/* Second Column */}
-                <div className="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col justify-start shadow-lg">
-                    <p className="text-black text-xs font-medium mb-2">Oder Sie schreiben uns alternativ eine E-Mail an <a href="mailto:kontakt@psydot.de" className="underline break-all">kontakt@psydot.de</a>.</p>
-                </div>
-                {/* Third Column */}
-                <div className="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col justify-start shadow-lg">
-                    <p className="text-black text-xs font-medium mb-2">Oder Sie rufen uns unter der <span className="font-medium">0731 / XXXXX</span> an. Sollten Sie uns nicht erreichen, hinterlassen Sie uns bitte eine Sprachnachricht.</p>
-                    <div className="mt-4 text-black text-xs">
-                        <span className="block font-medium">Telefonische Sprechzeiten:</span>
-                        <span className="block">Mo – Mi, 13 – 14 Uhr</span>
-                        <span className="block font-medium">0731 / XXXX</span>
+                {/* Restored 3-column contact info section */}
+                <div className="lg:px-10 mx-auto grid gap-10 my-10 grid-cols-1 md:grid-cols-3">
+                    {/* First Column */}
+                    <div className="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col justify-start shadow-lg">
+                        <p className="text-black text-xs font-medium mb-2">Für eine zügige Terminvergabe können Sie das untenstehende Kontaktformular nutzen und ausfüllen.</p>
+                    </div>
+                    {/* Second Column */}
+                    <div className="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col justify-start shadow-lg">
+                        <p className="text-black text-xs font-medium mb-2">Oder Sie schreiben uns alternativ eine E-Mail an <a href="mailto:kontakt@psydot.de" className="underline break-all">kontakt@psydot.de</a>.</p>
+                    </div>
+                    {/* Third Column */}
+                    <div className="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col justify-start shadow-lg">
+                        <p className="text-black text-xs font-medium mb-2">Oder Sie rufen uns unter der <span className="font-medium">0731 / XXXXX</span> an. Sollten Sie uns nicht erreichen, hinterlassen Sie uns bitte eine Sprachnachricht.</p>
+                        <div className="mt-4 text-black text-xs">
+                            <span className="block font-medium">Telefonische Sprechzeiten:</span>
+                            <span className="block">Mo – Mi, 13 – 14 Uhr</span>
+                            <span className="block font-medium">0731 / XXXX</span>
+                        </div>
                     </div>
                 </div>
-            </div></div>
+            </div>
             {/* New stacked container as per provided image */}
             <div className="container mx-auto px-8 sm:px-14 lg:px-16">
                 <div className="lg:px-10 mx-auto flex flex-col gap-0 my-10">
@@ -63,12 +64,12 @@ export default function Kontakt() {
                     </div>
                     {/* Second Box */}
                     <div className="bg-white border-x border-gray-200 border-b-0 p-8 text-black text-xs font-medium shadow-lg">
-                        Anrede*, Titel*<br/>
-                        Vorname*, Nachname*<br/>
-                        Telefon*<br/>
-                        Mail*<br/>
-                        Leistung (Psychotherapie, Beratung, Coaching, ADHS Diagnostik, Sonstiges)*<br/>
-                        Standort*<br/>
+                        Anrede*, Titel*<br />
+                        Vorname*, Nachname*<br />
+                        Telefon*<br />
+                        Mail*<br />
+                        Leistung (Psychotherapie, Beratung, Coaching, ADHS Diagnostik, Sonstiges)*<br />
+                        Standort*<br />
                         Ihre Nachricht an uns*
                     </div>
                     {/* Third Box */}
@@ -91,19 +92,19 @@ export default function Kontakt() {
                             {/* Ulm */}
                             <div className="p-4">
                                 <div className="font-bold text-xs mb-2">Psydot® in Ulm</div>
-                                <div className="text-xs font-medium mb-2">Münsterplatz 40<br/>89073 Ulm</div>
+                                <div className="text-xs font-medium mb-2">Münsterplatz 40<br />89073 Ulm</div>
                                 <a href="#" className="inline-block bg-gray-100 text-black px-1.5 py-0.5 rounded text-xs font-medium">Navigation &gt; [gmaps-Marke]</a>
                             </div>
                             {/* Stuttgart */}
                             <div className="p-4">
                                 <div className="font-bold text-xs mb-2">Psydot® in Stuttgart</div>
-                                <div className="text-xs font-medium mb-2">Martin-Luther-Straße 22<br/>70372 Stuttgart</div>
+                                <div className="text-xs font-medium mb-2">Martin-Luther-Straße 22<br />70372 Stuttgart</div>
                                 <a href="#" className="inline-block bg-gray-100 text-black px-1.5 py-0.5 rounded text-xs font-medium">Navigation &gt; [gmaps-Marke]</a>
                             </div>
                             {/* Karlsruhe */}
                             <div className="p-4">
                                 <div className="font-bold text-xs mb-2">Psydot® in Karlsruhe</div>
-                                <div className="text-xs font-medium mb-2">Ettlinger Straße 59<br/>76137 Karlsruhe</div>
+                                <div className="text-xs font-medium mb-2">Ettlinger Straße 59<br />76137 Karlsruhe</div>
                                 <a href="#" className="inline-block bg-gray-100 text-black px-1.5 py-0.5 rounded text-xs font-medium">Navigation &gt; [gmaps-Marke]</a>
                             </div>
                         </div>
@@ -114,10 +115,10 @@ export default function Kontakt() {
                     <div className="bg-white border-x border-gray-200 border-b-0 shadow-lg">
                         <div className="grid grid-cols-1 md:grid-cols-2">
                             <div className="p-4 border-b md:border-b-0 md:border-r border-gray-200 text-xs font-medium">
-                                Montag<br/>Dienstag<br/>Mittwoch<br/>Donnerstag<br/>Freitag<br/>Samstag<br/>Sonntag
+                                Montag<br />Dienstag<br />Mittwoch<br />Donnerstag<br />Freitag<br />Samstag<br />Sonntag
                             </div>
                             <div className="p-4 text-xs font-medium">
-                                07:00 – 20.00 Uhr<br/>07:00 – 20.00 Uhr<br/>07:00 – 20.00 Uhr<br/>07:00 – 20.00 Uhr<br/>07:00 – 20.00 Uhr<br/>nach Absprache<br/>nach Absprache
+                                07:00 – 20.00 Uhr<br />07:00 – 20.00 Uhr<br />07:00 – 20.00 Uhr<br />07:00 – 20.00 Uhr<br />07:00 – 20.00 Uhr<br />nach Absprache<br />nach Absprache
                             </div>
                         </div>
                     </div>
@@ -127,7 +128,7 @@ export default function Kontakt() {
                     </div>
                     {/* Contact Row */}
                     <div className="bg-white rounded-b-2xl border border-gray-200 p-4 text-xs font-medium shadow-lg">
-                        <span className="text-black">Tel: 0731/ XXXX</span><br/>
+                        <span className="text-black">Tel: 0731/ XXXX</span><br />
                         <span className="text-black">Mail: kontakt@psydot.de</span>
                     </div>
                 </div>
