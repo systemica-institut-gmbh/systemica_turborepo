@@ -1,6 +1,7 @@
 import React from 'react';
 import Content from '../../components/shared/content';
 import Banner from '@repo/ui/components/common/banner';
+import FooterBanner from '@repo/ui/components/common/FooterBanner';
 
 interface ContentItem {
     type: string;
@@ -94,6 +95,11 @@ export default function CoachStuttgart() {
                     ))}
                 </div>
             </div>
+            <FooterBanner 
+                title="Sie haben Fragen? Nutzen Sie unser Kontaktformular orden rufen Sie uns an." 
+                boosterKeywords={['Kontaktformular', 'rufen']} 
+                links={['Ambulanz', 'Psychotherapie', 'Therapie-und Beratungsangebote']} 
+            />
         </>
     );
 }

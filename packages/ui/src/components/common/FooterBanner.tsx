@@ -1,0 +1,33 @@
+import React from "react"
+import { Button } from "@blueprint/ui-shadcn";
+
+interface FooterBannerProps {
+    title: string;
+    boosterKeywords: string[];
+    links: string[];
+    img?: string
+}
+
+
+export default function FooterBanner({title, boosterKeywords, links, img}: FooterBannerProps) {
+    function styleText(text: string) {
+        boosterKeywords.forEach(keyword => {
+            text = text.replace(keyword, `<strong class="text-[--primary]">${keyword}</strong>`);
+        });
+        return text;
+    }
+    return <>
+        <div className="pb-2 bg-[--accent]">
+            <div className="bg-[--chart-4]">
+                <p className="px-8 sm:px-14 md:px-16 lg:px-[6.5rem] container mx-auto py-6" dangerouslySetInnerHTML={{ __html: styleText(title) }}></p>
+            </div>
+            <div className="container mx-auto px-8 sm:px-14 md:px-16 lg:px-[6.5rem] md:flex justify-between h-24 items-end">
+                {
+                    links.map(link => (
+                        <p className="text-sm" key={link}>{link}</p>
+                    ))
+                }
+            </div>
+        </div>
+    </>
+}
