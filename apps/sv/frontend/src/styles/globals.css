@@ -723,6 +723,29 @@ fieldset legend span {
     padding-right: 0;
   }
 
+  .user-main-content .admin-form {
+    width: 100%;
+    padding: 26px 23px;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal {
+    flex-wrap: wrap;
+    margin-left: 0px;
+    justify-content: space-between;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal {
+    width: 23%;
+    margin-bottom: 15px;
+    padding-left: 0px;
+    padding-right: 5px;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal .MuiStepLabel-label {
+    padding-right: 0;
+    word-wrap: break-word;
+  }
+
   .d-header > .wrap .contents {
     padding: 0 15px;
   }
@@ -831,6 +854,28 @@ fieldset legend span {
     padding-right: 0;
   }
 
+  .user-main-content .admin-form {
+    width: 100%;
+    padding: 26px 10px;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal {
+    flex-wrap: wrap;
+    margin-left: 0px;
+    justify-content: space-between;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal {
+    width: 23%;
+    margin-bottom: 15px;
+    padding-left: 0px;
+    padding-right: 5px;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal .MuiStepLabel-label {
+    padding-right: 0;
+  }
+
   .d-header > .wrap .contents {
     padding: 0 15px;
   }
@@ -930,6 +975,48 @@ fieldset legend span {
     padding-right: 0;
   }
 
+  .user-main-content .admin-form {
+    width: 100%;
+    padding: 26px 23px;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal {
+    flex-wrap: wrap;
+    margin-left: 0px;
+    justify-content: space-between;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal {
+    margin-bottom: 15px;
+    padding-left: 0px;
+    padding-right: 5px;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal .MuiStepLabel-label {
+    padding-right: 0;
+  }
+
+  .user-main-content .admin-form {
+    width: 100%;
+    padding: 26px 23px;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal {
+    flex-wrap: wrap;
+    margin-left: 0px;
+    justify-content: space-between;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal {
+    margin-bottom: 15px;
+    padding-left: 0px;
+    padding-right: 5px;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal .MuiStepLabel-label {
+    padding-right: 0;
+  }
+
   .d-header > .wrap .contents {
     padding: 0 15px;
   }
@@ -1014,6 +1101,27 @@ fieldset legend span {
     padding-right: 5px;
   }
   .user-main-content .form-middle .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal .MuiStepLabel-label {
+    padding-right: 0;
+  }
+
+  .user-main-content .admin-form {
+    width: 100%;
+    padding: 26px 23px;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal {
+    flex-wrap: wrap;
+    margin-left: 0px;
+    justify-content: space-between;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal {
+    margin-bottom: 15px;
+    padding-left: 0px;
+    padding-right: 5px;
+  }
+
+  .user-main-content .admin-form .stepperstopNav .MuiStepper-horizontal .MuiStep-horizontal .MuiStepLabel-label {
     padding-right: 0;
   }
 
@@ -1133,4 +1241,16 @@ fieldset legend span {
 
 .forgot-page-login-wrapper {
   min-height: calc(100vh - 620px) !important;
+}
+
+.admin-form {
+  width: 1110px;
+  background: #fff;
+  box-shadow: 0px 0px 10px rgba(17, 17, 17, 0.25);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }

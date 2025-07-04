@@ -12,6 +12,10 @@ const nextConfig = {
         source: "/account-settings",
         destination: "/accountSettings",
       },
+      {
+        source: "/reset-password",
+        destination: "/resetPassword",
+      },
     ];
   },
 };

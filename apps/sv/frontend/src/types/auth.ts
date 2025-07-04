@@ -45,4 +45,9 @@ export interface WelcomeProps {
 export interface ClickPayload {
     isRegisterClicked: boolean;
     isForgotClicked: boolean;
-} 
+}
+
+export interface ResetPasswordFormData {
+    password: string;
+    confirmPassword: string;
+}

@@ -1,0 +1,85 @@
+<script>
+    export let formData;
+    export let name = formData.name;
+    export let invoiceCount = formData.invoiceCount;
+    export let singleCount = formData.singleCount;
+    export let groupCount = formData.groupCount;
+    export let totalAmount = formData.totalAmount;
+    export let tableRows = formData.tableRows;
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="pagewrap">
+        <div class="pagecont">
+            <div style="font-size: 16px; padding-top: 40px;" class="font-bold color-1E1E1E">
+                Gesamtübersicht
+            </div>
+
+            <div style="padding-top: 30px;">
+                <table width="100%" class="tableSt" style="border-collapse: collapse;">
+                    <thead>
+                        <th class="tableth border-right-hidden" style="width: 35%;">Zeitraum
+                        </th>
+                        <th class="tableth border-right-hidden" style="width: 10%;">Umsatz</th>
+                        <th class="tableth border-right-hidden" style="width: 10%;"># Rechnungen
+                        </th>
+                        <th class="tableth border-right-hidden" style="width: 10%; text-align: right;"># Einzel</th>
+                        <th class="tableth" style="width: 10%; text-align: right; padding-right: 12px"># Gruppe</th>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="tabletrtd border-right-hidden">{name}</td>
+                            <td class="tabletrtd border-right-hidden">{totalAmount}</td>
+                            <td class="tabletrtd border-right-hidden">{invoiceCount}</td>
+                            <td class="tabletrtd border-right-hidden" style="text-align: right;">{singleCount}</td>
+                            <td class="tabletrtd" style="text-align: right; padding-right: 12px">{groupCount}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="font-size: 16px; padding-top: 40px;" class="font-bold color-1E1E1E">
+                Detailübersicht
+            </div>
+
+            <div style="padding-top: 30px;">
+                <table width="100%" class="tableSt" style="border-collapse: collapse;">
+                    <thead>
+                        <th class="tableth border-right-hidden" style="width: 35%;">Supervisand:in
+                        </th>
+                        <th class="tableth border-right-hidden" style="width: 10%;"># Gruppe</th>
+                        <th class="tableth border-right-hidden" style="width: 10%;"># Einzel
+                        </th>
+                        <th class="tableth border-right-hidden" style="width: 10%; text-align: right;">Rechnungsnr.</th>
+                        <th class="tableth" style="width: 10%; text-align: right; padding-right: 12px">Betrag</th>
+                    </thead>
+                    <tbody>
+                        {@html tableRows}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4" class="tableth" style="border: 1px solid #1E1E1E;border-right: hidden;">
+                                Total</td>
+                            <td class="tabletrtd"
+                                style="border: 1px solid #1E1E1E; text-align: right; padding-right: 12px">
+                                {totalAmount}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

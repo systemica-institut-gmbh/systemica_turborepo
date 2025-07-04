@@ -12,7 +12,6 @@ import {
     InvoiceDate,
     ApiResponseData,
     DownloadResponse,
-    ApiResponse,
     ErrorResponse,
     ClickOption
 } from "@app-types/invoice";
@@ -623,13 +622,6 @@ const InvoicePage = (): React.JSX.Element => {
                                 }}>
                                 Zusammenfassung herunterladen
                             </Button>
-                            {/* <button
-                                type="button"
-                                className="text-center text-teal-800 text-sm font-medium interFonts rounded-[28px] justify-center items-center md:w-[270px] h-[38px] px-4 py-2 bg-custom-E2F2F2 hover:bg-custom-E2F2F2 xs:mt-3 sm:mt-0 xs:mb-1.5 sm:mb-0 xs:float-left sm:float-right md:float-right xs:w-full"
-                                onClick={() => handleZipDownload(item)}
-                            >
-                                Zusammenfassung herunterladen
-                            </button> */}
                         </div>
                     </div>
                 );

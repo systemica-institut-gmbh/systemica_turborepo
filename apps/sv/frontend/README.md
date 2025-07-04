@@ -37,7 +37,7 @@ When running from turborepo root with `pnpm run dev`, Next.js loads environment 
 
 ### Available Environment Variables
 
-- `NEXT_PUBLIC_API_HOST` - Backend API host (default: localhost:4000)
+- `NEXT_PUBLIC_API_HOST` - Backend API host (default: localhost:4001)
 
 ## Getting Started
 

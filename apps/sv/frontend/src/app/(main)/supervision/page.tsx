@@ -165,7 +165,7 @@ const Supervisions = () => {
             if (err?.response?.status === 401 || err?.response?.status === 403) {
                 router.push("/login");
             } else {
-                // router.push("/landing");
+                router.push("/landing");
             }
         }
     };
