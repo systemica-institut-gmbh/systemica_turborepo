@@ -119,14 +119,14 @@ const Register: React.FC<RegisterProps> = ({ onSubmit, loading }) => {
                                     </Link>
                                 </>
                             }
-                            errorObject={errors.datenschutz_terms_of_use}
-                            {...register('datenschutz_terms_of_use', { required: "Dieses Feld ist ein Pflichtfeld" })}
+                            errorObject={errors.termsPolicy}
+                            {...register('termsPolicy', { required: "Dieses Feld ist ein Pflichtfeld" })}
                         />
                     </div>
                 </div>
 
                 <button
-                    className='text-base interFonts font-medium w-full mt-2 h-14 bg-custom-005859'
+                    className='text-base interFonts font-medium w-full mt-2 h-14 bg-custom-005859 cursor-pointer'
                     type='submit'
                     disabled={loading}
                     style={{

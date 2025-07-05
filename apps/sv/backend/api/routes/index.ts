@@ -9,7 +9,7 @@ import { saveSuperviseesSchema } from "../schemas/supervisee";
 import { saveSupervisionAppointmentsSchema } from "../schemas/supervisionAppointment";
 import * as supervisionAppointmentController from "../controllers/supervisionAppointmentController";
 import * as invoiceController from "../controllers/invoiceController";
-import { createInvoiceSchema, downloadZipSchema, updateInvoiceNameSchema } from "../schemas/invoice";
+import { createInvoiceSchema, updateInvoiceNameSchema } from "../schemas/invoice";
 
 /**
  * Creates an Express router and mounts all SV application routes.
@@ -48,7 +48,7 @@ router.post("/supervision-appointments", authMiddleware, validateRequest(saveSup
 router.get("/supervision-appointments", authMiddleware, supervisionAppointmentController.getAll);
 
 router.post("/create-invoice", authMiddleware, validateRequest(createInvoiceSchema), invoiceController.createInvoice);
-router.get("/downloadZip/:id", authMiddleware, validateRequest(downloadZipSchema), invoiceController.downloadZip);
+router.get("/downloadZip/:id", authMiddleware, invoiceController.downloadZip);
 router.get("/getSummary", authMiddleware, invoiceController.getSummary);
 router.post("/updateInvoiceName", authMiddleware, validateRequest(updateInvoiceNameSchema), invoiceController.updateInvoiceName);
 router.post("/testRun", authMiddleware, invoiceController.testRunInvoices);

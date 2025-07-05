@@ -123,7 +123,7 @@ const SuperviseePage = () => {
     useEffect(() => {
         async function fetchData() {
             try {
-                const response = await axiosInstance.get(`/supervisee/all`);
+                const response = await axiosInstance.get(`/supervisee`);
                 const responseData: Supervisee[] = response?.data?.data;
                 if (response?.status === 200) {
                     if (responseData?.length > 0) {
@@ -489,13 +489,16 @@ const SuperviseePage = () => {
                                         </Grid>
                                         <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
                                             <Select
-                                                name={`supervisees[${index}].costBearer` as any}
                                                 label="Kostenträger*"
                                                 options={[
                                                     { value: "Institut", label: "Institut" },
                                                     { value: "Privat", label: "Privat" }
                                                 ]}
                                                 value={supervisee?.costBearer || ""}
+                                                {...register(`supervisees[${index}].costBearer` as any, {
+                                                    required: "Dieses Feld ist ein Pflichtfeld"
+                                                })}
+                                                errorObject={errors?.supervisees?.[index]?.costBearer}
                                                 onChange={(value) => {
                                                     const updatedFields: any = [...superviseeData];
                                                     updatedFields[index].costBearer = value;
@@ -505,8 +508,6 @@ const SuperviseePage = () => {
                                                         shouldValidate: true,
                                                     });
                                                 }}
-                                                required={true}
-                                                errorObject={errors?.supervisees?.[index]?.costBearer}
                                                 sx={{ pl: 1, pr: 1, mt: 4 }}
                                                 focusColor={themeColors.PrimaryColor}
                                             />

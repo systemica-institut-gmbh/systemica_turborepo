@@ -44,7 +44,7 @@ const Welcome: React.FC<WelcomeProps> = ({ onLoginClick }) => {
                     </div>
                     <div className='login-btn gap-8 flex flex-row justify-center items-center xs:mt-4rem sm:mt-4rem md:mt-2 lg:mt-0 xl:mt-0'>
                         <button
-                            className='header-link gap-2 flex flex-row justify-center self-center'
+                            className='header-link gap-2 flex flex-row justify-center self-center cursor-pointer'
                             onClick={handleLoginClick}
                             type='button'
                         >
@@ -66,7 +66,7 @@ const Welcome: React.FC<WelcomeProps> = ({ onLoginClick }) => {
                             </svg>
                         </button>
                         <button
-                            className='header-link gap-2 flex flex-row justify-center self-center'
+                            className='header-link gap-2 flex flex-row justify-center self-center cursor-pointer'
                             onClick={() =>
                                 handleClick("/register", {
                                     isRegisterClicked: true,

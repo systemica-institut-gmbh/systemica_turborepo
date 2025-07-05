@@ -8,7 +8,7 @@ export interface RegisterFormData {
     password: string;
     confirmPassword: string;
     code: string;
-    datenschutz_terms_of_use: boolean;
+    termsPolicy: boolean;
 }
 
 export interface AuthUserData {
@@ -31,6 +31,7 @@ export interface ForgotPasswordProps {
 
 export interface LoginProps {
     onSubmit: (data: LoginFormData) => void;
+    loading: boolean;
 }
 
 export interface RegisterProps {

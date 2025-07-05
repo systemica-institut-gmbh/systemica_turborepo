@@ -56,7 +56,7 @@ const ResetPassword: React.FC<ResetPasswordProps> = ({ onSubmit, loading }) => {
                     </div>
                 </div>
                 <button
-                    className='text-base interFonts font-medium w-full mt-2 h-14 bg-custom-005859'
+                    className='text-base interFonts font-medium w-full mt-2 h-14 bg-custom-005859 cursor-pointer'
                     type='submit'
                     disabled={loading}
                     style={{

@@ -41,6 +41,7 @@ const superviseeSchema = new Schema({
     email: {
         type: String,
         trim: true,
+        index: false,
     },
     costBearer: {
         required: true,
@@ -55,11 +56,20 @@ const superviseeSchema = new Schema({
         type: Date,
         default: Date.now,
     },
+}, {
+    autoIndex: false,
 });
 
+const encryptionKey = process.env.ENCRYPTION_KEY;
+const signingKey = process.env.SIGNING_KEY;
+
+if (!encryptionKey || !signingKey) {
+    throw new Error('Encryption and signing keys are required');
+}
+
 superviseeSchema.plugin(encrypt, {
-    encryptionKey: process.env.ENCRYPTION_KEY || "",
-    signingKey: process.env.SIGNING_KEY || "",
+    encryptionKey: encryptionKey as string,
+    signingKey: signingKey as string,
     encryptedFields: [
         "firstName",
         "lastName",
@@ -69,6 +79,26 @@ superviseeSchema.plugin(encrypt, {
         "country",
         "costBearer",
     ],
+});
+
+superviseeSchema.on('index', async function (error) {
+    if (error) {
+        console.error('Index error:', error);
+    } else {
+        try {
+            const collection = mongoose.model('Supervisee').collection;
+            const indexes = await collection.listIndexes().toArray();
+
+            for (const index of indexes) {
+                if (index.name && typeof index.name === 'string' && index.name !== '_id_') {
+                    await collection.dropIndex(index.name);
+                    console.log(`Dropped index: ${index.name}`);
+                }
+            }
+        } catch (err) {
+            console.error('Error dropping indexes:', err);
+        }
+    }
 });
 
 export const Supervisee = mongoose.model("Supervisee", superviseeSchema);

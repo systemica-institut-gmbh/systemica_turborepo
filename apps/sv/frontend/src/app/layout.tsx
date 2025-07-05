@@ -73,10 +73,9 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="de" className={`${inter.variable} ${interTight.variable} ${metropolis.variable}`}>
-            <body suppressHydrationWarning={true}>
+        <html lang="de" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${metropolis.variable}`}>
+            <body>
                 <ThemeProvider>
-                    <Toaster position='top-right' />
                     <LoadingProvider>
                         <AuthProvider>
                             <LayoutContent>
@@ -85,6 +84,7 @@ export default function RootLayout({
                         </AuthProvider>
                     </LoadingProvider>
                 </ThemeProvider>
+                <Toaster position='top-right' />
             </body>
         </html>
     );

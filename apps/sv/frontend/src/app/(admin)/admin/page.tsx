@@ -23,7 +23,7 @@ const Admin = () => {
 
   async function fetchData() {
     try {
-      const response = await axiosInstance.get(`/kontoeinstellungen/all`);
+      const response = await axiosInstance.get(`/account-settings/all`);
       const responseData = response?.data?.data;
       if (response?.status === 200) {
         setList(responseData);

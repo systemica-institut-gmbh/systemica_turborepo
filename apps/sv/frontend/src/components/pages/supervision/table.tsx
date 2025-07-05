@@ -26,47 +26,69 @@ const Table = ({
 
   const hasDuplicateDatumSettingAndTotalErrors = (array: SupervisionItem[]) => {
     const combinationsMap = new Map();
-    const errors: { key: number; object: SupervisionErrorItem }[] = [];
+    const totalErrors: { key: number; object: SupervisionErrorItem }[] = [];
 
     for (let i = 0; i < array.length; i++) {
       const obj = array[i];
+      if (!obj) continue;
 
-      // Add error for empty datum
-      if (!obj || !obj.date || obj.date === "") {
-        const defaultItem: SupervisionErrorItem = {
-          date: "",
-          setting: "Einzel",
-          value: 0,
-          total: 0,
-          totalError: false
-        };
-        errors.push({ key: i, object: defaultItem });
-        continue;
+      // Handle duplicates
+      if (obj.date) {
+        const combination = `${obj.date}-${obj.setting}`;
+
+        if (combinationsMap.has(combination)) {
+          const { index, existingObject } = combinationsMap.get(combination);
+          const duplicateObj: SupervisionErrorItem = {
+            date: obj.date,
+            setting: obj.setting,
+            value: obj.value,
+            total: obj.total,
+            firstName: obj.firstName,
+            lastName: obj.lastName,
+            superviseeId: obj.superviseeId,
+            totalError: false
+          };
+          const existingObj: SupervisionErrorItem = {
+            date: existingObject.date,
+            setting: existingObject.setting,
+            value: existingObject.value,
+            total: existingObject.total,
+            firstName: existingObject.firstName,
+            lastName: existingObject.lastName,
+            superviseeId: existingObject.superviseeId,
+            totalError: false
+          };
+          totalErrors.push({ key: i, object: duplicateObj });
+          totalErrors.push({ key: index, object: existingObj });
+        } else {
+          combinationsMap.set(combination, {
+            index: i,
+            existingObject: obj,
+          });
+        }
       }
 
-      const combination = `${obj.date}-${obj.setting}`;
-
-      if (combinationsMap.has(combination)) {
-        const { index, existingObject } = combinationsMap.get(combination);
-        const duplicateError: SupervisionErrorItem = { ...obj, totalError: false };
-        const existingError: SupervisionErrorItem = { ...existingObject, totalError: false };
-        errors.push({ key: i, object: duplicateError });
-        errors.push({ key: index, object: existingError });
-      } else {
-        combinationsMap.set(combination, { index: i, existingObject: obj });
-      }
-
+      // Handle total errors
       if (
         obj?.date &&
         ((obj.setting === "Einzel" && obj.total < 1) ||
           (obj.setting === "Gruppe" && obj.total <= 1))
       ) {
-        const supervisionError: SupervisionErrorItem = { ...obj, totalError: true };
-        errors.push({ key: i, object: supervisionError });
+        const totalErrorObj: SupervisionErrorItem = {
+          date: obj.date,
+          setting: obj.setting,
+          value: obj.value,
+          total: obj.total,
+          firstName: obj.firstName,
+          lastName: obj.lastName,
+          superviseeId: obj.superviseeId,
+          totalError: true
+        };
+        totalErrors.push({ key: i, object: totalErrorObj });
       }
     }
 
-    return errors.length > 0 ? errors : null;
+    return totalErrors.length > 0 ? totalErrors : null;
   };
 
   useEffect(() => {
@@ -85,19 +107,11 @@ const Table = ({
     }
 
     const firstObjectsArray = finalData.map((subArray) => subArray[0]) as SupervisionItem[];
-    const commonErrors =
-      hasDuplicateDatumSettingAndTotalErrors(firstObjectsArray);
+    const commonErrors = hasDuplicateDatumSettingAndTotalErrors(firstObjectsArray);
 
-    const arr: any[] = [];
     if (commonErrors) {
-      commonErrors.forEach(({ key, object }) => {
-        arr.push({ key: key, ...object });
-      });
-
-      if (arr?.length > 0) {
-        setErrorData(arr);
-        setError(true);
-      }
+      setErrorData(commonErrors);
+      setError(true);
     } else {
       setErrorData([]);
       setError(false);
@@ -155,18 +169,19 @@ const Table = ({
   };
 
   const handleError = (index: number) => {
-    const item = finalData[index]?.[0];
-    if (!item?.date) return true;
-    return !!errorData?.find((err) => err.key === index && err.object.totalError === false);
+    const checkExist = errorData?.find(
+      (item) => item?.key === index && item?.object?.totalError === false
+    );
+    return !!checkExist;
   };
 
   const handleTotalError = (index: number) => {
     const checkExist = errorData?.find(
-      (err) =>
-        ((err.object?.setting === "Einzel" && err.object.total < 1) ||
-          (err.object?.setting === "Gruppe" && err.object.total <= 1)) &&
-        err.key === index &&
-        err.object.totalError === true
+      (item) =>
+        ((item.object?.setting === "Einzel" && item.object.total < 1) ||
+          (item.object?.setting === "Gruppe" && item.object.total <= 1)) &&
+        item.key === index &&
+        item.object?.totalError === true
     );
     return checkExist ? index : false;
   };
@@ -223,9 +238,6 @@ const Table = ({
         </div>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           {finalData?.map((arr, index) => {
-            console.log('arr', arr)
-            console.log('index', index)
-            console.log('error && handleError(index)', error && handleError(index))
             return (
               <div className="flex flex-col" key={index}>
                 <div
@@ -327,7 +339,7 @@ const Table = ({
                 >
                   <FormControl>
                     <button
-                      className={`text-center inline-flex justify-center items-center flex-row bg-[#E2F2F2] ${handleTotalError(index) === index &&
+                      className={`text-center inline-flex justify-center items-center flex-row cursor-pointer bg-[#E2F2F2] ${handleTotalError(index) === index &&
                         handleTotalError(index) !== false &&
                         "customRedBtn"
                         }`}
@@ -361,7 +373,7 @@ const Table = ({
             className={`p-7 flex h-[76px] border-y border-solid border-[#e5e7eb] items-center w-full`}
           >
             <button
-              className={"opacity-100"}
+              className={"opacity-100 cursor-pointer"}
               style={{
                 border: "dotted",
                 borderColor: "#D9D9D9",
@@ -381,7 +393,7 @@ const Table = ({
             className={`p-7 flex h-[76px] border-y border-solid border-[#e5e7eb] items-center w-full border-t-0`}
           >
             <button
-              className={"opacity-100"}
+              className={"opacity-100 cursor-pointer"}
               style={{
                 border: "dotted",
                 borderColor: "#D9D9D9",
@@ -401,7 +413,7 @@ const Table = ({
             className={`p-7 flex h-[76px] border-y border-solid border-[#e5e7eb] items-center w-full border-t-0`}
           >
             <button
-              className={"opacity-100"}
+              className={"opacity-100 cursor-pointer"}
               style={{
                 border: "dotted",
                 borderColor: "#D9D9D9",
@@ -515,7 +527,7 @@ const Table = ({
               >
                 <button
                   type="button"
-                  className="opacity-0 hover:opacity-100"
+                  className="opacity-0 hover:opacity-100 cursor-pointer"
                   style={{
                     border: "dotted",
                     borderColor: "#D9D9D9",

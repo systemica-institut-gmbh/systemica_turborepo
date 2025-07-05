@@ -3,6 +3,7 @@ import { Supervisee } from "../models/superviseeModel";
 export async function saveSupervisees(supervisorId: string, supervisees: any[], deletedIds: string[] = []) {
     for (const item of supervisees) {
         if (item?._id) {
+            // Update existing supervisee
             const existing = await Supervisee.findOne({ _id: item._id });
             if (existing) {
                 existing.firstName = item?.firstName;
@@ -11,12 +12,13 @@ export async function saveSupervisees(supervisorId: string, supervisees: any[], 
                 existing.postalCode = item?.postalCode;
                 existing.city = item?.city;
                 existing.country = item?.country;
-                existing.email = item?.email ? item?.email : "";
+                existing.email = item?.email ? item?.email.toLowerCase() : "";
                 existing.costBearer = item?.costBearer;
                 existing.updatedAt = new Date();
-                await existing.save();
+                await existing.save({ validateBeforeSave: false }); // Skip validation to allow duplicate emails
             }
         } else {
+            // Create new supervisee
             const supervisee = new Supervisee({
                 supervisorId,
                 firstName: item?.firstName,
@@ -28,9 +30,11 @@ export async function saveSupervisees(supervisorId: string, supervisees: any[], 
                 email: item?.email ? item?.email.toLowerCase() : "",
                 costBearer: item?.costBearer,
             });
-            await supervisee.save();
+            await supervisee.save({ validateBeforeSave: false }); // Skip validation to allow duplicate emails
         }
     }
+
+    // Handle deletions
     if (deletedIds.length > 0) {
         await Supervisee.deleteMany({ _id: { $in: deletedIds } });
     }

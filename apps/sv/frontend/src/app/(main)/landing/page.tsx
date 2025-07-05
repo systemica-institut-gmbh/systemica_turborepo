@@ -18,7 +18,7 @@ const Home = () => {
     useEffect(() => {
         async function fetchData() {
             try {
-                const response = await axiosInstance.get(`/kontoeinstellungen`);
+                const response = await axiosInstance.get(`/account-settings`);
                 const responseData = response?.data?.data;
 
                 if (response?.status === 200 && responseData?.isAdmin === 1) {
@@ -44,7 +44,7 @@ const Home = () => {
         if (checkIsAdmin === "1") {
             router.push("/admin");
         } else {
-            // fetchData();
+            fetchData();
         }
     }, [router]);
 

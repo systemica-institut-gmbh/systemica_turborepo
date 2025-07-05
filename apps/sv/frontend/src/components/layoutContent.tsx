@@ -89,7 +89,7 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
         <button
             type='button'
             style={{ marginRight: -10 }}
-            className='text-white-700 border-none text-white font-medium rounded-lg text-sm p-2.5 text-center inline-flex items-center mr-2'
+            className='text-white-700 border-none text-white font-medium rounded-lg text-sm p-2.5 text-center inline-flex items-center mr-2 cursor-pointer'
             onClick={() => router.push("/logout")}
         >
             <svg

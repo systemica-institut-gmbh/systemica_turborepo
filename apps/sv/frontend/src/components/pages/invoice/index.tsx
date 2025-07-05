@@ -15,58 +15,23 @@ import {
     ErrorResponse,
     ClickOption
 } from "@app-types/invoice";
+import { formatDateToDDMMYY } from '@blueprint/shared/utils/datetime/formatDateToDDMMYY';
 
 const InvoicePage = (): React.JSX.Element => {
     const router = useRouter();
     const { setLoading } = useLoading();
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [clickedOption, setClickedOption] = useState<ClickOption>(null);
-    const [zipList, setZipList] = useState<InvoiceElement[]>([
-        {
-            _id: '1',
-            name: '01.07.25 Test 1',
-            open: true,
-            nameRef: createRef<HTMLInputElement>(),
-            editRef: createRef<HTMLDivElement>(),
-        },
-        {
-            _id: '2',
-            name: '16.05.24 Test 2',
-            open: true,
-            nameRef: createRef<HTMLInputElement>(),
-            editRef: createRef<HTMLDivElement>(),
-        },
-        {
-            _id: '3',
-            name: '23.01.24 Test 3',
-            open: true,
-            nameRef: createRef<HTMLInputElement>(),
-            editRef: createRef<HTMLDivElement>(),
-        },
-        {
-            _id: '4',
-            name: '22.01.24 Test 4',
-            open: true,
-            nameRef: createRef<HTMLInputElement>(),
-            editRef: createRef<HTMLDivElement>(),
-        },
-        {
-            _id: '5',
-            name: '28.11.23 - 01.12.23 Test 5',
-            open: true,
-            nameRef: createRef<HTMLInputElement>(),
-            editRef: createRef<HTMLDivElement>(),
-        },
-    ]);
+    const [zipList, setZipList] = useState<InvoiceElement[]>([]);
     const [invoiceDate, setInvoiceDate] = useState<InvoiceDate>({
-        name: format(new Date(), "dd.MM.yy"),
+        name: formatDateToDDMMYY(new Date()),
         open: true,
     });
 
     async function fetchData(): Promise<void> {
         try {
             const response = await axiosInstance.get(`/getSummary`);
-            const responseData = response.data as ApiResponseData;
+            const responseData = response.data?.data as ApiResponseData;
             if (response.status === 200) {
                 if (responseData?.supervision?.length === 0) {
                     router.push("/supervision");
@@ -111,7 +76,7 @@ const InvoicePage = (): React.JSX.Element => {
             setLoading(true);
             setIsOpen(!isOpen);
             if (clickedOption === 1) {
-                const response = await axiosInstance.post(`/createInvoice`, {
+                const response = await axiosInstance.post(`/create-invoice`, {
                     name: invoiceDate?.name,
                 });
                 if (response.status === 200) {
@@ -121,7 +86,7 @@ const InvoicePage = (): React.JSX.Element => {
             } else if (clickedOption === 2) {
                 const response = await axiosInstance.post(`/testRun`);
                 if (response.status === 200) {
-                    const responseData = response.data as DownloadResponse;
+                    const responseData = response.data?.data as DownloadResponse;
                     const link = document.createElement("a");
                     link.href = "data:application/zip;base64," + responseData?.base64Pdf;
                     link.setAttribute("download", responseData?.fileName);
@@ -160,7 +125,7 @@ const InvoicePage = (): React.JSX.Element => {
         try {
             const response = await axiosInstance.get(`/downloadZip/${data?._id}`);
             if (response.status === 200) {
-                const responseData = response.data as DownloadResponse;
+                const responseData = response.data?.data as DownloadResponse;
                 const link = document.createElement("a");
                 link.href = "data:application/zip;base64," + responseData?.base64Pdf;
                 link.setAttribute("download", responseData?.fileName);

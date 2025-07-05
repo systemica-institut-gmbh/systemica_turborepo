@@ -60,6 +60,7 @@ export interface SupervisionsHeaderProps {
 
 export interface SupervisionErrorItem extends SupervisionItem {
     totalError: boolean;
+    isDuplicate?: boolean;
 }
 
 export interface SupervisionTableProps {

@@ -24,7 +24,6 @@ const AccountSettings = () => {
     } = useForm<AccountSettingsFormData>();
 
     const [userData, setUserData] = useState<UserData>({});
-    const [oldPassword, setOldPassword] = useState<string>("");
     const [dataFound, setDatafound] = useState<boolean>(false);
     const [iban, setIban] = useState<string>("");
     const router = useRouter();
@@ -65,19 +64,28 @@ const AccountSettings = () => {
 
     const onSubmit = async (data: AccountSettingsFormData) => {
         try {
-            data.email = userData?.email;
-            data.password = userData?.newPassword
-                ? userData?.newPassword
-                : oldPassword;
-            data.confirmPassword = data?.password;
-            const finalData = { ...userData, ...data };
-            delete finalData?._id;
-            delete finalData?.status;
-            delete finalData?.newPassword;
-            const response = await axiosInstance.post(
-                `/kontoeinstellungen`,
-                finalData
-            );
+            const finalData = {
+                ...userData,
+                ...data,
+                email: userData?.email,
+                priceForSingle: Number(data.priceForSingle),
+                priceForGroup: Number(data.priceForGroup),
+            };
+
+            // Conditionally remove password if not provided
+            if (finalData.newPassword) {
+                finalData.password = finalData.newPassword;
+            } else {
+                delete finalData.password;
+            }
+
+            // Remove unwanted fields
+            const fieldsToRemove = ['_id', 'status', 'newPassword', 'confirmPassword'] as const;
+            fieldsToRemove.forEach((key) => {
+                delete finalData[key as keyof typeof finalData];
+            });
+
+            const response = await axiosInstance.post('/account-settings', finalData);
 
             if (response?.status === 200) {
                 const responseData: UserData = response?.data?.data;
@@ -89,7 +97,9 @@ const AccountSettings = () => {
                     type: "LOGIN",
                     payload: { isLoggedin: true, userData: responseData },
                 });
-                router.push("/landing");
+                if (state?.userData?.status === 0 && state?.userData?.isFirst === 0) {
+                    router.push("/landing");
+                }
             }
         } catch (error: any) {
             if (error?.response?.status === 401 || error?.response?.status === 403) {
@@ -105,13 +115,12 @@ const AccountSettings = () => {
     useEffect(() => {
         async function fetchData() {
             try {
-                const response = await axiosInstance.get(`/kontoeinstellungen`);
+                const response = await axiosInstance.get(`/account-settings`);
                 const responseData: UserData = response?.data?.data;
                 if (response?.status === 200) {
                     if (responseData?.isAdmin === 1) {
                         router.push("/admin");
                     }
-                    setOldPassword(responseData.confirmPassword || "");
                     responseData.confirmPassword = "";
                     setIban(responseData?.iban || "");
                     setUserData(responseData);
@@ -153,49 +162,48 @@ const AccountSettings = () => {
     return (
         <div className="main-content">
             <div className="user-main-content py-14 px-44 w-full flex flex-col items-center">
-                <form id="login-form" onSubmit={handleSubmit(onSubmit)}>
-                    {state?.userData?.status === 0 && state?.userData?.isFirst === 0 && (
-                        <div className="form-middle">
-                            <Grid container>
-                                <Grid size={{ xs: 12, sm: 12, md: 12, xl: 12 }} sx={{ pl: 1, pr: 1 }}>
-                                    <Typography
-                                        sx={{
-                                            ml: 0,
-                                            fontWeight: 700,
-                                            fontSize: 36,
-                                            lineHeight: 1.6,
-                                            color: "#363F4A",
-                                            fontFamily: "Metropolis",
-                                            fontStyle: "normal",
-                                        }}
-                                    >
-                                        Hallo {state?.userData?.firstName} {state?.userData?.lastName}
-                                    </Typography>
+                {state?.userData?.status !== undefined &&
+                    <form id="login-form" onSubmit={handleSubmit(onSubmit)}>
+                        {state?.userData?.status === 0 && state?.userData?.isFirst === 0 && (
+                            <div className="form-middle">
+                                <Grid container>
+                                    <Grid size={{ xs: 12, sm: 12, md: 12, xl: 12 }} sx={{ pl: 1, pr: 1 }}>
+                                        <Typography
+                                            sx={{
+                                                ml: 0,
+                                                fontWeight: 700,
+                                                fontSize: 36,
+                                                lineHeight: 1.6,
+                                                color: "#363F4A",
+                                                fontFamily: "Metropolis",
+                                                fontStyle: "normal",
+                                            }}
+                                        >
+                                            Hallo {state?.userData?.firstName} {state?.userData?.lastName}
+                                        </Typography>
+                                    </Grid>
                                 </Grid>
-                            </Grid>
-                            <Grid container>
-                                <Grid size={{ xs: 12, sm: 12, md: 12, xl: 12 }} sx={{ pl: 1, pr: 1, pt: 3 }}>
-                                    <Typography
-                                        sx={{
-                                            ml: 0,
-                                            fontWeight: 700,
-                                            fontSize: 20,
-                                            lineHeight: 1.6,
-                                            color: "#363F4A",
-                                            fontFamily: "Metropolis",
-                                            fontStyle: "normal",
-                                        }}
-                                    >
-                                        Ihr Benutzerkonto wurde erstellt. Bitte kontaktieren Sie uns
-                                        um Ihr Konto freizuschalten.
-                                    </Typography>
+                                <Grid container>
+                                    <Grid size={{ xs: 12, sm: 12, md: 12, xl: 12 }} sx={{ pl: 1, pr: 1, pt: 3 }}>
+                                        <Typography
+                                            sx={{
+                                                ml: 0,
+                                                fontWeight: 700,
+                                                fontSize: 20,
+                                                lineHeight: 1.6,
+                                                color: "#363F4A",
+                                                fontFamily: "Metropolis",
+                                                fontStyle: "normal",
+                                            }}
+                                        >
+                                            Ihr Benutzerkonto wurde erstellt. Bitte kontaktieren Sie uns
+                                            um Ihr Konto freizuschalten.
+                                        </Typography>
+                                    </Grid>
                                 </Grid>
-                            </Grid>
-                        </div>
-                    )}
-                    {(state?.userData?.status !== 0 ||
-                        (state?.userData?.status === 0 &&
-                            state?.userData?.isFirst === 1)) && (
+                            </div>
+                        )}
+                        {(state?.userData?.status !== 0 || (state?.userData?.status === 0 && state?.userData?.isFirst === 1)) && (
                             <div className="form-middle">
                                 <Grid container>
                                     <Grid size={{ xs: 12 }}>
@@ -262,6 +270,10 @@ const AccountSettings = () => {
                                             value={userData?.title || ""}
                                             focusColor={themeColors.PrimaryColor}
                                             {...register("title", { onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -278,6 +290,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.firstName}
                                             value={userData?.firstName || ""}
                                             {...register("firstName", { required: "Dieses Feld ist ein Pflichtfeld", onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                     <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
@@ -292,6 +308,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.lastName}
                                             value={userData?.lastName || ""}
                                             {...register("lastName", { required: "Dieses Feld ist ein Pflichtfeld", onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -311,6 +331,10 @@ const AccountSettings = () => {
                                                 required: "Dieses Feld ist ein Pflichtfeld",
                                                 onChange: handleChange
                                             })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                     <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
@@ -340,6 +364,10 @@ const AccountSettings = () => {
                                                     }
                                                 }
                                             })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -356,6 +384,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.city}
                                             value={userData?.city || ""}
                                             {...register("city", { required: "Dieses Feld ist ein Pflichtfeld", onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                     <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
@@ -370,6 +402,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.country}
                                             value={userData?.country || ""}
                                             {...register("country", { required: "Dieses Feld ist ein Pflichtfeld", onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -394,6 +430,10 @@ const AccountSettings = () => {
                                                 },
                                                 onChange: handleChange
                                             })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -430,6 +470,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.jobTitle}
                                             value={userData?.jobTitle || ""}
                                             {...register("jobTitle", { onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                     <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
@@ -444,6 +488,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.taxNumber}
                                             value={userData?.taxNumber || ""}
                                             {...register("taxNumber", { required: "Dieses Feld ist ein Pflichtfeld", onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -460,6 +508,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.bankName}
                                             value={userData?.bankName || ""}
                                             {...register("bankName", { required: "Dieses Feld ist ein Pflichtfeld", onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                     <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
@@ -474,6 +526,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.bic}
                                             value={userData?.bic || ""}
                                             {...register("bic", { required: "Dieses Feld ist ein Pflichtfeld", onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -499,6 +555,10 @@ const AccountSettings = () => {
                                                         field.onChange(e);
                                                     }}
                                                     ref={field.ref}
+                                                    slotProps={{
+                                                        input: { className: "interFonts" },
+                                                        inputLabel: { shrink: true }
+                                                    }}
                                                 />
                                             )}
                                         />
@@ -537,6 +597,10 @@ const AccountSettings = () => {
                                             variant="outlined"
                                             value={userData?.email || ""}
                                             {...register("email")}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -554,6 +618,10 @@ const AccountSettings = () => {
                                             autoComplete="new-password"
                                             value={userData?.newPassword || ""}
                                             {...register("newPassword", { onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                     <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
@@ -573,6 +641,10 @@ const AccountSettings = () => {
                                                     value === getValues("newPassword") ||
                                                     "Passwörter stimmen nicht überein",
                                             })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -616,6 +688,10 @@ const AccountSettings = () => {
                                                 },
                                                 onChange: handleChange
                                             })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                     <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
@@ -647,6 +723,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.priceForSingle}
                                             value={userData?.priceForSingle || ""}
                                             {...register("priceForSingle", { required: "Dieses Feld ist ein Pflichtfeld", onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                     <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
@@ -661,6 +741,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.priceForGroup}
                                             value={userData?.priceForGroup || ""}
                                             {...register("priceForGroup", { required: "Dieses Feld ist ein Pflichtfeld", onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -678,6 +762,10 @@ const AccountSettings = () => {
                                             errorObject={errors?.standardSalesTax}
                                             value={userData?.standardSalesTax || ""}
                                             {...register("standardSalesTax", { onChange: handleChange })}
+                                            slotProps={{
+                                                input: { className: "interFonts" },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         />
                                     </Grid>
                                 </Grid>
@@ -728,7 +816,8 @@ const AccountSettings = () => {
                                 </Grid>
                             </div>
                         )}
-                </form>
+                    </form>
+                }
             </div>
         </div>
     );

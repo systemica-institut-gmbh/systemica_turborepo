@@ -19,16 +19,7 @@ import {
 const Supervisions = () => {
     const router = useRouter();
     const [initialData, setInitialData] = useState<SupervisionItem[][]>([]);
-    const [finalData, setFinalData] = useState<SupervisionItem[][]>([
-        [
-            { date: "2024-03-02T00:00:00.000Z", setting: "Gruppe", value: 1, total: 2, firstName: "Shweta", lastName: "S" },
-            { date: "2024-03-02T00:00:00.000Z", setting: "Gruppe", value: 1, total: 2, firstName: "Shweta", lastName: "12423523" }
-        ],
-        [
-            { date: "2024-03-14T00:00:00.000Z", setting: "Einzel", value: 1, total: 1, firstName: "Shweta", lastName: "S" },
-            { date: "2024-03-14T00:00:00.000Z", setting: "Einzel", value: 0, total: 1, firstName: "Shweta", lastName: "12423523" }
-        ],
-    ]);
+    const [finalData, setFinalData] = useState<SupervisionItem[][]>([]);
     const [error, setError] = useState<boolean>(false);
 
     const onSubmit = async (): Promise<false | void> => {
@@ -36,7 +27,6 @@ const Supervisions = () => {
             if (JSON.stringify(initialData) === JSON.stringify(finalData)) {
                 return false;
             }
-            console.log('finalData', finalData)
             const payload = finalData
                 ?.flatMap((nestedArray) =>
                     nestedArray
@@ -44,7 +34,7 @@ const Supervisions = () => {
                             (data) => data.value != 0 && data.value !== 0 && data.date
                         )
                         .map((data) => ({
-                            value: data.value,
+                            value: String(data.value),
                             superviseeId: data.superviseeId,
                             date: format(new Date(data.date), "yyyy-MM-dd"),
                             setting: data.setting,
@@ -53,13 +43,8 @@ const Supervisions = () => {
                 .filter(Boolean);
 
             if (payload?.length > 0 && !error) {
-                const transformedPayload = {
-                    superviseeId: payload[0]?.superviseeId,
-                    supervisionData: payload,
-                };
-                const response = await axiosInstance.post("/supervision", transformedPayload);
+                const response = await axiosInstance.post("/supervision-appointments", payload);
                 if (response.status === 200) {
-                    // router.reload();
                     await fetchData();
                     toast.success(response?.data?.message);
                 } else {
@@ -80,14 +65,15 @@ const Supervisions = () => {
 
     const fetchData = async (): Promise<void> => {
         try {
-            const res = await axiosInstance.get(`/supervisee/all`);
+            const res = await axiosInstance.get(`/supervisee`);
             if (res?.status === 200 && res?.data?.data?.length > 0) {
-                const response = await axiosInstance.get(`/supervision`);
+                const response = await axiosInstance.get(`/supervision-appointments`);
                 if (response?.status === 200) {
                     const invoiceData: ApiInvoiceItem[] = response?.data?.data;
                     const supervisee: ApiSupervisee[] = res?.data?.data;
                     const finalArray: SupervisionItem[][] = [];
                     if (invoiceData?.length > 0) {
+                        // First, group by date-setting and collect all users for each group
                         const transformedArray: Record<string, TransformedUser[]> = invoiceData?.reduce((acc: Record<string, TransformedUser[]>, item: ApiInvoiceItem) => {
                             const dateKey = item.date + "-" + item?.setting; // Extract date from timestamp
 
@@ -96,8 +82,8 @@ const Supervisions = () => {
                                 acc[dateKey] = [{
                                     setting: item.setting,
                                     date: item.date,
-                                    total: parseInt(String(item.value)),
-                                    value: item.value,
+                                    total: Number(item.value),
+                                    value: Number(item.value),
                                     superviseeId: {
                                         _id: item.superviseeId._id,
                                         firstName: item.superviseeId.firstName,
@@ -105,15 +91,28 @@ const Supervisions = () => {
                                     },
                                 }];
                             } else {
-                                // If setting already exists, push the user to the existing setting
+                                // If setting exists, add the user and update total
                                 const settingArray = acc[dateKey];
-                                if (settingArray?.[0]) {
-                                    settingArray[0].total += parseInt(String(item.value));
-                                }
+                                settingArray.push({
+                                    setting: item.setting,
+                                    date: item.date,
+                                    total: Number(item.value),
+                                    value: Number(item.value),
+                                    superviseeId: {
+                                        _id: item.superviseeId._id,
+                                        firstName: item.superviseeId.firstName,
+                                        lastName: item.superviseeId.lastName,
+                                    },
+                                });
+                                // Update total for all users in this group
+                                settingArray.forEach(user => {
+                                    user.total = settingArray.reduce((sum, curr) => sum + Number(curr.value), 0);
+                                });
                             }
 
                             return acc;
                         }, {});
+
                         // Loop through the transformedArray
                         for (const dateKey in transformedArray) {
                             if (transformedArray.hasOwnProperty(dateKey)) {
@@ -121,8 +120,9 @@ const Supervisions = () => {
                                 if (settingArray && settingArray[0]) {
                                     const firstSetting = settingArray[0];
                                     const resultArray: SupervisionItem[] = supervisee.map((item: ApiSupervisee) => {
+                                        // Find if this user has a value in this date-setting group
                                         const userInSetting = settingArray.find(
-                                            (sup: TransformedUser) => sup.superviseeId._id === item._id
+                                            (sup) => sup.superviseeId._id === item._id
                                         );
 
                                         return {
@@ -131,7 +131,7 @@ const Supervisions = () => {
                                             lastName: item.lastName,
                                             date: firstSetting.date,
                                             setting: firstSetting.setting,
-                                            value: userInSetting?.value || 0,
+                                            value: userInSetting ? Number(userInSetting.value) : 0,
                                             total: firstSetting.total,
                                         };
                                     });

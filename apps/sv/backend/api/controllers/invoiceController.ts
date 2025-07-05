@@ -9,26 +9,12 @@ import sendEmail, { teamEmail } from "../../utils/sendEmail";
 import { SupervisionAppointmentSummary } from "../models/supervisionAppointmentSummaryModel";
 import { SupervisionAppointmentHistory } from "../models/supervisionAppointmentHistoryModel";
 import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
+import { formatDateToDDMMYYYY } from '@blueprint/shared/utils/datetime/formatDateToDDMMYYYY';
+import { formatDateToDDMMYY } from '@blueprint/shared/utils/datetime/formatDateToDDMMYY';
 import path from "path";
-const fs = require('fs');
-const archiver = require('archiver');
-
-const formatDate = (date: Date) => {
-    const day = date.getDate().toString().padStart(2, "0");
-    const month = (date.getMonth() + 1).toString().padStart(2, "0");
-    const year = date.getFullYear().toString().slice(2);
-    return `${day}.${month}.${year}`;
-};
-
-const formatDateToDDMMYYYY = (date: Date) => {
-    if (!date) {
-        date = new Date();
-    }
-    const day = date.getDate().toString().padStart(2, "0");
-    const month = (date.getMonth() + 1).toString().padStart(2, "0");
-    const year = date.getFullYear();
-    return `${day}.${month}.${year}`;
-};
+import fs from 'fs';
+import archiver from 'archiver';
+import { ensureDirectoryExists } from "../../utils/ensureDirectoryExists";
 
 const generateInvoice = async (
     supervisor: any,
@@ -52,15 +38,15 @@ const generateInvoice = async (
             groupSessionCount += parseInt(appointment.value);
         }
         return {
-            ...appointment.toObject(),
+            ...(appointment.toObject ? appointment.toObject() : appointment),
             amount,
         };
     });
 
     // Prepare variables for the PDF template
     const pdfVariables = {
-        supervisor: supervisor.toObject(),
-        supervisee: supervisee.toObject(),
+        supervisor: supervisor.toObject ? supervisor.toObject() : supervisor,
+        supervisee: supervisee.toObject ? supervisee.toObject() : supervisee,
         appointments: appointmentsForTemplate,
         invoiceNumber,
         invoiceDate: invoiceDateString,
@@ -145,38 +131,28 @@ const createSummary = async (
 
 const createZip = (fileNames: string[]): Promise<string> => {
     return new Promise((resolve, reject) => {
-        const sourceFolder = path.join(process.cwd(), "public", "pdfs"); // Same location as old implementation
-        const outputFileName = `${new Date().getTime()}.zip`;
-        const outputFilePath = path.join(sourceFolder, outputFileName);
-
-        // Ensure the source folder exists
-        if (!fs.existsSync(sourceFolder)) {
-            fs.mkdirSync(sourceFolder, { recursive: true });
-        }
-
+        const pdfDir = path.join(__dirname, "../public/pdfs");
+        ensureDirectoryExists(pdfDir);
+        const outputFilePath = path.join(pdfDir, `${Date.now()}.zip`);
         const output = fs.createWriteStream(outputFilePath);
-        const archive = archiver("zip", {
-            zlib: { level: 9 } // Maximum compression
+        const archive = archiver('zip', {
+            zlib: { level: 9 }
         });
 
-        output.on("close", () => {
+        output.on('close', () => {
             resolve(outputFilePath);
         });
 
-        archive.on("error", (err: any) => {
+        archive.on('error', (err) => {
             reject(err);
         });
 
         archive.pipe(output);
 
-        // Add each file to the archive
-        fileNames.forEach((fileName) => {
-            const filePath = path.join(sourceFolder, fileName);
+        fileNames.forEach(fileName => {
+            const filePath = path.join(pdfDir, fileName);
             if (fs.existsSync(filePath)) {
-                const stats = fs.statSync(filePath);
-                if (stats.isFile()) {
-                    archive.file(filePath, { name: fileName });
-                }
+                archive.file(filePath, { name: fileName });
             }
         });
 
@@ -186,6 +162,9 @@ const createZip = (fileNames: string[]): Promise<string> => {
 
 export const createInvoice = async (req: Request, res: Response): Promise<Response> => {
     try {
+        const pdfDir = path.join(__dirname, "../public/pdfs");
+        ensureDirectoryExists(pdfDir);
+
         const { name } = req.body;
         const token = req.headers["x-access-token"] as string;
         const decodedToken = jwt.verify(token, process.env.TOKEN_KEY || "secret");
@@ -231,7 +210,7 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
         let invoiceCount = 0;
         let singleCount = 0;
         let groupCount = 0;
-        let superviseeDetail: any[] = [];
+        let superviseeDetails: any[] = [];
 
         const createdInvoices = await SupervisionAppointmentHistory.find();
         date.setUTCHours(0, 0, 0, 0);
@@ -283,7 +262,7 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
             groupCount += groupSessionCount;
 
             if (appointmentsForTemplate.length > 0) {
-                superviseeDetail.push({
+                superviseeDetails.push({
                     supervisee: `${supervisee.firstName} ${supervisee.lastName}`,
                     group: groupSessionCount,
                     single: singleSessionCount,
@@ -341,8 +320,8 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
 
         // Calculate time period string
         const dateValues = appointments.map(appointment => new Date(appointment.date));
-        const minDateString = formatDate(new Date(Math.min(...dateValues.map(d => d.getTime()))));
-        const maxDateString = formatDate(new Date(Math.max(...dateValues.map(d => d.getTime()))));
+        const minDateString = formatDateToDDMMYY(new Date(Math.min(...dateValues.map(d => d.getTime()))));
+        const maxDateString = formatDateToDDMMYY(new Date(Math.max(...dateValues.map(d => d.getTime()))));
         const periodString = `${minDateString} - ${maxDateString}`;
 
         // Generate summary PDF
@@ -351,7 +330,7 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
                 invoiceCount,
                 singleCount,
                 groupCount,
-                superviseeDetail,
+                superviseeDetails,
                 periodString
             );
 
@@ -404,7 +383,10 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
 
 export const downloadZip = async (req: Request, res: Response): Promise<Response> => {
     try {
-        const id = req.params.id;
+        const pdfDir = path.join(__dirname, "../public/pdfs");
+        ensureDirectoryExists(pdfDir);
+
+        const { id } = req.params;
         const token = req.headers["x-access-token"] as string;
         const decodedToken = jwt.verify(token, process.env.TOKEN_KEY || "secret");
         const supervisorId = (decodedToken as any)?.user_id;
@@ -448,7 +430,7 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
         let invoiceCount = 0;
         let singleCount = 0;
         let groupCount = 0;
-        const superviseeDetail: any[] = [];
+        const superviseeDetails: any[] = [];
         let zipPath: string | undefined;
 
         try {
@@ -481,7 +463,7 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
                     );
 
                     // Save PDF to public/pdfs folder
-                    const pdfPath = path.join(process.cwd(), "public", "pdfs", pdfName);
+                    const pdfPath = path.join(__dirname, "../public/pdfs", pdfName);
                     fs.writeFileSync(pdfPath, pdfBuffer);
                     fileNames.push(pdfName);
 
@@ -494,7 +476,7 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
                     }
 
                     // Add to supervisee details for summary
-                    superviseeDetail.push({
+                    superviseeDetails.push({
                         supervisee: `${supervisee.firstName} ${supervisee.lastName}`,
                         group: groupSessionCount,
                         single: singleSessionCount,
@@ -506,8 +488,8 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
 
             // Calculate time period for summary
             const dateValues = appointments.map(appointment => new Date(appointment.date));
-            const minDateString = formatDate(new Date(Math.min(...dateValues.map(d => d.getTime()))));
-            const maxDateString = formatDate(new Date(Math.max(...dateValues.map(d => d.getTime()))));
+            const minDateString = formatDateToDDMMYY(new Date(Math.min(...dateValues.map(d => d.getTime()))));
+            const maxDateString = formatDateToDDMMYY(new Date(Math.max(...dateValues.map(d => d.getTime()))));
             const periodString = `${minDateString} - ${maxDateString}`;
 
             // Generate summary PDF
@@ -515,13 +497,13 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
                 invoiceCount,
                 singleCount,
                 groupCount,
-                superviseeDetail,
+                superviseeDetails,
                 periodString
             );
 
             // Save summary PDF
             const summaryFileName = `Auswertung_${formatDateToDDMMYYYY(summary.createdAt)}.pdf`;
-            const summaryPath = path.join(process.cwd(), "public", "pdfs", summaryFileName);
+            const summaryPath = path.join(__dirname, "../public/pdfs", summaryFileName);
             fs.writeFileSync(summaryPath, pdfBuffer);
             fileNames.push(summaryFileName);
 
@@ -543,12 +525,12 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
             return res.status(500).json({
                 status_code: 500,
                 message: "Etwas ist schief gelaufen.",
-                error: error instanceof Error ? error.message : String(error)
+                data: error
             });
         } finally {
             // Clean up temporary files
             fileNames.forEach(fileName => {
-                const filePath = path.join(process.cwd(), "public", "pdfs", fileName);
+                const filePath = path.join(__dirname, "../public/pdfs", fileName);
                 if (fs.existsSync(filePath)) {
                     fs.unlinkSync(filePath);
                 }
@@ -634,6 +616,9 @@ export const updateInvoiceName = async (req: Request, res: Response): Promise<Re
 
 export const testRunInvoices = async (req: Request, res: Response): Promise<Response> => {
     try {
+        const pdfDir = path.join(__dirname, "../public/pdfs");
+        ensureDirectoryExists(pdfDir);
+
         const token = req.headers["x-access-token"] as string;
         const decodedToken = jwt.verify(token, process.env.TOKEN_KEY || "secret");
         const SupervisorId = (decodedToken as any)?.user_id;
@@ -662,44 +647,41 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                 const month = (date.getMonth() + 1).toString().padStart(2, "0");
                 const day = date.getDate().toString().padStart(2, "0");
 
-                const Rechnungsdatum = `${day}.${month}.${year}`;
+                // Ensure PDF directory exists
+                const pdfDir = path.join(__dirname, "../public/pdfs");
+                ensureDirectoryExists(pdfDir);
 
+                const invoiceDate = `${day}.${month}.${year}`;
                 let invoiceCount = 0;
-                let EinzelCount = 0;
-                let GruppeCount = 0;
-                let supervisandDetail: any[] = [];
+                let singleCount = 0;
+                let groupCount = 0;
+                let superviseeDetails: any[] = [];
                 let fileNames: string[] = [];
 
                 const CreatedInvoices = await SupervisionAppointmentHistory.find();
-
                 const invoice_date = date;
-                invoice_date.setUTCHours(0, 0, 0, 0); // Set to the start of the day
+                invoice_date.setUTCHours(0, 0, 0, 0);
 
                 const todaysInvoices = CreatedInvoices.filter((invoice) => {
                     const invoiceDate = new Date(invoice.invoiceDate);
-                    invoiceDate.setUTCHours(0, 0, 0, 0); // Set to the start of the day
+                    invoiceDate.setUTCHours(0, 0, 0, 0);
                     return invoiceDate.getTime() === invoice_date.getTime();
                 });
 
                 const numenricName = `SV${year}${month}${day}`;
                 let maxInvoiceNumber = todaysInvoices
                     .map((invoice) => {
-                        const numericPart = invoice?.invoiceNumber?.replace(
-                            numenricName,
-                            ""
-                        );
+                        const numericPart = invoice?.invoiceNumber?.replace(numenricName, "");
                         return parseInt(numericPart);
                     })
-                    .reduce((max, current) => {
-                        return Math.max(max, current);
-                    }, 0);
+                    .reduce((max, current) => Math.max(max, current), 0);
 
                 delete supervisarData?.token;
                 delete supervisarData?.isFirst;
                 delete supervisarData?.password;
 
-                // Create an array to collect all promises returned by generateInvoice
-                const invoicePromises = await Promise.all(
+                // Wait for all invoice generation to complete
+                const invoiceResults = await Promise.all(
                     supervisandAll.map(async (supervisand) => {
                         const specificSupervisandId = supervisand?._id;
                         const specificSupervisandInvoices = invoices?.filter(
@@ -707,19 +689,14 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                         );
 
                         if (specificSupervisandInvoices?.length > 0) {
-                            maxInvoiceNumber = maxInvoiceNumber
-                                ? parseInt(String(maxInvoiceNumber))
-                                : 0;
+                            maxInvoiceNumber = maxInvoiceNumber ? parseInt(String(maxInvoiceNumber)) : 0;
                             maxInvoiceNumber++;
-                            const formattedMaxInvoiceNumber =
-                                maxInvoiceNumber < 10
-                                    ? `0${maxInvoiceNumber}`
-                                    : maxInvoiceNumber;
+                            const formattedMaxInvoiceNumber = maxInvoiceNumber < 10 ? `0${maxInvoiceNumber}` : maxInvoiceNumber;
 
                             invoiceCount = invoiceCount + 1;
-                            const Rechnungsnummer = `${numenricName}${formattedMaxInvoiceNumber}`;
-                            let pdfName = `Rechnung_${Rechnungsnummer}-Supervision_${supervisand?.firstName}_${supervisand?.lastName}.pdf`;
-                            const pdfFilePath = __dirname + "/../public/pdfs/" + pdfName;
+                            const invoiceNumber = `${numenricName}${formattedMaxInvoiceNumber}`;
+                            let pdfName = `Rechnung_${invoiceNumber}-Supervision_${supervisand?.firstName}_${supervisand?.lastName}.pdf`;
+                            const pdfFilePath = path.join(pdfDir, pdfName);
 
                             const {
                                 pdfBuffer,
@@ -731,8 +708,8 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                                 supervisarData,
                                 supervisand,
                                 specificSupervisandInvoices,
-                                Rechnungsnummer,
-                                Rechnungsdatum
+                                invoiceNumber,
+                                invoiceDate
                             );
 
                             // Save PDF
@@ -740,15 +717,15 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                             fileNames.push(pdfName);
 
                             // Update counts
-                            if (singleSessionCount > 0) EinzelCount += singleSessionCount;
-                            if (groupSessionCount > 0) GruppeCount += groupSessionCount;
+                            if (singleSessionCount > 0) singleCount += singleSessionCount;
+                            if (groupSessionCount > 0) groupCount += groupSessionCount;
 
                             // Add to supervisee details for summary
-                            supervisandDetail.push({
+                            superviseeDetails.push({
                                 supervisee: `${supervisand.firstName} ${supervisand.lastName}`,
                                 group: groupSessionCount,
                                 single: singleSessionCount,
-                                invoiceNumber: Rechnungsnummer,
+                                invoiceNumber: invoiceNumber,
                                 amount: total
                             });
 
@@ -760,6 +737,7 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                                 appointmentsForTemplate
                             };
                         }
+                        return null;
                     })
                 );
 
@@ -770,37 +748,37 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                 const datumValues = getsuperVisionstermine?.map(
                     (item) => new Date(item.date)
                 );
-                const minDateString = formatDate(new Date(Math.min(...datumValues.map(d => d.getTime()))));
-                const maxDateString = formatDate(new Date(Math.max(...datumValues.map(d => d.getTime()))));
-                const zeitraumString = `${minDateString} - ${maxDateString}`;
+                const minDateString = formatDateToDDMMYY(new Date(Math.min(...datumValues.map(d => d.getTime()))));
+                const maxDateString = formatDateToDDMMYY(new Date(Math.max(...datumValues.map(d => d.getTime()))));
+                const periodString = `${minDateString} - ${maxDateString}`;
 
-                // Generate summary PDF
-                const summarypdfName = `Auswertung_${Rechnungsdatum}.pdf`;
-                const summarypdfFilePath = __dirname + "/../public/pdfs/" + summarypdfName;
+                // Generate summary PDF after all invoices are created
+                const summaryPdfName = `Auswertung_${invoiceDate}.pdf`;
+                const summarypdfFilePath = path.join(pdfDir, summaryPdfName);
 
                 const generatedSummaryPDF = await createSummary(
                     invoiceCount,
-                    EinzelCount,
-                    GruppeCount,
-                    supervisandDetail,
-                    zeitraumString
+                    singleCount,
+                    groupCount,
+                    superviseeDetails,
+                    periodString
                 );
 
                 if (generatedSummaryPDF) {
                     const { pdfBuffer } = generatedSummaryPDF;
                     fs.writeFileSync(summarypdfFilePath, pdfBuffer);
-                    fileNames.push(summarypdfName);
+                    fileNames.push(summaryPdfName);
                 }
 
                 try {
-                    // Create zip file
+                    // Create and read zip file
                     const zipPath = await createZip(fileNames);
-                    const zipContent = fs.readFileSync(zipPath);
+                    const zipContent = await fs.promises.readFile(zipPath);
                     const base64Pdf = zipContent.toString("base64");
 
                     // Clean up files
                     fileNames.forEach((deletefileName) => {
-                        const deletefilePath = __dirname + "/../public/pdfs/" + deletefileName;
+                        const deletefilePath = path.join(pdfDir, deletefileName);
                         if (fs.existsSync(deletefilePath)) {
                             fs.unlinkSync(deletefilePath);
                         }
@@ -817,7 +795,6 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                             base64Pdf
                         }
                     });
-
                 } catch (error) {
                     return res.status(500).json({
                         status_code: 500,

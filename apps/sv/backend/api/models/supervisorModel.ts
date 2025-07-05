@@ -41,7 +41,7 @@ const supervisorSchema = new Schema({
     },
     isFirst: {
         type: Number,
-        default: 0,
+        default: 1,
         enum: [0, 1], // 0 = not first, 1 = first user
     },
     status: {

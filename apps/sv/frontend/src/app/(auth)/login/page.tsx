@@ -1,11 +1,10 @@
 'use client';
 
-import React from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import Image from "next/image";
 import { useAuth } from "@context/auth.context";
-import { useLoading } from "@context/loading.context";
 import axiosInstance from "@utils/axiosInstance";
 import Login from "@components/pages/auth/login";
 import { SOMETHING_WRONG } from "@constants/index";
@@ -13,7 +12,7 @@ import { LoginFormData, AuthUserData } from "@app-types/auth";
 
 const LoginPage = React.memo(() => {
     const { dispatch } = useAuth();
-    const { setLoading } = useLoading();
+    const [loading, setLoading] = useState(false)
     const router = useRouter();
 
     const onSubmit = async (data: LoginFormData) => {
@@ -55,34 +54,9 @@ const LoginPage = React.memo(() => {
     };
 
     return (
-        <>
-            <div className={`landing-page-login-wrapper w-full flex flex-col items-center bgcolor-f8f8f8}`}>
-                <Login onSubmit={onSubmit} />
-            </div>
-            <div className="custom-footer">
-                <div
-                    id="main-outlet-wrapper"
-                    className="box-border w-full grid gap-0"
-                    role="main"
-                >
-                    <div id="main-outlet">
-                        <div className="w-full">
-                            <center>
-                                <Image
-                                    className="max-w-full"
-                                    src="/home.png"
-                                    alt="Systemica"
-                                    width={600}
-                                    height={410}
-                                    priority={true}
-                                />
-                            </center>
-                        </div>
-                    </div>
-                </div>
-                <hr className='bg-footer-gray display h-px border-0 p-0 overflow-visible box-content' />
-            </div>
-        </>
+        <div className={`landing-page-login-wrapper w-full flex flex-col items-center bgcolor-f8f8f8}`}>
+            <Login onSubmit={onSubmit} loading={loading} />
+        </div>
     );
 });
 

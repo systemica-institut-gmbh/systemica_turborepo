@@ -5,10 +5,9 @@ import { useRouter } from 'next/navigation';
 import TextField from '@ui-mui/textField';
 import { useForm } from 'react-hook-form';
 import { useAuth } from '../../../context/auth.context';
-import { useLoading } from '@context/loading.context';
 import { LoginFormData, LoginProps } from '@app-types/auth';
 
-const Login: React.FC<LoginProps> = ({ onSubmit }) => {
+const Login: React.FC<LoginProps> = ({ onSubmit, loading }) => {
     const {
         register,
         handleSubmit,
@@ -16,7 +15,6 @@ const Login: React.FC<LoginProps> = ({ onSubmit }) => {
     } = useForm<LoginFormData>();
 
     const { dispatch } = useAuth();
-    const { loading } = useLoading();
     const router = useRouter();
 
     return (
@@ -81,7 +79,7 @@ const Login: React.FC<LoginProps> = ({ onSubmit }) => {
                 </div>
 
                 <button
-                    className='text-base font-medium w-full mt-7 h-14 bg-custom-005859'
+                    className='text-base font-medium w-full mt-7 h-14 bg-custom-005859 cursor-pointer'
                     type='submit'
                     style={{
                         borderRadius: 28,

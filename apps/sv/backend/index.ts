@@ -16,10 +16,8 @@ import { apiLimiter } from "@blueprint/shared/middleware/security/rateLimiterMid
 import { connectToDatabase } from "@blueprint/shared/config/db/databaseConfig";
 import { notFoundHandler, globalErrorHandler } from "@blueprint/shared/middleware/error/errorMiddleware";
 import logger from "@blueprint/shared/utils/logging/logger";
-import { router } from "./api/routes/index";
+import router from "./api/routes/index";
 import { initializeSystemicaConfig } from './config/systemicaConfig';
-// import { setupMulterStorage } from './utils/multerSetup';
-// import { savePdfs, saveTravelExpensesPdfs } from './api/controllers/fileController';
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -54,13 +52,6 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Trust proxy setting to handle 'X-Forwarded-For' header correctly
 app.set("trust proxy", 1);
-
-// Multer upload setups for file handling - using common setup function
-// const uploadPdf = setupMulterStorage('pdf');
-// app.post("/api/savePdfs", uploadPdf.array("uploadedAttachments"), savePdfs);
-
-// const uploadTravelExpense = setupMulterStorage('travel-expense');
-// app.post("/api/savetravelExpensesPdfs", uploadTravelExpense.array("travelExpenseFormFiles"), saveTravelExpensesPdfs);
 
 // Apply rate limiting to API routes
 app.use("/api/", apiLimiter);

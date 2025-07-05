@@ -13,7 +13,7 @@ const Invoice = () => {
   useEffect(() => {
     async function fetchData() {
       try {
-        const response = await axiosInstance.get(`/supervisee/all`);
+        const response = await axiosInstance.get(`/supervisee`);
         const responseData = response?.data?.data;
         if (response?.status === 200) {
           if (responseData?.length === 0) {

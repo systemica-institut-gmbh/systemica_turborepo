@@ -37,7 +37,7 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = ({ onSubmit }) => {
                 </div>
 
                 <button
-                    className='text-base interFonts font-medium w-full mt-2 h-14 bg-custom-005859'
+                    className='text-base interFonts font-medium w-full mt-2 h-14 bg-custom-005859 cursor-pointer'
                     type='submit'
                     style={{
                         borderRadius: 28,
