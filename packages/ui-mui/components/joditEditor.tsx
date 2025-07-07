@@ -78,7 +78,7 @@ function JoditEditorComponent<T extends FieldValues>({
                             <span
                                 className="validationErr"
                                 style={{
-                                    color: '#ef0303',
+                                    color: 'var(--color-text-error)',
                                     fontSize: '14px',
                                     marginTop: '4px',
                                 }}

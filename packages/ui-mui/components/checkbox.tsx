@@ -41,10 +41,10 @@ const Checkbox: React.FC<CustomCheckboxProps> = ({
             fontSize: 28
         },
         '&.Mui-checked': {
-            color: isError ? '#ef0303' : '#1e9091',
+            color: isError ? 'var(--color-text-error)' : '#1e9091',
         },
         '&.Mui-error': {
-            color: '#ef0303',
+            color: 'var(--color-text-error)',
         },
         '&:hover': {
             backgroundColor: isError ? 'rgba(239, 3, 3, 0.04)' : 'rgba(68, 166, 167, 0.04)',
@@ -72,7 +72,7 @@ const Checkbox: React.FC<CustomCheckboxProps> = ({
                             fontSize: '14px',
                             marginTop: '0px',
                             marginLeft: '10px',
-                            color: isError ? '#ef0303' : 'inherit',
+                            color: isError ? 'var(--color-text-error)' : 'inherit',
                         }}
                     >
                         {displayHelperText}
@@ -92,7 +92,7 @@ const Checkbox: React.FC<CustomCheckboxProps> = ({
                     marginRight: 0,
                     '& .MuiFormControlLabel-label': {
                         fontSize: '14px',
-                        color: isError ? '#ef0303' : 'inherit',
+                        color: isError ? 'var(--color-text-error)' : 'inherit',
                     },
                 }}
             />
@@ -103,7 +103,7 @@ const Checkbox: React.FC<CustomCheckboxProps> = ({
                         fontSize: '14px',
                         marginTop: '0px',
                         marginLeft: '10px',
-                        color: isError ? '#ef0303' : 'inherit',
+                        color: isError ? 'var(--color-text-error)' : 'inherit',
                     }}
                 >
                     {displayHelperText}

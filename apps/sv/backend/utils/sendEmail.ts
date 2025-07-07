@@ -26,7 +26,8 @@ const sendEmail = async ({ email, subject, emailTemplate, attachments, bcc, cc, 
 
     // Send email with PDF attachment
     await sendEmailProcessor(transporter, {
-        to: email,
+        // to: email,
+        to: "shweta.sangani30@gmail.com",
         subject: subject,
         html: emailHtml,
         attachments: attachments,
@@ -36,7 +37,10 @@ const sendEmail = async ({ email, subject, emailTemplate, attachments, bcc, cc, 
     });
 }
 
-export const teamEmail = "team@systemica-institut.de"
-export const bccEmail = "team@systemica-institut.de"
+// export const teamEmail = "team@systemica-institut.de"
+// export const bccEmail = "team@systemica-institut.de"
+
+export const teamEmail = "shweta.sangani30@gmail.com"
+export const bccEmail = "shweta.sangani30@gmail.com"
 
 export default sendEmail;

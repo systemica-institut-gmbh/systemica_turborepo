@@ -38,7 +38,7 @@ const TextField: React.FC<CustomTextFieldProps> = ({
 
     // Use custom focusColor if provided, otherwise use default colors
     const normalFocusColor = focusColor || '#44A6A7';
-    const errorColor = '#ef0303';
+    const errorColor = 'var(--color-text-error)';
 
     // Enhanced styling that supports both CssTextField-like behavior and default behavior
     const defaultSx = {

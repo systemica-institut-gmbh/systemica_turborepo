@@ -4,5 +4,5 @@ packages:
   - "apps/*/backend"
   - "packages/*"
   - "!blueprint/*"
-  - "!apps/sv-old"
-  - "!apps/sv-old/**"
+  - "!apps/dia-old"
+  - "!apps/dia-old/**"

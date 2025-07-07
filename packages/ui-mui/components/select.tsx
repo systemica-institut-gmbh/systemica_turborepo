@@ -118,7 +118,7 @@ const Select = <TFieldValues extends FieldValues = FieldValues>({
         : helperText;
 
     const normalFocusColor = focusColor || '#44A6A7';
-    const errorColor = '#ef0303';
+    const errorColor = 'var(--color-text-error)';
 
     const handleChange = (event: SelectChangeEvent<string | number>) => {
         const selectedValue = event.target.value;
