@@ -136,7 +136,7 @@ const PersonalInformation = () => {
                     />
                 </Grid>
             </Grid>
-            {state?.step1 !== 8 && (
+            {(state?.step1 !== 8 && state?.step1 !== 12) && (
                 <>
                     <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
                         <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
