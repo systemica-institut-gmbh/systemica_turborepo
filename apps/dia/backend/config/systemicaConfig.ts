@@ -5,6 +5,7 @@ import { addConfig as addPdfConfig, updateConfig as updatePdfConfig, setConfig a
 // Centralized color configuration
 export const THEME_COLORS = {
     primaryColor: "#005859", // Main brand color used across PDF and email templates
+    primaryLight: "#1e9091", // Lighter variant of primary color    
     greetingTextColor: "#363f4a", // Greeting component text color
     mutedTextColor: "#6f7680", // Content templates and closing text color
     closingNameColor: "#6f7680", // Closing component text color (same as mutedTextColor)
@@ -100,6 +101,7 @@ export const configureEmailSettings = (): void => {
             // Use centralized CSS variables from THEME_COLORS
             cssVariables: {
                 "--primary-color": THEME_COLORS.primaryColor,
+                "--primary-light": THEME_COLORS.primaryLight,
                 "--greeting-text-color": THEME_COLORS.greetingTextColor,
                 "--muted-text-color": THEME_COLORS.mutedTextColor,
                 "--closing-name-color": THEME_COLORS.closingNameColor,

@@ -1,81 +1,15 @@
 import type { Request, Response, NextFunction } from "express";
 import fs from "fs";
-import puppeteer from "puppeteer";
-import { JSDOM } from "jsdom";
+
 import { PDFDocument } from "pdf-lib";
 import path from "path";
 import { DocumentSchema, type IDocument } from "../models/documentModel";
 import { DownloadSchema, type IDownload } from "../models/downloadModel";
 import sendEmail from "../../utils/sendEmail";
-
-interface StepData {
-    stepName: string;
-    step: number;
-    step1?: { data: string };
-    step2?: { data: string };
-    step3?: { data: string };
-    step4?: { data: string };
-    step5?: { data: string };
-}
-
-interface UserData {
-    email: string;
-    password: string;
-    patientCode: string;
-    passwordAcknowledged: boolean;
-    privacyConsent: boolean;
-}
-
-interface RequestBody {
-    stepData?: StepData;
-    userData?: UserData;
-}
-
-interface GraphDataItem {
-    relationshipQuality: string;
-    name: string;
-    gender: string;
-    age: string;
-    contactFrequency: string;
-    relationshipType: string;
-    relationshipDuration: string;
-    positive: boolean;
-    question1: string;
-    question2: string;
-}
-
-interface Step3DataItem {
-    keyword: string;
-    yearOfLife: string;
-    valence: string;
-    intensity: string;
-    description: string;
-}
-
-interface ExtractedValue {
-    index: number;
-    intensity: number;
-    lifespan: number;
-}
-
-interface DocumentData {
-    fileName: string;
-    base64File: string;
-    patientCode: string;
-}
-
-interface Step1ArrayItem {
-    value: string;
-}
-
-interface Step1DataItem {
-    resource: string;
-    otherArray: Step1ArrayItem[];
-}
-
-interface Step1Data {
-    [key: string]: Step1DataItem;
-}
+import { generatePdfWithPuppeteer } from "../../utils/pdfGenerator";
+import { GraphDataItem, RequestBody } from "../../types/steps";
+import { Step3DataItem, ExtractedValue } from "../../types/steps";
+import { getInitials, processRing } from "../../helpers/documentHelper";
 
 export const generatePdf = async (
     req: Request<{}, {}, RequestBody>,
@@ -114,6 +48,25 @@ export const generatePdf = async (
         const pdfDir = path.join(__dirname, "../../public/pdfs");
         if (!fs.existsSync(pdfDir)) {
             await fs.promises.mkdir(pdfDir, { recursive: true });
+        }
+
+        // Read header template and prepare headerWithValues
+        const headerTemplatePath = path.join(__dirname, "../../templates/pdf/components/header.html");
+        let header = await fs.promises.readFile(headerTemplatePath, "utf8");
+        // Prepare headerWithValues for all steps
+        const headerWithValues = header
+            .replace("{{stepName}}", stepData.stepName)
+            .replace("{{patientCode}}", patientCode)
+            .replace("{{Date}}", formattedDate)
+            .replace("{{CustomPadding}}", requestBody?.step === 1 || requestBody?.step === 2 ? `style="padding: 0 20mm;"` : "");
+        // For step 3, step3Header uses no custom padding
+        let step3Header = header;
+        if (requestBody?.step === 3) {
+            step3Header = header
+                .replace("{{stepName}}", stepData.stepName)
+                .replace("{{patientCode}}", patientCode)
+                .replace("{{Date}}", formattedDate)
+                .replace("{{CustomPadding}}", "");
         }
 
         if (requestBody?.step === 1) {
@@ -396,137 +349,58 @@ export const generatePdf = async (
             }
         }
 
-        // Create a browser instance
-        const browser = await puppeteer.launch({
-            headless: true,
-            executablePath: process.env.CHROMIUM_PATH
-                ? "/usr/bin/chromium-browser"
-                : undefined,
-            args: ["--no-sandbox", "--font-render-hinting=none"],
-        });
-
-        // Create a new page
-        const page = await browser.newPage();
-
-        // Set a higher device scale factor for better canvas quality
-        await page.setViewport({
-            width: 980,
-            height: 1000,
-            deviceScaleFactor: 5,
-        });
-
-        // Load your HTML content
-        await page.setContent(html, { waitUntil: "domcontentloaded" });
-
-        // Load your external CSS
-        await page.addStyleTag({ path: path.join(__dirname, "../../templates/pdf/components/style.css") });
-
-        // Emulate print media styles
-        await page.emulateMediaType("screen");
-
-        // Evaluate fonts loading
-        await page.evaluateHandle("document.fonts.ready");
-
+        // Create a browser instance and generate PDF using the utility
+        const cssPath = path.join(__dirname, "../../templates/pdf/components/style.css");
         if (requestBody?.step === 3) {
-            await new Promise((r) => setTimeout(r, 1000));
-        }
-
-        // Read the header template from file
-        const header = await fs.promises.readFile(
-            path.join(__dirname, "../../templates/pdf/components/header.html"),
-            "utf8"
-        );
-
-        // Replace placeholders in the header template with actual data
-        const headerWithValues = header
-            .replace("{{stepName}}", stepData.stepName)
-            .replace("{{patientCode}}", patientCode)
-            .replace("{{Date}}", formattedDate)
-            .replace("{{CustomPadding}}", requestBody?.step === 1 || requestBody?.step === 2 ? `style="padding: 0 20mm;"` : "");
-
-        if (requestBody?.step === 3) {
-            // Replace placeholders in the header template with actual data
-            const step3Header = header
-                .replace("{{stepName}}", stepData.stepName)
-                .replace("{{patientCode}}", patientCode)
-                .replace("{{Date}}", formattedDate)
-                .replace("{{CustomPadding}}", "");
-
-            // Set the format for the first page (landscape)
-            const firstPdfBytes = await page.pdf({
-                format: "A4",
-                printBackground: true,
-                displayHeaderFooter: true,
-                footerTemplate: "<div></div>",
+            // First page: landscape
+            const firstPdfBytes = await generatePdfWithPuppeteer({
+                html,
+                outputPath: pdfFilePath,
                 headerTemplate: step3Header,
-                margin: {
-                    top: "130px",
-                    bottom: "65px",
-                },
-                pageRanges: "1", // Specify the first page
-                landscape: true,
-            });
-
-            // Save the first page PDF to a file
-            await fs.promises.writeFile(pdfFilePath, firstPdfBytes);
-
-            // Append the rest of the pages with portrait format
-            const restOfThePagesBytes = await page.pdf({
-                format: "A4",
-                printBackground: true,
-                displayHeaderFooter: true,
                 footerTemplate: "<div></div>",
-                headerTemplate: headerWithValues,
-                margin: {
-                    top: "135px",
-                    bottom: "65px",
-                },
-                pageRanges: "2-", // Specify the rest of the pages
-                landscape: false,
+                margin: { top: "130px", bottom: "65px" },
+                landscape: true,
+                cssPath,
+                pageRanges: "1",
             });
-
-            // Save the rest of the pages PDF to a file
+            await fs.promises.writeFile(pdfFilePath, firstPdfBytes);
+            // Rest of the pages: portrait
+            const restOfThePagesBytes = await generatePdfWithPuppeteer({
+                html,
+                outputPath: pdfFilePath,
+                headerTemplate: headerWithValues,
+                footerTemplate: "<div></div>",
+                margin: { top: "135px", bottom: "65px" },
+                landscape: false,
+                cssPath,
+                pageRanges: "2-",
+            });
             await fs.promises.writeFile(pdfFilePath, restOfThePagesBytes);
-
-            // Combine the first page and the rest of the pages using pdf-lib
+            // Combine PDFs as before
             const combinedDoc = await PDFDocument.create();
             const firstPageDoc = await PDFDocument.load(firstPdfBytes);
             const restOfThePagesDoc = await PDFDocument.load(restOfThePagesBytes);
-
             const [firstPage] = await combinedDoc.copyPages(firstPageDoc, [0]);
             combinedDoc.addPage(firstPage);
-
             const restPages = await combinedDoc.copyPages(
                 restOfThePagesDoc,
                 restOfThePagesDoc.getPageIndices()
             );
             restPages.forEach((page) => combinedDoc.addPage(page));
-
-            // Save the combined PDF to the file
             const combinedBytes = await combinedDoc.save();
             await fs.promises.writeFile(pdfFilePath, combinedBytes);
-
-            await browser.close();
         } else {
-            const pdfBytes = await page.pdf({
-                path: pdfFilePath,
-                printBackground: true,
-                format: "A4",
-                displayHeaderFooter: true,
-                footerTemplate: "<div></div>",
+            const pdfBytes = await generatePdfWithPuppeteer({
+                html,
+                outputPath: pdfFilePath,
                 headerTemplate: headerWithValues,
-                margin: {
-                    top: "135px",
-                    bottom: "65px",
-                },
-                landscape:
-                    requestBody?.step === 4 || requestBody?.step === 5 ? true : false,
+                footerTemplate: "<div></div>",
+                margin: { top: "135px", bottom: "65px" },
+                landscape: requestBody?.step === 4 || requestBody?.step === 5 ? true : false,
+                cssPath,
             });
-
             await fs.promises.writeFile(pdfFilePath, pdfBytes);
         }
-
-        await browser.close();
 
         const bitmap = await fs.promises.readFile(pdfFilePath);
         // convert binary data to base64 encoded string
@@ -591,63 +465,3 @@ export const generatePdf = async (
         res.status(500).send(response);
     }
 };
-
-function processRing(
-    ringData: GraphDataItem[],
-    ringHTMLTemplate: string,
-    ringPlaceholder: string,
-    html: string
-): string {
-    const ringHTML = new JSDOM(
-        `<!DOCTYPE html><body>${ringHTMLTemplate} </body>`
-    );
-    const tempDiv = ringHTML.window.document.body;
-
-    const modifiedElements: Element[] = [];
-    const addGeneratedNumbers: string[] = [];
-
-    // Assuming ringData is an array of objects with a "Name" property
-    ringData?.forEach((item: GraphDataItem) => {
-        const number = getRandomUniqueNumber(1, 12, addGeneratedNumbers);
-        const elementsToReplace = tempDiv.querySelector(
-            `div.clock-number:nth-child(${number})`
-        );
-
-        if (elementsToReplace) {
-            elementsToReplace.innerHTML = getInitials(item.name || ''); // Replace innerHTML with Name property
-            elementsToReplace.classList.add(
-                item.positive ? "clock-number-bg-green" : "clock-number-bg-red"
-            );
-            modifiedElements.push(elementsToReplace);
-        }
-    });
-
-    // Serialize the modified elements to get the HTML
-    const modifiedHTML = modifiedElements
-        .map((element: Element) => element.outerHTML)
-        .join("");
-    return html.replace(ringPlaceholder, modifiedHTML);
-}
-
-function getRandomNumber(min: number, max: number): number {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-function getRandomUniqueNumber(min: number, max: number, existingNumbers: string[]): string {
-    let number: string;
-
-    do {
-        number = String(getRandomNumber(min, max));
-    } while (existingNumbers.includes(number));
-
-    existingNumbers.push(number);
-
-    return number;
-}
-
-function getInitials(name: string): string {
-    if (!name) return '';
-    const words = name.split(' ');
-    const initials = words.map((word: string) => word[0]?.toUpperCase() || '').join('');
-    return initials;
-}
