@@ -1,0 +1,33 @@
+{
+  "extends": "@repo/typescript-config/base.json",
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "es6",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "types": [
+      "node",
+      "express"
+    ],
+    "strict": true,
+    "resolveJsonModule": true,
+    "outDir": "./dist",
+    "rootDir": "../../../",
+    "baseUrl": "../../../",
+    "paths": {
+      "@blueprint/*": ["blueprint/*"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ],
+  "ts-node": {
+    "esm": false
+  }
+}

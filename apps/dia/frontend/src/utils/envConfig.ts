@@ -10,7 +10,7 @@ interface EnvConfig {
 
 export const getEnvConfig = (): EnvConfig => {
     const nodeEnv = process.env.NODE_ENV || 'development';
-    const apiHost = process.env.NEXT_PUBLIC_API_HOST || 'localhost:4002';
+    const apiHost = process.env.NEXT_PUBLIC_API_HOST || 'localhost:4003';
 
     return { apiHost, nodeEnv };
 };

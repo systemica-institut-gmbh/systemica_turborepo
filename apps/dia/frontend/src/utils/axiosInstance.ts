@@ -19,7 +19,7 @@ axiosInstance.interceptors.request.use(
         // Only access localStorage in browser environment
         if (typeof window !== 'undefined') {
             try {
-                const token = localStorage.getItem("sv-token");
+                const token = localStorage.getItem("dia-token");
                 if (token && config.headers) {
                     config.headers["x-access-token"] = token;
                 }

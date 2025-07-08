@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="pagewrap">
+        <div class="pagecont">
+            <div class="pagehe">
+                <div class="content text-center" style="margin: 25px; padding-bottom: 550px">
+                    <div class="roundGraph" style="width: 382px; height: 338px;">
+                        {{thirdRingData}}
+                        <div class="roundGraph" style="width: 300px; height: 256px;">
+                            {{secRingData}}
+                            <div class="roundGraph" style="width: 218px; height: 174px;">
+                                {{firstRingData}}
+                                <div class="roundGraph" style="width: 136px; height: 92px;">
+                                    <div
+                                        style="justify-content: center; align-items: center; gap: 6px; display: inline-flex">
+                                        <div
+                                            style="color: #363F4A; font-size: 32px; font-family: Inter Tight; font-weight: 600; word-wrap: break-word">
+                                            Ich</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content text-center">
+                    <table width="100%">
+                        <thead>
+                            <tr class="tableRow">
+                                <td class="tableHeadTr" width="7%" style="text-align: left;">#ID</td>
+                                <td class="tableHeadTr" width="30%" style="text-align: left;">Details</td>
+                                <td class="tableHeadTr" width="63%" style="text-align: left;">Beschreibung</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{tableRows}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

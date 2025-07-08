@@ -3,7 +3,7 @@
 import React from "react";
 import { useForm, FieldValues } from "react-hook-form";
 import { useRouter } from "next/navigation";
-import TextField from "@ui-mui/textField";
+import Link from "next/link";
 import {
     Button,
     Tooltip,
@@ -11,15 +11,15 @@ import {
 } from "@mui/material";
 import InfoIcon from "@mui/icons-material/Info";
 import { useAuth } from "@context/auth.context";
-import Link from "next/link";
-import Checkbox from '@ui-mui/checkbox';
+import TextField from "@ui-mui/textField";
+import Checkbox from "@ui-mui/checkbox";
 
 interface LoginFormData extends FieldValues {
     email: string;
-    parient_code: string;
+    patientCode: string;
     password: string;
-    password_terms_of_use: boolean;
-    datenschutz_terms_of_use: boolean;
+    passwordAcknowledged: boolean;
+    privacyConsent: boolean;
 }
 
 const passwordErrorMessage = "pattern_error";
@@ -117,21 +117,21 @@ const Login = React.memo(() => {
                             }}
                         >
                             <TextField
-                                {...register("parient_code", {
+                                {...register("patientCode", {
                                     required: "Dieses Feld ist ein Pflichtfeld.",
                                     pattern: {
                                         value: /^[A-Z]{2}(0[1-9]|[1-2][0-9]|3[0-1])(0[1-9]|1[0-2])[0-9]{2}[1-9]?[A-Z]?$/,
                                         message: "Die Chiffre für Patient:innen muss einem festgelegten Format folgen. Bitte beachten Sie hierzu den von uns bereitgestellten Hinweis. Für Gerold Mustermann, geboren am 06.11.2001, wäre die Chiffre: MG061101.",
                                     },
                                 })}
-                                name="parient_code"
+                                name="patientCode"
                                 type="text"
                                 focusColor="#44A6A7"
-                                id="parient_code"
+                                id="patientCode"
                                 label="Ihre Patient:innenchiffre"
                                 variant="outlined"
-                                error={!!errors.parient_code}
-                                errorObject={errors.parient_code}
+                                error={!!errors.patientCode}
+                                errorObject={errors.patientCode}
                                 sx={{
                                     flexGrow: 1,
                                     '& .MuiFormHelperText-root': {
@@ -242,8 +242,8 @@ const Login = React.memo(() => {
                                         </span>
                                     </>
                                 }
-                                errorObject={errors.password_terms_of_use}
-                                {...register('password_terms_of_use', { required: "Dieses Feld ist ein Pflichtfeld" })}
+                                errorObject={errors.passwordAcknowledged}
+                                {...register('passwordAcknowledged', { required: "Dieses Feld ist ein Pflichtfeld" })}
                                 sx={{
                                     paddingTop: '0px',
                                     marginTop: "-2px",
@@ -284,8 +284,8 @@ const Login = React.memo(() => {
                                         </Link>
                                     </>
                                 }
-                                errorObject={errors.datenschutz_terms_of_use}
-                                {...register('datenschutz_terms_of_use', { required: "Dieses Feld ist ein Pflichtfeld" })}
+                                errorObject={errors.privacyConsent}
+                                {...register('privacyConsent', { required: "Dieses Feld ist ein Pflichtfeld" })}
                                 sx={{
                                     paddingTop: '0px',
                                     marginTop: "-2px",
