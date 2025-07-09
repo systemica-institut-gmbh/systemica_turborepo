@@ -48,7 +48,25 @@ const Options: React.FC<OptionsProps> = ({ setActiveStep }) => {
     dispatch({ type: "INITIAL_STATE" });
     dispatch({
       type: "STEP4",
-      payload: { data: { situation: "", problem: "", orientation: "", resources: "", solution: "" }, stepName: "SPORL-Analyse" },
+      payload: {
+        data: {
+          situation1: "",
+          situation2: "",
+          situation3: "",
+          problem1: "",
+          problem2: "",
+          problem3: "",
+          orientation1: "",
+          orientation2: "",
+          orientation3: "",
+          solution1: "",
+          solution2: "",
+          solution3: "",
+          solution4: "",
+          solution5: ""
+        },
+        stepName: "SPORL-Analyse"
+      },
     });
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
@@ -57,7 +75,29 @@ const Options: React.FC<OptionsProps> = ({ setActiveStep }) => {
     dispatch({ type: "INITIAL_STATE" });
     dispatch({
       type: "STEP5",
-      payload: { data: { situation: "", problem: "", orientation: "", resources: "", solution: "" }, stepName: "Systemanalyse" },
+      payload: {
+        data: {
+          contextFactor1: "",
+          contextFactor2: "",
+          contextFactor3: "",
+          stressFactor1: "",
+          stressFactor2: "",
+          stressFactor3: "",
+          resourceAnalysis1: "",
+          resourceAnalysis2: "",
+          disorderPattern1: "",
+          disorderPattern2: "",
+          interpersonalPattern1: "",
+          interpersonalPattern2: "",
+          interpersonalPattern3: "",
+          problemSolvingPattern: "",
+          meaningAttribution: "",
+          symptomAsReaction: "",
+          jointProblemDef1: "",
+          jointProblemDef2: ""
+        },
+        stepName: "Systemanalyse"
+      },
     });
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };

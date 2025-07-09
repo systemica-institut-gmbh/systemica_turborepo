@@ -1,15 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, Suspense } from "react";
 import toast from "react-hot-toast";
 import axiosInstance from "@utils/axiosInstance";
 import { SOMETHING_WRONG } from "@constants/index";
 import { useRouter, useSearchParams } from "next/navigation";
 import ResetPassword from "@components/pages/auth/resetPassword";
-import Image from "next/image";
 import { ResetPasswordFormData } from "@app-types/auth";
 
-const ResetPasswordPage = React.memo(() => {
+const ResetPasswordContent = React.memo(() => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
@@ -49,6 +48,14 @@ const ResetPasswordPage = React.memo(() => {
   );
 });
 
-ResetPasswordPage.displayName = "ResetPassword";
+ResetPasswordContent.displayName = "ResetPasswordContent";
+
+const ResetPasswordPage = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ResetPasswordContent />
+    </Suspense>
+  );
+};
 
 export default ResetPasswordPage;

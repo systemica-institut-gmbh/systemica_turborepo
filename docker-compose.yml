@@ -1,0 +1,151 @@
+version: "3.8"
+
+services:
+  # MongoDB instances
+  dia-mongodb:
+    image: mongo:8.0
+    container_name: dia-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - dia_mongodb_data:/data/db
+
+  sv-mongodb:
+    image: mongo:8.0
+    container_name: sv-mongodb
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - sv_mongodb_data:/data/db
+
+  docs-mongodb:
+    image: mongo:8.0
+    container_name: docs-mongodb
+    restart: unless-stopped
+    ports:
+      - "27019:27017"
+    volumes:
+      - docs_mongodb_data:/data/db
+
+  # Backend services
+  dia-backend:
+    build:
+      context: .
+      dockerfile: apps/dia/backend/Dockerfile
+    container_name: dia-backend
+    restart: unless-stopped
+    ports:
+      - "4001:4001"
+    volumes:
+      - ./apps/dia/backend:/app/apps/dia/backend
+      - /app/apps/dia/backend/node_modules
+    environment:
+      - NODE_ENV=development
+      - PORT=4001
+      - DB_URL_DEVELOPMENT=mongodb://dia-mongodb:27017/dia_dev
+    depends_on:
+      - dia-mongodb
+
+  sv-backend:
+    build:
+      context: .
+      dockerfile: apps/sv/backend/Dockerfile
+    container_name: sv-backend
+    restart: unless-stopped
+    ports:
+      - "4002:4002"
+    volumes:
+      - ./apps/sv/backend:/app/apps/sv/backend
+      - /app/apps/sv/backend/node_modules
+    environment:
+      - NODE_ENV=development
+      - PORT=4002
+      - DB_URL_DEVELOPMENT=mongodb://sv-mongodb:27017/sv_dev
+    depends_on:
+      - sv-mongodb
+
+  docs-backend:
+    build:
+      context: .
+      dockerfile: apps/docs/backend/Dockerfile
+    container_name: docs-backend
+    restart: unless-stopped
+    ports:
+      - "4003:4003"
+    volumes:
+      - ./apps/docs/backend:/app/apps/docs/backend
+      - /app/apps/docs/backend/node_modules
+    environment:
+      - NODE_ENV=development
+      - PORT=4003
+      - DB_URL_DEVELOPMENT=mongodb://docs-mongodb:27017/docs_dev
+    depends_on:
+      - docs-mongodb
+
+  # Frontend services
+  dia-frontend:
+    build:
+      context: .
+      dockerfile: apps/dia/frontend/Dockerfile
+    container_name: dia-frontend
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./apps/dia/frontend:/app/apps/dia/frontend
+      - /app/apps/dia/frontend/node_modules
+      - /app/apps/dia/frontend/.next
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:4001
+      - WATCHPACK_POLLING=true
+    depends_on:
+      - dia-backend
+
+  sv-frontend:
+    build:
+      context: .
+      dockerfile: apps/sv/frontend/Dockerfile
+    container_name: sv-frontend
+    restart: unless-stopped
+    ports:
+      - "3002:3000"
+    volumes:
+      - ./apps/sv/frontend:/app/apps/sv/frontend
+      - /app/apps/sv/frontend/node_modules
+      - /app/apps/sv/frontend/.next
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:4002
+      - WATCHPACK_POLLING=true
+    depends_on:
+      - sv-backend
+
+  docs-frontend:
+    build:
+      context: .
+      dockerfile: apps/docs/frontend/Dockerfile
+    container_name: docs-frontend
+    restart: unless-stopped
+    ports:
+      - "3003:3000"
+    volumes:
+      - ./apps/docs/frontend:/app/apps/docs/frontend
+      - /app/apps/docs/frontend/node_modules
+      - /app/apps/docs/frontend/.next
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:4003
+      - WATCHPACK_POLLING=true
+    depends_on:
+      - docs-backend
+
+volumes:
+  dia_mongodb_data:
+    driver: local
+  sv_mongodb_data:
+    driver: local
+  docs_mongodb_data:
+    driver: local
