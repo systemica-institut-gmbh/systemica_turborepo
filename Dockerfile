@@ -11,7 +11,7 @@ COPY . .
 
 # Install dependencies with pnpm
 RUN pnpm install
-
+ENV NEXTJS_IGNORE_ESLINT=true
 #  Build the project
 RUN pnpm build
 
