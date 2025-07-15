@@ -1,4 +1,5 @@
-import React from 'react';
+import React from "react";
+import Image from "next/image";
 
 interface TeamMemberProfileProps {
   name: string;
@@ -48,17 +49,28 @@ const TeamMemberProfile: React.FC<TeamMemberProfileProps> = ({
             </div>
             <div className="grid grid-cols-2 gap-x-8 gap-y-4 max-w-xl pb-6">
               <div>
-                <div className="font-bold uppercase text-gray-800 text-base mb-1">Standort:</div>
+                <div className="font-bold uppercase text-gray-800 text-base mb-1">
+                  Standort:
+                </div>
                 <div className="text-gray-900 text-lg">{location}</div>
               </div>
               <div>
-                <div className="font-bold uppercase text-gray-800 text-base mb-1">Telefon:</div>
+                <div className="font-bold uppercase text-gray-800 text-base mb-1">
+                  Telefon:
+                </div>
                 <div className="text-gray-900 text-lg">
-                  <a href={`tel:${phone}`} className="underline hover:text-blue-700">{phone}</a>
+                  <a
+                    href={`tel:${phone}`}
+                    className="underline hover:text-blue-700"
+                  >
+                    {phone}
+                  </a>
                 </div>
               </div>
               <div>
-                <div className="font-bold uppercase text-gray-800 text-base mb-1">Sprachen:</div>
+                <div className="font-bold uppercase text-gray-800 text-base mb-1">
+                  Sprachen:
+                </div>
                 <div className="text-gray-900 text-lg">
                   {languages.map((lang, idx) => (
                     <div key={idx}>{lang}</div>
@@ -66,9 +78,13 @@ const TeamMemberProfile: React.FC<TeamMemberProfileProps> = ({
                 </div>
               </div>
               <div>
-                <div className="font-bold uppercase text-gray-800 text-base mb-1">vCard:</div>
+                <div className="font-bold uppercase text-gray-800 text-base mb-1">
+                  vCard:
+                </div>
                 <div className="text-gray-900 text-lg">
-                  <a href="#" className="underline hover:text-blue-700">Herunterladen</a>
+                  <a href="#" className="underline hover:text-blue-700">
+                    Herunterladen
+                  </a>
                 </div>
               </div>
             </div>
@@ -77,17 +93,31 @@ const TeamMemberProfile: React.FC<TeamMemberProfileProps> = ({
           <div className="border-t border-gray-200 pt-6 flex items-center justify-between">
             <div className="flex items-center text-lg text-gray-900">
               <EmailIcon />
-              <span className="tracking-wide font-medium">{email.toUpperCase()}</span>
+              <span className="tracking-wide font-medium">
+                {email.toUpperCase()}
+              </span>
             </div>
             <div className="grid place-items-center">
-              <svg className="w-7 h-7 text-gray-700" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
+              <svg
+                className="w-7 h-7 text-gray-700"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
             </div>
           </div>
         </div>
         {/* Right: Image */}
         <div className="md:col-span-1 flex items-center justify-center bg-transparent">
           {imageUrl && (
-            <img
+            <Image
               src={imageUrl}
               alt={name}
               className="w-80 h-96 object-cover rounded-lg border border-gray-300 shadow-md"

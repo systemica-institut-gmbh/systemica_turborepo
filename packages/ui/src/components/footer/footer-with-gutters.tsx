@@ -27,7 +27,7 @@ export function FooterWithGutters({
   copyrightText,
   showNewsletter = true,
   showSocialLinks = true,
-  LinkComponent
+  LinkComponent,
 }: FooterWithGuttersProps) {
   return (
     <footer className="w-full bg-[--primary] text-[--color-background] py-16">
@@ -36,16 +36,20 @@ export function FooterWithGutters({
           {/* Dynamic Columns */}
           {columns.map((column, index) => (
             <div key={column.title} className="space-y-4">
-              <h3 className="text-lg font-semibold mb-4 lg:h-16">{column.title}</h3>
+              <h3 className="text-lg font-sans font-semibold mb-4 lg:h-16">
+                {column.title}
+              </h3>
               <ul className="space-y-2">
                 {column.items.map((item) => (
                   <li key={item.href}>
-                    <Button 
-                      variant="link" 
+                    <Button
+                      variant="link"
                       className="relative text-[--color-background] hover:text-[--color-background] after:absolute after:-bottom-1 px-0 after:left-0 after:h-[0.5px] after:w-0 after:bg-[--color-background] after:transition-all after:duration-300 hover:after:w-full font-normal"
                       asChild
                     >
-                      <LinkComponent href={item.href}>{item.label}</LinkComponent>
+                      <LinkComponent href={item.href}>
+                        {item.label}
+                      </LinkComponent>
                     </Button>
                   </li>
                 ))}
@@ -56,15 +60,17 @@ export function FooterWithGutters({
           {/* Newsletter Column */}
           {showNewsletter && (
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold mb-4">{newsletterTitle}</h3>
+              <h3 className="text-lg font-sans font-semibold mb-4">
+                {newsletterTitle}
+              </h3>
               <div className="flex flex-col space-y-4">
                 <input
                   type="email"
                   placeholder="Ihre E-Mail Adresse"
                   className="bg-transparent border-[--color-background] text-[--color-background] placeholder:text-[--color-background]/70 h-10 px-4 rounded-md"
                 />
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   className="border-[--color-background] text-[--color-background] hover:bg-[--color-background] hover:text-[--primary]"
                 >
                   ANMELDEN
@@ -76,8 +82,8 @@ export function FooterWithGutters({
           {/* Social Links Column */}
           {showSocialLinks && (
             <div className="flex items-start justify-start lg:justify-end">
-              <Button 
-                variant="ghost" 
+              <Button
+                variant="ghost"
                 className="text-[--color-background] hover:text-[--color-background] p-2"
                 asChild
               >
@@ -104,15 +110,15 @@ export function FooterWithGutters({
         <div className="mt-16 pt-8 border-t border-[--color-background]/20 text-white px-4 md:px-2">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-sm">{copyrightText}</p>
-            <Button 
+            {/* <Button 
               variant="ghost" 
               className="relative text-[--color-background] hover:text-[--color-background] after:absolute after:-bottom-1 px-0 after:left-0 after:h-[0.5px] after:w-0 after:bg-[--color-background] after:transition-all after:duration-300 hover:after:w-full"
             >
               Cookie-Einstellungen
-            </Button>
+            </Button> */}
           </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }
