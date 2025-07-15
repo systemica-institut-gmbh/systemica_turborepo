@@ -1,5 +1,3 @@
-export const defaultPassword = "maturana";
-
 export const PROBATORIK_AUSFALLHONORAR = 65.0;
 export const THERAPIE_AUSFALLHONORAR = 85.0;
 export const VAT = 19;

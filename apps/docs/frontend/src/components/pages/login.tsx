@@ -7,7 +7,6 @@ import Checkbox from '@ui-mui/checkbox';
 import Button from '@ui-mui/button';
 import { useForm } from 'react-hook-form';
 import Link from 'next/link';
-import { defaultPassword } from '@constants/index';
 import { LoginFormData } from '@app-types/forms';
 
 const Login: React.FC = () => {
@@ -21,8 +20,9 @@ const Login: React.FC = () => {
     const router = useRouter();
 
     const checkPassword = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const defaultPassword = process.env.NEXT_PUBLIC_DEFAULT_PASSWORD || null;
         setPasswordError(true);
-        if (e?.target?.value === defaultPassword) {
+        if (defaultPassword && (e?.target?.value === defaultPassword)) {
             setPasswordError(false);
         }
     };
