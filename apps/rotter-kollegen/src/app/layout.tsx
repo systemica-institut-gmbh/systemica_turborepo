@@ -9,13 +9,13 @@ import { FooterWithGutters } from "@repo/ui/components/footer/footer-with-gutter
 import AssistantWidget from "../components/widget/AssistantWidget";
 
 const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
+  subsets: ["latin"],
+  variable: "--font-inter",
 });
 
 const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
+  subsets: ["latin"],
+  variable: "--font-playfair",
 });
 
 export const metadata: Metadata = {
@@ -35,7 +35,10 @@ const footerColumns = [
   {
     title: "Ambulanz Ulm",
     items: [
-      { label: "Psychotherapie Ulm Privat", href: "/psychotherapie-ulm-privat" },
+      {
+        label: "Psychotherapie Ulm Privat",
+        href: "/psychotherapie-ulm-privat",
+      },
       { label: "Psychologe Ulm", href: "/psychologe-ulm" },
       { label: "Coach Ulm", href: "/coach-ulm" },
       { label: "Beratung Ulm", href: "/beratung-ulm" },
@@ -44,7 +47,10 @@ const footerColumns = [
   {
     title: "Ambulanz Stuttgart",
     items: [
-      { label: "Psychotherapie Stuttgart Privat", href: "/psychotherapie-stuttgart-privat" },
+      {
+        label: "Psychotherapie Stuttgart Privat",
+        href: "/psychotherapie-stuttgart-privat",
+      },
       { label: "Psychologe Stuttgart", href: "/psychologe-stuttgart" },
       { label: "Coach Stuttgart", href: "/coach-stuttgart" },
       { label: "Beratung Stuttgart", href: "/beratung-stuttgart" },
@@ -53,7 +59,10 @@ const footerColumns = [
   {
     title: "Ambulanz Karlsruhe",
     items: [
-      { label: "Psychotherapie Karlsruhe Privat", href: "/psychotherapie-karlsruhe-privat" },
+      {
+        label: "Psychotherapie Karlsruhe Privat",
+        href: "/psychotherapie-karlsruhe-privat",
+      },
       { label: "Psychologe Karlsruhe", href: "/psychologe-karlsruhe" },
       { label: "Coach Karlsruhe", href: "/coach-karlsruhe" },
       { label: "Beratung Karlsruhe", href: "/beratung-karlsruhe" },
@@ -77,7 +86,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/rotter-kollegen-favicon.svg" type="image/svg+xml" />
+        <link
+          rel="icon"
+          href="/rotter-kollegen-favicon.svg"
+          type="image/svg+xml"
+        />
       </head>
       <body
         className={`${inter.variable} ${playfair.variable} font-sans antialiased min-h-screen bg-white text-[--foreground] max-w-[100vw] overflow-x-hidden`}
@@ -88,12 +101,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NavbarWithGutters 
-            logoImg="/rotter-kollegen-logo.svg" 
+          <NavbarWithGutters
+            logoImg="/rotter-kollegen-logo.svg"
             navigationLinks={navigationLinks}
             LinkComponent={Link}
           />
-          <main className="bg-white min-h-[calc(100vh-510px)]">
+          <main className="bg-white w-full justify-center items-center min-h-[calc(100vh-510px)]">
             {children}
           </main>
           <FooterWithGutters

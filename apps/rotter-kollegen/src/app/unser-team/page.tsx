@@ -1,6 +1,6 @@
-import React from 'react';
-import TeamMemberProfile from '../../components/shared/MemberProfile';
-import Content from '@/components/shared/content';
+import React from "react";
+import TeamMemberProfile from "../../components/shared/MemberProfile";
+import Content from "@/components/shared/content";
 
 // Array of Team Member Data (you can add more team members here)
 const teamProfiles = [
@@ -10,7 +10,8 @@ const teamProfiles = [
     location: "Münsterplatz 40, 89073 Ulm",
     phone: "+49 1522 244 9765",
     email: "dr@psydot.de",
-    description: "Psychotherapie bedeutet für mich, anderen dabei zu helfen, heilsame Erfahrungen zu machen und individuelle Freiheiten und eigene Ressourcen zu gewinnen und (wieder-) zu entdecken.",
+    description:
+      "Psychotherapie bedeutet für mich, anderen dabei zu helfen, heilsame Erfahrungen zu machen und individuelle Freiheiten und eigene Ressourcen zu gewinnen und (wieder-) zu entdecken.",
     languages: ["Deutsch 🇩🇪🇦🇹🇨🇭", "Englisch 🇬🇧"],
     qualifications: [
       "Approbation als Psychologischer Psychotherapeut",
@@ -47,7 +48,7 @@ const teamProfiles = [
   // Add more team members here if needed
 ];
 
-const contactInfo = {
+/**const contactInfo = {
   header: "Kontaktmöglichkeiten und Terminvereinbarung",
   text: [
     "Um mit uns in Kontakt zu treten, können Sie unser Kontaktformular benutzen, uns eine E-Mail schreiben oder auch uns anrufen. Für eine zügige Terminvergabe können Sie das untenstehende Kontaktformular nutzen und ausfüllen.",
@@ -97,49 +98,49 @@ const openingHours = [
   "Montag bis Freitag: 07:00 – 20:00 Uhr",
   "Samstag & Sonntag: nach Absprache",
 ];
-
+*/
 const sections = [
   {
-    title: 'Unser Team bei Psydot®',
+    title: "Unser Team bei Psydot®",
     content: [
       {
-        type: 'text',
-        text: 'Unser Behandlungsteam besteht aus approbierten Psychologischen Psychotherapeut:innen, die nach einem abgeschlossenen Psychologiestudium eine mehrjährige Psychotherapieausbildung absolviert haben. Alle unsere Psychotherapeut:innen verfügen über mehrjährige therapeutische Berufserfahrung im ambulanten und stationären Bereich. Sie können unsere Leistungen grundsätzlich ohne in Anspruch nehmen.'
+        type: "text",
+        text: "Unser Behandlungsteam besteht aus approbierten Psychologischen Psychotherapeut:innen, die nach einem abgeschlossenen Psychologiestudium eine mehrjährige Psychotherapieausbildung absolviert haben. Alle unsere Psychotherapeut:innen verfügen über mehrjährige therapeutische Berufserfahrung im ambulanten und stationären Bereich. Sie können unsere Leistungen grundsätzlich ohne in Anspruch nehmen.",
       },
       {
-        type: 'text',
-        text: 'Unser berufliches Leitbild ist es, unseren Klient:innen und Patient:innen authentisch und auf Augenhöhe zu begegnen. Eine vertrauensvolle therapeutische Beziehung ist unerlässlich für eine erfolgreiche Therapie oder Beratung. Es ist uns außerdem wichtig auf Basis wissenschaftlicher und evidenzbasierter Erkenntnisse zu arbeiten - ohne dabei individuelle und kreative Ansätze  aus dem Blick zu verlieren. Daher ist es für mich selbstverständlich, dass wir uns fortlaufend weiterbilden, um Ihnen eine Psychotherapie oder Beratung lege artis sicherzustellen.'
+        type: "text",
+        text: "Unser berufliches Leitbild ist es, unseren Klient:innen und Patient:innen authentisch und auf Augenhöhe zu begegnen. Eine vertrauensvolle therapeutische Beziehung ist unerlässlich für eine erfolgreiche Therapie oder Beratung. Es ist uns außerdem wichtig auf Basis wissenschaftlicher und evidenzbasierter Erkenntnisse zu arbeiten - ohne dabei individuelle und kreative Ansätze  aus dem Blick zu verlieren. Daher ist es für mich selbstverständlich, dass wir uns fortlaufend weiterbilden, um Ihnen eine Psychotherapie oder Beratung lege artis sicherzustellen.",
       },
-    ]
+    ],
   },
   {
-    title: 'Kontaktmöglichkeiten und Terminvereinbarung',
+    title: "Kontaktmöglichkeiten und Terminvereinbarung",
     content: [
       {
-        type: 'text',
-        text: 'Um mit uns in Kontakt zu treten, können Sie unser Kontaktformular benutzen, uns eine E-Mail schreiben oder auch uns anrufen.'
-      }
-    ]
+        type: "text",
+        text: "Um mit uns in Kontakt zu treten, können Sie unser Kontaktformular benutzen, uns eine E-Mail schreiben oder auch uns anrufen.",
+      },
+    ],
   },
   {
-    title: '',
+    title: "",
     content: [
       {
-        type: 'text',
-        text: 'Für die Kontaktaufnahme benötigen wir folgende Angaben von Ihnen. Wir melden uns zeitnah bei Ihnen zurück.'
-      }
-    ]
+        type: "text",
+        text: "Für die Kontaktaufnahme benötigen wir folgende Angaben von Ihnen. Wir melden uns zeitnah bei Ihnen zurück.",
+      },
+    ],
   },
   {
-    title: 'Akute Notfälle und Krisen',
+    title: "Akute Notfälle und Krisen",
     content: [
       {
-        type: 'text',
-        text: 'In akuten psychischen Notfällen oder Krisen können  Sie sich auch an die Krisendienste oder die Telefonseelsorge unter der 0800 111 0 111 oder der -222 wenden. Zusätzlich erhalten Sie über die 112 unmittelbar Hilfe.'
-      }
-    ]
+        type: "text",
+        text: "In akuten psychischen Notfällen oder Krisen können  Sie sich auch an die Krisendienste oder die Telefonseelsorge unter der 0800 111 0 111 oder der -222 wenden. Zusätzlich erhalten Sie über die 112 unmittelbar Hilfe.",
+      },
+    ],
   },
-]
+];
 
 export default function UnserTeamPage() {
   return (
@@ -175,17 +176,33 @@ export default function UnserTeamPage() {
       <div className="lg:px-10 mx-auto grid gap-10 my-10 grid-cols-1 md:grid-cols-3">
         {/* First Column */}
         <div className="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col justify-start shadow-lg">
-          <p className="text-black text-xs font-medium mb-2">Für eine zügige Terminvergabe können Sie das untenstehende Kontaktformular nutzen und ausfüllen.</p>
+          <p className="text-black text-xs font-medium mb-2">
+            Für eine zügige Terminvergabe können Sie das untenstehende
+            Kontaktformular nutzen und ausfüllen.
+          </p>
         </div>
         {/* Second Column */}
         <div className="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col justify-start shadow-lg">
-          <p className="text-black text-xs font-medium mb-2">Oder Sie schreiben uns alternativ eine E-Mail an <a href="mailto:kontakt@psydot.de" className="underline break-all">kontakt@psydot.de</a>.</p>
+          <p className="text-black text-xs font-medium mb-2">
+            Oder Sie schreiben uns alternativ eine E-Mail an{" "}
+            <a href="mailto:kontakt@psydot.de" className="underline break-all">
+              kontakt@psydot.de
+            </a>
+            .
+          </p>
         </div>
         {/* Third Column */}
         <div className="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col justify-start shadow-lg">
-          <p className="text-black text-xs font-medium mb-2">Oder Sie rufen uns unter der <span className="font-medium">0731 / XXXXX</span> an. Sollten Sie uns nicht erreichen, hinterlassen Sie uns bitte eine Sprachnachricht.</p>
+          <p className="text-black text-xs font-medium mb-2">
+            Oder Sie rufen uns unter der{" "}
+            <span className="font-medium">0731 / XXXXX</span> an. Sollten Sie
+            uns nicht erreichen, hinterlassen Sie uns bitte eine
+            Sprachnachricht.
+          </p>
           <div className="mt-4 text-black text-xs">
-            <span className="block font-medium">Telefonische Sprechzeiten:</span>
+            <span className="block font-medium">
+              Telefonische Sprechzeiten:
+            </span>
             <span className="block">Mo – Mi, 13 – 14 Uhr</span>
             <span className="block font-medium">0731 / XXXX</span>
           </div>
@@ -203,7 +220,10 @@ export default function UnserTeamPage() {
         <div>Vorname*, Nachname*</div>
         <div>Telefon*</div>
         <div>Mail*</div>
-        <div>Leistung (Psychotherapie, Beratung, Coaching, ADHS Diagnostik, Sonstiges)*</div>
+        <div>
+          Leistung (Psychotherapie, Beratung, Coaching, ADHS Diagnostik,
+          Sonstiges)*
+        </div>
         <div>Standort*</div>
         <div>Ihre Nachricht an uns*</div>
       </div>
@@ -213,7 +233,6 @@ export default function UnserTeamPage() {
           <Content key={idx} title={section.title} content={section.content} />
         ))}
       </div>
-
     </div>
   );
 }
