@@ -1,19 +1,18 @@
-image: docker:24.0.9  # Use a fixed version (avoid "latest")
+image: docker:24.0.9  
 
 variables:
-  # Configure Docker to use the dind service
-  DOCKER_HOST: "tcp://docker:2375"  # Connect to the dind service
-  DOCKER_TLS_CERTDIR: ""  # Disable TLS (simpler debugging)
+  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_TLS_CERTDIR: ""
   DOCKER_DRIVER: overlay2
-  DOCKER_BUILDKIT: 1  # Faster builds
+  DOCKER_BUILDKIT: 1
 
 services:
   - name: docker:dind
-    alias: docker  # Ensures the service is reachable at "docker:2375"
-    command: ["--tls=false", "--host", "tcp://0.0.0.0:2375"]  # Override dind args
+    alias: docker
+    command: ["--tls=false", "--host", "tcp://0.0.0.0:2375"]
 
 before_script:
-  - docker info  # Verify connection
+  - docker info
 
 stages:
   - build
@@ -21,6 +20,10 @@ stages:
 
 build_image:
   stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+    - when: never 
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
     - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
