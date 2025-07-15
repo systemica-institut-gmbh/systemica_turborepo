@@ -88,9 +88,9 @@ importers:
 
   apps/rotter-kollegen:
     dependencies:
-      '@blueprint/utils':
+      '@blueprint/ui-shadcn':
         specifier: workspace:*
-        version: link:../../packages/utils
+        version: link:../../packages/ui-shadcn
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui

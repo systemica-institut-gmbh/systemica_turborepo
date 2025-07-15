@@ -1,12 +1,13 @@
 // import Image from "next/image";
 import React from "react";
 import HeroSection from "../components/home/hero-section";
+import { Banner } from "../components/home/banner";
+import { TeamSection } from "../components/home/team-section";
 // import InfoSection from "../components/home/info-section";
-// import TeamSection from "../components/home/team-section";
 
 export default function Home() {
   return (
-    <div className="mx-auto px-9 md:px-24 font-sans w-full overflow-x-hidden grid gap-5 md:gap-20 my-5 md:my-20">
+    <div className="mx-auto max-w-screen-2xl px-9 md:px-24 font-sans w-full overflow-x-hidden grid gap-5 md:gap-20 my-5 md:my-20">
       <div className="lg:px-2">
         <HeroSection
           animatedText="Privatpraxis für Psychotherapie, Beratung & Coaching."
@@ -34,10 +35,13 @@ export default function Home() {
           Kontaktieren Sie uns gerne für ein unverbindliches Erstgespräch.
         </p>
       </div>
+      <div className="lg:px-2">
+        <Banner />
+      </div>
       {/* <div className="lg:px-2">
         <InfoSection />
       </div> */}
-      {/* <TeamSection/> */}
+      <TeamSection />
     </div>
   );
 }

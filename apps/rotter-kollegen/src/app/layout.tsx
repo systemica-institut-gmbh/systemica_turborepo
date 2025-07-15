@@ -93,7 +93,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${playfair.variable} font-sans antialiased min-h-screen bg-white text-[--foreground] max-w-[100vw] overflow-x-hidden`}
+        className={`${inter.variable} ${playfair.variable} font-sans antialiased min-h-screen bg-gray-200 text-[--foreground] max-w-[100vw] overflow-x-hidden`}
       >
         <ThemeProvider
           attribute="class"
@@ -106,7 +106,7 @@ export default function RootLayout({
             navigationLinks={navigationLinks}
             LinkComponent={Link}
           />
-          <main className="bg-white w-full justify-center items-center min-h-[calc(100vh-510px)]">
+          <main className=" w-full justify-center items-center min-h-[calc(100vh-510px)]">
             {children}
           </main>
           <FooterWithGutters

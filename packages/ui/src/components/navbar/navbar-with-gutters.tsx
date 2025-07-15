@@ -40,7 +40,7 @@ export const NavbarWithGutters = ({
     <>
       <nav
         className={cn(
-          "w-full border-b border-[--sidebar-border] bg-white  transition-all duration-300 relative z-[999]"
+          "w-full border-b border-[--sidebar-border]  transition-all duration-300 relative z-[999]"
         )}
       >
         <div

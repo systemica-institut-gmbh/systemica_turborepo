@@ -1,48 +1,65 @@
-import React from 'react';
-import TeamMemberCard from "../ui/team-member-card";
+import Image from "next/image";
 
-export default function TeamSection() {
-  const members = [
-    {
-      image: "/images/raphael.jpg", 
-      name: "RAPHAEL RIEDO",
-      role: "Rechtsanwalt",
-      location: "Zürich",
-    },
-    {
-      image: "/images/hana.jpg",
-      name: "HANA VIRAG",
-      role: "Rechtsanwältin",
-      location: "Zürich",
-    },
-    {
-      image: "/images/daniel.jpg",
-      name: "DANIEL MOSIMANN",
-      role: "Rechtsanwalt, Notar",
-      location: "Zug",
-    },
-    {
-      image: "/images/sample.jpg",
-      name: "MUSTER PERSON",
-      role: "care",
-      location: "",
-    },
-  ];
+const people = [
+  {
+    name: "Dominik Rotter, M. Sc.",
+    title: "Psychologischer Psychotherapeut",
+    location: "Ulm",
+    image: "https://picsum.photos/id/1027/600/600",
+    email: "dr@psydot.de",
+  },
+  {
+    name: "Dr. Franziska Potocnik",
+    title: "Psychologische Psychotherapeutin",
+    location: "Stuttgart",
+    image: "https://picsum.photos/id/1026/600/600",
+    email: "franziska.p@psydot.de",
+  },
+  {
+    name: "K. Stremlow, M. Sc.",
+    title: "Psychologischer Psychotherapeut",
+    location: "Karlsruhe",
+    image: "https://picsum.photos/id/1025/600/600",
+    email: "k.stremlow@psydot.de",
+  },
+];
 
+function TeamSection() {
   return (
-    <div className="py-16 bg-white font-serif">
-      <div className="flex justify-between items-center mb-10 border-b border-gray-300 pb-4">
-        <h2 className="text-4xl font-extrabold text-black">Das ist Bratschi</h2>
-        <button className="text-sm font-bold uppercase text-black hover:underline tracking-wide flex items-center">
-          Zum Team <span className="ml-1">→</span>
-        </button>
-      </div>
-
-      <div className="flex flex-wrap -mx-2">
-        {members.map((member, idx) => (
-          <TeamMemberCard key={idx} {...member} />
+    <section className="px-6 py-12 max-w-6xl mx-auto text-center">
+      <h2 className="text-4xl font-sans font-bold mb-4 text-gray-900">
+        Unser Team bei Psydot®
+      </h2>
+      <p className="text-lg text-gray-600 mb-10">
+        Psychologische Psychotherapeut:innen aus Ulm, Stuttgart und Karlsruhe
+      </p>
+      <div className="grid md:grid-cols-3 gap-4">
+        {people.map((person, index) => (
+          <div
+            key={index}
+            className="shadow-lg border border-gray-200 overflow-hidden "
+          >
+            <div className="w-80 h-80 relative">
+              <Image
+                src={person.image}
+                alt={person.name}
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div className="p-6 flex flex-col items-start">
+              <h3 className="text-xl font-semibold text-gray-900 mb-1">
+                {person.name}
+              </h3>
+              <p className="text-sm text-gray-900">{person.title}</p>
+              <p className="text-sm text-gray-600">{person.location}</p>
+              <p className="text-sm text-[--primary]">{person.email}</p>
+            </div>
+          </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
+
+export { TeamSection };
