@@ -2,6 +2,7 @@ module.exports = {
     xs: ["10px", "16px"],
     sm: ["12px", "16px"],
     base: ["14px", "18px"],
+    md: ["18px", "23px"],
     navbar: ["14px", "22px"],
     section: ["16px", "22px"],
     lg: ["22px", "26px"],

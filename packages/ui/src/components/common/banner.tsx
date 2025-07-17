@@ -1,7 +1,7 @@
 import React from "react";
 import { Button } from "@repo/ui-shadcn/button";
 
-export default function Banner({
+function Banner({
   title,
   subtitle,
   description,
@@ -42,3 +42,5 @@ export default function Banner({
     </>
   );
 }
+
+export { Banner };
