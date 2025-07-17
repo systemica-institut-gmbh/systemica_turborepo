@@ -1,11 +1,11 @@
 import React, { useContext } from "react";
+import Image from "next/image";
 import { FormContext } from "@context/forms.context";
 import "../../../../styles/pdfpreview.css";
 import Footer from "./footer";
 import Header from "./header";
 import IntermediateExamCertificate from "./intermediateExamCertificate";
 import TrainingCertificate from "./trainingCertificate";
-import Image from "next/image";
 import IndividualCertificate from "./individualCertificate";
 import ContinuingEducationCertificate from "./continuingEducationCertificate";
 import CancellationFeeInvoice from "./cancellationFeeInvoice";

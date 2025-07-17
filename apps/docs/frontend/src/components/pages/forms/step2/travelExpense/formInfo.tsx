@@ -102,7 +102,7 @@ const FormInfo: React.FC = () => {
                                         payload: {
                                             controlledValues: {
                                                 ...state?.controlledValues,
-                                                start: date ? date : null,
+                                                start: date ? date.toDate() : null,
                                             } as ControlledValues,
                                         },
                                     });
@@ -144,7 +144,7 @@ const FormInfo: React.FC = () => {
                                         payload: {
                                             controlledValues: {
                                                 ...state?.controlledValues,
-                                                end: date ? date : null, // Store as end in controlledValues
+                                                end: date ? date.toDate() : null,// Store as end in controlledValues
                                             } as ControlledValues,
                                         },
                                     });

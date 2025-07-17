@@ -284,36 +284,38 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
             await history.save();
 
             // Send email to supervisee
-            const subject = `Rechnung ${invoiceNumber} - Supervision ${supervisor.title ? supervisor.title : ""} ${supervisor.firstName} ${supervisor.lastName}`;
-            let invoiceEmail = supervisee?.invoiceEmail ? [supervisee?.invoiceEmail] : [];
-            await sendEmail({
-                email: supervisee.email,
-                subject,
-                emailTemplate: {
-                    contentFileName: 'invoice',
-                    baseData: {
-                        emailSubject: subject
+            if (supervisee.email) {
+                const subject = `Rechnung ${invoiceNumber} - Supervision ${supervisor.title ? supervisor.title : ""} ${supervisor.firstName} ${supervisor.lastName}`;
+                const invoiceEmail = supervisor?.invoiceEmail ? [supervisor?.invoiceEmail] : [];
+                await sendEmail({
+                    email: supervisee.email,
+                    subject,
+                    emailTemplate: {
+                        contentFileName: 'invoice',
+                        baseData: {
+                            emailSubject: subject
+                        },
+                        greetingsData: {
+                            recipientGreetingName: `${supervisee.firstName} ${supervisee.lastName}`
+                        },
+                        contentData: {
+                            invoiceNumber: invoiceNumber ?? "",
+                            title: supervisor.title ?? "",
+                            firstName: supervisor.firstName ?? "",
+                            lastName: supervisor.lastName ?? "",
+                        }
                     },
-                    greetingsData: {
-                        recipientGreetingName: `${supervisee.firstName} ${supervisee.lastName}`
-                    },
-                    contentData: {
-                        invoiceNumber,
-                        title: supervisor.title,
-                        firstName: supervisor.firstName,
-                        lastName: supervisor.lastName,
-                    }
-                },
-                attachments: [
-                    {
-                        filename: pdfName,
-                        content: pdfBuffer,
-                        contentType: 'application/pdf'
-                    }
-                ],
-                bcc: invoiceEmail,
-                replyTo: supervisee?.email
-            });
+                    attachments: [
+                        {
+                            filename: pdfName,
+                            content: pdfBuffer,
+                            contentType: 'application/pdf'
+                        }
+                    ],
+                    bcc: invoiceEmail,
+                    replyTo: supervisor?.email ?? "",
+                });
+            }
 
             processedAppointments.push(...superviseeAppointments);
         }
@@ -676,9 +678,9 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                     })
                     .reduce((max, current) => Math.max(max, current), 0);
 
-                delete supervisarData?.token;
-                delete supervisarData?.isFirst;
-                delete supervisarData?.password;
+                delete (supervisarData as any)?.token;
+                delete (supervisarData as any)?.isFirst;
+                delete (supervisarData as any)?.password;
 
                 // Wait for all invoice generation to complete
                 const invoiceResults = await Promise.all(

@@ -8,7 +8,7 @@ import { TravelExpenseFormData } from "@app-types/forms";
 
 const TravelExpense = ({ todaysDate }: { todaysDate: string }) => {
   const { state } = useContext(FormContext);
-  const travelExpenseData = (state?.stepAll as TravelExpenseFormData) || {};
+  const travelExpenseData = (state?.stepAll as unknown as TravelExpenseFormData) || {};
   const date = new Date();
 
   const [grandTotalRegular, setGrandTotalRegular] = useState(0);

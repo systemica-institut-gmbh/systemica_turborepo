@@ -4,11 +4,11 @@ import path from 'path';
 
 // Load environment variables based on NODE_ENV
 const nodeEnv = process.env.NODE_ENV || 'development';
-const envFile = `.env.${nodeEnv}`;
+const srcDir = path.resolve(__dirname, '../../../../');
 
 // Try to load the environment-specific file first, then fallback to .env
-dotenv.config({ path: path.resolve(process.cwd(), envFile) });
-dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+dotenv.config({ path: path.join(srcDir, `.env.${nodeEnv}`) });
+dotenv.config({ path: path.join(srcDir, '.env') });
 
 import express from "express";
 import cors, { CorsOptions } from "cors";

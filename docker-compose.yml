@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   # MongoDB instances
   dia-mongodb:
@@ -40,11 +38,8 @@ services:
       - "4001:4001"
     volumes:
       - ./apps/dia/backend:/app/apps/dia/backend
-      - /app/apps/dia/backend/node_modules
-    environment:
-      - NODE_ENV=development
-      - PORT=4001
-      - DB_URL_DEVELOPMENT=mongodb://dia-mongodb:27017/dia_dev
+    env_file:
+      - ./apps/dia/backend/.env.production
     depends_on:
       - dia-mongodb
 
@@ -58,11 +53,8 @@ services:
       - "4002:4002"
     volumes:
       - ./apps/sv/backend:/app/apps/sv/backend
-      - /app/apps/sv/backend/node_modules
-    environment:
-      - NODE_ENV=development
-      - PORT=4002
-      - DB_URL_DEVELOPMENT=mongodb://sv-mongodb:27017/sv_dev
+    env_file:
+      - ./apps/sv/backend/.env.production
     depends_on:
       - sv-mongodb
 
@@ -76,11 +68,8 @@ services:
       - "4003:4003"
     volumes:
       - ./apps/docs/backend:/app/apps/docs/backend
-      - /app/apps/docs/backend/node_modules
-    environment:
-      - NODE_ENV=development
-      - PORT=4003
-      - DB_URL_DEVELOPMENT=mongodb://docs-mongodb:27017/docs_dev
+    env_file:
+      - ./apps/docs/backend/.env.production
     depends_on:
       - docs-mongodb
 
@@ -95,10 +84,9 @@ services:
       - "3001:3000"
     volumes:
       - ./apps/dia/frontend:/app/apps/dia/frontend
-      - /app/apps/dia/frontend/node_modules
       - /app/apps/dia/frontend/.next
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=production
       - NEXT_PUBLIC_API_URL=http://localhost:4001
       - WATCHPACK_POLLING=true
     depends_on:
@@ -114,10 +102,9 @@ services:
       - "3002:3000"
     volumes:
       - ./apps/sv/frontend:/app/apps/sv/frontend
-      - /app/apps/sv/frontend/node_modules
       - /app/apps/sv/frontend/.next
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=production
       - NEXT_PUBLIC_API_URL=http://localhost:4002
       - WATCHPACK_POLLING=true
     depends_on:
@@ -133,10 +120,9 @@ services:
       - "3003:3000"
     volumes:
       - ./apps/docs/frontend:/app/apps/docs/frontend
-      - /app/apps/docs/frontend/node_modules
       - /app/apps/docs/frontend/.next
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=production
       - NEXT_PUBLIC_API_URL=http://localhost:4003
       - WATCHPACK_POLLING=true
     depends_on:

@@ -5,7 +5,7 @@ RUN apk add --no-cache git
 
 WORKDIR /app
 
-# Copy root package files
+# Copy root config files
 COPY package*.json ./
 COPY pnpm-lock.yaml ./
 COPY pnpm-workspace.yaml ./
@@ -18,12 +18,16 @@ COPY .gitmodules ./
 # Initialize and update submodules
 RUN git submodule init && git submodule update
 
-# Copy all workspace packages
-COPY packages/ ./packages/
-COPY apps/ ./apps/
+# Copy all workspace package.json files (for correct dependency linking)
+COPY apps/docs/backend/package.json ./apps/docs/backend/
+COPY blueprint/shared/package.json ./blueprint/shared/
+# (repeat for any other workspace packages)
 
-# Copy blueprint submodule (after it's been initialized)
+# Copy source code
+COPY apps/docs/backend/ ./apps/docs/backend/
+COPY apps/docs/backend/.env.production ./apps/docs/backend/.env.production
 COPY blueprint/ ./blueprint/
+COPY packages/ ./packages/
 
 # Install dependencies
 RUN npm install -g pnpm
@@ -33,14 +37,18 @@ RUN pnpm install
 WORKDIR /app/apps/docs/backend
 RUN pnpm run build
 
-# Copy package.json to dist directory for running the app
-RUN cp package.json dist/apps/docs/backend/
+# Copy backend templates to dist
+RUN mkdir -p dist/apps/docs/backend && cp -r templates dist/apps/docs/backend/ || true
 
-# Change to the dist directory
-WORKDIR /app/apps/docs/backend/dist/apps/docs/backend
+# Copy shared templates to dist
+RUN mkdir -p dist/blueprint/shared && cp -r ../../../blueprint/shared/templates dist/blueprint/shared/ || true
 
-# Expose port
+# Debug: List contents of the templates directory
+RUN ls -lR dist/apps/docs/backend/templates || true
+RUN ls -lR dist/blueprint/shared/templates || true
+
+# Set working directory to dist for runtime
+WORKDIR /app/apps/docs/backend/dist
+
 EXPOSE 4003
-
-# Start the app
 CMD ["pnpm", "start"] 

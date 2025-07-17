@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useReducer, useEffect, ReactNode, Dispatch, useContext, useState } from "react";
+import React, { createContext, useReducer, useEffect, ReactNode, Dispatch, useState } from "react";
 
 // Define the shape of our auth state
 interface AuthState {

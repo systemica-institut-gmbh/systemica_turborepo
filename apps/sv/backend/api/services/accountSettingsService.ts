@@ -7,7 +7,7 @@ export async function saveAccountSettings(userId: string, requestBody: any) {
     if (!user) return null;
     for (const key in requestBody) {
         if (Object.prototype.hasOwnProperty.call(requestBody, key)) {
-            user[key] = requestBody[key];
+            (user as any)[key] = requestBody[key];
         }
     }
     if (user?.isFirst === 1) {

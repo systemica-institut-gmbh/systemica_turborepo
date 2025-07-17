@@ -1,13 +1,18 @@
 import { useContext } from "react";
-import { CompletionCertificateFormData, ProcessedPracticalActivityData } from "@app-types/forms";
+import { CompletionCertificateFormData, ProcessedPracticalActivityData, PracticalActivityData } from "@app-types/forms";
 import { FormContext } from "@context/forms.context";
+
+function isValidDate(d: unknown): d is Date {
+    return d instanceof Date && !isNaN(d.getTime());
+}
 
 const CompletionCertificate = () => {
     const { state } = useContext(FormContext);
 
-    const completionCertificate = (state?.stepAll as CompletionCertificateFormData) || {};
-    const practicalActivity = (completionCertificate.practicalActivity as ProcessedPracticalActivityData[]) || [];
-    const practicalActivity2 = (completionCertificate.practicalActivity2 as ProcessedPracticalActivityData[]) || [];
+    // Use unknown cast to avoid TS error about type overlap
+    const completionCertificate = (state?.stepAll as unknown as CompletionCertificateFormData) || {};
+    const practicalActivity = (completionCertificate.practicalActivity as unknown as ProcessedPracticalActivityData[]) || [];
+    const practicalActivity2 = (completionCertificate.practicalActivity2 as unknown as ProcessedPracticalActivityData[]) || [];
 
     const filteredPracticalActivity = practicalActivity.filter((item: ProcessedPracticalActivityData) => Number(item.scopePT) > 0);
     const filteredPracticalActivity2 = practicalActivity2.filter((item: ProcessedPracticalActivityData) => Number(item.scopePT) > 0);
@@ -38,9 +43,9 @@ const CompletionCertificate = () => {
                     <li className="invoinum">
                         an der <span className="text-[#363F4A] font-medium">Praktischen Tätigkeit</span> nach § 2 der Ausbildungs- und Prüfungsverordnung für Psychologische
                         Psychotherapeuten (PsychTh-APrV) nach § 2 Abs. 2 Nr. 1{" "}
-                        {filteredPracticalActivity?.map((item: ProcessedPracticalActivityData, index: number, array: ProcessedPracticalActivityData[]) => (
+                        {filteredPracticalActivity?.map((item, index, array) => (
                             <span key={index}>
-                                in der Einrichtung {item.cooperationPartnerPT} in der Zeit vom {item.startDatePT} bis {item.endDatePT} teilgenommen und dabei{" "}
+                                in der Einrichtung {item.cooperationPartnerPT} in der Zeit vom {isValidDate(item.startDatePT) ? item.startDatePT.toLocaleDateString() : (item.startDatePT || "")} bis {isValidDate(item.endDatePT) ? item.endDatePT.toLocaleDateString() : (item.endDatePT || "")} teilgenommen und dabei{" "}
                                 {item.scopePT} Stunden
                                 {index !== array.length - 1 ? " und " : " "}
                             </span>
@@ -48,9 +53,9 @@ const CompletionCertificate = () => {
                         {filteredPracticalActivity2?.length > 0 ? (
                             <>
                                 abgeleistet sowie in der Einrichtung nach § 2 Abs. 2 Nr. 2{" "}
-                                {filteredPracticalActivity2?.map((item: ProcessedPracticalActivityData, index: number, array: ProcessedPracticalActivityData[]) => (
+                                {filteredPracticalActivity2?.map((item, index, array) => (
                                     <span key={index}>
-                                        {item.cooperationPartnerPT} in der Zeit vom {item.startDatePT} bis {item.endDatePT} teilgenommen und dabei {item.scopePT} Stunden
+                                        {item.cooperationPartnerPT} in der Zeit vom {isValidDate(item.startDatePT) ? item.startDatePT.toLocaleDateString() : (item.startDatePT || "")} bis {isValidDate(item.endDatePT) ? item.endDatePT.toLocaleDateString() : (item.endDatePT || "")} teilgenommen und dabei {item.scopePT} Stunden
                                         {index !== array.length - 1 ? " und " : " "}
                                     </span>
                                 ))}

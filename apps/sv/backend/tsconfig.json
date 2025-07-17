@@ -13,7 +13,6 @@
     "strict": true,
     "resolveJsonModule": true,
     "outDir": "./dist",
-    "rootDir": "../../../",
     "baseUrl": "../../../",
     "paths": {
       "@blueprint/*": ["blueprint/*"]
@@ -22,7 +21,6 @@
   "include": [
     "**/*.ts",
     "**/*.js",
-    "../../../blueprint/shared/**/*.ts"
   ],
   "exclude": [
     "node_modules",
