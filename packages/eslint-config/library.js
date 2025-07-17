@@ -1,0 +1,75 @@
+const { resolve } = require("node:path");
+
+const project = resolve(process.cwd(), "tsconfig.json");
+
+/** @type {import("eslint").Linter.Config} */
+module.exports = {
+    extends: [
+        "eslint:recommended",
+        "prettier",
+        "turbo",
+        "plugin:react/recommended",
+        "plugin:react-hooks/recommended",
+        "plugin:@typescript-eslint/recommended",
+    ],
+    plugins: ["only-warn", "import"],
+    globals: {
+        React: true,
+        JSX: true,
+    },
+    env: {
+        node: true,
+    },
+    settings: {
+        "import/resolver": {
+            typescript: {
+                project,
+            },
+        },
+    },
+    rules: {
+        "react/prop-types": "off",
+        "react/jsx-no-undef": [2, { allowGlobals: true }],
+        "react/jsx-no-comment-textnodes": 2,
+        "react/jsx-no-duplicate-props": 2,
+        "react-hooks/exhaustive-deps": 2,
+        "react/jsx-curly-brace-presence": [
+            2,
+            {
+                props: "always",
+                children: "never",
+                propElementValues: "always",
+            },
+        ],
+        "import/no-named-as-default": 0,
+        "import/namespace": 0,
+        "import/default": 0,
+        "import/order": [
+            "error",
+            {
+                groups: ["builtin", "external", "internal"],
+                pathGroups: [
+                    {
+                        // react and next imports
+                        pattern: "{react,react-dom,next,next/**}",
+                        group: "external",
+                        position: "before",
+                    },
+                ],
+                pathGroupsExcludedImportTypes: ["react"],
+                "newlines-between": "always",
+            },
+        ],
+    },
+    ignorePatterns: [
+        // Ignore dotfiles
+        ".*.js",
+        "node_modules/",
+        "dist/",
+    ],
+    overrides: [
+        {
+            files: ["*.js?(x)", "*.ts?(x)"],
+        },
+    ],
+};

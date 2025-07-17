@@ -1,8 +1,8 @@
 "use client";
 
 import { type ReactNode, useState, useEffect } from "react";
-import { Button } from "@blueprint/ui-shadcn";
-import { cn } from "@blueprint/utils";
+import { Button } from "@repo/ui-shadcn/button";
+import { cn } from "@repo/utils";
 
 interface NavbarWithGuttersProps {
   logoImg?: string;
@@ -93,9 +93,6 @@ export const NavbarWithGutters = ({
           {/* Search Bar */}
         </div>
       </nav>
-
-      {/* Add padding to body when navbar is fixed to prevent content jump */}
-      {isScrolled && <div className="h-20" />}
 
       {/* Mobile Menu Dropdown */}
       <div
