@@ -10,10 +10,9 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 COPY . .
 
 # Install dependencies with pnpm
-RUN pnpm install
-ENV NEXTJS_IGNORE_ESLINT=true
+RUN pnpm install --filter rotter-kollegen
 #  Build the project
-RUN pnpm build
+RUN pnpm build --filter rotter-kollegen
 
 #  Expose the port used by rotter-kollegen
 EXPOSE 3000
