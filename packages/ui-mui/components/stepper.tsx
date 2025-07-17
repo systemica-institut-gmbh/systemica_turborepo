@@ -1,13 +1,15 @@
+"use client";
+
 import { Box, Step, StepIcon, StepLabel, Stepper, StepIconProps } from "@mui/material";
 import React from "react";
 
 interface SteppersProps {
     activeStep: number;
     steps: string[];
+    children?: React.ReactNode;
 }
 
-const Steppers: React.FC<SteppersProps> = ({ activeStep, steps }) => {
-
+const Steppers: React.FC<SteppersProps> = ({ activeStep, steps, children }) => {
     return (
         <Box sx={{ width: '100%' }}>
             <Stepper activeStep={activeStep - 1}>
@@ -55,6 +57,7 @@ const Steppers: React.FC<SteppersProps> = ({ activeStep, steps }) => {
                         </Step>
                     );
                 })}
+                {children}
             </Stepper>
         </Box>
     );

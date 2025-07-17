@@ -1,0 +1,129 @@
+<script>
+    export let formData;
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auslagenerstattungsbeleg</title>
+</head>
+
+<body>
+    <div class="pagewrap">
+        <div class="pagecont">
+            <div class="pagehe">
+                <div class="content pb0">
+                    <div class="tworowpa toppaimp">
+                        <table class="tworowpart vertoptd ">
+                            <tr>
+                                <td class="w67">
+                                    <div>
+                                        <div class="objecpa2">
+                                            <div class="angaben" style="padding-top: 10px;">
+                                                Persönliche Angaben
+                                            </div>
+                                            <div class="invoinum c6f7680">
+                                                <div class="headerLeftText">
+                                                    {formData.title} {formData.firstName} {formData.lastName}
+                                                    <br>
+                                                    {formData.streetAndHouseNumber}
+                                                    <br>
+                                                    {formData.postalCode} {formData.city}
+                                                    <br>
+                                                    {formData.country}
+                                                    <br>
+                                                    {formData.phoneNumber}
+                                                    <br>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </td>
+                                <td>
+                                    <div class="font8c drkgrecol">
+                                        Systemisch-integrative Psychotherapie
+                                        <div class="invoinum font8c">
+                                            <div class="smbma">
+                                                Anerkannte Ausbildungsstätte nach § 6 des
+                                                <br>
+                                                Psychotherapeutengesetzes
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="datepaim">
+                                        {formData.todayDate}
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="tworowpa">
+                        <div style="display: flex; justify-content: space-between;">
+                            <table class="auslagenerstat">
+                                <tr>
+                                    <td>
+                                        <span class="angaben">Auslagenerstattungsbelegnummer</span>
+                                    </td>
+                                    <td>
+                                        <span class="invoinum c6f7680 pl20">{formData.invoiceNumber}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="angaben">IBAN</span>
+                                    </td>
+                                    <td>
+                                        <span class="invoinum c6f7680 pl20">{formData.iban}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="angaben"> Gesamtbetrag nach Abzüge</span>
+                                    </td>
+                                    <td>
+                                        <span class="angaben pl20">{formData.total} €</span>
+                                    </td>
+                                </tr>
+                            </table>
+                            <img src="{formData.qrCode}" height="100" width="100" />
+                        </div>
+                        <div class="angaben" style="padding-top: 35px;">Angaben zum Grund der Auslage(n)
+                            und
+                            Beschreibung der Belege</div>
+                        <div class="invoinum smtximp7">
+                            <div class="headerLeftText">
+                                {formData.statement}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tworowpa">
+                        <div class="objecpa">
+                            <div style="padding-top: 20px;">
+                                <div class="angaben">Hinweise</div>
+                                <div class="invoinum c6f7680">
+                                    <div class="headerLeftText">Die Erstattung pro Workshop beläuft sich auf ca. 20-25€.
+                                        Nichterstattungsfähig sind seminarunübliche Verpflegungskosten, wie Alkohol
+                                        sowie nicht erstattbare Nebenkosten wie Pfand.</div>
+                                </div>
+                                <br />
+                                <div class="invoinum c6f7680">
+                                    <div class="headerLeftText">Die beantragende Person bestätigt, dass die Angaben auf
+                                        dem Auslagenerstattungsbeleg akkurat und vollständig sind.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

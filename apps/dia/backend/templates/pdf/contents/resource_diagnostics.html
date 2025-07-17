@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<link rel="stylesheet" href="../components/style.css">
+
+</head>
+
+<body>
+    <div class="pagewrap">
+        <div class="pagecont">
+            <div class="pagehe">
+                <div class="content pb0">
+                    <div class="tworowpa">
+                        <table>
+                            <tr>
+                                <td>
+                                    <div class="spbot anleitung">
+                                        Anleitung
+                                    </div>
+                                    <div class="invoinum spbot">
+                                        Die folgende Tabelle enthält die <span
+                                            style="color: #1E9091;font-weight: 500;">individuellen
+                                            Ressourcen</span>
+                                        der
+                                        Patient:in. In
+                                        den Spalten 1 - 10 wird die Stärke und Ausprägung der jeweiligen
+                                        Ressource
+                                        [0 – schwach ausgeprägt, 10 stark ausgeprägt] angegeben.
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="tworowpa">
+                        <table>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center;">
+                                        <div class="aroundabc">
+                                            <span class="aroudancspan">A</span>
+                                        </div>
+                                        <div style="padding-left: 5px;">
+                                            <span class="aroundabcText">ist der <span
+                                                    style="color: #1E9091;font-weight: 500;"> Ausgangszustand</span>,
+                                                also der Durchschnitt
+                                                über die letzten 3 Monate</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center;">
+                                        <div class="aroundabc">
+                                            <span class="aroudancspan">P</span>
+                                        </div>
+                                        <div style="padding-left: 5px;">
+                                            <span class="aroundabcText">ist das <span
+                                                    style="color: #1E9091;font-weight: 500;"> Potential</span>, also der
+                                                eingeschätzte maximal mögliche Erreichungsgrad
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center;">
+                                        <div class="aroundabc">
+                                            <span class="aroudancspan">Z</span>
+                                        </div>
+                                        <div style="padding-left: 5px;">
+                                            <span class="aroundabcText">ist der <span
+                                                    style="color: #1E9091;font-weight: 500;"> Zielzustand</span>,
+                                                also der gewünschte Zielzustand nach der Behandlung
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="tworowpa" style="page-break-before: always;">
+                        <table>
+                            <tr>
+                                <td style="padding-top: 10px;">
+                                    <div class="invoinum spbot">In der Spalte <span
+                                            style="color: #1E9091;font-weight: 500;"> Relevanz</span> wird von 0-10
+                                        eingeschätzt,
+                                        inwieweit die Ressource und deren gewünschter Zielzustand eine Bedeutung für
+                                        die Patient:in hat [0 – wenig bedeutsam, 10 – sehr bedeutsam].
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="row-main">
+                        {{ResourceDiagnostics}}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

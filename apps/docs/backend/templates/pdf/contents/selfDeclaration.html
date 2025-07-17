@@ -1,0 +1,92 @@
+<script>
+    export let formData;
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selbsterklärung</title>
+
+</head>
+
+<body>
+    <div class="pagewrap">
+        <div class="pagecont">
+            <div class="pagehe">
+                <div class="content pb0">
+                    <div class="tworowpa toppaimp">
+                        <table class="tworowpart vertoptd ">
+                            <tr>
+                                <td class="w67">
+                                    <div>
+                                        <div class="objecpa2">
+                                            <div class="textrowimps22 innerfont">
+                                                Systemica Institut GmbH ∙ Einsteinstraße 35 ∙ 89077 Ulm
+                                            </div>
+                                            <div class="invoinum darkcolorr">
+                                                <div class="headerLeftText">
+                                                    {formData.salutation} {formData.title} {formData.firstName}
+                                                    {formData.lastName}
+                                                    <br>
+                                                    {formData.streetAndHouseNumber}
+                                                    <br>
+                                                    {formData.postalCode} {formData.city}
+                                                    <br>
+                                                    {formData.country}
+                                                    <br>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </td>
+                                <td>
+                                    <div class="datepaim" style="padding-top: 95px; text-align: right;">
+                                        {formData.todayDate}
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="tworowpa">
+                        <div class="somtopas">
+                            <div class="objecpa">
+                                <div class="rechnung rechnunggre">
+                                    Selbsterklärung für fehlende Dokumentation
+                                </div>
+                                <div class="smtximp">
+                                    <div class="invoinum spbot">
+                                        Hiermit erkläre ich, {formData.firstName} {formData.lastName}, dass ich mir
+                                        bewusst bin, dass
+                                        bei der Patient:in mit der Chiffre {formData.patientCode} die folgende,
+                                        normalerweise
+                                        notwendige Dokumentation: {formData.missingDocument} nicht von mir erbracht
+                                        wurde.
+                                    </div>
+                                    <div class="invoinum spbot">
+                                        Eine nachträgliche Dokumentation/ Ergänzung ist nicht mehr möglich aufgrund von:
+                                    </div>
+                                    <div class="invoinum">
+                                        {@html formData.justification}
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="invoinum" style="padding-top: 12px;">
+                                        gez. {formData.firstName} {formData.lastName}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

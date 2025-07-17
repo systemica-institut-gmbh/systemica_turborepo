@@ -90,7 +90,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
         <>
             <div {...getRootProps()} className={`fileUpload ${isDragActive ? "active" : ""}`}>
                 <input {...getInputProps()} />
-                <p className="interFonts text-[#7b7b7b] text-base">
+                <p className="text-[#7b7b7b] text-base">
                     {text ? (
                         text
                     ) : (

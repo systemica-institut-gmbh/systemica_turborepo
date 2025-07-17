@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+</head>
+
+<body>
+    <div class="pagewrap">
+        <div class="pagecont">
+            <div class="pagehe">
+                <div class="content text-center">
+                    <div class="tworowpa">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td>
+                                    <div style="padding-bottom: 50px;padding-top: 10px;">
+                                        <div class="positive_valenz_main">Positive Valenz</div>
+                                    </div>
+                                    <canvas id="myChart" style="margin-left: -30px; margin-right: -30px;"></canvas>
+                                    <div>
+                                        <div class="nagative_valenz_main">Negative Valenz</div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="content text-center break-page">
+                    <table width="100%">
+                        <thead>
+                            <tr class="tableRow">
+                                <td class="tableHeadTr" style="text-align: left;" width="7%">#ID</td>
+                                <td class="tableHeadTr" style="text-align: left;" width="25%">Details</td>
+                                <td class="tableHeadTr" style="text-align: left;" width="68%">Beschreibung</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{tableRows}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        window.addEventListener('load', function () {
+            const yaxis = parseInt('{{yAxisVal}}');
+            // const yaxis = parseInt('30');
+            const roundedyaxis = Math.ceil(yaxis / 5) * 5;
+            const labels = Array.from({ length: yaxis + 1 }, (_, index) => index);
+
+            // Define the chart data
+            let jsonReplace = '{{allData}}';
+            /* let jsonReplace = JSON.stringify([
+                { index: 0, 'intensity': 0, lifespan: 0 },
+                { index: 1, 'intensity': -5, lifespan: 3 },
+                { index: 2, 'intensity': -5, lifespan: 10 },
+                { index: 3, 'intensity': 6, lifespan: 11 },
+                { index: 4, 'intensity': -6, lifespan: 17 },
+                { index: 5, 'intensity': 9, lifespan: 17 },
+                { index: 6, 'intensity': 10, lifespan: 17 },
+                { index: 7, 'intensity': 8, lifespan: 17 },
+                { index: 8, 'intensity': 10, lifespan: 18 },
+                { index: 9, 'intensity': 8, lifespan: 18 },
+                { index: 14, 'intensity': 10, lifespan: 18 },
+                { index: 10, 'intensity': 10, lifespan: 20 },
+                { index: 11, 'intensity': 10, lifespan: 23 },
+                { index: 19, 'intensity': 10, lifespan: 23 },
+                { index: 12, 'intensity': -8, lifespan: 25 },
+                { index: 13, 'intensity': -9, lifespan: 25 },
+                { index: 15, 'intensity': -4, lifespan: 25 },
+                { index: 16, 'intensity': -4, lifespan: 26 },
+                { index: 17, 'intensity': 8, lifespan: 26 },
+                { index: 18, 'intensity': -7, lifespan: 27 },
+                { index: 20, 'intensity': 8, lifespan: 28 },
+                { index: 21, 'intensity': 9, lifespan: 28 },
+                { index: 22, 'intensity': 10, lifespan: 29 },
+                { index: 23, 'intensity': 10, lifespan: 30 }
+            ]) */
+
+            let mainObject = JSON.parse(jsonReplace)
+
+            let jsonReplaceArr = mainObject;
+            if (mainObject?.length > 0 && mainObject?.length > 15) {
+                jsonReplaceArr = [mainObject[0]]; // Start with the first item
+                for (let i = 1; i < mainObject.length; i++) {
+                    const current = mainObject[i];
+                    const prev = mainObject[i - 1];
+
+                    // Check if current and prev lifespan is not same or intensity is not same
+                    const currintensity = current.intensity >= 0
+                    const previntensity = prev.intensity >= 0
+                    if (current['lifespan'] !== prev['lifespan'] || currintensity !== previntensity) {
+                        jsonReplaceArr.push(current);
+                    }
+
+                    // Check if the difference in intensity and lifespan is less than 2
+                    /* const diffintensity = Math.abs(current['intensity'] - prev['intensity']);
+                    const difflifespan = Math.abs(current['lifespan'] - prev['lifespan']);
+
+                    if ((diffintensity > 2 || difflifespan > 2) || i + 1 === mainObject?.length || i < 2) {
+                        // Add to the new array if the difference is less than 2
+                        jsonReplaceArr.push(current);
+                    } */
+                }
+            }
+
+            let arr = jsonReplaceArr
+
+            const lifespanArray = arr.map(item => item.lifespan);
+
+            let allData = arr.map((item, i) => {
+                return {
+                    x: item.lifespan,
+                    y: item.intensity,
+                }
+            });
+
+            let options = {
+                plugins: {
+                    datalabels: {
+                        display: false // Disable default data labels
+                    },
+                    legend: {
+                        display: false,
+                    }
+                },
+                scales: {
+                    x: {
+                        axis: 'y', // Move the x-axis to y = 0 position
+                        title: {
+                            display: true,
+                            text: "Lebensspanne",
+                            align: "end",
+                            fontFamily: 'Inter Tight',
+                            color: '#363F4A'
+                        },
+                        grid: {
+                            drawBorder: false, // Remove the border of the gridlines
+                            drawOnChartArea: false, // Only draw the gridlines within the chart area
+                            zeroLine: true,
+                            zeroLineColor: '#D6D8DC',
+                        },
+                        ticks: {
+                            autoSkip: false,
+                            beginAtZero: true,
+                            callback: function (value, index) {
+                                if (index % 5 === 0 || lifespanArray.includes(value)) { // Adjust 5 to control the number of step size
+                                    return value;
+                                }
+                                return null;
+                            },
+                            fontFamily: 'Inter Tight', // Change the font family of x-axis labels
+                            color: '#363F4A',
+                        },
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: "Intensität",
+                            align: "end",
+                            fontFamily: 'Inter Tight',
+                            color: '#363F4A',
+                        },
+                        grid: {
+                            drawBorder: false, // Remove the border of the gridlines
+                            drawOnChartArea: false, // Only draw the gridlines within the chart area
+                        },
+                        min: -10, // Fixed minimum value
+                        max: 10, // Fixed maximum value
+                        ticks: {
+                            autoSkip: false,
+                            beginAtZero: true,
+                            stepSize: 2,
+                            fontFamily: 'Inter Tight', // Change the font family of x-axis labels
+                            color: '#363F4A',
+                        },
+                    },
+                },
+                layout: {
+                    padding: {
+                        bottom: 40, // Adjust bottom padding to make space for x-axis line
+                        right: 10
+                    },
+                },
+                animation: {
+                    onComplete: function () {
+                        // Custom label rendering after animation is complete
+                        renderCustomLabels();
+                    }
+                }
+            }
+
+            let datasets = [
+                {
+                    label: "Chart",
+                    data: allData,
+                    fill: {
+                        target: "origin",
+                        below: "rgba(235, 48, 60, 0.30)", // Default color for positive values
+                        above: "rgba(26, 189, 126, 0.30)"
+                    },
+                    tension: 0.6,
+                    borderWidth: 1,
+                    pointRadius: 4,
+                    borderColor: "#6F7680",
+                },
+            ]
+
+            Chart.register(ChartDataLabels);
+
+            const ctx = document.getElementById('myChart').getContext('2d');
+            const myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: datasets,
+                },
+                options: options
+            });
+
+            function renderCustomLabels() {
+                let chartArea = myChart.chartArea;
+                let meta = myChart.getDatasetMeta(0);
+
+                // Remove existing labels if any
+                document.querySelectorAll('.custom-label').forEach(label => label.remove());
+
+                var offsetX = -15; // Horizontal offset
+                var offsetY = 45; // Vertical offset
+
+                // Loop through each data point
+                meta.data.forEach((element, index) => {
+                    let value = myChart.data.datasets[0].data[index];
+                    // Create a custom label element
+                    let label = document.createElement('div');
+                    if (index > 0) {
+                        let color = "#eb303c";
+                        if (value.y >= 0) {
+                            color = "#1abd7e";
+                        }
+                        label.innerHTML = '<div class="indexNumbers" style="background:' + color + '">' + arr[index].index + '</div>';
+                    }
+
+                    // Position the custom label over the corresponding data point
+                    var xPos = element.x;
+                    var yPos = element.y;
+
+                    label.className = 'custom-label';
+                    label.style.position = 'absolute';
+                    label.style.left = chartArea.left + xPos + offsetX + 'px'; // Adjust the positioning as needed
+                    label.style.top = chartArea.top + yPos + offsetY + 'px'; // Adjust the positioning as needed
+
+                    // Append the custom label to the chart container
+                    myChart.canvas.parentNode.appendChild(label);
+                });
+
+                mainObject?.forEach((label) => {
+                    let checkExist = jsonReplaceArr.includes(label)
+                    if (label?.index > 0 && !checkExist) {
+                        // Adding the custom label
+                        let customX = label.lifespan;
+                        let customY = label.intensity;
+                        let customColor = customY >= 0 ? "#1abd7e" : "#eb303c";
+
+                        let customPoint = myChart.scales.x.getPixelForValue(customX);
+                        let customYPos = myChart.scales.y.getPixelForValue(customY);
+
+                        let labelDiv = document.createElement('div');
+                        labelDiv.innerHTML = '<div class="indexNumbers" style="background:' + customColor + '">' + label.index + '</div>';
+                        labelDiv.className = 'custom-label';
+                        labelDiv.style.position = 'absolute';
+                        labelDiv.style.left = chartArea.left + customPoint + offsetX + 'px';
+                        labelDiv.style.top = chartArea.top + customYPos + offsetY + 'px';
+
+                        myChart.canvas.parentNode.appendChild(labelDiv);
+                    }
+                })
+            }
+
+            myChart.update(); // Manually update the chart
+        });
+    </script>
+
+</body>
+
+</html>
