@@ -206,7 +206,7 @@ export default function AssistantWidget() {
             {/* Close button */}
             <button
               onClick={handleClose}
-              className="absolute top-4 right-4 w-10 h-10 bg-[--primary] text-white rounded-full flex items-center justify-center hover:bg-[#00b371] transition-colors z-10"
+              className="absolute top-4 right-4 w-10 h-10 text-[--primary] rounded-full flex items-center justify-center hover:bg-[#00b371] transition-colors z-10"
             >
               <X size={20} />
             </button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@blueprint/ui-shadcn";
+import { Button } from "@repo/ui-shadcn/button";
 
 interface NavItem {
   label: string;

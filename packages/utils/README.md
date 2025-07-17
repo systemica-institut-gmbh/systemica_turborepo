@@ -1,4 +1,4 @@
-# `@blueprint/utils`
+# `@repo/utils`
 
 Utilities module. This is a collection of utility functions and wrappers for external libraries.
 
@@ -13,7 +13,7 @@ This module does **not** have a build step. Any usage needs to be done with a bu
 ```js
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    transpilePackages: ["@blueprint/utils"],
+    transpilePackages: ["@repo/utils"],
 };
 
 export default nextConfig;

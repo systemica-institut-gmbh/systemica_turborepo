@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
+import { cn } from "@repo/utils";
 import "./globals.css";
 import { NavbarWithGutters } from "@repo/ui/components/navbar/navbar-with-gutters";
 import { ThemeProvider } from "@repo/ui/components/theme-provider";
 import Link from "next/link";
 import { FooterWithGutters } from "@repo/ui/components/footer/footer-with-gutters";
 import AssistantWidget from "../components/widget/AssistantWidget";
+import { Toaster } from "@repo/ui-shadcn/toaster";
+import { Button } from "@repo/ui-shadcn/button";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -78,46 +81,71 @@ const navigationLinks = [
   { label: "Häufige Fragen", href: "/haufige-fragen" },
 ];
 
+// export default function RootLayout({
+//   children,
+// }: Readonly<{
+//   children: React.ReactNode;
+// }>) {
+//   return (
+//     <html lang="en" suppressHydrationWarning>
+//       <head>
+//         <link
+//           rel="icon"
+//           href="/rotter-kollegen-favicon.svg"
+//           type="image/svg+xml"
+//         />
+//       </head>
+//       <body
+//         className={`${inter.variable} ${playfair.variable} font-sans antialiased min-h-screen bg-gray-200 text-[--foreground] max-w-[100vw] overflow-x-hidden`}
+//       >
+//         <ThemeProvider
+//           attribute="class"
+//           defaultTheme="system"
+//           enableSystem
+//           disableTransitionOnChange
+//         >
+//           <NavbarWithGutters
+//             logoImg="/rotter-kollegen-logo.svg"
+//             navigationLinks={navigationLinks}
+//             LinkComponent={Link}
+//           />
+//           <main className=" w-full justify-center items-center min-h-[calc(100vh-510px)]">
+//             {children}
+//           </main>
+//           <FooterWithGutters
+//             columns={footerColumns}
+//             copyrightText="© 2024 Rotter Kollegen"
+//             LinkComponent={Link}
+//             showSocialLinks={false}
+//             showNewsletter={false}
+//           />
+//           <AssistantWidget />
+//         </ThemeProvider>
+//       </body>
+//     </html>
+//   );
+// }
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link
-          rel="icon"
-          href="/rotter-kollegen-favicon.svg"
-          type="image/svg+xml"
-        />
-      </head>
+    <html lang={"en"}>
       <body
-        className={`${inter.variable} ${playfair.variable} font-sans antialiased min-h-screen bg-gray-200 text-[--foreground] max-w-[100vw] overflow-x-hidden`}
+        className={cn(
+          "bg-fog-100 min-h-screen font-sans antialiased  text-[--foreground] max-w-[100vw] overflow-x-hidden",
+          inter.variable,
+          playfair.variable
+        )}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <NavbarWithGutters
-            logoImg="/rotter-kollegen-logo.svg"
-            navigationLinks={navigationLinks}
-            LinkComponent={Link}
-          />
-          <main className=" w-full justify-center items-center min-h-[calc(100vh-510px)]">
-            {children}
-          </main>
-          <FooterWithGutters
-            columns={footerColumns}
-            copyrightText="© 2024 Rotter Kollegen"
-            LinkComponent={Link}
-            showSocialLinks={false}
-            showNewsletter={false}
-          />
-          <AssistantWidget />
-        </ThemeProvider>
+        {children}
+        <AssistantWidget />
+        <Button variant="destructive" className="text-black">
+          ABdum
+        </Button>
+        <Toaster />
       </body>
     </html>
   );

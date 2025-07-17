@@ -11,7 +11,7 @@ export default function HeroSection({
   chips?: string[];
 }) {
   return (
-    <main className="h-container text-black">
+    <section className="h-container text-black">
       <div className="grid md:grid-cols-2 w-full items-center">
         <div className="max-w-xl text-left">
           <h1 className="text-2xl sm:text-4xl xl:text-[50px] font-sans font-bold min-h-[200px] 2xl:min-h-[400px] grid place-items-center pt-10 xl:pt-0 text-wrap">
@@ -52,6 +52,6 @@ export default function HeroSection({
           className="w-full h-auto object-cover hidden md:block"
         ></video>
       </div>
-    </main>
+    </section>
   );
 }

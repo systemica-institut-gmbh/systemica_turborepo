@@ -26,7 +26,7 @@ const people = [
 
 function TeamSection() {
   return (
-    <section className="px-6 py-12 max-w-6xl mx-auto text-center">
+    <section className="px-6 py-12 max-w-6xl w-full mx-auto text-center">
       <h2 className="text-4xl font-sans font-bold mb-4 text-gray-900">
         Unser Team bei Psydot®
       </h2>
@@ -39,7 +39,7 @@ function TeamSection() {
             key={index}
             className="shadow-lg border border-gray-200 overflow-hidden "
           >
-            <div className="w-80 h-80 relative">
+            <div className="w-full h-80 relative">
               <Image
                 src={person.image}
                 alt={person.name}
@@ -48,10 +48,10 @@ function TeamSection() {
               />
             </div>
             <div className="p-6 flex flex-col items-start">
-              <h3 className="text-xl font-semibold text-gray-900 mb-1">
+              <h3 className="text-xl font-sans font-semibold text-gray-900 mb-1">
                 {person.name}
               </h3>
-              <p className="text-sm text-gray-900">{person.title}</p>
+              <p className="text-sm text-left text-gray-900">{person.title}</p>
               <p className="text-sm text-gray-600">{person.location}</p>
               <p className="text-sm text-[--primary]">{person.email}</p>
             </div>
