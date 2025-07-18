@@ -8,7 +8,7 @@ import { TeamWithFour } from "@/components/team-with-four";
 
 export default function Home() {
     return (
-        <div className={"mx-auto my-6 grid w-full gap-5 overflow-x-hidden md:my-10 md:px-24"}>
+        <div className={"mx-auto mt-12 grid w-full gap-12 overflow-x-hidden md:px-24"}>
             <HeroSection
                 animatedText={"Privatpraxis für Psychotherapie, Beratung & Coaching."}
                 subtitle={
@@ -16,18 +16,25 @@ export default function Home() {
                 }
             />
 
-            <p className={"text-muted-foreground-subtle gap-20 tracking-[-0.32px] md:columns-2 md:pb-6"}>
-                Psychotherapie bedeutet für uns den Gewinn an individueller Freiheit und die Wiederentdeckung eigener
-                Ressourcen. Gemeinsam werden wir uns mit Ihnen lösungsorientiert auf die Suche nach neuen
-                Möglichkeitsräumen begeben. Unsere Aufgabe ist dabei die Verstärkung Ihrer eigenen
-                Bewältigungsmöglichkeiten sowie die professionelle Begleitung beim Erschließen neuer und alternativer
-                Fühl-, Denk- und Verhaltensmuster. Hierzu bedienen wir uns verschiedener Methoden, die durch die
-                Systemische Therapie, die kognitive Verhaltenstherapie sowie die Hypno- und Schematherapie motiviert
-                sind. Wir freuen uns mit Ihnen zusammenzuarbeiten und Ihnen eine professionelle und
-                bewältigungsorientierte Hilfe bei Ihren psychischen Problemen und Herausforderungen anzubieten. Im
-                Vordergrund steht dabei für uns eine vertrauensvolle therapeutische Beziehung. Wir legen sehr viel Wert
-                darauf Ihnen und Ihren Schwierigkeiten angemessen Zeit zu geben. Kontaktieren Sie uns gerne für ein
-                unverbindliches Erstgespräch.
+            <p className={"text-muted-foreground-subtle tracking-[-0.32px] md:hidden"}>
+                Unsere Aufgabe ist dabei die Verstärkung Ihrer eigenen Bewältigungsmöglichkeiten sowie die
+                professionelle Begleitung beim Erschließen neuer und alternativer Fühl-, Denk- und Verhaltensmuster.
+                Hierzu bedienen wir uns verschiedener Methoden, die durch die Systemische Therapie, die kognitive
+                Verhaltenstherapie sowie die Hypno- und Schematherapie motiviert sind.
+                <br />
+                Wir freuen uns mit Ihnen zusammenzuarbeiten und Ihnen eine professionelle und bewältigungsorientierte
+                Hilfe bei Ihren psychischen Problemen und Herausforderungen anzubieten. Im Vordergrund steht dabei für
+                uns eine vertrauensvolle therapeutische Beziehung. Wir legen sehr viel Wert darauf Ihnen und Ihren
+                Schwierigkeiten angemessen Zeit zu geben.
+            </p>
+            <p className={"text-muted-foreground-subtle tracking-[-0.32px] md:hidden"}>
+                Wir freuen uns mit Ihnen zusammenzuarbeiten und Ihnen eine professionelle und bewältigungsorientierte
+                Hilfe bei Ihren psychischen Problemen und Herausforderungen anzubieten. Im Vordergrund steht dabei für
+                uns eine vertrauensvolle therapeutische Beziehung. Wir legen sehr viel Wert darauf Ihnen und Ihren
+                Schwierigkeiten angemessen Zeit zu geben.
+            </p>
+            <p className={"text-muted-foreground-subtle tracking-[-0.32px] md:hidden"}>
+                Kontaktieren Sie uns gerne für ein unverbindliches Erstgespräch.
             </p>
             <Banner
                 title={bannerDetails.title}

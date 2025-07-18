@@ -192,7 +192,7 @@ export default function AssistantWidget() {
                         className="rounded-md"
                     />
                 </div>
-                <p className="whitespace-nowrap px-4 text-base font-normal uppercase">Terminvereinbarung</p>
+                <p className="whitespace-nowrap px-4 font-normal font-semibold">Terminvereinbarung</p>
                 <div className="flex h-full items-center px-3">
                     <Phone size={18} />
                 </div>
