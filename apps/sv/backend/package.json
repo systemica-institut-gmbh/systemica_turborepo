@@ -4,7 +4,7 @@
     "private": true,
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
-        "start": "node dist/apps/sv/backend/index.js",
+        "start": "node index.js",
         "build": "tsc --project tsconfig.json && tsc-alias -p tsconfig.json",
         "dev": "nodemon --legacy-watch --watch . --ext ts,json --exec ts-node -r tsconfig-paths/register ./index.ts",
         "lint": "eslint .",

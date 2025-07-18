@@ -36,10 +36,10 @@ services:
     restart: unless-stopped
     ports:
       - "4001:4001"
-    volumes:
-      - ./apps/dia/backend:/app/apps/dia/backend
     env_file:
       - ./apps/dia/backend/.env.production
+    environment:
+      - NODE_ENV=production
     depends_on:
       - dia-mongodb
 
@@ -51,10 +51,10 @@ services:
     restart: unless-stopped
     ports:
       - "4002:4002"
-    volumes:
-      - ./apps/sv/backend:/app/apps/sv/backend
     env_file:
       - ./apps/sv/backend/.env.production
+    environment:
+      - NODE_ENV=production
     depends_on:
       - sv-mongodb
 
@@ -66,10 +66,10 @@ services:
     restart: unless-stopped
     ports:
       - "4003:4003"
-    volumes:
-      - ./apps/docs/backend:/app/apps/docs/backend
     env_file:
       - ./apps/docs/backend/.env.production
+    environment:
+      - NODE_ENV=production
     depends_on:
       - docs-mongodb
 
