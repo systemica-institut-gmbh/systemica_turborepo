@@ -90,7 +90,7 @@ const TeamMemberProfile: React.FC<TeamMemberProfileProps> = ({
             </div>
           </div>
           {/* Email at the bottom */}
-          <div className="border-t border-gray-200 pt-6 flex items-center justify-between">
+          <div className="border-t border-background pt-6 flex items-center justify-between">
             <div className="flex items-center text-lg text-gray-900">
               <EmailIcon />
               <span className="tracking-wide font-medium">
