@@ -1,11 +1,23 @@
 FROM node:22-alpine
 
-# Install git for submodule operations
-RUN apk add --no-cache git
+# Add Chromium and dependencies for Puppeteer
+RUN apk add --no-cache \
+    ttf-freefont \
+    chromium \
+    nss \
+    freetype \
+    harfbuzz \
+    ca-certificates \
+    libstdc++ \
+    libc6-compat \
+    git
+
+ENV CHROMIUM_PATH=/usr/bin/chromium-browser
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 
 WORKDIR /app
 
-# Copy root config files
+# Copy root config files first for better layer caching
 COPY package*.json ./
 COPY pnpm-lock.yaml ./
 COPY pnpm-workspace.yaml ./
@@ -18,37 +30,32 @@ COPY .gitmodules ./
 # Initialize and update submodules
 RUN git submodule init && git submodule update
 
-# Copy all workspace package.json files (for correct dependency linking)
-COPY apps/dia/backend/package.json ./apps/dia/backend/
-COPY blueprint/shared/package.json ./blueprint/shared/
-# (repeat for any other workspace packages)
-
-# Copy source code
+# Copy all source code needed for the build
 COPY apps/dia/backend/ ./apps/dia/backend/
-COPY apps/dia/backend/.env.production ./apps/dia/backend/.env.production
 COPY blueprint/ ./blueprint/
 COPY packages/ ./packages/
 
-# Install dependencies
+# Install pnpm and dependencies
 RUN npm install -g pnpm
 RUN pnpm install
 
-# Build the app
+
+# Build the application
 WORKDIR /app/apps/dia/backend
 RUN pnpm run build
 
-# Copy backend templates to dist
+# Copy templates to the correct locations in dist
 RUN mkdir -p dist/apps/dia/backend && cp -r templates dist/apps/dia/backend/ || true
-
-# Copy shared templates to dist
 RUN mkdir -p dist/blueprint/shared && cp -r ../../../blueprint/shared/templates dist/blueprint/shared/ || true
 
-# Debug: List contents of the templates directory
-RUN ls -lR dist/apps/dia/backend/templates || true
-RUN ls -lR dist/blueprint/shared/templates || true
+# Copy package.json to the final working directory for pnpm start
+RUN cp package.json dist/apps/dia/backend/
 
-# Set working directory to dist for runtime
-WORKDIR /app/apps/dia/backend/dist
+# Set final working directory
+WORKDIR /app/apps/dia/backend/dist/apps/dia/backend
 
+# Expose port
 EXPOSE 4001
+
+# Start the application
 CMD ["pnpm", "start"] 
