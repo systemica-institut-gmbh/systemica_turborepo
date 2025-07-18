@@ -14,7 +14,7 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
     return (
         <section
             className={cn(
-                "bg-primary flex flex-col items-start justify-between gap-8 rounded-lg py-10 text-white md:flex-row lg:px-20 lg:py-16",
+                "flex flex-col items-start justify-between gap-2 bg-white py-10 md:flex-row lg:px-20",
                 !items && "items-center px-0"
             )}
         >
@@ -24,11 +24,11 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
                     !items && "items-center px-6 text-center md:w-full md:px-32"
                 )}
             >
-                <h1 className="mb-1 text-3xl leading-tight tracking-tight text-white md:text-4xl lg:text-6xl">
+                <h1 className="text-muted-foreground-subtle mb-1 text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl">
                     {title}
                 </h1>
                 <p className="text-muted-foreground-subtle tracking-[-0.32px]">{description}</p>
-                <Button variant={"secondary"} className="mt-6 text-base font-normal uppercase text-white" asChild>
+                <Button className="mt-6 text-base font-semibold" asChild>
                     <Link href={"/kontakt"}>{buttonText}</Link>
                 </Button>
             </div>

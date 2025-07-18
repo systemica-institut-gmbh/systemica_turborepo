@@ -87,8 +87,10 @@ export default function RootLayout({
                     <Header menu={navigationLinks} logo={<Logo />} />
                     {children}
                 </div>
-                <Footer sections={footerColumns} />
-                <AssistantWidget />
+                <div className="mt-12">
+                    <Footer sections={footerColumns} />
+                    <AssistantWidget />
+                </div>
             </body>
         </html>
     );

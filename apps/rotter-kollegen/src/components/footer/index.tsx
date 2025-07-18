@@ -16,16 +16,16 @@ interface FooterProps {
 
 const Footer = ({ sections }: FooterProps) => {
     return (
-        <section className="bg-primary text-white">
+        <section className="border-t">
             <div className="container">
                 <footer className="pb-20 pt-10 md:px-24">
                     <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
                         {sections?.map((section, sectionIdx) => (
                             <div key={sectionIdx}>
-                                <h3 className="mb-4 tracking-[-0.32px]">{section.title}</h3>
-                                <ul className="space-y-4">
+                                <h3 className="mb-4 font-semibold tracking-[-0.32px]">{section.title}</h3>
+                                <ul className="text-muted-foreground space-y-4">
                                     {section.links.map((link, linkIdx) => (
-                                        <li key={linkIdx} className="text-base uppercase hover:text-zinc-300">
+                                        <li key={linkIdx} className="hover:text-primary text-base">
                                             <a href={link.href}>{link.name}</a>
                                         </li>
                                     ))}
