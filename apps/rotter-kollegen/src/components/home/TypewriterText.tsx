@@ -1,46 +1,45 @@
-'use client'
-import React, { useEffect, useState } from 'react';
+"use client";
+import React, { useEffect, useState } from "react";
+
+import { cn } from "@repo/utils";
 
 interface TypewriterTextProps {
-  text: string;
-  className?: string;
+    text: string;
+    className?: string;
 }
 
 export default function TypewriterText({ text, className }: TypewriterTextProps) {
-  const [displayText, setDisplayText] = useState('');
-  const [showCursor, setShowCursor] = useState(true);
+    const [displayText, setDisplayText] = useState("");
+    const [showCursor, setShowCursor] = useState(true);
 
-  useEffect(() => {
-    let currentIndex = 0;
-    const intervalId = setInterval(() => {
-      if (currentIndex <= text.length) {
-        setDisplayText(text.slice(0, currentIndex));
-        currentIndex++;
-      } else {
-        clearInterval(intervalId);
-      }
-    }, 100); // Adjust typing speed here (milliseconds)
+    useEffect(() => {
+        let currentIndex = 0;
+        const intervalId = setInterval(() => {
+            if (currentIndex <= text.length) {
+                setDisplayText(text.slice(0, currentIndex));
+                currentIndex++;
+            } else {
+                clearInterval(intervalId);
+            }
+        }, 100); // Adjust typing speed here (milliseconds)
 
-    // Cursor blinking effect
-    const cursorInterval = setInterval(() => {
-      setShowCursor((prev) => !prev);
-    }, 530); // Cursor blink speed
+        // Cursor blinking effect
+        const cursorInterval = setInterval(() => {
+            setShowCursor((prev) => !prev);
+        }, 530); // Cursor blink speed
 
-    return () => {
-      clearInterval(intervalId);
-      clearInterval(cursorInterval);
-    };
-  }, [text]);
+        return () => {
+            clearInterval(intervalId);
+            clearInterval(cursorInterval);
+        };
+    }, [text]);
 
-  return (
-    <span className={className}>
-      {displayText}
-      <span
-        className={`${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity text-[--primary]`}
-        aria-hidden="true"
-      >
-        |
-      </span>
-    </span>
-  );
-} 
+    return (
+        <span className={className}>
+            {displayText}
+            <span className={cn("opacity-0 transition-opacity", showCursor && "opacity-100")} aria-hidden={"true"}>
+                |
+            </span>
+        </span>
+    );
+}

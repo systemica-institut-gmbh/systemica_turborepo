@@ -1,10 +1,11 @@
-// import Image from "next/image";
 import React from "react";
-import HeroSection from "../../components/home/hero-section";
-import { Banner } from "../../components/banner";
+
+import { Banner } from "@repo/ui-shadcnblocks/banner";
+import { TeamWithFour } from "@repo/ui-shadcnblocks/team-with-four";
+
 import { bannerDetails } from "@/config/nav";
-import { TeamWithFour } from "@/components/team-with-four";
-// import InfoSection from "../components/home/info-section";
+import { teamMembers } from "@/config/team-member";
+import HeroSection from "@/components/home/hero-section";
 
 export default function Home() {
     return (
@@ -42,8 +43,7 @@ export default function Home() {
                 buttonText={bannerDetails.buttonText}
                 buttonUrl={bannerDetails.buttonUrl}
             />
-
-            <TeamWithFour />
+            <TeamWithFour teamMembers={teamMembers} />
         </div>
     );
 }
