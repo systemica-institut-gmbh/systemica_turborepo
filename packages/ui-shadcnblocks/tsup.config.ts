@@ -10,6 +10,7 @@ export default defineConfig({
         "src/components/common/index.tsx",
         "src/components/footer/index.tsx",
         "src/components/header/index.tsx",
+        "src/components/team-with-four/index.tsx",
     ],
     // Enable TypeScript type definitions to be generated in the output.
     // This provides type-definitions to consumers.

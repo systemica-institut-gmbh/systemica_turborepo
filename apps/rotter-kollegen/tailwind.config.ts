@@ -1,11 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 
 module.exports = {
-  presets: [require("@repo/tailwind-config")],
-  content: [
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "../../packages/ui-shadcn/src/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+    presets: [require("@repo/tailwind-config")],
+    content: [
+        "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+        "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+        "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+        "../../packages/ui-shadcn/src/**/*.{js,ts,jsx,tsx,mdx}",
+        "../../packages/ui-shadcnblocks/src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    ],
 };
