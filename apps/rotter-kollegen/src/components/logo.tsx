@@ -3,8 +3,8 @@ import Image from "next/image";
 
 function Logo() {
     return (
-        <div>
-            <Image src={"/rotter-kollegen-logo.svg"} width={165} height={51.77} alt={"logo"}></Image>
+        <div className={"group-hover:animate-[scroll-up_0.8s_ease-in-out_forwards]"}>
+            <Image src={"/rotten-kollegen-white-logo.svg"} width={165} height={51.77} alt={"logo"}></Image>
         </div>
     );
 }

@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "dsznajder.es7-react-js-snippets",         // ES7+ React/Redux/React-Native snippets
+    "bradlc.vscode-tailwindcss",         // Tailwind CSS IntelliSense
+    "esbenp.prettier-vscode",         // Prettier
+    "dbaeumer.vscode-eslint",         // ESLint
+  ]
+}

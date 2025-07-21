@@ -3,8 +3,8 @@ import { Inter } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 
 import { cn } from "@repo/utils";
-import { Header } from "@repo/ui-shadcnblocks/header";
-import { Footer } from "@repo/ui-shadcnblocks/footer";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
 
 import { footerColumns, navigationLinks } from "@/config/nav";
 import { Logo } from "@/components/logo";
@@ -35,10 +35,8 @@ export default function RootLayout({
     return (
         <html lang={"de-DE"}>
             <body className={cn("bg-background font-sans antialiased", inter.variable, playfair.variable)}>
-                <div className={"container"}>
-                    <Header menu={navigationLinks} logo={<Logo />} />
-                    {children}
-                </div>
+                <Header menu={navigationLinks} logo={<Logo />} />
+                <div className={"container md:mt-[111.67px]"}>{children}</div>
                 <div className={"mt-12"}>
                     <Footer sections={footerColumns} />
                     <AssistantWidget />

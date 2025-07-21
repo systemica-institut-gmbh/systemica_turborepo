@@ -1,9 +1,9 @@
 "use client";
-import Image from "next/image";
 import { useState, useCallback } from "react";
 
-import { Phone, X, ArrowRight, ArrowLeft } from "lucide-react";
+import { X, ArrowRight, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@repo/ui-shadcn/button";
 
 import { locations } from "@/config/location";
 
@@ -49,12 +49,17 @@ export default function AssistantWidget() {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ y: 100, opacity: 0 }}
+                        initial={{ y: "100%", opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: 100, opacity: 0 }}
-                        transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                        exit={{ y: "100%", opacity: 0 }}
+                        transition={{
+                            type: "spring",
+                            damping: 25,
+                            stiffness: 200,
+                            opacity: { duration: 0.2 },
+                        }}
                         className={
-                            "fixed bottom-[72px] left-[calc(50%-calc(100vw-2rem)/2)] z-[99999] h-fit w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-white p-4 shadow-xl sm:left-[calc(50%-200px)] sm:w-[400px]"
+                            "fixed bottom-[72px] left-[calc(50%-calc(100vw-2rem)/2)] z-[99999] h-fit w-[calc(100vw-2rem)] -translate-x-1/2 overflow-hidden rounded-xl bg-white p-4 shadow-xl sm:left-[calc(50%-200px)] sm:w-[400px]"
                         }
                     >
                         <div className={"relative h-full"}>
@@ -62,10 +67,13 @@ export default function AssistantWidget() {
                                 {selectedLocation ? (
                                     <motion.div
                                         key={"detail"}
-                                        initial={{ y: 100, opacity: 0 }}
-                                        animate={{ y: 0, opacity: 1 }}
-                                        exit={{ y: -100, opacity: 0 }}
-                                        transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                                        initial={{ x: 300, opacity: 0 }}
+                                        animate={{ x: 0, opacity: 1 }}
+                                        exit={{ x: 300, opacity: 0 }}
+                                        transition={{
+                                            x: { type: "spring", stiffness: 300, damping: 30 },
+                                            opacity: { duration: 0.2 },
+                                        }}
                                     >
                                         <button
                                             onClick={handleBack}
@@ -81,9 +89,6 @@ export default function AssistantWidget() {
 
                                         {locations.find((loc) => loc.name === selectedLocation) && (
                                             <div className={"space-y-4"}>
-                                                <p className={"border-background border-b-2 py-2 text-base"}>
-                                                    {locations.find((loc) => loc.name === selectedLocation)?.phone}
-                                                </p>
                                                 <p
                                                     className={
                                                         "text-primary border-background border-b-2 py-2 text-base"
@@ -104,8 +109,29 @@ export default function AssistantWidget() {
                                                         }
                                                     >
                                                         <span>Zu Google Maps</span>
-                                                        <ArrowRight size={20} />
+                                                        <div className={"h-10 w-10 place-items-center rounded-full"}>
+                                                            <div
+                                                                className={
+                                                                    "flex h-10 w-10 items-center justify-center rounded-full"
+                                                                }
+                                                            >
+                                                                <div
+                                                                    className={
+                                                                        "flex h-10 w-10 items-center justify-center rounded-full"
+                                                                    }
+                                                                >
+                                                                    <ArrowRight size={20} />
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                     </a>
+                                                    <motion.div
+                                                        className={"absolute bottom-0 left-0 right-0 h-[1px] bg-black"}
+                                                        initial={{ scaleX: 0 }}
+                                                        whileHover={{ scaleX: 1 }}
+                                                        style={{ originX: 0 }}
+                                                        transition={{ duration: 0.3 }}
+                                                    />
                                                 </div>
                                                 <div className={"border-background group relative border-b-2"}>
                                                     <a
@@ -115,7 +141,21 @@ export default function AssistantWidget() {
                                                         }
                                                     >
                                                         <span>ZUM STANDORT</span>
-                                                        <ArrowRight size={20} />
+                                                        <div className={"h-10 w-10 place-items-center rounded-full"}>
+                                                            <div
+                                                                className={
+                                                                    "flex h-10 w-10 items-center justify-center rounded-full"
+                                                                }
+                                                            >
+                                                                <div
+                                                                    className={
+                                                                        "flex h-10 w-10 items-center justify-center rounded-full"
+                                                                    }
+                                                                >
+                                                                    <ArrowRight size={20} />
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                     </a>
                                                     <motion.div
                                                         className={"absolute bottom-0 left-0 right-0 h-[1px] bg-black"}
@@ -131,10 +171,12 @@ export default function AssistantWidget() {
                                 ) : (
                                     <motion.div
                                         key={"list"}
-                                        initial={{ opacity: 0, y: -100 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: 100 }}
-                                        transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                                        initial={{ x: 0, opacity: 1 }}
+                                        exit={{ x: -300, opacity: 0 }}
+                                        transition={{
+                                            x: { type: "spring", stiffness: 300, damping: 30 },
+                                            opacity: { duration: 0.2 },
+                                        }}
                                     >
                                         <h2 className={"h4 text-[32px] font-semibold"}>Unsere Standorte</h2>
                                         <div className={"space-y-4"}>
@@ -150,7 +192,21 @@ export default function AssistantWidget() {
                                                         }
                                                     >
                                                         <span>{location.name}</span>
-                                                        <ArrowRight size={20} />
+                                                        <div className={"h-10 w-10 place-items-center rounded-full"}>
+                                                            <div
+                                                                className={
+                                                                    "flex h-10 w-10 items-center justify-center rounded-full"
+                                                                }
+                                                            >
+                                                                <div
+                                                                    className={
+                                                                        "flex h-10 w-10 items-center justify-center rounded-full"
+                                                                    }
+                                                                >
+                                                                    <ArrowRight size={20} />
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                     </button>
                                                     <motion.div
                                                         className={"absolute bottom-0 left-0 right-0 h-[1px] bg-black"}
@@ -170,7 +226,22 @@ export default function AssistantWidget() {
                                                 }
                                             >
                                                 <span>Kontaktformular</span>
-                                                <ArrowRight size={20} />
+
+                                                <div className={"h-10 w-10 rounded-full"}>
+                                                    <div
+                                                        className={
+                                                            "flex h-10 w-10 items-center justify-center rounded-full"
+                                                        }
+                                                    >
+                                                        <div
+                                                            className={
+                                                                "flex h-10 w-10 items-center justify-center rounded-full"
+                                                            }
+                                                        >
+                                                            <ArrowRight size={20} />
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </a>
                                             <motion.div
                                                 className={"absolute bottom-0 left-0 right-0 h-[1px] bg-black"}
@@ -189,7 +260,7 @@ export default function AssistantWidget() {
                         <button
                             onClick={handleClose}
                             className={
-                                "text-primary hover:bg-primary absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:text-white"
+                                "text-primary hover:bg-tertiary absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full transition-colors"
                             }
                         >
                             <X size={20} />
@@ -198,27 +269,15 @@ export default function AssistantWidget() {
                 )}
             </AnimatePresence>
 
-            {/* Toggle Button*/}
-            <button
+            {/* Toggle Button */}
+            <Button
                 onClick={toggleWidget}
                 className={
-                    "bg-secondary fixed bottom-4 left-1/2 z-[999999] flex h-12 -translate-x-1/2 transform items-center overflow-hidden rounded-[12px] border border-gray-500 text-white shadow-lg transition-all active:scale-95"
+                    "text-semibold fixed bottom-4 left-1/2 z-[999999] flex -translate-x-1/2 transform items-center overflow-hidden border text-white transition-all active:scale-95"
                 }
             >
-                <div className={"flex h-full items-center border-r border-gray-500 px-3"}>
-                    <Image
-                        src={"/rotter-kollegen-favicon.svg"}
-                        width={30}
-                        height={30}
-                        alt={"rotter-kollegen-favicon"}
-                        className={"rounded-md"}
-                    />
-                </div>
-                <p className={"whitespace-nowrap px-4 font-semibold"}>Terminvereinbarung</p>
-                <div className={"flex h-full items-center px-3"}>
-                    <Phone size={18} />
-                </div>
-            </button>
+                Terminvereinbarung
+            </Button>
         </>
     );
 }
