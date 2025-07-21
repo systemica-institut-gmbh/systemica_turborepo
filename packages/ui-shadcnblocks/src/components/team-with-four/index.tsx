@@ -28,19 +28,23 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kollegen" }: Tea
             <div className={"mt-10 flex flex-wrap items-start gap-6 sm:grid-cols-2 md:mt-10 lg:grid-cols-4"}>
                 {teamMembers.map((member) => (
                     <div key={member.name} className={"group flex w-[320px] flex-col"}>
-                        <div className={"h-[312px] w-[320px] overflow-hidden rounded-sm"}>
+                        <div className={"h-[312px] w-[312px] overflow-hidden rounded-sm"}>
                             <Image
                                 src={member.image}
+                                title={member.name}
                                 alt={member.name}
-                                width={320}
-                                height={312}
-                                className={"h-full w-full object-cover object-top"} // Cuts off excess from the bottom
+                                fill
+                                className={"h-full w-full object-cover object-top"}
+                                loading={"lazy"}
+                                quality={85}
+                                priority={false}
+                                sizes={"(max-width: 767px) 100vw, 312px"}
                             />
                         </div>
 
                         <div className={"mt-6 flex flex-col gap-2"}>
                             <h3 className={"text-base font-semibold"}>{member.name}</h3>
-                            <p className={"text-muted-foreground-subtle tracking-[-0.32px]"}>{member.title}</p>
+                            <p className={"text-secondary tracking-[-0.32px]"}>{member.title}</p>
                             <p className={"text-muted-foreground text-sm"}>{member.location}</p>
                             <div className={"mt-2 flex flex-wrap gap-2"}>
                                 {member.specializations?.slice(0, 3).map((spec) => (

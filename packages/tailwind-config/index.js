@@ -35,6 +35,10 @@ module.exports = {
                     DEFAULT: "hsl(var(--secondary))",
                     foreground: "hsl(var(--secondary-foreground))",
                 },
+                tertiary: {
+                    DEFAULT: "hsl(var(--tertiary))",
+                    foreground: "hsl(var(--tertiary-foreground))",
+                },
                 destructive: {
                     DEFAULT: "hsl(var(--destructive))",
                     foreground: "hsl(var(--destructive-foreground))",
@@ -75,6 +79,12 @@ module.exports = {
                     from: { height: "var(--radix-accordion-content-height)" },
                     to: { height: 0 },
                 },
+                "scroll-up": {
+                    "0%": { transform: "translateY(0%)", opacity: "1" },
+                    "25%": { transform: "translateY(-100%)", opacity: "0" },
+                    "50%": { transform: "translateY(100%)", opacity: "0" },
+                    "100%": { transform: "translateY(0%)", opacity: "1" },
+                },
                 "slide-left": {
                     "0%": {
                         transform: "translateX(100vw)",
@@ -83,11 +93,17 @@ module.exports = {
                         transform: "translateX(-100vw)",
                     },
                 },
+                underline: {
+                    "0%": { width: "0%", left: "0" },
+                    "100%": { width: "100%", left: "0" },
+                },
             },
             animation: {
                 "accordion-down": "accordion-down 0.2s ease-out",
                 "accordion-up": "accordion-up 0.2s ease-out",
+                "scroll-up": "scroll-up 0.001s ease-in-out",
                 "slide-left": "slide-left 60s linear forwards infinite",
+                underline: "underline 0.3s ease-out forwards",
             },
         },
     },
