@@ -11,7 +11,7 @@ import { footerColumns, navigationLinks } from "@/config/nav";
 import { Logo } from "@/components/logo";
 
 import "../styles/globals.css";
-import AssistantWidget from "../components/widget/AssistantWidget";
+import LocationSheet from "@/components/widget/location-sheet";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -43,17 +43,18 @@ export default function RootLayout({
         <html lang={"de-DE"}>
             <body
                 className={cn(
-                    "bg-background font-sans antialiased",
+                    "bg-background antialiased",
                     inter.variable,
                     metropolis.className,
-                    playfair.variable
+                    playfair.variable,
+                    "font-sans font-normal"
                 )}
             >
                 <Header menu={navigationLinks} logo={<Logo />} />
                 <div className={"container md:mt-[111.67px]"}>{children}</div>
                 <div className={"mt-12"}>
                     <Footer sections={footerColumns} />
-                    <AssistantWidget />
+                    <LocationSheet />
                 </div>
             </body>
         </html>
