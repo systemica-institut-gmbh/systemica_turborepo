@@ -5,3 +5,9 @@ export const metropolis = localFont({
     variable: "--font-metropolis",
     display: "swap",
 });
+
+export const metropolisNormal = localFont({
+    src: "../fonts/Metropolis/Metropolis-Regular.otf",
+    variable: "--font-metropolis",
+    display: "swap",
+});

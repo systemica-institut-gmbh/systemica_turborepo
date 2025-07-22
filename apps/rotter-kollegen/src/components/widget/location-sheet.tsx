@@ -11,6 +11,7 @@ import { ArrowLeft, Calendar, ChevronRight, Phone, X } from "lucide-react";
 import { cn } from "@repo/utils";
 
 import { locationsData } from "@/config/location";
+import { metropolis } from "@/fonts/metropolis";
 
 export default function LocationSheet() {
     const [isOpen, setIsOpen] = useState(false);
@@ -22,11 +23,6 @@ export default function LocationSheet() {
         setSelectedLocationId(null);
     };
 
-    const handleClose = () => {
-        setIsOpen(false);
-        setSelectedLocationId(null); // Reset selected location when closing
-    };
-
     return (
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
@@ -34,7 +30,7 @@ export default function LocationSheet() {
                     variant={"ghost"}
                     size={"icon"}
                     className={
-                        "group fixed bottom-4 right-4 h-12 w-12 rounded-full bg-teal-600 shadow-lg hover:bg-teal-700"
+                        "bg-primary group fixed bottom-4 right-4 h-12 w-12 rounded-full shadow-lg hover:bg-teal-700"
                     }
                     aria-label={"Open locations and contact information"}
                 >
@@ -48,13 +44,18 @@ export default function LocationSheet() {
                 <SheetHeader className={"relative p-4 pb-0"}>
                     <div className={"my-0 flex w-fit items-center justify-between"}>
                         {selectedLocationId && (
-                            <Button variant={"ghost"} size={"icon"} onClick={handleBack} className={"-ml-2"}>
-                                <ArrowLeft className={"h-5 w-5 text-gray-700"} />
+                            <Button variant={"ghost"} size={"icon"} onClick={handleBack} className={"-ml-2 mb-4"}>
+                                <ArrowLeft className={"h-8 w-8 text-gray-700"} />
                                 <span className={"sr-only"}>Back</span>
                             </Button>
                         )}
-                        {!selectedLocationId && !selectedLocation?.name && (
-                            <SheetTitle className={"flex-grow text-center text-xl font-semibold text-gray-900"}>
+                        {!selectedLocationId && (
+                            <SheetTitle
+                                className={cn(
+                                    "text-secondary flex-grow text-center text-xl font-semibold",
+                                    metropolis.className
+                                )}
+                            >
                                 Unsere Standorte
                             </SheetTitle>
                         )}
@@ -62,69 +63,67 @@ export default function LocationSheet() {
                 </SheetHeader>
 
                 <div className={"relative flex-1 overflow-hidden"}>
-                    {/* Location List View */}
+                    {/* Container for both views with sliding animation */}
                     <div
                         className={cn(
-                            "absolute inset-0 space-y-3 overflow-y-auto px-5 pb-5 transition-transform duration-300 ease-in-out",
-                            selectedLocationId ? "-translate-x-full opacity-0" : "translate-x-0 opacity-100"
+                            "flex h-full w-[200%] transition-transform duration-300 ease-in-out",
+                            selectedLocationId ? "-translate-x-1/2" : "translate-x-0"
                         )}
                     >
-                        <div className={"grid"}>
-                            {locationsData.map((location) => (
-                                <button
-                                    key={location.id}
-                                    onClick={() => setSelectedLocationId(location.id)}
-                                    className={
-                                        "text-paragraph text-primary flex items-center py-2 font-medium transition-colors hover:text-teal-600"
-                                    }
+                        {/* Location List View */}
+                        <div className={"w-1/2 shrink-0 space-y-3 overflow-y-auto px-5 pb-5"}>
+                            <div className={"grid"}>
+                                {locationsData.map((location) => (
+                                    <button
+                                        key={location.id}
+                                        onClick={() => setSelectedLocationId(location.id)}
+                                        className={
+                                            "text-paragraph text-primary hover:text-primary flex items-center py-2 font-medium transition-colors"
+                                        }
+                                    >
+                                        {location.name}
+                                        <ChevronRight />
+                                    </button>
+                                ))}
+                            </div>
+
+                            <Separator className={""} />
+
+                            <div className={"grid space-y-2"}>
+                                <h3 className={"text-secondary text-lg"}>Kontaktaufnahme</h3>
+                                <p className={"text-secondary-foreground"}>
+                                    Bitte kontaktieren Sie uns telefonisch oder mittels unseres Kontaktformulars.
+                                </p>
+                                <Link
+                                    href={"tel:+4900000000"}
+                                    className={"text-primary flex items-center gap-2 hover:underline"}
                                 >
-                                    {location.name}
-                                    <ChevronRight />
-                                </button>
-                            ))}
+                                    <Phone className={"h-5 w-5"} />
+                                    <span className={"font-medium"}>+49 0000 0000</span>
+                                </Link>
+                                <Link href={"#"} className={"text-primary flex items-center gap-2 hover:underline"}>
+                                    <Calendar className={"h-5 w-5"} />
+                                    <span className={"font-medium"}>Termin anfragen</span>
+                                </Link>
+                            </div>
+
+                            <Card className={"border-red-300 bg-red-50 p-4 text-red-700"}>
+                                <h4 className={"mb-2"}>Akute Notfälle und Krisen</h4>
+                                <p className={"text-sm"}>
+                                    In akuten psychischen Notfällen oder Krisen wenden Sie sich bitte an die bundesweite
+                                    Notfallnummer 112.
+                                </p>
+                            </Card>
                         </div>
 
-                        <Separator className={""} />
-
-                        <div className={"grid space-y-2"}>
-                            <h3 className={"text-lg text-gray-900"}>Kontaktaufnahme</h3>
-                            <p className={"text-gray-600"}>
-                                Bitte kontaktieren Sie uns telefonisch oder mittels unseres Kontaktformulars.
-                            </p>
-                            <Link
-                                href={"tel:+4900000000"}
-                                className={"flex items-center gap-2 text-teal-600 hover:underline"}
-                            >
-                                <Phone className={"h-5 w-5"} />
-                                <span className={"font-medium"}>+49 0000 0000</span>
-                            </Link>
-                            <Link href={"#"} className={"flex items-center gap-2 text-teal-600 hover:underline"}>
-                                <Calendar className={"h-5 w-5"} />
-                                <span className={"font-medium"}>Termin anfragen</span>
-                            </Link>
-                        </div>
-
-                        <Card className={"border-red-300 bg-red-50 p-4 text-red-700"}>
-                            <h4 className={"mb-2"}>Akute Notfälle und Krisen</h4>
-                            <p className={"text-sm"}>
-                                In akuten psychischen Notfällen oder Krisen wenden Sie sich bitte an die bundesweite
-                                Notfallnummer 112.
-                            </p>
-                        </Card>
-                    </div>
-
-                    {/* Location Detail View */}
-                    {selectedLocationId && (
-                        <div
-                            className={cn(
-                                "absolute inset-0 overflow-y-auto px-4 transition-transform duration-300 ease-in-out",
-                                selectedLocationId ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"
-                            )}
-                        >
+                        {/* Location Detail View */}
+                        <div className={"w-1/2 shrink-0 overflow-y-auto px-4 pb-5"}>
                             {selectedLocation && (
                                 <div className={"grid space-y-4"}>
-                                    <div className={"text-2xl font-bold"}>{selectedLocation?.name}</div>
-                                    <div className={"text-paragraph leading-relaxed text-[#6F7680]"}>
+                                    <div className={cn("text-secondary text-2xl font-bold", metropolis.className)}>
+                                        {selectedLocation?.name}
+                                    </div>
+                                    <div className={"text-paragraph text-secondary-foreground leading-relaxed"}>
                                         {selectedLocation.address.map((line, index) => (
                                             <p key={index}>{line}</p>
                                         ))}
@@ -152,7 +151,7 @@ export default function LocationSheet() {
                                 </div>
                             )}
                         </div>
-                    )}
+                    </div>
                 </div>
             </SheetContent>
         </Sheet>
