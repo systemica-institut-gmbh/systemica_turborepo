@@ -3,6 +3,9 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { Button } from "@repo/ui-shadcn/button";
 import { cn } from "@repo/utils";
+
+import { metropolis } from "@/fonts/metropolis";
+
 interface BannerProps {
     title?: string;
     description?: string;
@@ -26,9 +29,10 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
                 )}
             >
                 <h1
-                    className={
-                        "text-secondary font-metropolis mb-1 text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl"
-                    }
+                    className={cn(
+                        "text-secondary mb-1 text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl",
+                        metropolis.className
+                    )}
                 >
                     {title}
                 </h1>

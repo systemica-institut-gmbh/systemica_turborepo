@@ -138,7 +138,7 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
             </nav>
 
             {/* Mobile Menu (unchanged) */}
-            <div className={"container mt-8 block lg:hidden"}>
+            <div className={"container mt-8 block md:px-24 lg:hidden"}>
                 <div className={"flex items-center justify-between"}>
                     <Link className={cn("bg-primary group flex-shrink-0 p-5")} href={"/"}>
                         {logo}
@@ -152,9 +152,11 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
                         <SheetContent className={"overflow-y-auto"}>
                             <SheetHeader>
                                 <SheetTitle>
-                                    <Link className={cn("bg-primary group flex-shrink-0 p-5")} href={"/"}>
-                                        {logo}
-                                    </Link>
+                                    <div className={"bg-primary h-fit w-fit p-4"}>
+                                        <Link className={"bg-primary group flex-shrink-0"} href={"/"}>
+                                            {logo}
+                                        </Link>
+                                    </div>
                                 </SheetTitle>
                             </SheetHeader>
                             <div className={"flex flex-col gap-6 p-4"}>
@@ -249,9 +251,9 @@ const renderMobileMenuItem = (item: MenuItem) => {
         );
     }
     return (
-        <a key={item.title} href={item.url} className={"text-base font-normal uppercase"}>
+        <UnderlineLink key={item.title} href={item.url}>
             {item.title}
-        </a>
+        </UnderlineLink>
     );
 };
 

@@ -1,5 +1,9 @@
 import React from "react";
 
+import { cn } from "@repo/utils";
+
+import { metropolis } from "@/fonts/metropolis";
+
 import TypewriterText from "./TypewriterText";
 
 export default function HeroSection({ animatedText, subtitle }: { animatedText: string; subtitle: string }) {
@@ -7,9 +11,10 @@ export default function HeroSection({ animatedText, subtitle }: { animatedText: 
         <section className={"text-secondary grid w-full md:grid-cols-2"}>
             <div className={"mt-6 max-w-full text-left md:mt-28"}>
                 <h1
-                    className={
-                        "font-metropolis grid h-[200px] w-full place-items-center text-wrap text-3xl leading-tight tracking-tight md:h-60 md:pb-10 md:text-4xl lg:text-6xl"
-                    }
+                    className={cn(
+                        "font-metropolis grid h-[200px] w-full place-items-center text-wrap text-3xl leading-tight tracking-tight md:h-60 md:pb-10 md:text-4xl lg:text-6xl",
+                        metropolis.className
+                    )}
                 >
                     {animatedText && <TypewriterText text={animatedText} />}
                 </h1>
