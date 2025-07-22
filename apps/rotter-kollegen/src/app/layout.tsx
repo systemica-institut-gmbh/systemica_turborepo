@@ -23,12 +23,6 @@ const playfair = Playfair_Display({
     variable: "--font-playfair",
 });
 
-const metropolis = localFont({
-    src: "../fonts/Metropolis/Metropolis-Bold.otf",
-    variable: "--font-metropolis",
-    display: "swap",
-});
-
 export const metadata: Metadata = {
     title: "Rotter Kollegen",
     description: "Rotter Kollegen",
@@ -42,13 +36,7 @@ export default function RootLayout({
     return (
         <html lang={"de-DE"}>
             <body
-                className={cn(
-                    "bg-background antialiased",
-                    inter.variable,
-                    metropolis.className,
-                    playfair.variable,
-                    "font-sans font-normal"
-                )}
+                className={cn("bg-background antialiased", inter.variable, playfair.variable, "font-sans font-normal")}
             >
                 <Header menu={navigationLinks} logo={<Logo />} />
                 <div className={"container md:mt-[111.67px]"}>{children}</div>

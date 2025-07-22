@@ -1,6 +1,8 @@
 import Image from "next/image";
 
 import { Badge } from "@repo/ui-shadcn/badge";
+import { cn } from "@repo/utils";
+import { metropolis } from "@/fonts/metropolis";
 
 interface ITeamMember {
     name: string;
@@ -24,9 +26,10 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kollegen" }: Tea
         <section>
             <div className={"mt-12 flex flex-col gap-6"}>
                 <h2
-                    className={
-                        "text-secondary font-metropolis text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl"
-                    }
+                    className={cn(
+                        "text-secondary font-metropolis text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl",
+                        metropolis.className
+                    )}
                 >
                     {title}
                 </h2>
