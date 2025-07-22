@@ -69,7 +69,6 @@ module.exports = {
             fontFamily: {
                 sans: ["var(--font-sans)", ...fontFamily.sans],
                 serif: ["var(--font-serif)", ...fontFamily.serif],
-                metropolis: ["var(--font-metropolis)"],
             },
             keyframes: {
                 "accordion-down": {

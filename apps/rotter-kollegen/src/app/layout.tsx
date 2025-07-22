@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
-import localFont from "next/font/local";
 
 import { cn } from "@repo/utils";
+
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-
 import { footerColumns, navigationLinks } from "@/config/nav";
 import { Logo } from "@/components/logo";
 
