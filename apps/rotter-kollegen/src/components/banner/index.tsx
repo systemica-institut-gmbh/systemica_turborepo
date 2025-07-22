@@ -25,7 +25,11 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
                     !items && "items-center px-6 text-center md:w-full md:px-32"
                 )}
             >
-                <h1 className={"text-secondary mb-1 text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl"}>
+                <h1
+                    className={
+                        "text-secondary font-metropolis mb-1 text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                    }
+                >
                     {title}
                 </h1>
                 <p className={"text-secondary text-paragraph tracking-[-0.32px]"}>{description}</p>

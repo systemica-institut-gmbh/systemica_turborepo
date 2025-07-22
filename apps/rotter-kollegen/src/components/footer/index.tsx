@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 interface Link {
     name: string;
     href: string;
@@ -26,7 +28,7 @@ const Footer = ({ sections }: FooterProps) => {
                                 <ul className={"text-secondary space-y-4 tracking-[-0.32px]"}>
                                     {section.links.map((link, linkIdx) => (
                                         <li key={linkIdx} className={"hover:text-primary"}>
-                                            <a href={link.href}>{link.name}</a>
+                                            <UnderlineLink href={link.href}>{link.name}</UnderlineLink>
                                         </li>
                                     ))}
                                 </ul>
@@ -38,5 +40,18 @@ const Footer = ({ sections }: FooterProps) => {
         </section>
     );
 };
+
+const UnderlineLink = ({ children, href }: { children: React.ReactNode; href: string }) => (
+    <span className={"group relative"}>
+        <Link href={href} className={"relative inline-block"}>
+            {children}
+            <span
+                className={
+                    "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
+                }
+            />
+        </Link>
+    </span>
+);
 
 export { Footer };

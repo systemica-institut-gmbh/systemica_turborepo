@@ -140,7 +140,9 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
             {/* Mobile Menu (unchanged) */}
             <div className={"container mt-8 block lg:hidden"}>
                 <div className={"flex items-center justify-between"}>
-                    {logo}
+                    <Link className={cn("bg-primary group flex-shrink-0 p-5")} href={"/"}>
+                        {logo}
+                    </Link>
                     <Sheet>
                         <SheetTrigger asChild>
                             <Button variant={"outline"} size={"icon"}>
@@ -149,7 +151,11 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
                         </SheetTrigger>
                         <SheetContent className={"overflow-y-auto"}>
                             <SheetHeader>
-                                <SheetTitle>{logo}</SheetTitle>
+                                <SheetTitle>
+                                    <Link className={cn("bg-primary group flex-shrink-0 p-5")} href={"/"}>
+                                        {logo}
+                                    </Link>
+                                </SheetTitle>
                             </SheetHeader>
                             <div className={"flex flex-col gap-6 p-4"}>
                                 <Accordion type={"single"} collapsible className={"flex w-full flex-col gap-4"}>
@@ -207,7 +213,7 @@ const renderMenuItem = (item: MenuItem) => {
         <NavigationMenuItem key={item.title}>
             <NavigationMenuLink asChild>
                 <UnderlineLink href={item.url}>
-                    <span className={"px-4 uppercase"}>{item.title}</span>
+                    <span className={"uppercase"}>{item.title}</span>
                 </UnderlineLink>
             </NavigationMenuLink>
         </NavigationMenuItem>
@@ -215,8 +221,8 @@ const renderMenuItem = (item: MenuItem) => {
 };
 
 const UnderlineLink = ({ children, href }: { children: React.ReactNode; href: string }) => (
-    <span className={"group relative"}>
-        <Link href={href} className={"relative inline-block gap-4"}>
+    <span className={"group relative ml-3"}>
+        <Link href={href} className={"relative inline-block"}>
             {children}
             <span
                 className={
