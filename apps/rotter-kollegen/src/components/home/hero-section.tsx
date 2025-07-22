@@ -8,7 +8,7 @@ export default function HeroSection({ animatedText, subtitle }: { animatedText: 
             <div className={"mt-6 max-w-full text-left md:mt-28"}>
                 <h1
                     className={
-                        "grid h-[200px] w-full place-items-center text-wrap text-3xl leading-tight tracking-tight md:h-60 md:pb-10 md:text-4xl lg:text-6xl"
+                        "font-metropolis grid h-[200px] w-full place-items-center text-wrap text-3xl leading-tight tracking-tight md:h-60 md:pb-10 md:text-4xl lg:text-6xl"
                     }
                 >
                     {animatedText && <TypewriterText text={animatedText} />}

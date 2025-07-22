@@ -7,6 +7,8 @@ import { Button } from "@repo/ui-shadcn/button";
 
 import { locations } from "@/config/location";
 
+import { BlinkingBulb } from "./blinking-bulb";
+
 export default function AssistantWidget() {
     const [isOpen, setIsOpen] = useState(false);
     const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
@@ -273,10 +275,17 @@ export default function AssistantWidget() {
             <Button
                 onClick={toggleWidget}
                 className={
-                    "text-semibold fixed bottom-4 left-1/2 z-[999999] flex -translate-x-1/2 transform items-center overflow-hidden border text-white transition-all active:scale-95"
+                    "text-semibold fixed bottom-4 left-1/2 z-[999999] flex -translate-x-1/2 transform items-center overflow-visible border px-4 py-2 text-white transition-all active:scale-95"
                 }
             >
                 Terminvereinbarung
+                <span className={"absolute -right-1 -top-1 h-3 w-3"}>
+                    {/* The stable dot */}
+                    <span className={"absolute inset-0 z-10 rounded-full bg-red-500"}></span>
+
+                    {/* The pulsing glow effect */}
+                    <span className={"absolute inset-0 animate-ping rounded-full bg-red-500 opacity-75"}></span>
+                </span>
             </Button>
         </>
     );

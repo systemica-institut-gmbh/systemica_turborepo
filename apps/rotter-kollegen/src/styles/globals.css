@@ -11,6 +11,7 @@
     --font-serif: ui-serif, "Charter", "Georgia", "Times New Roman", serif;
     --font-mono:
       ui-monospace, "JetBrains Mono", "SF Mono", "Consolas", monospace;
+    --font-metropolis: "Metropolis", "Inter", sans-serif;
 
     --background: 0 0% 94%;
     --foreground: 0 0% 10%;
@@ -178,4 +179,18 @@
       "rlig" 1,
       "calt" 1;
   }
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  70%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+.animate-ping {
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
 }

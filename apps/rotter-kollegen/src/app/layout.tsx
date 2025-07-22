@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 
 import { cn } from "@repo/utils";
 import { Header } from "@/components/header";
@@ -22,6 +23,12 @@ const playfair = Playfair_Display({
     variable: "--font-playfair",
 });
 
+const metropolis = localFont({
+    src: "../fonts/Metropolis/Metropolis-Bold.otf",
+    variable: "--font-metropolis",
+    display: "swap",
+});
+
 export const metadata: Metadata = {
     title: "Rotter Kollegen",
     description: "Rotter Kollegen",
@@ -34,7 +41,14 @@ export default function RootLayout({
 }>) {
     return (
         <html lang={"de-DE"}>
-            <body className={cn("bg-background font-sans antialiased", inter.variable, playfair.variable)}>
+            <body
+                className={cn(
+                    "bg-background font-sans antialiased",
+                    inter.variable,
+                    metropolis.className,
+                    playfair.variable
+                )}
+            >
                 <Header menu={navigationLinks} logo={<Logo />} />
                 <div className={"container md:mt-[111.67px]"}>{children}</div>
                 <div className={"mt-12"}>

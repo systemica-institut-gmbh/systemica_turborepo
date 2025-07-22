@@ -23,7 +23,11 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kollegen" }: Tea
     return (
         <section>
             <div className={"mt-12 flex flex-col gap-6"}>
-                <h2 className={"text-secondary text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl"}>
+                <h2
+                    className={
+                        "text-secondary font-metropolis text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                    }
+                >
                     {title}
                 </h2>
             </div>
