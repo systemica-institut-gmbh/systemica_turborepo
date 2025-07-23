@@ -8,7 +8,7 @@ module.exports = {
     paragraph: ["18px", "26px"],
     lg: ["22px", "26px"],
     xl: ["28px", "34px"],
-    "2xl": ["36px", "40px"],
+    "2xl": ["32px", "44px"],
     "3xl": ["40px", "46px"],
     "4xl": ["48px", "56px"],
     "5xl": ["60px", "64px"],

@@ -9,7 +9,7 @@ import HeroSection from "@/components/home/hero-section";
 
 export default function Home() {
     return (
-        <div className={"mx-auto grid w-full overflow-x-hidden md:px-24"}>
+        <div className={"mx-auto grid w-full overflow-x-hidden md:space-y-24 md:px-24"}>
             <HeroSection animatedText={"Privatpraxis für Psychotherapie, Beratung & Coaching."} />
             <div className={"text-paragraph text-secondary-foreground mt-12 block space-y-4 md:mt-0 md:hidden"}>
                 <p className={"tracking-[-0.32px] md:hidden"}>

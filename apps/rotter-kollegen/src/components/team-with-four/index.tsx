@@ -24,7 +24,7 @@ interface TeamWithFourProps {
 const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kollegen" }: TeamWithFourProps) => {
     return (
         <section>
-            <div className={"mt-12 flex flex-col gap-6"}>
+            <div className={"flex flex-col gap-6"}>
                 <h2
                     className={cn(
                         "text-secondary font-metropolis text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl",

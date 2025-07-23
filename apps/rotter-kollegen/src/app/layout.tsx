@@ -39,7 +39,7 @@ export default function RootLayout({
             >
                 <Header menu={navigationLinks} logo={<Logo />} />
                 <div className={"container md:mt-[111.67px]"}>{children}</div>
-                <div className={"mt-12"}>
+                <div className={"mt-24"}>
                     <Footer sections={footerColumns} />
                     <LocationSheet />
                 </div>
