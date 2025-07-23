@@ -2,16 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@repo/ui-shadcn/sheet";
 import { Button } from "@repo/ui-shadcn/button";
 import { Card } from "@repo/ui-shadcn/card";
 import { Separator } from "@repo/ui-shadcn/separator";
-import { Calendar, ChevronLeft, ChevronRight, Phone } from "lucide-react";
+import { Calendar, ChevronLeft, Phone } from "lucide-react";
 import { cn } from "@repo/utils";
 
 import { locationsData } from "@/config/location";
-import { metropolisMedium } from "@/fonts/metropolis";
+import { metropolisSemibold } from "@/fonts/metropolis";
 
 export default function LocationSheet() {
     const [isOpen, setIsOpen] = useState(false);
@@ -30,22 +31,22 @@ export default function LocationSheet() {
                     variant={"ghost"}
                     size={"icon"}
                     className={
-                        "bg-primary-foreground group fixed bottom-4 right-4 h-9 w-9 rounded-full shadow-lg hover:bg-teal-700"
+                        "bg-primary-foreground group fixed bottom-4 right-4 h-12 w-12 rounded-full shadow-lg hover:bg-teal-700"
                     }
                     aria-label={"Open locations and contact information"}
                 >
-                    <Phone className={"text-background relative z-10 h-4 w-4"} />
+                    <Phone className={"text-background relative z-10 h-5 w-5"} />
                     {/* Glowing dot */}
                     <span
                         className={
-                            "border-background absolute right-[1px] top-0 z-0 h-3 w-3 rounded-full border-[2.5px] bg-pink-500"
+                            "border-background absolute right-[3px] top-0 z-0 h-3 w-3 rounded-full border-[3px] bg-pink-500"
                         }
                     />
 
-                    <span className={"absolute right-[1px] top-0 z-0 h-3 w-3 animate-ping rounded-full bg-pink-500"} />
+                    <span className={"absolute right-[3px] top-0 z-0 h-3 w-3 animate-ping rounded-full bg-pink-500"} />
                 </Button>
             </SheetTrigger>
-            <SheetContent side={"floating"} className={"flex flex-col bg-white shadow-lg"}>
+            <SheetContent side={"floating"} className={"flex flex-col bg-white p-0 shadow-lg"}>
                 <SheetHeader className={"relative p-0 pb-0"}>
                     <div className={"flex w-fit items-center justify-between"}>
                         {selectedLocationId && (
@@ -54,17 +55,17 @@ export default function LocationSheet() {
                                 size={"icon"}
                                 onClick={handleBack}
                                 className={
-                                    "ml-5 mt-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F5F5] transition-colors duration-200 hover:bg-[#E6E8E8]"
+                                    "ml-6 mt-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F5F5] transition-colors duration-200 hover:bg-[#E6E8E8]"
                                 }
                             >
-                                <ChevronLeft className={"h-[14.4px] w-[14.4px] text-[#005859]"} />
+                                <ChevronLeft className={"text-primary h-8 w-8"} />
                             </Button>
                         )}
                         {!selectedLocationId && (
                             <SheetTitle
                                 className={cn(
-                                    "ml-5 mt-5 flex-grow text-center text-xl font-semibold text-[#363F4A]",
-                                    metropolisMedium.className
+                                    "text-secondary ml-6 mt-5 flex-grow text-center text-2xl font-semibold",
+                                    metropolisSemibold.className
                                 )}
                             >
                                 Unsere Standorte
@@ -82,54 +83,56 @@ export default function LocationSheet() {
                         )}
                     >
                         {/* Location List View */}
-                        <div className={"w-1/2 shrink-0 overflow-y-auto px-5 pb-5"}>
-                            <div className={"grid text-[#005859]"}>
-                                {locationsData.map((location) => (
-                                    <UnderlineLink key={location.id}>
+                        <div className={"w-1/2 shrink-0 overflow-y-auto px-6 pb-6 2xl:pt-4"}>
+                            <div className={"text-primary grid space-y-4"}>
+                                {locationsData.map((location) => {
+                                    return (
                                         <button
+                                            key={location.id}
                                             onClick={() => setSelectedLocationId(location.id)}
                                             className={
-                                                "text-paragraph hover:text-primary flex items-center py-2 font-medium transition-colors"
+                                                "text-paragraph flex w-fit items-center gap-2 font-medium transition-colors hover:opacity-70"
                                             }
                                         >
                                             {location.name}
-                                            <ChevronRight />
+                                            <Image
+                                                src={"/ChevronRight.svg"}
+                                                width={7}
+                                                height={12}
+                                                alt={"ChevronRight"}
+                                            />
                                         </button>
-                                    </UnderlineLink>
-                                ))}
+                                    );
+                                })}
                             </div>
 
                             <Separator className={"mt-6 2xl:mt-8"} />
 
-                            <div className={"mt-6 grid space-y-2 2xl:mt-8"}>
-                                <h3 className={"text-paragraph font-medium text-[#363F4A]"}>Kontaktaufnahme</h3>
+                            <div className={"mt-6 grid 2xl:mt-8"}>
+                                <h3 className={"text-paragraph text-secondary font-medium"}>Kontaktaufnahme</h3>
                                 <p className={"text-paragraph text-[#6F7680]"}>
                                     Bitte kontaktieren Sie uns telefonisch oder mittels unseres Kontaktformulars.
                                 </p>
                                 <Link
                                     href={"tel:+4900000000"}
-                                    className={"flex items-center gap-2 text-[#1E9091] hover:underline"}
+                                    className={"text-primary-foreground mt-4 flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Phone className={"h-5 w-5"} />
-                                    <UnderlineLink>
-                                        <span className={"text-paragraph text-[#1E9091]"}>+49 0000 0000</span>
-                                    </UnderlineLink>
+                                    <span className={"text-paragraph text-primary-foreground"}>+49 0000 0000</span>
                                 </Link>
                                 <Link
                                     href={"tel:+4900000000"}
-                                    className={"flex items-center gap-2 text-[#1E9091] hover:underline"}
+                                    className={
+                                        "text-primary-foreground mt-[6px] flex items-center gap-2 hover:opacity-75"
+                                    }
                                 >
                                     <Calendar className={"h-5 w-5"} />
-                                    <UnderlineLink>
-                                        <span className={"text-paragraph text-[#1E9091]"}>Termin anfragen</span>
-                                    </UnderlineLink>
+                                    <span className={"text-paragraph text-primary-foreground"}>Termin anfragen</span>
                                 </Link>
                             </div>
 
-                            <Card className={"mt-6 border-[#EF3A5733] bg-[#EF3A571A] p-6 2xl:mt-24"}>
-                                <h4 className={"mb-1 font-medium text-[#EF3A57] opacity-80 2xl:mb-2"}>
-                                    Akute Notfälle und Krisen
-                                </h4>
+                            <Card className={"mt-6 rounded-2xl border-[#EF3A5733] bg-[#EF3A571A] p-6 2xl:mt-[120px]"}>
+                                <h4 className={"font-medium text-[#EF3A57] opacity-80"}>Akute Notfälle und Krisen</h4>
                                 <p className={"text-[#EF3A57] opacity-80"}>
                                     In akuten psychischen Notfällen oder Krisen wenden Sie sich bitte an die bundesweite
                                     Notfallnummer 112.
@@ -138,11 +141,14 @@ export default function LocationSheet() {
                         </div>
 
                         {/* Location Detail View */}
-                        <div className={"w-1/2 shrink-0 overflow-y-auto px-5 pb-5"}>
+                        <div className={"w-1/2 shrink-0 overflow-y-auto px-6 pb-5 2xl:pt-4"}>
                             {selectedLocation && (
                                 <div className={"grid space-y-4"}>
                                     <div
-                                        className={cn("text-secondary text-2xl font-bold", metropolisMedium.className)}
+                                        className={cn(
+                                            "text-secondary text-2xl font-bold",
+                                            metropolisSemibold.className
+                                        )}
                                     >
                                         {selectedLocation?.name}
                                     </div>
@@ -156,21 +162,20 @@ export default function LocationSheet() {
                                         target={"_blank"}
                                         rel={"noopener noreferrer"}
                                         className={
-                                            "text-paragraph flex items-center justify-start font-medium text-[#005859]"
+                                            "text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
                                         }
                                     >
-                                        <UnderlineLink>Navigation</UnderlineLink>
-
-                                        <ChevronRight />
+                                        Navigation
+                                        <Image src={"/ChevronRight.svg"} width={7} height={12} alt={"ChevronRight"} />
                                     </Link>
                                     <Link
                                         href={selectedLocation.locationLink}
                                         className={
-                                            "text-paragraph flex items-center justify-start font-medium text-[#005859]"
+                                            "text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
                                         }
                                     >
-                                        <UnderlineLink>Zum Standort</UnderlineLink>
-                                        <ChevronRight />
+                                        Zum Standort
+                                        <Image src={"/ChevronRight.svg"} width={7} height={12} alt={"ChevronRight"} />
                                     </Link>
                                 </div>
                             )}
@@ -181,16 +186,3 @@ export default function LocationSheet() {
         </Sheet>
     );
 }
-
-const UnderlineLink = ({ children }: { children: React.ReactNode }) => (
-    <span className={"group relative"}>
-        <div className={"relative inline-block"}>
-            {children}
-            <span
-                className={
-                    "absolute bottom-[1px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
-                }
-            />
-        </div>
-    </span>
-);

@@ -18,7 +18,7 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
     return (
         <section
             className={cn(
-                "bg-tertiary mt-12 flex flex-col items-start justify-between gap-2 py-10 md:flex-row lg:px-20",
+                "bg-tertiary flex flex-col items-start justify-between gap-2 py-10 md:flex-row lg:px-20",
                 !items && "items-center px-0"
             )}
         >
@@ -37,7 +37,7 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
                     {title}
                 </h1>
                 <p className={"text-paragraph text-[#6F7680]"}>{description}</p>
-                <Button className={"text-md mt-6 font-medium text-white"} asChild>
+                <Button className={"text-md mt-6 font-normal uppercase text-white"} asChild>
                     <Link href={buttonUrl}>{buttonText}</Link>
                 </Button>
             </div>
