@@ -40,7 +40,7 @@ const sheetVariants = cva(
                 left: "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm",
                 right: "inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm",
                 floating:
-                    "right-4 bottom-4 h-[540px] w-[calc(100%-64px)] md:w-[398px]  data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
+                    "right-4 bottom-4 max-h-[800px] rounded-2xl w-[calc(100%-64px)] md:w-[398px]  data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
             },
         },
         defaultVariants: {
@@ -61,10 +61,16 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
                 {children}
                 <SheetPrimitive.Close
                     className={
-                        "ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:pointer-events-none"
+                        "ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute right-5 top-5 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:pointer-events-none"
                     }
                 >
-                    <X className={"h-8 w-8"} />
+                    <div
+                        className={
+                            "flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F5F5] transition-colors duration-200 hover:bg-[#E6E8E8]"
+                        }
+                    >
+                        <X className={"h-[14.4px] w-[14.4px] text-[#005859]"} />
+                    </div>
                     <span className={"sr-only"}>Close</span>
                 </SheetPrimitive.Close>
             </SheetPrimitive.Content>

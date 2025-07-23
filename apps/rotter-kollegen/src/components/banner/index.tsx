@@ -36,8 +36,8 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
                 >
                     {title}
                 </h1>
-                <p className={"text-secondary text-paragraph tracking-[-0.32px]"}>{description}</p>
-                <Button className={"mt-6 font-semibold text-white"} asChild>
+                <p className={"text-paragraph text-[#6F7680]"}>{description}</p>
+                <Button className={"text-md mt-6 font-medium text-white"} asChild>
                     <Link href={buttonUrl}>{buttonText}</Link>
                 </Button>
             </div>
