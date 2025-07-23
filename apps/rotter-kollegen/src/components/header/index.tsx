@@ -58,12 +58,12 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
         <header>
             {/* Desktop Menu */}
             {/* Main container for both navs */}
-            <div
+            {/* <div
                 className={cn(
                     "bg-primary z-49 fixed top-0 hidden h-[67.81px] w-full -translate-y-full lg:flex",
                     isScrolled && "translate-y-0 opacity-100 transition-all duration-300"
                 )}
-            ></div>
+            ></div> */}
 
             {/* Primary Nav */}
             <nav
@@ -104,7 +104,7 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
             {/* Secondary Colored Navbar */}
             <nav
                 className={cn(
-                    "bg-primary fixed top-0 z-50 hidden w-full -translate-y-full py-2 text-white lg:flex",
+                    "bg-primary fixed top-0 z-50 hidden w-full -translate-y-full py-5 text-white lg:flex",
                     isScrolled && "translate-y-0 opacity-100 transition-all duration-300"
                 )}
             >
