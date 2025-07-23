@@ -138,8 +138,8 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
             </nav>
 
             {/* Mobile Menu (unchanged) */}
-            <div className={"container mt-8 block md:px-24 lg:hidden"}>
-                <div className={"flex items-center justify-between"}>
+            <div className={"container mt-8 block lg:hidden"}>
+                <div className={"flex items-center justify-between md:px-24"}>
                     <Link className={cn("bg-primary group flex-shrink-0 p-5")} href={"/"}>
                         {logo}
                     </Link>

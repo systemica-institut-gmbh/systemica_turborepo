@@ -37,12 +37,11 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kollegen" }: Tea
             <div className={"mt-10 flex flex-wrap items-start gap-6 sm:grid-cols-2 md:mt-10 md:gap-4 lg:grid-cols-4"}>
                 {teamMembers.map((member) => (
                     <div key={member.name} className={"group flex w-[312px] flex-col"}>
-                        <div className={"relative aspect-square w-full"}>
+                        <div className={"relative aspect-square h-[320px] w-full"}>
                             <Image
                                 src={member.image}
                                 alt={member.title}
-                                width={312}
-                                height={320}
+                                fill
                                 className={"object-cover"}
                                 sizes={"(max-width: 767px) 400px, 520px"}
                                 quality={85}
