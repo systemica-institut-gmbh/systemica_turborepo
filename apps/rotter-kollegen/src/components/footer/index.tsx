@@ -19,11 +19,11 @@ const Footer = ({ sections }: FooterProps) => {
         <section className={"bg-primary border-t text-white"}>
             <div className={"container"}>
                 <footer className={"pb-20 pt-10 md:px-24"}>
-                    <div className={"grid grid-cols-2 gap-8 lg:grid-cols-4"}>
+                    <div className={"grid gap-8 lg:grid-cols-4"}>
                         {sections?.map((section, sectionIdx) => (
                             <div key={sectionIdx}>
-                                <h3 className={"mb-4 font-semibold tracking-[-0.32px]"}>{section.title}</h3>
-                                <ul className={"space-y-4 tracking-[-0.32px]"}>
+                                <h3 className={"mb-3 font-semibold tracking-[-0.32px] md:mb-4"}>{section.title}</h3>
+                                <ul className={"tracking-[-0.32px] md:space-y-3"}>
                                     {section.links.map((link, linkIdx) => (
                                         <li key={linkIdx}>
                                             <UnderlineLink href={link.href}>{link.name}</UnderlineLink>

@@ -64,7 +64,7 @@ export default function LocationSheet() {
                         {!selectedLocationId && (
                             <SheetTitle
                                 className={cn(
-                                    "text-secondary ml-6 mt-5 flex-grow text-center text-2xl font-semibold",
+                                    "text-secondary ml-6 mt-5 flex-grow text-center text-lg font-semibold md:text-2xl",
                                     metropolisSemibold.className
                                 )}
                             >
@@ -91,7 +91,7 @@ export default function LocationSheet() {
                                             key={location.id}
                                             onClick={() => setSelectedLocationId(location.id)}
                                             className={
-                                                "text-paragraph flex w-fit items-center gap-2 font-medium transition-colors hover:opacity-70"
+                                                "md:text-paragraph flex w-fit items-center gap-2 font-medium transition-colors hover:opacity-70"
                                             }
                                         >
                                             {location.name}
@@ -109,8 +109,8 @@ export default function LocationSheet() {
                             <Separator className={"mt-6 2xl:mt-8"} />
 
                             <div className={"mt-6 grid 2xl:mt-8"}>
-                                <h3 className={"text-paragraph text-secondary font-medium"}>Kontaktaufnahme</h3>
-                                <p className={"text-paragraph text-[#6F7680]"}>
+                                <h3 className={"md:text-paragraph text-secondary font-medium"}>Kontaktaufnahme</h3>
+                                <p className={"md:text-paragraph text-[#6F7680]"}>
                                     Bitte kontaktieren Sie uns telefonisch oder mittels unseres Kontaktformulars.
                                 </p>
                                 <Link
@@ -118,7 +118,7 @@ export default function LocationSheet() {
                                     className={"text-primary-foreground mt-4 flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Phone className={"h-5 w-5"} />
-                                    <span className={"text-paragraph text-primary-foreground"}>+49 0000 0000</span>
+                                    <span className={"md:text-paragraph text-primary-foreground"}>+49 0000 0000</span>
                                 </Link>
                                 <Link
                                     href={"tel:+4900000000"}
@@ -127,7 +127,7 @@ export default function LocationSheet() {
                                     }
                                 >
                                     <Calendar className={"h-5 w-5"} />
-                                    <span className={"text-paragraph text-primary-foreground"}>Termin anfragen</span>
+                                    <span className={"md:text-paragraph text-primary-foreground"}>Termin anfragen</span>
                                 </Link>
                             </div>
 
@@ -146,13 +146,13 @@ export default function LocationSheet() {
                                 <div className={"grid space-y-4"}>
                                     <div
                                         className={cn(
-                                            "text-secondary text-2xl font-bold",
+                                            "text-secondary text-lg font-bold md:text-2xl",
                                             metropolisSemibold.className
                                         )}
                                     >
                                         {selectedLocation?.name}
                                     </div>
-                                    <div className={"text-paragraph leading-relaxed text-[#6F7680]"}>
+                                    <div className={"md:text-paragraph leading-relaxed text-[#6F7680]"}>
                                         {selectedLocation.address.map((line, index) => (
                                             <p key={index}>{line}</p>
                                         ))}
@@ -162,7 +162,7 @@ export default function LocationSheet() {
                                         target={"_blank"}
                                         rel={"noopener noreferrer"}
                                         className={
-                                            "text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
+                                            "md:text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
                                         }
                                     >
                                         Navigation
@@ -171,7 +171,7 @@ export default function LocationSheet() {
                                     <Link
                                         href={selectedLocation.locationLink}
                                         className={
-                                            "text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
+                                            "md:text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
                                         }
                                     >
                                         Zum Standort

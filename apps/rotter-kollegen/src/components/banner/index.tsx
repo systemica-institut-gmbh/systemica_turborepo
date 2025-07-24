@@ -25,7 +25,7 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
             <div
                 className={cn(
                     "flex flex-col items-start gap-4 md:w-1/2",
-                    !items && "items-center px-6 text-center md:w-full md:px-32"
+                    !items && "px-6 md:w-full md:items-center md:px-32 md:text-center"
                 )}
             >
                 <h1
