@@ -38,7 +38,7 @@ export default function RootLayout({
                 className={cn("bg-background antialiased", inter.variable, playfair.variable, "font-sans font-normal")}
             >
                 <Header menu={navigationLinks} logo={<Logo />} />
-                <div className={"container md:mt-[111.67px]"}>{children}</div>
+                <div className={"container mt-12 md:mt-[111.67px]"}>{children}</div>
                 <div className={"mt-24"}>
                     <Footer sections={footerColumns} />
                     <LocationSheet />
