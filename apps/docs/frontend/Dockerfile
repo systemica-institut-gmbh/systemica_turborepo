@@ -1,4 +1,4 @@
-FROM node:22-alpine
+FROM arm64v8/node:20.8.1-alpine
 
 # Install git for submodule operations
 RUN apk add --no-cache git
@@ -30,8 +30,11 @@ RUN pnpm install
 WORKDIR /app/apps/docs/frontend
 RUN pnpm run build
 
+# Set NODE_PATH so Node.js can find modules at root level
+ENV NODE_PATH=/app/node_modules
+
 # Expose port
 EXPOSE 3000
 
-# Start the app
+# Start the app (NODE_PATH makes node_modules accessible)
 CMD ["pnpm", "start"] 

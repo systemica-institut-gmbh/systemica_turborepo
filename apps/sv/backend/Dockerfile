@@ -1,4 +1,4 @@
-FROM node:22-alpine
+FROM arm64v8/node:20.8.1-alpine
 
 # Add Chromium and dependencies for Puppeteer
 RUN apk add --no-cache \
