@@ -1,7 +1,6 @@
 import React from "react";
 
 import { Banner } from "@/components/banner";
-
 import { TeamWithFour } from "@/components/team-with-four";
 import { bannerDetails } from "@/config/nav";
 import { teamMembers } from "@/config/team-member";
@@ -9,7 +8,7 @@ import HeroSection from "@/components/home/hero-section";
 
 export default function Home() {
     return (
-        <div className={"mx-auto grid w-full space-y-24 overflow-x-hidden md:px-24"}>
+        <div className={"mx-auto grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
             <HeroSection animatedText={"Privatpraxis für Psychotherapie, Beratung & Coaching."} />
 
             <Banner

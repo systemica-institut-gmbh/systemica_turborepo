@@ -2,8 +2,6 @@ import React from "react";
 
 import { cn } from "@repo/utils";
 
-import { metropolis } from "@/fonts/metropolis";
-
 import TypewriterText from "./TypewriterText";
 
 export default function HeroSection({ animatedText }: { animatedText: string }) {
@@ -12,8 +10,7 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
             <div className={"mt-16 flex flex-col items-center justify-center md:mt-6 lg:flex-row lg:overflow-hidden"}>
                 <h1
                     className={cn(
-                        "font-metropolis h-auto w-full py-8 text-left text-3xl leading-tight tracking-tight md:pb-10 md:text-4xl lg:mt-16 lg:max-w-[50%] lg:text-6xl",
-                        metropolis.className
+                        "h-[264px] w-full py-8 text-left font-serif text-3xl font-bold leading-tight tracking-tight md:h-auto md:pb-10 md:text-4xl lg:mt-16 lg:max-w-[50%] lg:text-6xl"
                     )}
                 >
                     {animatedText && <TypewriterText text={animatedText} />}
@@ -31,33 +28,37 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
             </div>
             <div className={"hidden md:block"}>
                 {/* Container for desktop view */}
-                <p className={"text-paragraph text-secondary-foreground mt-5 columns-2 gap-8"}>
-                    Herausforderungen, Schwierigkeiten und Krisen gehören zu unserem Leben. Gelingt die Anpassung oder
-                    Bewältigung nicht aus eigener Kraft, können daraus behandlungswürdige psychische Störungen
-                    entstehen, die zusätzlicher Unterstützung und Begleitung bedürfen.
-                    <br />
-                    <br />
-                    Psychotherapie bedeutet für uns den Gewinn an individueller Freiheit und die Wiederentdeckung
-                    eigener Ressourcen. Gemeinsam werden wir uns mit Ihnen lösungsorientiert auf die Suche nach neuen
-                    Möglichkeitsräumen begeben.
-                    <br />
-                    <br />
-                    Unsere Aufgabe ist dabei die Verstärkung Ihrer eigenen Bewältigungsmöglichkeiten sowie die
-                    professionelle Begleitung beim Erschließen neuer und alternativer Fühl-, Denk- und Verhaltensmuster.
-                    Hierzu bedienen wir uns verschiedener Methoden, die durch die Systemische Therapie, die kognitive
-                    Verhaltenstherapie sowie die Hypno- und Schematherapie motiviert sind.
-                    <br />
-                    <br />
-                    Wir freuen uns mit Ihnen zusammenzuarbeiten und Ihnen eine professionelle und
-                    bewältigungsorientierte Hilfe bei Ihren psychischen Problemen und Herausforderungen anzubieten. Im
-                    Vordergrund steht dabei für uns eine vertrauensvolle therapeutische Beziehung. Wir legen sehr viel
-                    Wert darauf Ihnen und Ihren Schwierigkeiten angemessen Zeit zu geben.
-                    <br />
-                    <br />
-                    Kontaktieren Sie uns gerne für ein unverbindliches Erstgespräch.
-                </p>
+                <div className={"text-paragraph text-secondary-foreground mt-5 flex gap-8"}>
+                    <p>
+                        Herausforderungen, Schwierigkeiten und Krisen gehören zu unserem Leben. Gelingt die Anpassung
+                        oder Bewältigung nicht aus eigener Kraft, können daraus behandlungswürdige psychische Störungen
+                        entstehen, die zusätzlicher Unterstützung und Begleitung bedürfen.
+                        <br />
+                        <br />
+                        Psychotherapie bedeutet für uns den Gewinn an individueller Freiheit und die Wiederentdeckung
+                        eigener Ressourcen. Gemeinsam werden wir uns mit Ihnen lösungsorientiert auf die Suche nach
+                        neuen Möglichkeitsräumen begeben.
+                        <br />
+                        <br />
+                        Unsere Aufgabe ist dabei die Verstärkung Ihrer eigenen Bewältigungsmöglichkeiten sowie die
+                        professionelle Begleitung beim Erschließen neuer und alternativer Fühl-, Denk- und
+                        Verhaltensmuster. Hierzu bedienen wir uns verschiedener Methoden, die durch die Systemische
+                        Therapie, die kognitive Verhaltenstherapie sowie die Hypno- und Schematherapie motiviert sind.
+                        <br />
+                        <br />
+                    </p>
+                    <p>
+                        Wir freuen uns mit Ihnen zusammenzuarbeiten und Ihnen eine professionelle und
+                        bewältigungsorientierte Hilfe bei Ihren psychischen Problemen und Herausforderungen anzubieten.
+                        Im Vordergrund steht dabei für uns eine vertrauensvolle therapeutische Beziehung. Wir legen sehr
+                        viel Wert darauf Ihnen und Ihren Schwierigkeiten angemessen Zeit zu geben.
+                        <br />
+                        <br />
+                        Kontaktieren Sie uns gerne für ein unverbindliches Erstgespräch.
+                    </p>
+                </div>
             </div>
-            <div className={"text-paragraph text-secondary-foreground block space-y-4 md:mt-0 md:hidden"}>
+            <div className={"text-md text-secondary-foreground block space-y-4 md:mt-0 md:hidden"}>
                 <p className={"tracking-[-0.32px] md:hidden"}>
                     Herausforderungen, Schwierigkeiten und Krisen gehören zu unserem Leben. Gelingt die Anpassung oder
                     Bewältigung nicht aus eigener Kraft, können daraus behandlungswürdige psychische Störungen

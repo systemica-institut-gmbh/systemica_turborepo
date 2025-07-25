@@ -8,14 +8,6 @@ export const bannerDetails = {
 
 export const footerColumns = [
     {
-        title: "Administratives",
-        links: [
-            { name: "Impressum", href: "/impressum" },
-            { name: "AGB", href: "/agb" },
-            { name: "Datenschutz", href: "/datenschutz" },
-        ],
-    },
-    {
         title: "Ambulanz Ulm",
         links: [
             {
@@ -49,6 +41,46 @@ export const footerColumns = [
             { name: "Psychologe Karlsruhe", href: "/psychologe-karlsruhe" },
             { name: "Coach Karlsruhe", href: "/coach-karlsruhe" },
             { name: "Beratung Karlsruhe", href: "/beratung-karlsruhe" },
+        ],
+    },
+    {
+        title: "Administratives",
+        links: [
+            { name: "Impressum", href: "/impressum" },
+            { name: "AGB", href: "/agb" },
+            { name: "Datenschutz", href: "/datenschutz" },
+        ],
+    },
+    {
+        title: "Ambulanz Stuttgart",
+        links: [
+            {
+                name: "Psychotherapie Stuttgart Privat",
+                href: "/psychotherapie-stuttgart-privat",
+            },
+            { name: "Psychologe Stuttgart", href: "/psychologe-stuttgart" },
+            { name: "Coach Stuttgart", href: "/coach-stuttgart" },
+            { name: "Beratung Stuttgart", href: "/beratung-stuttgart" },
+        ],
+    },
+    {
+        title: "Ambulanz Karlsruhe",
+        links: [
+            {
+                name: "Psychotherapie Karlsruhe Privat",
+                href: "/psychotherapie-karlsruhe-privat",
+            },
+            { name: "Psychologe Karlsruhe", href: "/psychologe-karlsruhe" },
+            { name: "Coach Karlsruhe", href: "/coach-karlsruhe" },
+            { name: "Beratung Karlsruhe", href: "/beratung-karlsruhe" },
+        ],
+    },
+    {
+        title: "Administratives",
+        links: [
+            { name: "Impressum", href: "/impressum" },
+            { name: "AGB", href: "/agb" },
+            { name: "Datenschutz", href: "/datenschutz" },
         ],
     },
 ];

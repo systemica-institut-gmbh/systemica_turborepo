@@ -30,10 +30,9 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kollegen" }: Tea
             <div className={"mx-auto w-full max-w-[1440px]"}>
                 <div className={"flex flex-col gap-6"}>
                     <h2
-                        className={cn(
-                            "text-secondary font-metropolis text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl",
-                            metropolis.className
-                        )}
+                        className={
+                            "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                        }
                     >
                         {title}
                     </h2>
