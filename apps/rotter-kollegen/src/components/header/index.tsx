@@ -199,7 +199,7 @@ const MobileSheetContent = ({ logo, menu, auth }: HeaderProps) => {
                     </div>
                 </SheetTitle>
             </SheetHeader>
-            <div className={"my-12 flex flex-col gap-6 p-4"}>
+            <div className={"my-12 flex flex-col gap-6"}>
                 <Accordion type={"single"} collapsible className={"flex w-full flex-col gap-4"}>
                     {menu?.map((item) => renderMobileMenuItem(item))}
                 </Accordion>
@@ -267,7 +267,7 @@ const UnderlineLink = ({
     glowing?: boolean;
     href: string;
 }) => (
-    <span className={"group relative ml-3"}>
+    <span className={"group relative ml-4"}>
         <Link href={href} className={"relative inline-block"}>
             {glowing && <GlowingDot variant={"secondary"} />}
             {children}
@@ -308,7 +308,7 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
     return (
         <a
             className={
-                "hover:bg-muted hover:text-accent-foreground flex select-none flex-row gap-4 rounded-md p-3 leading-none no-underline outline-none transition-colors"
+                "hover:bg-muted hover:text-accent-foreground flex select-none flex-row gap-4 rounded-md p-4 leading-none no-underline outline-none transition-colors"
             }
             href={item.url}
         >

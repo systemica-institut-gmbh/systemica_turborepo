@@ -6,7 +6,7 @@ import { cn } from "@repo/utils";
 
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { footerColumns, navigationLinks } from "@/config/nav";
+import { contentSections, administrativeSection, navigationLinks } from "@/config/nav";
 import { Logo } from "@/components/logo";
 import { Logo2 } from "@/components/logo2";
 import "../styles/globals.css";
@@ -50,7 +50,7 @@ export default function RootLayout({
                 <Header menu={navigationLinks} logo={<Logo />} logo2={<Logo2 />} logo3={<Logo3 />} />
                 <div className={"container mt-12 md:mt-[111.67px]"}>{children}</div>
                 <div className={"mt-14 md:mt-24"}>
-                    <Footer sections={footerColumns} />
+                    <Footer contentSections={contentSections} administrativeSection={administrativeSection} />
                     <LocationSheet />
                 </div>
             </body>

@@ -40,7 +40,7 @@ const sheetVariants = cva(
                 left: "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm",
                 right: "inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm",
                 floating:
-                    "right-4 bottom-4 max-h-[800px] rounded-2xl w-[calc(100%-64px)] md:w-[398px] data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
+                    "right-4 bottom-4 h-[585px] 2xl:h-[709px] rounded-2xl w-[calc(100%-64px)] md:w-[398px] data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
             },
         },
         defaultVariants: {
