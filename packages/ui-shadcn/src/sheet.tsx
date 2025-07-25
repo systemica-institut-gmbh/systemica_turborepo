@@ -61,15 +61,15 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
                 {children}
                 <SheetPrimitive.Close
                     className={
-                        "ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute right-6 top-5 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:pointer-events-none"
+                        "ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute right-6 top-5 rounded-sm transition-opacity hover:opacity-70 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:pointer-events-none"
                     }
                 >
                     <div
                         className={
-                            "bg-tertiary flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200 hover:bg-[#E6E8E8]"
+                            "bg-tertiary text-primary flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200 hover:bg-[#E6E8E8]"
                         }
                     >
-                        <X className={"text-primary h-7 w-7"} />
+                        <X className={"h-7 w-7"} />
                     </div>
                     <span className={"sr-only"}>Close</span>
                 </SheetPrimitive.Close>
