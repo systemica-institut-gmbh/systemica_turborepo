@@ -35,7 +35,7 @@ export default function TypewriterText({ text, className }: TypewriterTextProps)
     }, [text]);
 
     return (
-        <span className={className}>
+        <span className={cn("whitespace-normal break-words", className)}>
             {displayText}
             <span
                 className={cn("text-primary-foreground opacity-0 transition-opacity", showCursor && "opacity-100")}
