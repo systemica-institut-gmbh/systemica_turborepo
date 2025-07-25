@@ -19,7 +19,7 @@ const Footer = ({ sections }: FooterProps) => {
         <section className={"bg-primary border-t text-white"}>
             <div className={"container"}>
                 <footer className={"pb-20 pt-10 md:px-24"}>
-                    <div className={"grid gap-8 gap-y-16 lg:grid-cols-4"}>
+                    <div className={"grid gap-8 gap-y-16 md:grid-cols-2 lg:grid-cols-4"}>
                         {sections?.map((section, sectionIdx) => (
                             <div key={sectionIdx}>
                                 <h3 className={"mb-4 font-semibold tracking-[-0.32px]"}>{section.title}</h3>
