@@ -1,40 +1,91 @@
-FROM arm64v8/node:20.8.1-alpine
+# syntax=docker/dockerfile:1.4
+# ===== Base Stage =====
+FROM arm64v8/node:20.8.1-alpine AS base
 
-# Install git for submodule operations
-RUN apk add --no-cache git
+# Install git and pnpm
+RUN apk add --no-cache git && npm install -g pnpm
 
 WORKDIR /app
 
-# Copy root package files
-COPY package*.json ./
-COPY pnpm-lock.yaml ./
-COPY pnpm-workspace.yaml ./
-COPY turbo.json ./
+# ===== Dependencies Stage =====
+FROM base AS deps
 
-# Copy git files for submodule handling
-COPY .git/ ./.git/
+# Copy only dependency files first (better caching)
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY .npmrc ./
+
+# Copy git files for submodules
 COPY .gitmodules ./
+COPY .git ./.git/
 
-# Initialize and update submodules
-RUN git submodule init && git submodule update
+# Initialize submodules (cached if no changes)  
+RUN git submodule init && git submodule update --depth 1
 
-# Copy all workspace packages
-COPY packages/ ./packages/
-COPY apps/ ./apps/
+# Copy only packages that are workspace dependencies
+COPY packages/ui-mui ./packages/ui-mui/
+COPY packages/typescript-config ./packages/typescript-config/
+COPY packages/eslint-config ./packages/eslint-config/
+COPY packages/tailwind-config ./packages/tailwind-config/
 
-# Install dependencies
-RUN npm install -g pnpm
+# Copy frontend package.json first
+COPY apps/docs/frontend/package.json ./apps/docs/frontend/
+
+# Install dependencies (cached if package.json unchanged)
 RUN pnpm install
 
-# Build the app
+# Set PATH globally for all subsequent stages
+ENV PATH="/app/node_modules/.bin:$PATH"
+
+# ===== Builder Stage =====
+FROM deps AS builder
+
+# Copy source code
+COPY apps/docs/frontend/src ./apps/docs/frontend/src/
+COPY apps/docs/frontend/public ./apps/docs/frontend/public/
+COPY apps/docs/frontend/*.config.* ./apps/docs/frontend/
+COPY apps/docs/frontend/tsconfig.json ./apps/docs/frontend/
+
+# Build the application
 WORKDIR /app/apps/docs/frontend
 RUN pnpm run build
 
-# Set NODE_PATH so Node.js can find modules at root level
-ENV NODE_PATH=/app/node_modules
+# ===== Production Runner =====
+FROM arm64v8/node:20.8.1-alpine AS runner
+
+# Install only runtime dependencies
+RUN apk add --no-cache git && npm install -g pnpm
+
+WORKDIR /app
+
+# Copy only necessary files for production
+COPY --from=deps /app/package.json /app/pnpm-workspace.yaml ./
+COPY --from=deps /app/packages/ui-mui ./packages/ui-mui/
+COPY --from=deps /app/packages/typescript-config ./packages/typescript-config/
+COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/
+COPY --from=deps /app/apps/docs/frontend/package.json ./apps/docs/frontend/
+
+# Install only production dependencies
+RUN pnpm install --production --ignore-scripts
+
+# Copy built application
+COPY --from=builder /app/apps/docs/frontend/.next ./apps/docs/frontend/.next/
+COPY --from=builder /app/apps/docs/frontend/public ./apps/docs/frontend/public/
+
+# Set working directory
+WORKDIR /app/apps/docs/frontend
+
+# Create non-root user
+RUN addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 nextjs
+
+# Set ownership
+RUN chown -R nextjs:nodejs .next
+
+# Switch to non-root user
+USER nextjs
 
 # Expose port
 EXPOSE 3000
 
-# Start the app (NODE_PATH makes node_modules accessible)
+# Start the application
 CMD ["pnpm", "start"] 

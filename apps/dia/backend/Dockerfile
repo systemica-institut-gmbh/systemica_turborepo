@@ -1,6 +1,8 @@
-FROM arm64v8/node:20.8.1-alpine
+# syntax=docker/dockerfile:1.4
+# ===== Base Stage =====
+FROM arm64v8/node:20.8.1-alpine AS base
 
-# Add Chromium and dependencies for Puppeteer
+# Install system dependencies for Puppeteer and other tools
 RUN apk add --no-cache \
     ttf-freefont \
     chromium \
@@ -12,33 +14,46 @@ RUN apk add --no-cache \
     libc6-compat \
     git
 
+# Set Puppeteer environment variables
 ENV CHROMIUM_PATH=/usr/bin/chromium-browser
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 
+# Install pnpm globally
+RUN npm install -g pnpm
+
 WORKDIR /app
 
-# Copy root config files first for better layer caching
-COPY package*.json ./
-COPY pnpm-lock.yaml ./
-COPY pnpm-workspace.yaml ./
-COPY turbo.json ./
+# ===== Dependencies Stage =====
+FROM base AS deps
 
-# Copy git files for submodule handling
-COPY .git/ ./.git/
+# Copy only dependency files first (better caching)
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY .npmrc ./
+
+# Copy git files for submodules
 COPY .gitmodules ./
+COPY .git ./.git/
 
-# Initialize and update submodules
-RUN git submodule init && git submodule update
+# Initialize submodules (cached if no changes)
+RUN git submodule init && git submodule update --depth 1
 
-# Copy all source code needed for the build
-COPY apps/dia/backend/ ./apps/dia/backend/
-COPY blueprint/ ./blueprint/
-COPY packages/ ./packages/
+# Copy only necessary workspace packages
+COPY blueprint/shared ./blueprint/shared/
+COPY packages/utils ./packages/utils/
+COPY packages/typescript-config ./packages/typescript-config/
+COPY packages/eslint-config ./packages/eslint-config/
 
-# Install pnpm and dependencies
-RUN npm install -g pnpm
+# Copy backend package.json first
+COPY apps/dia/backend/package.json ./apps/dia/backend/
+
+# Install dependencies (cached if package.json unchanged)
 RUN pnpm install
 
+# ===== Builder Stage =====
+FROM deps AS builder
+
+# Copy entire backend folder (excluding files via .dockerignore)
+COPY apps/dia/backend/ ./apps/dia/backend/
 
 # Build the application
 WORKDIR /app/apps/dia/backend
@@ -48,11 +63,61 @@ RUN pnpm run build
 RUN mkdir -p dist/apps/dia/backend && cp -r templates dist/apps/dia/backend/ || true
 RUN mkdir -p dist/blueprint/shared && cp -r ../../../blueprint/shared/templates dist/blueprint/shared/ || true
 
-# Copy package.json to the final working directory for pnpm start
-RUN cp package.json dist/apps/dia/backend/
+# ===== Production Runner =====
+FROM arm64v8/node:20.8.1-alpine AS runner
 
-# Set final working directory
+# Install minimal runtime dependencies
+RUN apk add --no-cache \
+    ttf-freefont \
+    chromium \
+    nss \
+    freetype \
+    harfbuzz \
+    ca-certificates \
+    libstdc++ \
+    libc6-compat \
+    git && \
+    npm install -g pnpm
+
+# Set Puppeteer environment variables
+ENV CHROMIUM_PATH=/usr/bin/chromium-browser
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+
+WORKDIR /app
+
+# Copy only necessary files for production
+COPY --from=deps /app/package.json /app/pnpm-workspace.yaml ./
+COPY --from=deps /app/blueprint/shared ./blueprint/shared/
+COPY --from=deps /app/packages/utils ./packages/utils/
+COPY --from=deps /app/packages/typescript-config ./packages/typescript-config/
+COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/
+COPY --from=deps /app/apps/dia/backend/package.json ./apps/dia/backend/
+
+# Install only production dependencies
+RUN pnpm install --production --ignore-scripts
+
+# Copy built application
+COPY --from=builder /app/apps/dia/backend/dist ./apps/dia/backend/dist/
+
+# Set working directory to the built application
 WORKDIR /app/apps/dia/backend/dist/apps/dia/backend
+
+# Copy package.json to final location for pnpm start
+COPY --from=builder /app/apps/dia/backend/package.json ./
+
+# Copy environment file to the runtime directory and make production ready
+COPY apps/dia/backend/.env.production ./.env.production
+RUN sed -i 's/NODE_ENV=development/NODE_ENV=production/g' ./.env.production
+
+# Create non-root user for security
+RUN addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 backend
+
+# Set ownership
+RUN chown -R backend:nodejs /app
+
+# Switch to non-root user
+USER backend
 
 # Expose port
 EXPOSE 4001

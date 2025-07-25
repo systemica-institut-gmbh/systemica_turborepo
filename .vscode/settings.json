@@ -33,5 +33,8 @@
     "**/templates/email/**/*.html": "handlebars"
   },
   // Disable CSS validation in HTML files that might contain template syntax
-  "html.validate.styles": false
+  "html.validate.styles": false,
+  "[dockerfile]": {
+    "editor.defaultFormatter": "ms-azuretools.vscode-containers"
+  }
 }

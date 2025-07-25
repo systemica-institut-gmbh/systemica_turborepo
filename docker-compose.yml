@@ -32,12 +32,12 @@ services:
     build:
       context: .
       dockerfile: apps/dia/backend/Dockerfile
+      cache_from:
+        - dia-backend:latest
     container_name: dia-backend
     restart: unless-stopped
     ports:
       - "4001:4001"
-    env_file:
-      - ./apps/dia/backend/.env.production
     environment:
       - NODE_ENV=production
     depends_on:
@@ -47,12 +47,12 @@ services:
     build:
       context: .
       dockerfile: apps/sv/backend/Dockerfile
+      cache_from:
+        - sv-backend:latest
     container_name: sv-backend
     restart: unless-stopped
     ports:
       - "4002:4002"
-    env_file:
-      - ./apps/sv/backend/.env.production
     environment:
       - NODE_ENV=production
     depends_on:
@@ -62,12 +62,12 @@ services:
     build:
       context: .
       dockerfile: apps/docs/backend/Dockerfile
+      cache_from:
+        - docs-backend:latest
     container_name: docs-backend
     restart: unless-stopped
     ports:
       - "4003:4003"
-    env_file:
-      - ./apps/docs/backend/.env.production
     environment:
       - NODE_ENV=production
     depends_on:
@@ -78,17 +78,15 @@ services:
     build:
       context: .
       dockerfile: apps/dia/frontend/Dockerfile
+      cache_from:
+        - dia-frontend:latest
     container_name: dia-frontend
     restart: unless-stopped
     ports:
       - "3001:3000"
-    volumes:
-      - ./apps/dia/frontend:/app/apps/dia/frontend
-      - /app/apps/dia/frontend/.next
     environment:
       - NODE_ENV=production
       - NEXT_PUBLIC_API_URL=http://localhost:4001
-      - WATCHPACK_POLLING=true
     depends_on:
       - dia-backend
 
@@ -96,17 +94,15 @@ services:
     build:
       context: .
       dockerfile: apps/sv/frontend/Dockerfile
+      cache_from:
+        - sv-frontend:latest
     container_name: sv-frontend
     restart: unless-stopped
     ports:
       - "3002:3000"
-    volumes:
-      - ./apps/sv/frontend:/app/apps/sv/frontend
-      - /app/apps/sv/frontend/.next
     environment:
       - NODE_ENV=production
       - NEXT_PUBLIC_API_URL=http://localhost:4002
-      - WATCHPACK_POLLING=true
     depends_on:
       - sv-backend
 
@@ -114,17 +110,15 @@ services:
     build:
       context: .
       dockerfile: apps/docs/frontend/Dockerfile
+      cache_from:
+        - docs-frontend:latest
     container_name: docs-frontend
     restart: unless-stopped
     ports:
       - "3003:3000"
-    volumes:
-      - ./apps/docs/frontend:/app/apps/docs/frontend
-      - /app/apps/docs/frontend/.next
     environment:
       - NODE_ENV=production
       - NEXT_PUBLIC_API_URL=http://localhost:4003
-      - WATCHPACK_POLLING=true
     depends_on:
       - docs-backend
 
