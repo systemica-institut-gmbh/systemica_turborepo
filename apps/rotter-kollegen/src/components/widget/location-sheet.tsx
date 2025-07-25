@@ -14,6 +14,7 @@ import { cn } from "@repo/utils";
 import { locationsData } from "@/config/location";
 import { metropolisSemibold } from "@/fonts/metropolis";
 import { GlowingDot } from "../glowing-dot";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface SheetContentsProps {
     selectedLocationId: string | null;
@@ -23,6 +24,7 @@ interface SheetContentsProps {
 
 export default function LocationSheet() {
     const [isOpen, setIsOpen] = useState(false);
+    const isMobile = useIsMobile();
     const [selectedLocationId, setSelectedLocationId] = useState<string | null>(null);
 
     const handleBack = () => {
@@ -45,20 +47,23 @@ export default function LocationSheet() {
                     <GlowingDot />
                 </Button>
             </SheetTrigger>
-            <SheetContent side={"floating"} className={"hidden flex-col bg-white p-0 shadow-lg md:flex"}>
-                <SheetContents
-                    selectedLocationId={selectedLocationId}
-                    setSelectedLocationId={setSelectedLocationId}
-                    handleBack={handleBack}
-                />
-            </SheetContent>
-            <SheetContent className={"flex w-full flex-col bg-white p-0 shadow-lg md:hidden"}>
-                <SheetContents
-                    selectedLocationId={selectedLocationId}
-                    setSelectedLocationId={setSelectedLocationId}
-                    handleBack={handleBack}
-                />
-            </SheetContent>
+            {isMobile ? (
+                <SheetContent className={"flex w-full flex-col bg-white p-0 shadow-lg md:hidden"}>
+                    <SheetContents
+                        selectedLocationId={selectedLocationId}
+                        setSelectedLocationId={setSelectedLocationId}
+                        handleBack={handleBack}
+                    />
+                </SheetContent>
+            ) : (
+                <SheetContent side={"floating"} className={"flex-col bg-white p-0 shadow-lg"}>
+                    <SheetContents
+                        selectedLocationId={selectedLocationId}
+                        setSelectedLocationId={setSelectedLocationId}
+                        handleBack={handleBack}
+                    />
+                </SheetContent>
+            )}
         </Sheet>
     );
 }

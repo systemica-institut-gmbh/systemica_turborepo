@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Playfair_Display } from "next/font/google";
 import { Source_Serif_4 } from "next/font/google";
 
 import { cn } from "@repo/utils";
@@ -9,8 +8,10 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { footerColumns, navigationLinks } from "@/config/nav";
 import { Logo } from "@/components/logo";
+import { Logo2 } from "@/components/logo2";
 import "../styles/globals.css";
 import LocationSheet from "@/components/widget/location-sheet";
+import { Logo3 } from "@/components/logo3";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -46,7 +47,7 @@ export default function RootLayout({
                     "font-sans font-normal"
                 )}
             >
-                <Header menu={navigationLinks} logo={<Logo />} />
+                <Header menu={navigationLinks} logo={<Logo />} logo2={<Logo2 />} logo3={<Logo3 />} />
                 <div className={"container mt-12 md:mt-[111.67px]"}>{children}</div>
                 <div className={"mt-14 md:mt-24"}>
                     <Footer sections={footerColumns} />

@@ -28,6 +28,8 @@ interface MenuItem {
 
 interface HeaderProps {
     logo?: JSX.Element;
+    logo2?: JSX.Element;
+    logo3?: JSX.Element;
     menu?: MenuItem[];
     auth?: {
         login: {
@@ -41,7 +43,7 @@ interface HeaderProps {
     };
 }
 
-const Header = ({ logo, menu, auth }: HeaderProps) => {
+const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     const [isScrolled, setIsScrolled] = React.useState(false);
 
     React.useEffect(() => {
@@ -60,13 +62,6 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
         <header>
             {/* Desktop Menu */}
             {/* Main container for both navs */}
-            {/* <div
-                className={cn(
-                    "bg-primary z-49 fixed top-0 hidden h-[67.81px] w-full -translate-y-full lg:flex",
-                    isScrolled && "translate-y-0 opacity-100 transition-all duration-300"
-                )}
-            ></div> */}
-
             {/* Primary Nav */}
             <nav
                 className={cn(
@@ -77,13 +72,13 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
                 <div className={"container"}>
                     <div className={"flex w-full items-center justify-between md:px-24"}>
                         {/* Logo on the left */}
-                        <Link className={cn("bg-primary group flex-shrink-0 p-4 pt-8")} href={"/"}>
+                        <Link className={"bg-primary group hidden flex-shrink-0 p-5 pt-10 md:block"} href={"/"}>
                             {logo}
                         </Link>
                         {/* Centered Navigation */}
-                        <div className={"flex p-4 pt-8"}>
+                        <div className={"flex p-4 pt-10"}>
                             <NavigationMenu>
-                                <NavigationMenuList className={"text-secondary gap-1"}>
+                                <NavigationMenuList className={"text-secondary gap-6"}>
                                     {menu?.map((item) => renderMenuItem(item))}
                                 </NavigationMenuList>
                             </NavigationMenu>
@@ -106,20 +101,20 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
             {/* Secondary Colored Navbar */}
             <nav
                 className={cn(
-                    "bg-primary fixed top-0 z-50 hidden w-full -translate-y-full py-5 text-white lg:flex",
+                    "bg-primary fixed top-0 z-50 hidden w-full -translate-y-full py-4 text-white lg:flex",
                     isScrolled && "translate-y-0 opacity-100 transition-all duration-300"
                 )}
             >
                 <div className={"container"}>
                     <div className={"flex w-full items-center justify-between md:px-24"}>
                         {/* Logo on the left */}
-                        <Link className={""} href={"/"}>
-                            {logo}
+                        <Link className={"bg-primary group hidden flex-shrink-0 md:block"} href={"/"}>
+                            {logo2}
                         </Link>
                         {/* Centered Navigation */}
-                        <div className={"flex justify-center"}>
+                        <div className={"flex px-4"}>
                             <NavigationMenu>
-                                <NavigationMenuList className={"hover:bg-primary gap-1"}>
+                                <NavigationMenuList className={"hover:bg-primary gap-6"}>
                                     {menu?.map((item) => renderMenuItem(item))}
                                 </NavigationMenuList>
                             </NavigationMenu>
@@ -147,8 +142,11 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
                 )}
             >
                 <div className={"flex items-center justify-between md:px-24"}>
-                    <Link className={cn("bg-primary group flex-shrink-0 p-4")} href={"/"}>
+                    <Link className={"bg-primary group hidden flex-shrink-0 p-4 md:block"} href={"/"}>
                         {logo}
+                    </Link>
+                    <Link className={"bg-primary group flex-shrink-0 p-5 md:hidden"} href={"/"}>
+                        {logo3}
                     </Link>
                     <Sheet>
                         <SheetTrigger asChild>
@@ -170,8 +168,8 @@ const Header = ({ logo, menu, auth }: HeaderProps) => {
                 )}
             >
                 <div className={"flex items-center justify-between md:px-24"}>
-                    <Link className={cn("bg-primary group flex-shrink-0 p-5")} href={"/"}>
-                        {logo}
+                    <Link className={"bg-primary group flex-shrink-0 py-3"} href={"/"}>
+                        {logo2}
                     </Link>
                     <Sheet>
                         <SheetTrigger asChild>
