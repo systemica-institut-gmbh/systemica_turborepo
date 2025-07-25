@@ -38,7 +38,7 @@ export default function TypewriterText({ text, className }: TypewriterTextProps)
         <span className={className}>
             {displayText}
             <span
-                className={cn("text-secondary opacity-0 transition-opacity", showCursor && "opacity-100")}
+                className={cn("text-primary-foreground opacity-0 transition-opacity", showCursor && "opacity-100")}
                 aria-hidden={"true"}
             >
                 |

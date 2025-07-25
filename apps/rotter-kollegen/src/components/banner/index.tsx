@@ -25,19 +25,18 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
             <div
                 className={cn(
                     "flex flex-col items-start gap-4 md:w-1/2",
-                    !items && "items-center px-6 text-center md:w-full md:px-32"
+                    !items && "px-6 md:w-full md:items-center md:px-32 md:text-center"
                 )}
             >
                 <h1
-                    className={cn(
-                        "text-secondary mb-1 text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl",
-                        metropolis.className
-                    )}
+                    className={
+                        "text-secondary mb-1 font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                    }
                 >
                     {title}
                 </h1>
-                <p className={"text-paragraph text-[#6F7680]"}>{description}</p>
-                <Button className={"text-md mt-6 font-normal uppercase text-white"} asChild>
+                <p className={"text-md md:text-paragraph text-[#6F7680]"}>{description}</p>
+                <Button size={"custom"} className={"text-md mt-6 font-normal uppercase text-white"} asChild>
                     <Link href={buttonUrl}>{buttonText}</Link>
                 </Button>
             </div>

@@ -1,7 +1,10 @@
+"use client";
 import Image from "next/image";
 
-import { Badge } from "@repo/ui-shadcn/badge";
+import AutoScroll from "embla-carousel-auto-scroll";
 import { cn } from "@repo/utils";
+import { Carousel, CarouselContent, CarouselItem } from "@repo/ui-shadcn/carousel";
+
 import { metropolis } from "@/fonts/metropolis";
 
 interface ITeamMember {
@@ -23,39 +26,62 @@ interface TeamWithFourProps {
 
 const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kollegen" }: TeamWithFourProps) => {
     return (
-        <section>
-            <div className={"flex flex-col gap-6"}>
-                <h2
-                    className={cn(
-                        "text-secondary font-metropolis text-xl leading-tight tracking-tight md:text-2xl lg:text-3xl",
-                        metropolis.className
-                    )}
-                >
-                    {title}
-                </h2>
-            </div>
-            <div className={"mt-10 flex flex-wrap items-start gap-6 sm:grid-cols-2 md:mt-10 md:gap-4 lg:grid-cols-4"}>
-                {teamMembers.map((member) => (
-                    <div key={member.name} className={"group flex w-[312px] flex-col"}>
-                        <div className={"relative aspect-square h-[320px] w-full"}>
-                            <Image
-                                src={member.image}
-                                alt={member.title}
-                                fill
-                                className={"object-cover"}
-                                sizes={"(max-width: 767px) 400px, 520px"}
-                                quality={85}
-                                loading={"lazy"}
-                            />
-                        </div>
+        <section className={"max-w-screen w-full overflow-hidden"}>
+            <div className={"mx-auto w-full max-w-[1440px]"}>
+                <div className={"flex flex-col gap-6"}>
+                    <h2
+                        className={
+                            "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                        }
+                    >
+                        {title}
+                    </h2>
+                </div>
+                <div className={"mt-10 w-full"}>
+                    <Carousel
+                        plugins={[
+                            AutoScroll({
+                                stopOnMouseEnter: true,
+                            }),
+                        ]}
+                        opts={{
+                            loop: true,
+                        }}
+                        className={"w-full"}
+                    >
+                        <CarouselContent className={"space-x-2"}>
+                            {teamMembers.map((member, index) => (
+                                <CarouselItem key={index} className={"ml-2 basis-[312px] md:ml-0"}>
+                                    <div className={"group flex flex-col"}>
+                                        <div className={"relative h-[320px] w-[312px]"}>
+                                            <Image
+                                                src={member.image}
+                                                alt={member.title}
+                                                fill
+                                                className={"object-cover"}
+                                                sizes={"312px"}
+                                                quality={85}
+                                                loading={"lazy"}
+                                            />
+                                        </div>
 
-                        <div className={"mt-2 flex flex-col gap-1"}>
-                            <h3 className={"text-md text-secondary font-bold uppercase"}>{member.name}</h3>
-                            <p className={"text-secondary-foreground text-base leading-5"}>{member.title}</p>
-                            <p className={"text-secondary-foreground text-base leading-5"}>{member.location}</p>
-                        </div>
-                    </div>
-                ))}
+                                        <div className={"mt-2 flex flex-col gap-1"}>
+                                            <h3 className={"text-md text-secondary font-bold uppercase"}>
+                                                {member.name}
+                                            </h3>
+                                            <p className={"text-secondary-foreground text-base leading-5"}>
+                                                {member.title}
+                                            </p>
+                                            <p className={"text-secondary-foreground text-base leading-5"}>
+                                                {member.location}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </CarouselItem>
+                            ))}
+                        </CarouselContent>
+                    </Carousel>
+                </div>
             </div>
         </section>
     );
