@@ -12,9 +12,9 @@ import { Calendar, ChevronLeft, Phone } from "lucide-react";
 import { cn } from "@repo/utils";
 
 import { locationsData } from "@/config/location";
-import { metropolisSemibold } from "@/fonts/metropolis";
-import { GlowingDot } from "../glowing-dot";
 import { useIsMobile } from "@/hooks/use-mobile";
+
+import { GlowingDot } from "../glowing-dot";
 
 interface SheetContentsProps {
     selectedLocationId: string | null;
@@ -90,7 +90,7 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                     {!selectedLocationId && (
                         <SheetTitle
                             className={
-                                "text-secondary ml-6 mt-5 flex-grow text-center font-serif text-lg font-bold md:text-2xl"
+                                "text-secondary ml-6 mt-6 flex-grow text-center font-serif text-lg font-bold md:mt-5 md:text-2xl"
                             }
                         >
                             Unsere Standorte
@@ -99,7 +99,7 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                 </div>
             </SheetHeader>
 
-            <div className={"relative flex-1 overflow-hidden"}>
+            <div className={"relative mt-3 flex-1 overflow-hidden md:mt-4"}>
                 {/* Container for both views with sliding animation */}
                 <div
                     className={cn(
@@ -109,7 +109,7 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                 >
                     {/* Location List View */}
                     <div className={"w-1/2 shrink-0 overflow-y-auto px-6 pb-6 2xl:pt-4"}>
-                        <div className={"text-primary grid space-y-4"}>
+                        <div className={"text-primary grid space-y-2"}>
                             {locationsData.map((location) => {
                                 return (
                                     <button
@@ -149,7 +149,11 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                             </Link>
                         </div>
 
-                        <Card className={"mt-24 rounded-2xl border-[#EF3A5733] bg-[#EF3A571A] p-6 2xl:mt-[120px]"}>
+                        <Card
+                            className={
+                                "mt-24 rounded-2xl border-[#EF3A5733] bg-[#EF3A571A] p-6 md:mt-10 2xl:mt-[120px]"
+                            }
+                        >
                             <h4 className={"font-medium text-[#EF3A57] opacity-80"}>Akute Notfälle und Krisen</h4>
                             <p className={"text-[#EF3A57] opacity-80"}>
                                 In akuten psychischen Notfällen oder Krisen wenden Sie sich bitte an die bundesweite
