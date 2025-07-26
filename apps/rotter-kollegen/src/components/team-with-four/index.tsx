@@ -24,7 +24,7 @@ interface TeamWithFourProps {
     title?: string;
 }
 
-const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kollegen" }: TeamWithFourProps) => {
+const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }: TeamWithFourProps) => {
     return (
         <section className={"overflow-hidden"}>
             <div className={"flex flex-col gap-6"}>
