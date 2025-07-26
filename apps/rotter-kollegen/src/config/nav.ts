@@ -8,7 +8,7 @@ export const bannerDetails = {
 
 export const contentSections = [
     {
-        title: "Ambulanz Ulm",
+        title: "Rotter & Kollegen in Ulm",
         links: [
             {
                 name: "Psychotherapie Ulm Privat",
@@ -20,7 +20,7 @@ export const contentSections = [
         ],
     },
     {
-        title: "Ambulanz Stuttgart",
+        title: "Rotter & Kollegen in Stuttgart",
         links: [
             {
                 name: "Psychotherapie Stuttgart Privat",
@@ -32,7 +32,7 @@ export const contentSections = [
         ],
     },
     {
-        title: "Ambulanz Karlsruhe",
+        title: "Rotter & Kollegen in Karlsruhe",
         links: [
             {
                 name: "Psychotherapie Karlsruhe Privat",
