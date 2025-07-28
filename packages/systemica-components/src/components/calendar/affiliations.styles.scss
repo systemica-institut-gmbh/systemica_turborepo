@@ -1,0 +1,34 @@
+.systemica-affiliations {
+
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+
+  .systemica-affiliation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--systemica-text-darker);
+    text-decoration: none;
+
+    &:hover, &:focus-visible {
+      color: var(--systemica-primary);
+    }
+
+    img.affiliation-picture {
+      display: block;
+      width: 200px;
+      height: 100px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .affiliation-name {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+}

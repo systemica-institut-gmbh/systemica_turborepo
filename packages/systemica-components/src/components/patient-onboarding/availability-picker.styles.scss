@@ -1,0 +1,85 @@
+/* FullCalendar CSS imports removed - will be loaded via CDN or local files */
+
+:host {
+  display: block;
+
+  .fc {
+    --fc-border-color: transparent;
+    --fc-today-bg-color: transparent;
+    --fc-event-bg-color: var(--systemica-primary);
+    --fc-small-font-size: 18px;
+
+    .fc-col-header-cell,
+    .fc-timegrid-slot-label {
+      font-family: var(--font-heading);
+      font-style: normal;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    .fc-timegrid-col-events {
+      margin: 0;
+    }
+
+    .fc-event {
+      border-radius: 0px;
+      box-shadow: none;
+      margin-bottom: 0;
+      border: none;
+      cursor: pointer;
+
+      .fc-event-main {
+        text-align: center;
+
+        ion-icon {
+          vertical-align: middle;
+        }
+      }
+
+      &.bad-availability {
+        --fc-event-bg-color: var(--systemica-primary-lighter);
+      }
+    }
+
+    .fc-timegrid-slot:not(.fc-timegrid-slot-label) {
+      --fc-border-color: #d6d8dc;
+      cursor: pointer;
+    }
+
+    .fc-timegrid-cols > table {
+      border-collapse: inherit;
+    }
+
+    /*.fc-timegrid-slots > table {
+      border-right: 1px solid;
+    }*/
+
+    .fc-timegrid-col {
+      --fc-border-color: #d6d8dc;
+
+      &:nth-child(2) {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+        overflow: hidden;
+      }
+
+      &:not(:last-child) {
+        border-right: none;
+      }
+
+      &:last-child {
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+        overflow: hidden;
+      }
+
+      &.fc-timegrid-axis {
+        --fc-border-color: transparent;
+      }
+
+      &:not(.fc-timegrid-axis) {
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+:host {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+
+  --color: var(--systemica-text-dark);
+
+  ::slotted([slot="label"]) {
+    font-weight: 600;
+    font-family: var(--font-heading);
+    color: var(--systemica-text-dark);
+  }
+
+  ::slotted([slot="value"]) {
+    color: var(--color);
+  }
+}
+
+:host(:not(:last-child)) {
+  margin-bottom: 24px;
+}
+
+:host(.vertical) {
+  flex-direction: column;
+  gap: 8px;
+}
+
+:host(.grid) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-auto-rows: auto;
+  grid-auto-flow: dense;
+
+  ::slotted([slot="label"]) {
+    grid-column: 1/2;
+  }
+
+  ::slotted([slot="value"]) {
+    grid-column: 2/3;
+  }
+}
+
+:host(.primary) {
+  --color: var(--systemica-primary-lighter);
+
+  ::slotted([slot="value"]) {
+    font-size: 22px;
+    font-weight: 700;
+  }
+}
+
+:host(.light) {
+  --color: var(--systemica-text);
+}

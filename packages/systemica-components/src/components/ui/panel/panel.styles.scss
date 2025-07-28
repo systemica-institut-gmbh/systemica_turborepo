@@ -1,0 +1,92 @@
+:host {
+
+  --background: #F2F4F5;
+  --border-radius: 16px;
+  --padding: 24px;
+  --border-color: transparent;
+  --border: 0;
+  --color: var(--systemica-text);
+  display: block;
+  font-size: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  display: block;
+  position: relative;
+
+  .systemica-panel-outer {
+    background: var(--background);
+    color: var(--color);
+    padding: var(--padding);
+
+
+    border-style: solid;
+    border-width: var(--border);
+    border-color: var(--border-color);
+    border-radius: var(--border-radius);
+  }
+
+
+
+  .systemica-panel-inner {
+    display: flex;
+    gap: 16px;
+  }
+
+  .systemica-panel-content {
+    width: 100%;
+  }
+
+  ::slotted(*:not([slot])) {
+    margin-top: 0;
+  }
+
+  ::slotted([slot="icon"]) {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  ::slotted([slot="image"]) {
+    height: 100% !important;
+    max-width: 240px !important;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+}
+
+
+
+:host(.systemica-panel-primary) {
+  --border-color: #D0E9E9;
+  --background: var(--systemica-primary-light);
+  --color: var(--systemica-primary-lighter);
+  --border: 1px;
+  font-size: 18px;
+
+  ::slotted(:not([slot])) {
+    margin: 0;
+  }
+}
+
+:host(.systemica-panel-error) {
+  --border-color: #EDC6CD;
+  --background: #EF3A571A;
+  --color: #EF3A57CC;
+  --border: 1px;
+  font-size: 18px;
+
+  ::slotted(p) {
+    margin: 0;
+  }
+}
+
+:host(.systemica-panel-white) {
+  --border-color: var(--systemica-border);
+  --border: 1px;
+  --background: white;
+
+  ::slotted(p) {
+    width: 65%;
+  }
+}

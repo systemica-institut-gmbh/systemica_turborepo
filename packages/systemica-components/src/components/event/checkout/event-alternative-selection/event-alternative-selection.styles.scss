@@ -1,0 +1,15 @@
+:host {
+  font-size: 18px;
+
+
+  ion-item {
+    --color-hover: var(--systemica-primary);
+    --color: var(--systemica-text-dark);;
+  }
+
+  ion-icon {
+    margin-inline-end: 8px;
+    color: inherit;
+    font-size: .95em;
+  }
+}

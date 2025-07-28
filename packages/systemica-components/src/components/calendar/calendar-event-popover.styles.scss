@@ -1,0 +1,89 @@
+.calendar-event-popover::part(content) {
+  --width: 320px;
+  --max-width: 320px;
+}
+
+systemica-calendar-event-popover{
+  padding: 16px;
+  display: block;
+  box-sizing: border-box;
+
+  h3, p {
+    margin-top: 0;
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: var(--systemica-text-darker);
+  }
+
+  hr {
+    border-top: 1px solid var(--systemica-primary);
+  }
+
+  ion-list {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  ion-item {
+    --padding-start: 0px;
+    --padding-end: 0px;
+    --min-height: unset;
+
+    ion-icon {
+      margin-inline-end: 8px;
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      margin-bottom: 2px;
+    }
+
+    ion-label {
+      margin-top: 2px;
+      margin-bottom: 2px;
+    }
+  }
+
+  .event-instructor {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    img {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    > div > *{
+      display: block;
+    }
+
+    strong {
+      color: var(--systemica-text-dark);
+    }
+
+    small {
+      color: var(--systemica-text);
+    }
+  }
+
+  .event-actions {
+    display: flex;
+    gap: 8px;
+
+    ion-button:only-child {
+      width: 100%;
+    }
+  }
+}

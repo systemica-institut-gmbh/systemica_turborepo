@@ -1,0 +1,51 @@
+.systemica-next-event-widget {
+  display: block;
+
+  systemica-panel {
+    --padding: 16px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  ion-icon {
+    flex-shrink: 0;
+  }
+
+  ion-button.button-clear {
+    font-size: 14px;
+  }
+
+  .panel-header {
+    font-weight: 500;
+    line-height: 24px;
+    margin-bottom: 24px;
+    color: var(--systemica-text-dark);
+  }
+
+
+  .event-day {
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--systemica-text-dark);
+    margin-bottom: 16px;
+    font-family: var(--font-heading);
+  }
+
+
+  .panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .event-location, .event-time {
+      display: flex;
+      align-items: center;
+
+      ion-icon {
+        margin-right: 6px;
+      }
+    }
+  }
+
+}

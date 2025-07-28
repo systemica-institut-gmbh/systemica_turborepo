@@ -1,0 +1,43 @@
+.systemica-workshop-event-form {
+
+  line-height: 1.5;
+
+  ion-list {
+    grid-column: 1/-1;
+  }
+
+  ion-item ion-checkbox a {
+    pointer-events: all;
+  }
+
+  ion-radio-group {
+
+    .radio-group-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(max(calc(50% - 15px), 150px), 1fr));
+      gap: 30px;
+    }
+
+
+    ion-item {
+      --min-height: 60px;
+      --border-width: 1px;
+      --inner-border-width: 0px;
+      --border-radius: 4px;
+
+      ion-radio::part(label) {
+        color: var(--systemica-text) !important;
+      }
+
+      ion-radio.radio-checked::part(label) {
+        color: var(--systemica-text-dark) !important;
+      }
+
+      &:has(.radio-checked) {
+        --border-color: var(--systemica-primary);
+        --border-width: 2px;
+      }
+    }
+  }
+
+}
