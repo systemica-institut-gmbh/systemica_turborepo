@@ -7,17 +7,20 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"],
+      "@/*": ["./*"],
       "@components/*": ["./components/*"],
       "@public/*": ["./public/*"],
       "@interfaces/*": ["./interfaces/*"],
       "@utils/*": ["./utils/*"]
-    }
+    },
+    "jsx": "preserve",
+    "jsxImportSource": "react"
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
     "next-env.d.ts",
+    "declarations.d.ts",
     "next.config.js",
     ".next/types/**/*.ts"
   ],

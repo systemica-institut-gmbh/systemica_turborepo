@@ -1,99 +1,93 @@
-const fs = require('fs');
-const path = require('path');
-const nodemailer = require('nodemailer');
+const fs = require("fs");
+const path = require("path");
+const nodemailer = require("nodemailer");
 
-import { EmailAttachment, UserFormAnswers } from '@/interfaces';
+import { EmailAttachment, UserFormAnswers } from "@interfaces/index";
 
-const {
-  EmailHost,
-  EmailPort,
-  EmailUser,
-  EmailPassword,
-  EmailFrom,
-} = require('./constants');
+const { EmailHost, EmailPort, EmailUser, EmailPassword, EmailFrom } = require("./constants");
 
 export const sendSMTPMail = async (
-  submissionEmail: string,
-  subject: string,
-  userFormAnswers: UserFormAnswers,
-  attachments?: EmailAttachment[]
+    submissionEmail: string,
+    subject: string,
+    userFormAnswers: UserFormAnswers,
+    attachments?: EmailAttachment[]
 ) => {
-  let transporter = nodemailer.createTransport({
-    host: EmailHost,
-    port: EmailPort,
-    auth: {
-      user: EmailUser,
-      pass: EmailPassword,
-    },
-  });
+    let transporter = nodemailer.createTransport({
+        host: EmailHost,
+        port: EmailPort,
+        auth: {
+            user: EmailUser,
+            pass: EmailPassword,
+        },
+    });
 
-  const userResponse = generateResponseHtml(userFormAnswers);
+    const userResponse = generateResponseHtml(userFormAnswers);
 
-  const processedAttachments = attachments?.map((att) => ({
-    filename: att.filename,
-    content: att.content,
-    contentType: att.contentType,
-  }));
+    const processedAttachments = attachments?.map((att) => ({
+        filename: att.filename,
+        content: att.content,
+        contentType: att.contentType,
+    }));
 
-  let mailOptions = {
-    from: EmailFrom,
-    to: submissionEmail,
-    // to: 'hassshaks1233@gmail.com',
-    subject: subject,
-    html: userResponse,
-    attachments: processedAttachments ?? [],
-  };
+    let mailOptions = {
+        from: EmailFrom,
+        to: submissionEmail,
+        // to: 'hassshaks1233@gmail.com',
+        subject: subject,
+        html: userResponse,
+        attachments: processedAttachments ?? [],
+    };
 
-  let info = await transporter.sendMail(mailOptions);
+    let info = await transporter.sendMail(mailOptions);
 
-  transporter.close();
-  console.log(info);
-  return info?.messageId;
+    transporter.close();
+    console.log(info);
+    return info?.messageId;
 };
 
 const generateResponseHtml = (userFormAnswers: UserFormAnswers) => {
-  let questionGroupsHtml = '';
-  let questionnairesHtml = '';
+    let questionGroupsHtml = "";
+    let questionnairesHtml = "";
 
-  const { questionGroups, questionnaire } = userFormAnswers;
+    const { questionGroups, questionnaire } = userFormAnswers;
 
-  if (questionGroups) {
-    questionGroupsHtml = questionGroups
-      .map((group) => {
-        return `
+    if (questionGroups) {
+        questionGroupsHtml = questionGroups
+            .map((group) => {
+                return `
           <tr>
             <th colspan="3">${group.title}</th>
           </tr>
           ${group.responses
-            .map((response) => {
-              return `
+              .map((response) => {
+                  return `
                 <tr>
                   <td>${response.title}</td>
                   <td>${response.response}</td>
                 </tr>
               `;
-            })
-            .join('')}
+              })
+              .join("")}
         `;
-      })
-      .join('\n');
-  }
+            })
+            .join("\n");
+    }
 
-  if (questionnaire?.responses) {
-    questionnairesHtml = questionnaire.responses
-      .map((question) => {
-        return `
+    if (questionnaire?.responses) {
+        questionnairesHtml = questionnaire.responses
+            .map((question) => {
+                return `
         <tr>
           <td style="width: 70%;">${question.question}</td>
           <td>${question.reponseText}</td>
           <td>${question.reponseVal}</td>
         </tr>
       `;
-      })
-      .join('\n');
-  }
+            })
+            .join("\n");
+    }
 
-  const mappedHtml = `
+    const mappedHtml = `
     <div>
       <table style="margin-bottom: 4rem">
         ${questionGroupsHtml}
@@ -101,8 +95,8 @@ const generateResponseHtml = (userFormAnswers: UserFormAnswers) => {
     </div>
 
    ${
-     questionnaire.responses?.length
-       ? ` <div>
+       questionnaire.responses?.length
+           ? ` <div>
       <h4>${questionnaire?.title}</h4>
       <table>
         <tr>
@@ -113,17 +107,14 @@ const generateResponseHtml = (userFormAnswers: UserFormAnswers) => {
         ${questionnairesHtml}
       </table>
     </div>`
-       : ''
+           : ""
    }
   `;
 
-  const filePath = path.join('public', 'docs', 'form-email.html');
-  let responseHtml = fs.readFileSync(filePath, 'utf-8') as string;
+    const filePath = path.join("public", "docs", "form-email.html");
+    let responseHtml = fs.readFileSync(filePath, "utf-8") as string;
 
-  responseHtml = responseHtml.replace(
-    '<!-- form-data -->',
-    mappedHtml
-  );
+    responseHtml = responseHtml.replace("<!-- form-data -->", mappedHtml);
 
-  return responseHtml;
+    return responseHtml;
 };

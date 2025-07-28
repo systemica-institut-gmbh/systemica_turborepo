@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3005",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint --max-warnings 0",
@@ -17,6 +17,7 @@
     "@mui/icons-material": "^7.1.0",
     "@mui/material": "^7.1.0",
     "axios": "^1.9.0",
+    "systemica-components": "workspace:*",
     "cookies-next": "^4.2.1",
     "framer-motion": "^11.11.13",
     "next": "^15.3.3",
@@ -26,19 +27,19 @@
     "react-icons": "^5.2.1",
     "react-multi-carousel": "^2.8.5",
     "react-toastify": "^10.0.5",
-    "sharp": "^0.33.4",
-    "components": "workspace:*"
+    "sharp": "^0.33.4"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@tailwindcss/postcss": "^4.1.8",
+    "@tailwindcss/postcss": "^4.1.11",
     "@types/node": "^22.15.4",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.1",
     "autoprefixer": "^10.4.21",
     "eslint": "^9.17.0",
-    "tailwindcss": "^4.1.8",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3"
   }
 }
