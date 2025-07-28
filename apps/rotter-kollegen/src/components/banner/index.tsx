@@ -4,8 +4,6 @@ import { Check } from "lucide-react";
 import { Button } from "@repo/ui-shadcn/button";
 import { cn } from "@repo/utils";
 
-import { metropolis } from "@/fonts/metropolis";
-
 interface BannerProps {
     title?: string;
     description?: string;
