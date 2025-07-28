@@ -1,7 +1,9 @@
 import Link from "next/link";
+import React from "react";
 
 import { cn } from "@repo/utils";
 
+// Interfaces
 interface Link {
     name: string;
     href: string;
@@ -17,63 +19,61 @@ interface FooterProps {
     administrativeSection?: Section;
 }
 
-const Footer = ({ contentSections = [], administrativeSection }: FooterProps) => {
-    // Calculate how many columns we need for content (max 3)
-    const contentColumns = Math.min(contentSections.length, 3);
+export const Footer = ({ contentSections = [], administrativeSection }: FooterProps) => {
+    const hasContent = contentSections.length > 0;
     const hasAdmin = !!administrativeSection;
 
-    // Determine the admin column position
-    const getAdminPosition = () => {
-        if (!hasAdmin) return "";
-        if (contentColumns === 0) return "md:col-span-1";
-        if (contentColumns === 1) return "md:col-span-1 md:col-start-2";
-        if (contentColumns === 2) return "md:col-span-1 md:col-start-3";
-        return "lg:col-span-1 lg:col-start-4";
-    };
-
-    // Split content sections into columns
-    const columns = [];
-    for (let i = 0; i < contentColumns; i++) {
-        columns.push(contentSections.filter((_, index) => index % contentColumns === i));
+    // Don't render anything if there's no content and no admin section.
+    if (!hasContent && !hasAdmin) {
+        return null;
     }
 
     return (
         <section className={"bg-primary border-t text-white"}>
             <div className={"container"}>
                 <footer className={"py-20 md:px-24"}>
+                    {/*
+                      ## OUTER GRID
+                      This grid's only job is to separate the content area from the admin area.
+                      - Mobile: 1 column (content stacks above admin)
+                      - sm+: 2 columns (1 for content, 1 for admin)
+                      - lg+: 3 columns (2 for content, 1 for admin)
+                      - xl+: 4 columns (3 for content, 1 for admin)
+                    */}
                     <div
                         className={cn(
-                            "grid gap-8 gap-y-16",
-                            !hasAdmin && contentColumns === 1 && "md:grid-cols-1",
-                            !hasAdmin && contentColumns === 2 && "md:grid-cols-2",
-                            !hasAdmin && contentColumns === 3 && "md:grid-cols-3",
-                            hasAdmin && contentColumns === 0 && "md:grid-cols-1",
-                            hasAdmin && contentColumns === 1 && "md:grid-cols-2",
-                            hasAdmin && contentColumns === 2 && "md:grid-cols-3",
-                            hasAdmin && contentColumns === 3 && "md:grid-cols-3 lg:grid-cols-4"
+                            "grid grid-cols-1 gap-y-16",
+                            hasAdmin && hasContent && "sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3 xl:grid-cols-4"
                         )}
                     >
-                        {/* Content columns */}
-                        {columns.map((columnSections, colIndex) => (
-                            <div key={colIndex} className={"md:col-span-1"}>
-                                {columnSections.map((section, sectionIndex) => (
-                                    <SectionContent
-                                        key={sectionIndex}
-                                        section={section}
-                                        className={sectionIndex > 0 ? "mt-8" : ""}
-                                    />
-                                ))}
-                            </div>
-                        ))}
-
-                        {/* Administrative section */}
-                        {administrativeSection && (
+                        {/*
+                          ## CONTENT WRAPPER
+                          This wrapper holds all the content sections. It's also a grid itself (the "inner grid").
+                          It spans N-1 columns of the OUTER grid, leaving the last column for the admin section.
+                        */}
+                        {hasContent && (
                             <div
                                 className={cn(
-                                    "order-last", // Mobile: always last
-                                    getAdminPosition()
+                                    "grid grid-cols-1 gap-8",
+                                    // The content area gets more columns on wider screens
+                                    "lg:grid-cols-2 xl:grid-cols-3",
+                                    // These classes make it span the correct number of columns in the outer grid
+                                    hasAdmin && "sm:col-span-1 lg:col-span-2 xl:col-span-3"
                                 )}
                             >
+                                {contentSections.map((section, index) => (
+                                    <SectionContent key={index} section={section} />
+                                ))}
+                            </div>
+                        )}
+
+                        {/*
+                          ## ADMINISTRATIVE WRAPPER
+                          This is the last item in the OUTER grid, so it automatically
+                          takes up the last column on any screen size where the grid is active.
+                        */}
+                        {administrativeSection && (
+                            <div className={cn(!hasContent && "col-span-full")}>
                                 <SectionContent section={administrativeSection} />
                             </div>
                         )}
@@ -83,6 +83,8 @@ const Footer = ({ contentSections = [], administrativeSection }: FooterProps) =>
         </section>
     );
 };
+
+// --- Helper Components (Unchanged) ---
 
 const SectionContent = ({ section, className = "" }: { section: Section; className?: string }) => (
     <div className={cn("mb-8 last:mb-0", className)}>
@@ -109,5 +111,3 @@ const UnderlineLink = ({ children, href }: { children: React.ReactNode; href: st
         </Link>
     </span>
 );
-
-export { Footer };
