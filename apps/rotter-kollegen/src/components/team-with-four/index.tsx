@@ -1,11 +1,9 @@
 "use client";
 import Image from "next/image";
+import React from "react";
 
 import AutoScroll from "embla-carousel-auto-scroll";
-import { cn } from "@repo/utils";
 import { Carousel, CarouselContent, CarouselItem } from "@repo/ui-shadcn/carousel";
-
-import { metropolis } from "@/fonts/metropolis";
 
 interface ITeamMember {
     name: string;
@@ -25,6 +23,15 @@ interface TeamWithFourProps {
 }
 
 const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }: TeamWithFourProps) => {
+    const autoScroll = React.useRef(
+        AutoScroll({
+            speed: 1, // Adjust speed as needed
+            stopOnInteraction: false, // Continue scrolling after user interaction
+            stopOnMouseEnter: true, // This is the key option to pause on hover
+            playOnInit: true,
+        })
+    );
+
     return (
         <section className={"overflow-hidden"}>
             <div className={"flex flex-col gap-6"}>
@@ -38,18 +45,16 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }:
             </div>
             <div className={"mt-10"}>
                 <Carousel
-                    plugins={[
-                        AutoScroll({
-                            stopOnMouseEnter: true,
-                        }),
-                    ]}
+                    plugins={[autoScroll.current]}
                     opts={{
+                        align: "start",
                         loop: true,
                     }}
+                    className={"w-full"}
                 >
                     <CarouselContent className={"space-x-2"}>
                         {teamMembers.map((member, index) => (
-                            <CarouselItem key={index} className={"ml-2 basis-[312px] md:ml-0"}>
+                            <CarouselItem key={index} className={"ml-2 basis-[312px] lg:ml-0"}>
                                 <div className={"group flex flex-col"}>
                                     <div className={"relative h-[320px] w-[312px]"}>
                                         <Image
@@ -62,7 +67,6 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }:
                                             loading={"lazy"}
                                         />
                                     </div>
-
                                     <div className={"mt-2 flex flex-col gap-1"}>
                                         <h3 className={"text-md text-secondary font-bold uppercase"}>{member.name}</h3>
                                         <p className={"text-secondary-foreground text-base leading-5"}>
@@ -81,4 +85,5 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }:
         </section>
     );
 };
+
 export { TeamWithFour };
