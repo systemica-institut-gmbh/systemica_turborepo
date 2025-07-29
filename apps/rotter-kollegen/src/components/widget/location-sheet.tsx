@@ -72,7 +72,7 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
     const selectedLocation = selectedLocationId ? locationsData.find((loc) => loc.id === selectedLocationId) : null;
 
     return (
-        <>
+        <div className={"flex h-full flex-col"}>
             <SheetHeader className={"relative p-0 pb-0"}>
                 <div className={"flex w-fit items-center justify-between"}>
                     {selectedLocationId && (
@@ -99,8 +99,7 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                 </div>
             </SheetHeader>
 
-            <div className={"relative mt-3 flex-1 overflow-hidden md:mt-4"}>
-                {/* Container for both views with sliding animation */}
+            <div className={"flex flex-1 flex-col overflow-hidden"}>
                 <div
                     className={cn(
                         "flex h-full w-[200%] transition-transform duration-300 ease-in-out",
@@ -108,52 +107,57 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                     )}
                 >
                     {/* Location List View */}
-                    <div className={"w-1/2 shrink-0 overflow-y-auto px-6 pb-6 2xl:pt-4"}>
-                        <div className={"text-primary grid space-y-2"}>
-                            {locationsData.map((location) => {
-                                return (
-                                    <button
-                                        key={location.id}
-                                        onClick={() => setSelectedLocationId(location.id)}
-                                        className={
-                                            "md:text-paragraph flex w-fit items-center gap-2 font-medium transition-colors hover:opacity-70"
-                                        }
-                                    >
-                                        {location.name}
-                                        <Image src={"/ChevronRight.svg"} width={7} height={12} alt={"ChevronRight"} />
-                                    </button>
-                                );
-                            })}
+                    <div className={"flex h-full w-1/2 shrink-0 flex-col px-6 pb-6 pt-4"}>
+                        <div className={"flex-1"}>
+                            <div className={"text-primary grid space-y-2"}>
+                                {locationsData.map((location) => {
+                                    return (
+                                        <button
+                                            key={location.id}
+                                            onClick={() => setSelectedLocationId(location.id)}
+                                            className={
+                                                "md:text-paragraph flex w-fit items-center gap-2 font-medium transition-colors hover:opacity-70"
+                                            }
+                                        >
+                                            {location.name}
+                                            <Image
+                                                src={"/ChevronRight.svg"}
+                                                width={7}
+                                                height={12}
+                                                alt={"ChevronRight"}
+                                            />
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            <Separator className={"mt-6 2xl:mt-8"} />
+
+                            <div className={"mt-6 grid 2xl:mt-8"}>
+                                <h3 className={"md:text-paragraph text-secondary font-medium"}>Kontaktaufnahme</h3>
+                                <p className={"md:text-paragraph text-[#6F7680]"}>
+                                    Bitte kontaktieren Sie uns telefonisch oder mittels unseres Kontaktformulars.
+                                </p>
+                                <Link
+                                    href={"tel:+4900000000"}
+                                    className={"text-primary-foreground mt-4 flex items-center gap-2 hover:opacity-75"}
+                                >
+                                    <Phone className={"h-5 w-5"} />
+                                    <span className={"md:text-paragraph text-primary-foreground"}>+49 0000 0000</span>
+                                </Link>
+                                <Link
+                                    href={"tel:+4900000000"}
+                                    className={
+                                        "text-primary-foreground mt-[6px] flex items-center gap-2 hover:opacity-75"
+                                    }
+                                >
+                                    <Calendar className={"h-5 w-5"} />
+                                    <span className={"md:text-paragraph text-primary-foreground"}>Termin anfragen</span>
+                                </Link>
+                            </div>
                         </div>
 
-                        <Separator className={"mt-6 2xl:mt-8"} />
-
-                        <div className={"mt-6 grid 2xl:mt-8"}>
-                            <h3 className={"md:text-paragraph text-secondary font-medium"}>Kontaktaufnahme</h3>
-                            <p className={"md:text-paragraph text-[#6F7680]"}>
-                                Bitte kontaktieren Sie uns telefonisch oder mittels unseres Kontaktformulars.
-                            </p>
-                            <Link
-                                href={"tel:+4900000000"}
-                                className={"text-primary-foreground mt-4 flex items-center gap-2 hover:opacity-75"}
-                            >
-                                <Phone className={"h-5 w-5"} />
-                                <span className={"md:text-paragraph text-primary-foreground"}>+49 0000 0000</span>
-                            </Link>
-                            <Link
-                                href={"tel:+4900000000"}
-                                className={"text-primary-foreground mt-[6px] flex items-center gap-2 hover:opacity-75"}
-                            >
-                                <Calendar className={"h-5 w-5"} />
-                                <span className={"md:text-paragraph text-primary-foreground"}>Termin anfragen</span>
-                            </Link>
-                        </div>
-
-                        <Card
-                            className={
-                                "mt-24 rounded-2xl border-[#EF3A5733] bg-[#EF3A571A] p-6 md:mt-10 2xl:mt-[120px]"
-                            }
-                        >
+                        <Card className={"mt-auto rounded-2xl border-[#EF3A5733] bg-[#EF3A571A] p-6"}>
                             <h4 className={"font-medium text-[#EF3A57] opacity-80"}>Akute Notfälle und Krisen</h4>
                             <p className={"text-[#EF3A57] opacity-80"}>
                                 In akuten psychischen Notfällen oder Krisen wenden Sie sich bitte an die bundesweite
@@ -163,7 +167,7 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                     </div>
 
                     {/* Location Detail View */}
-                    <div className={"w-1/2 shrink-0 overflow-y-auto px-6 pb-5 2xl:pt-4"}>
+                    <div className={"w-1/2 shrink-0 overflow-y-auto px-6 pb-5 pt-4"}>
                         {selectedLocation && (
                             <div className={"grid space-y-4"}>
                                 <div className={"text-secondary font-serif text-lg font-bold md:text-2xl"}>
@@ -199,6 +203,6 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                     </div>
                 </div>
             </div>
-        </>
+        </div>
     );
 }

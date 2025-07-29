@@ -9,14 +9,14 @@ export const locationsData = [
     {
         id: "karlsruhe",
         name: "Karlsruhe",
-        address: ["Beispielstraße 1", "76133 Karlsruhe"],
+        address: ["Rotter & Kollegen", "Ettlinger Str. 59", "76137 Karlsruhe"],
         navigationLink: "https://www.google.com/maps/place/Ettlinger+Str.+59%2C+76137+Karlsruhe",
         locationLink: "#",
     },
     {
         id: "stuttgart",
         name: "Stuttgart",
-        address: ["Musterweg 5", "70173 Stuttgart"],
+        address: ["Rotter & Kollegen", "Martin-Luther-Straße 22", "70372 Stuttgart"],
         navigationLink: "https://www.google.com/maps/place/Martin-Luther-Stra%C3%9Fe+22%2C+70372+Stuttgart",
         locationLink: "#",
     },

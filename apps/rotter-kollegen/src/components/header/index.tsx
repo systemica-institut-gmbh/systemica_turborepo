@@ -160,7 +160,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                     </Link>
                     <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                         <SheetTrigger asChild>
-                            <Button variant={"ghost"} size={"icon"}>
+                            <Button variant={"ghost"} className={"rounded-full"} size={"icon"}>
                                 <HamburgerIcon />
                             </Button>
                         </SheetTrigger>
@@ -183,7 +183,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                     </Link>
                     <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                         <SheetTrigger asChild>
-                            <Button variant={"ghost"} className={"text-white"} size={"icon"}>
+                            <Button variant={"ghost"} className={"rounded-full text-white"} size={"icon"}>
                                 <HamburgerIcon />
                             </Button>
                         </SheetTrigger>
