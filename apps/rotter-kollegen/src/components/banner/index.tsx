@@ -34,9 +34,11 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
                     {title}
                 </h1>
                 <p className={"text-md md:text-paragraph text-[#6F7680]"}>{description}</p>
-                <Button size={"custom"} className={"text-md mt-6 font-normal uppercase text-white"} asChild>
-                    <Link href={buttonUrl}>{buttonText}</Link>
-                </Button>
+                <Link href={"/kontakt"}>
+                    <Button size={"custom"} className={"text-md mt-6 font-normal uppercase text-white"}>
+                        {buttonText}
+                    </Button>
+                </Link>
             </div>
             {items && (
                 <div className={cn(items && "md:w-1/3")}>
