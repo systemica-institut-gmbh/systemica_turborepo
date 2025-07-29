@@ -46,7 +46,7 @@ const SectionComponentSwitch = ({
                         case "downloads":
                             return <DownloadsCard key={index} section={section} />;
                         case "infoEvents":
-                            return <InfoEventsSection section={section} />;
+                            return <InfoEventsSection key={index} section={section} />;
                         default:
                             break;
                     }
@@ -78,7 +78,7 @@ const SectionComponentSwitch = ({
                             case "shadedParagraph":
                                 return <ShadedParagraph key={index} section={section} />;
                             case "infoEvents":
-                                return <InfoEventsSection section={section} />;
+                                return <InfoEventsSection key={index} section={section} />;
                             default:
                                 break;
                         }
@@ -98,7 +98,7 @@ const SectionComponentSwitch = ({
                             case "downloads":
                                 return <DownloadsCard key={index} section={section} />;
                             case "infoEvents":
-                                return <InfoEventsSection section={section} />;
+                                return <InfoEventsSection key={index} section={section} />;
                             default:
                                 break;
                         }

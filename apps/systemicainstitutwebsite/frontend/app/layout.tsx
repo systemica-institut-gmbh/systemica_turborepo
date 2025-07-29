@@ -23,9 +23,15 @@ export default function RootLayout({
             <head>
                 <Script
                     type="module"
-                    src="https://stagingcomponents.systemica-institut.de/components.esm.js"
+                    src="/systemica-components/components/components.esm.js"
                     strategy="beforeInteractive"
-                    crossOrigin="anonymous"
+                />
+                <Script
+                    id="stencil-asset-path"
+                    strategy="beforeInteractive"
+                    dangerouslySetInnerHTML={{
+                        __html: `window.stencil = window.stencil || {}; window.stencil.assetPath = '/systemica-components/';`,
+                    }}
                 />
             </head>
             <body

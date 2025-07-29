@@ -1,4 +1,19 @@
-@import url('https://stagingcomponents.systemica-institut.de/components.css');
+/* ===== THIRD-PARTY LIBRARIES ===== */
+/* FullCalendar CSS (required for calendar functionality) */
+@import url('/systemica-components/fullcalendar-common.css');
+@import url('/systemica-components/fullcalendar-daygrid.css');
+@import url('/systemica-components/fullcalendar-timegrid.css');
+@import url('/systemica-components/fullcalendar-list.css');
+
+/* Swiper CSS (for slider components) */
+@import url('/systemica-components/swiper.css');
+
+/* ===== DESIGN SYSTEM ===== */
+/* Systemica Global CSS (includes Ionic core + design system variables + base styles) */
+@import url('/systemica-components/global/global.css');
+
+/* Systemica Components CSS (web component styles) */
+@import url('/systemica-components/components/components.css');
 
 @tailwind base;
 @tailwind components;
@@ -68,20 +83,62 @@ table tr td {
   animation: vibrate 6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* input border */
+/* Material-UI Input overrides with higher specificity */
 .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-color: #219293;
+  border-color:   #219293 !important;
 }
 
-/* input label */
 .MuiFormLabel-root.Mui-focused {
-  color: #219293;
+  color: #219293 !important;
 }
 
-/* radio button color */
-input[type='radio'],
-input[type='checkbox'] {
-  accent-color: #219293;
+.MuiInputLabel-root.Mui-focused {
+  color: #219293 !important;
+}
+
+/* Radio and checkbox overrides */
+.MuiRadio-root.Mui-checked {
+  color: #219293 !important;
+}
+
+.MuiCheckbox-root.Mui-checked {
+  color: #219293 !important;
+}
+
+input[type='radio']:checked {
+  accent-color: #219293 !important;
+}
+
+input[type='checkbox']:checked {
+  accent-color: #219293 !important;
+}
+
+/* Material-UI Accordion styling to match old site */
+.MuiAccordion-root {
+  border-radius: 12px !important;
+  background-color: white !important;
+  box-shadow: none !important;
+}
+
+.MuiAccordionSummary-root {
+  font-size: 18px !important;
+  line-height: 26px !important;
+  font-weight: 500 !important;
+  color: var(--systemica-text-dark) !important;
+  background-color: transparent !important;
+}
+
+.MuiAccordionDetails-root {
+  padding: 0 16px 16px 16px !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 24px !important;
+  color: var(--systemica-text-darker) !important;
+  background-color: transparent !important;
+}
+
+.MuiAccordionSummary-expandIconWrapper {
+  color: var(--systemica-text-dark) !important;
 }
 
 /* hide tabs scrollbar */
