@@ -1,84 +1,203 @@
-# Turborepo starter
+# Systemica Components Integration - API Route Approach
 
-This Turborepo starter is maintained by the Turborepo core team.
+## Overview
 
-## Using this example
+This project integrates Systemica components locally using a custom Next.js API route instead of external CDN links. This document explains why this approach was chosen and how it works.
 
-Run the following command:
+## 🎯 Why API Route Approach?
 
-```sh
-npx create-turbo@latest
+### The Problem
+Systemica components require access to multiple file types from the `packages/systemica-components/dist/` directory:
+- JavaScript files (`components.esm.js`, lazy-loaded chunks)
+- CSS files (`components.css`, `global.css`)
+- Assets (SVG icons, images)
+- Dependencies (FullCalendar, Swiper, Ionic CSS)
+
+Next.js can only serve static files from the `public/` directory, but our components are in `packages/systemica-components/dist/` which is outside the public directory.
+
+### The Solution
+We created a custom API route `/api/systemica-components/[...path]` that acts as a virtual file server, making the components directory accessible via HTTP URLs.
+
+## 🔧 How It Works
+
+### 1. API Route Structure
+```
+/api/systemica-components/[...path]/route.ts
 ```
 
-## What's inside?
+### 2. File Serving Logic
+```typescript
+// Serves files from packages/systemica-components/dist/
+const packagePath = path.join(process.cwd(), "../../../packages/systemica-components/dist", filePath);
 
-This Turborepo includes the following packages/apps:
+// Handles different file types
+if (filePath.endsWith(".js")) {
+    contentType = "application/javascript";
+} else if (filePath.endsWith(".css")) {
+    contentType = "text/css";
+} else if (filePath.endsWith(".svg")) {
+    contentType = "image/svg+xml";
+}
+```
 
-### Apps and Packages
+### 3. URL Mapping
+| Request URL | Served File |
+|-------------|-------------|
+| `/systemica-components/components/components.esm.js` | `packages/systemica-components/dist/components/components.esm.js` |
+| `/systemica-components/components/components.css` | `packages/systemica-components/dist/components/components.css` |
+| `/systemica-components/global/global.css` | `packages/systemica-components/src/global/global.css` |
+| `/systemica-components/fullcalendar-common.css` | `node_modules/@fullcalendar/common/main.min.css` |
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+### 4. Next.js Rewrite Rule
+```javascript
+// next.config.mjs
+rewrites: [
+  {
+    source: "/systemica-components/:path*",
+    destination: "/api/systemica-components/:path*",
+  },
+]
+```
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+## 📊 Alternative Approaches Comparison
 
-### Utilities
+| Approach | Pros | Cons | Why Not Chosen |
+|----------|------|------|----------------|
+| **API Route** ✅ | • Full local control<br>• No external dependencies<br>• Handles all file types<br>• Docker compatible | • Slight performance overhead<br>• More complex setup | **Chosen** - Best balance of functionality and control |
+| **Copy to Public** | • Simple setup<br>• Direct file access | • File duplication<br>• Maintenance overhead<br>• Build complexity | ❌ Creates maintenance burden |
+| **Direct Import** | • No additional setup | • Next.js limitations<br>• Can't serve external directories | ❌ Technically impossible |
+| **External CDN** | • Simple setup<br>• No maintenance | • External dependency<br>• Availability risk<br>• Version control issues | ❌ Creates external dependencies |
+| **Build-time Copy** | • Static files<br>• Good performance | • Doesn't handle dynamic assets<br>• Complex build process | ❌ Doesn't solve all use cases |
 
-This Turborepo has some additional tools already setup for you:
+## 🚀 Benefits
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+### ✅ Advantages
+1. **Complete Local Control**: All components served from your local packages
+2. **Version Consistency**: Full control over component versions
+3. **Customization**: Can modify components locally without affecting other projects
+4. **Security**: No external dependencies or CDN risks
+5. **Docker Ready**: Works seamlessly in containerized environments
+6. **Asset Flexibility**: Handles all file types (JS, CSS, SVG, images)
+7. **Dynamic Resolution**: Can serve files from multiple locations
 
-### Build
+### ⚠️ Considerations
+1. **Performance Overhead**: Slight additional processing for file serving
+2. **Complexity**: More setup required compared to CDN
+3. **Maintenance**: Need to keep local packages updated
 
-To build all apps and packages, run the following command:
+## 📁 File Structure
 
 ```
-cd my-turborepo
+apps/systemicainstitutwebsite/frontend/
+├── app/
+│   ├── api/
+│   │   └── systemica-components/
+│   │       └── [...path]/
+│   │           └── route.ts          # API route handler
+│   ├── globals.css                   # CSS imports via API route
+│   └── layout.tsx                    # JS imports via API route
+├── next.config.mjs                   # Rewrite rules
+└── declarations.d.ts                 # TypeScript declarations
+
+packages/
+└── systemica-components/
+    ├── dist/                         # Built components
+    │   ├── components/
+    │   │   ├── components.esm.js
+    │   │   └── components.css
+    │   └── collection/
+    │       └── assets/               # SVG icons, images
+    └── src/
+        └── global/
+            └── global.css            # Global styles
+```
+
+## 🔄 How Components Load
+
+### 1. CSS Loading
+```css
+/* globals.css */
+@import url('/systemica-components/global/global.css');
+@import url('/systemica-components/components/components.css');
+@import url('/systemica-components/fullcalendar-common.css');
+```
+
+### 2. JavaScript Loading
+```tsx
+// layout.tsx
+<Script
+  type="module"
+  src="/systemica-components/components/components.esm.js"
+  strategy="beforeInteractive"
+/>
+```
+
+### 3. Asset Loading
+```tsx
+// Components automatically load assets like:
+<ion-icon src="/assets/icons/calendar.svg" />
+```
+
+## 🛠️ Setup Requirements
+
+### 1. Build Systemica Components
+```bash
+cd packages/systemica-components
 pnpm build
 ```
 
-### Develop
+### 2. API Route Configuration
+- Ensure `route.ts` handles all required file types
+- Configure proper content types
+- Handle nested imports (like `~@ionic/core/css/core.css`)
 
-To develop all apps and packages, run the following command:
+### 3. Next.js Configuration
+- Add rewrite rules in `next.config.mjs`
+- Configure TypeScript declarations
 
-```
-cd my-turborepo
-pnpm dev
-```
+### 4. CSS Import Order
+```css
+/* 1. Third-party libraries */
+@import url('/systemica-components/fullcalendar-*.css');
+@import url('/systemica-components/swiper.css');
 
-### Remote Caching
+/* 2. Design system */
+@import url('/systemica-components/global/global.css');
+@import url('/systemica-components/components/components.css');
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+/* 3. Framework styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-npx turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```
-npx turbo link
+/* 4. Custom overrides */
+.MuiOutlinedInput-root.Mui-focused { ... }
 ```
 
-## Useful Links
+## 🔍 Troubleshooting
 
-Learn more about the power of Turborepo:
+### Common Issues
+1. **404 Errors**: Check if files exist in `packages/systemica-components/dist/`
+2. **TypeScript Errors**: Ensure `declarations.d.ts` includes all components
+3. **Styling Issues**: Verify CSS import order and Material-UI overrides
+4. **Asset Loading**: Check `window.stencil.assetPath` configuration
 
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+### Debug Steps
+1. Check browser network tab for failed requests
+2. Verify API route logs in terminal
+3. Ensure systemica-components package is built
+4. Check file paths in API route
+
+## 📈 Performance Considerations
+
+### Optimization Tips
+1. **Caching**: Consider adding cache headers for static assets
+2. **Compression**: Enable gzip compression for CSS/JS files
+3. **CDN**: For production, consider serving static assets via CDN
+4. **Bundle Analysis**: Monitor bundle sizes and optimize imports
+
+## 🎯 Conclusion
+
+The API route approach provides the best balance of functionality, control, and maintainability for integrating Systemica components locally. While it requires more initial setup, it eliminates external dependencies and provides complete control over the component ecosystem.
+
+This approach ensures your application is self-contained, maintainable, and ready for production deployment across different environments.
