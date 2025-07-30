@@ -5,6 +5,8 @@ import React from "react";
 import AutoScroll from "embla-carousel-auto-scroll";
 import { Carousel, CarouselContent, CarouselItem } from "@repo/ui-shadcn/carousel";
 
+import { renderText } from "../render-text";
+
 interface ITeamMember {
     name: string;
     title: string;
@@ -20,9 +22,14 @@ interface ITeamMember {
 interface TeamWithFourProps {
     teamMembers: ITeamMember[];
     title?: string;
+    isGermany?: boolean;
 }
 
-const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }: TeamWithFourProps) => {
+const TeamWithFour = ({
+    teamMembers,
+    title = "Das sind Rotter & Kolleg:innen",
+    isGermany = false,
+}: TeamWithFourProps) => {
     const autoScroll = React.useRef(
         AutoScroll({
             speed: 1, // Adjust speed as needed
@@ -40,7 +47,7 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }:
                         "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                     }
                 >
-                    {title}
+                    {renderText(title, isGermany)}
                 </h2>
             </div>
             <div className={"mt-10"}>
@@ -68,12 +75,14 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }:
                                         />
                                     </div>
                                     <div className={"mt-2 flex flex-col gap-1"}>
-                                        <h3 className={"text-md text-secondary font-bold uppercase"}>{member.name}</h3>
+                                        <h3 className={"text-md text-secondary font-bold uppercase"}>
+                                            {renderText(member.name, isGermany)}
+                                        </h3>
                                         <p className={"text-secondary-foreground text-base leading-5"}>
-                                            {member.title}
+                                            {renderText(member.title, isGermany)}
                                         </p>
                                         <p className={"text-secondary-foreground text-base leading-5"}>
-                                            {member.location}
+                                            {renderText(member.location, isGermany)}
                                         </p>
                                     </div>
                                 </div>

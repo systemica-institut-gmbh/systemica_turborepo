@@ -14,6 +14,7 @@ export default function Home() {
             <Banner
                 title={bannerDetails.title}
                 description={bannerDetails.description}
+                isGermany={true}
                 buttonText={bannerDetails.buttonText}
                 buttonUrl={bannerDetails.buttonUrl}
             />

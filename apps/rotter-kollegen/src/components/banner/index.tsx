@@ -4,15 +4,18 @@ import { Check } from "lucide-react";
 import { Button } from "@repo/ui-shadcn/button";
 import { cn } from "@repo/utils";
 
+import { renderText } from "../render-text";
+
 interface BannerProps {
     title?: string;
     description?: string;
+    isGermany?: boolean;
     buttonText?: string;
     buttonUrl?: string;
     items?: string[];
 }
 
-const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProps) => {
+const Banner = ({ title, description, buttonText, buttonUrl, isGermany, items }: BannerProps) => {
     return (
         <section
             className={cn(
@@ -31,10 +34,10 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
                         "text-secondary mb-1 font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                     }
                 >
-                    {title}
+                    {renderText(title, isGermany)}
                 </h1>
-                <p className={"text-md md:text-paragraph text-[#6F7680]"}>{description}</p>
-                <Link href={"/kontakt"}>
+                <p className={"text-md md:text-paragraph text-[#6F7680]"}>{renderText(description, isGermany)}</p>
+                <Link href={buttonUrl}>
                     <Button size={"custom"} className={"text-md mt-6 font-normal uppercase text-white"}>
                         {buttonText}
                     </Button>
@@ -55,4 +58,5 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
         </section>
     );
 };
+
 export { Banner };

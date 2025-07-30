@@ -3,27 +3,28 @@ import React from "react";
 
 import { cn } from "@repo/utils";
 
-// Interfaces
-interface Link {
+import { renderText } from "../render-text";
+
+interface LinkItem {
     name: string;
     href: string;
 }
 
 interface Section {
     title: string;
-    links: Link[];
+    links: LinkItem[];
 }
 
 interface FooterProps {
     contentSections?: Section[];
     administrativeSection?: Section;
+    isGermany?: boolean; // Added isGermany prop
 }
 
-export const Footer = ({ contentSections = [], administrativeSection }: FooterProps) => {
+export const Footer = ({ contentSections = [], administrativeSection, isGermany }: FooterProps) => {
     const hasContent = contentSections.length > 0;
     const hasAdmin = !!administrativeSection;
 
-    // Don't render anything if there's no content and no admin section.
     if (!hasContent && !hasAdmin) {
         return null;
     }
@@ -62,7 +63,7 @@ export const Footer = ({ contentSections = [], administrativeSection }: FooterPr
                                 )}
                             >
                                 {contentSections.map((section, index) => (
-                                    <SectionContent key={index} section={section} />
+                                    <SectionContent key={index} section={section} isGermany={isGermany} />
                                 ))}
                             </div>
                         )}
@@ -74,7 +75,8 @@ export const Footer = ({ contentSections = [], administrativeSection }: FooterPr
                         */}
                         {administrativeSection && (
                             <div className={cn(!hasContent && "col-span-full")}>
-                                <SectionContent section={administrativeSection} />
+                                <SectionContent section={administrativeSection} isGermany={isGermany} />{" "}
+                                {/* Pass isGermany */}
                             </div>
                         )}
                     </div>
@@ -84,30 +86,56 @@ export const Footer = ({ contentSections = [], administrativeSection }: FooterPr
     );
 };
 
-// --- Helper Components (Unchanged) ---
+// --- Helper Components ---
 
-const SectionContent = ({ section, className = "" }: { section: Section; className?: string }) => (
-    <div className={cn("mb-8 last:mb-0", className)}>
-        <h3 className={"mb-4 font-semibold tracking-[-0.32px]"}>{section.title}</h3>
-        <ul className={"space-y-4 tracking-[-0.32px] md:space-y-3"}>
-            {section.links.map((link, i) => (
-                <li key={i}>
-                    <UnderlineLink href={link.href}>{link.name}</UnderlineLink>
-                </li>
-            ))}
-        </ul>
-    </div>
-);
+// Modified to accept isGermany
+const SectionContent = ({
+    section,
+    className = "",
+    isGermany,
+}: {
+    section: Section;
+    className?: string;
+    isGermany?: boolean;
+}) => {
+    return (
+        <div className={cn("mb-8 last:mb-0", className)}>
+            <h3 className={"mb-4 font-semibold tracking-[-0.32px]"}>{renderText(section.title, isGermany)}</h3>{" "}
+            {/* Wrap title */}
+            <ul className={"space-y-4 tracking-[-0.32px] md:space-y-3"}>
+                {section.links.map((link, i) => (
+                    <li key={i}>
+                        <UnderlineLink href={link.href} isGermany={isGermany}>
+                            {renderText(link.name, isGermany)}
+                        </UnderlineLink>{" "}
+                        {/* Pass isGermany and wrap name */}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+};
 
-const UnderlineLink = ({ children, href }: { children: React.ReactNode; href: string }) => (
-    <span className={"group relative"}>
-        <Link href={href} className={"relative inline-block"}>
-            {children}
-            <span
-                className={
-                    "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
-                }
-            />
-        </Link>
-    </span>
-);
+// Modified to accept isGermany
+const UnderlineLink = ({
+    children,
+    href,
+    isGermany,
+}: {
+    children: React.ReactNode;
+    href: string;
+    isGermany?: boolean;
+}) => {
+    return (
+        <span className={"group relative"}>
+            <Link href={href} className={"relative inline-block"}>
+                {renderText(children, isGermany)}
+                <span
+                    className={
+                        "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
+                    }
+                />
+            </Link>
+        </span>
+    );
+};

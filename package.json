@@ -6,7 +6,7 @@
     "build": "turbo build",
     "build:packages": "turbo build --filter='./packages/*'",
     "build:apps": "turbo build --filter='./apps/*'",
-    "build:apps:rotter-kollegen": "turbo build --filter='./apps/rotter-kollegen'",
+    "build:rotter-kollegen": "turbo build --filter='./apps/rotter-kollegen'",
     "build:apps:dia": "turbo build --filter='./apps/dia'",
     "build:apps:sv": "turbo build --filter='./apps/sv'",
     "build:apps:docs": "turbo build --filter='./apps/docs'",
