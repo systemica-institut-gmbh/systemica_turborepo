@@ -1,0 +1,172 @@
+.systemica-event-widget {
+  display: block;
+  margin-bottom: 64px;
+
+  &.systemica-workshop {
+    [slot="header"] {
+      pointer-events: none;
+
+      > ion-icon {
+        visibility: hidden;
+      }
+    }
+  }
+
+  .semester-switch {
+    margin-top: 39px;
+    margin-bottom: 24px;
+
+    border-radius: 100px;
+
+    --background: #F2F4F5;
+
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+
+    ion-segment-button {
+      --border-radius: 100px;
+      --border-color: transparent;
+      --color-checked: var(--systemica-primary);
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 400;
+      font-family: var(--font-body);
+      margin-top: 5px;
+      margin-bottom: 5px;
+      min-height: 40px;
+      min-width: auto;
+
+      &:first-child {
+        margin-left: 4px;
+      }
+
+      &:last-child {
+        margin-right: 4px;
+      }
+    }
+  }
+
+
+  ion-accordion {
+
+    border: 1px solid var(--systemica-border);
+    font-size: 16px;
+
+    &:first-child {
+      border-top-left-radius: 9px;
+      border-top-right-radius: 9px;
+    }
+
+    &:last-child {
+      border-bottom-left-radius: 9px;
+      border-bottom-right-radius: 9px;
+    }
+
+    &.accordion-expanded, &.accordion-expanding {
+      .icon-collapsed {
+        display: none;
+      }
+    }
+
+    &.accordion-collapsed, &.accordion-collapsing {
+      .icon-expanded {
+        display: none;
+      }
+    }
+
+    .icon-collapsed, .icon-expanded {
+      color: var(--systemica-primary);
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+    }
+
+    + ion-accordion {
+      border-top: none;
+    }
+
+    [slot="header"] {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 40px;
+
+      .header-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .accordion-title {
+          display: flex;
+          gap: 16px;
+          font-size: 18px;
+          line-height: 24px;
+          font-weight: 600;
+
+
+          .event-accordion-title {
+            color: var(--systemica-text-dark);
+          }
+
+          .event-semester {
+            color: var(--systemica-primary-lighter);
+            hyphens: auto;
+          }
+        }
+
+        .event-meta {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          > div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          }
+        }
+      }
+
+    }
+
+    [slot="content"] {
+      padding: 0px 24px 20px 24px;
+
+      systemica-separator:first-child {
+        margin-top: 0;
+      }
+
+      .event-days {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 16px;
+        padding-right: 62px;
+
+        > div {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .day-volume {
+          justify-content: flex-end;
+        }
+      }
+
+      .event-venue {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-right: 62px;
+      }
+    }
+  }
+}

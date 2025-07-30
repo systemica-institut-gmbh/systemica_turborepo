@@ -1,0 +1,27 @@
+@import "~swiper/swiper-bundle.min.css";
+
+systemica-swiper {
+  display: block;
+  position: relative;
+  overflow: hidden;
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #6F7680BF;
+    color: white;
+    box-shadow: -3px 4px 10px 0px #11111133;
+    transition: opacity .3s ease-in-out;
+
+    &.swiper-button-disabled {
+      opacity: 0;
+    }
+
+
+    &::after {
+      font-size: 14px;
+    }
+  }
+}

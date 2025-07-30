@@ -1,131 +1,157 @@
 services:
-  # MongoDB instances
-  dia-mongodb:
-    image: mongo:8.0
-    container_name: dia-mongodb
-    restart: unless-stopped
-    ports:
-      - "27017:27017"
-    volumes:
-      - dia_mongodb_data:/data/db
+    # MongoDB instances
+    dia-mongodb:
+        image: mongo:8.0
+        container_name: dia-mongodb
+        restart: unless-stopped
+        ports:
+            - "27017:27017"
+        volumes:
+            - dia_mongodb_data:/data/db
 
-  sv-mongodb:
-    image: mongo:8.0
-    container_name: sv-mongodb
-    restart: unless-stopped
-    ports:
-      - "27018:27017"
-    volumes:
-      - sv_mongodb_data:/data/db
+    sv-mongodb:
+        image: mongo:8.0
+        container_name: sv-mongodb
+        restart: unless-stopped
+        ports:
+            - "27018:27017"
+        volumes:
+            - sv_mongodb_data:/data/db
 
-  docs-mongodb:
-    image: mongo:8.0
-    container_name: docs-mongodb
-    restart: unless-stopped
-    ports:
-      - "27019:27017"
-    volumes:
-      - docs_mongodb_data:/data/db
+    docs-mongodb:
+        image: mongo:8.0
+        container_name: docs-mongodb
+        restart: unless-stopped
+        ports:
+            - "27019:27017"
+        volumes:
+            - docs_mongodb_data:/data/db
 
-  # Backend services
-  dia-backend:
-    build:
-      context: .
-      dockerfile: apps/dia/backend/Dockerfile
-      cache_from:
-        - dia-backend:latest
-    container_name: dia-backend
-    restart: unless-stopped
-    ports:
-      - "4001:4001"
-    environment:
-      - NODE_ENV=production
-    depends_on:
-      - dia-mongodb
+    # Backend services
+    dia-backend:
+        build:
+            context: .
+            dockerfile: apps/dia/backend/Dockerfile
+            cache_from:
+                - dia-backend:latest
+        container_name: dia-backend
+        restart: unless-stopped
+        ports:
+            - "4001:4001"
+        environment:
+            - NODE_ENV=production
+        depends_on:
+            - dia-mongodb
 
-  sv-backend:
-    build:
-      context: .
-      dockerfile: apps/sv/backend/Dockerfile
-      cache_from:
-        - sv-backend:latest
-    container_name: sv-backend
-    restart: unless-stopped
-    ports:
-      - "4002:4002"
-    environment:
-      - NODE_ENV=production
-    depends_on:
-      - sv-mongodb
+    sv-backend:
+        build:
+            context: .
+            dockerfile: apps/sv/backend/Dockerfile
+            cache_from:
+                - sv-backend:latest
+        container_name: sv-backend
+        restart: unless-stopped
+        ports:
+            - "4002:4002"
+        environment:
+            - NODE_ENV=production
+        depends_on:
+            - sv-mongodb
 
-  docs-backend:
-    build:
-      context: .
-      dockerfile: apps/docs/backend/Dockerfile
-      cache_from:
-        - docs-backend:latest
-    container_name: docs-backend
-    restart: unless-stopped
-    ports:
-      - "4003:4003"
-    environment:
-      - NODE_ENV=production
-    depends_on:
-      - docs-mongodb
+    docs-backend:
+        build:
+            context: .
+            dockerfile: apps/docs/backend/Dockerfile
+            cache_from:
+                - docs-backend:latest
+        container_name: docs-backend
+        restart: unless-stopped
+        ports:
+            - "4003:4003"
+        environment:
+            - NODE_ENV=production
+        depends_on:
+            - docs-mongodb
 
-  # Frontend services
-  dia-frontend:
-    build:
-      context: .
-      dockerfile: apps/dia/frontend/Dockerfile
-      cache_from:
-        - dia-frontend:latest
-    container_name: dia-frontend
-    restart: unless-stopped
-    ports:
-      - "3001:3000"
-    environment:
-      - NODE_ENV=production
-      - NEXT_PUBLIC_API_URL=http://localhost:4001
-    depends_on:
-      - dia-backend
+    # Frontend services
+    dia-frontend:
+        build:
+            context: .
+            dockerfile: apps/dia/frontend/Dockerfile
+            cache_from:
+                - dia-frontend:latest
+        container_name: dia-frontend
+        restart: unless-stopped
+        ports:
+            - "3001:3000"
+        environment:
+            - NODE_ENV=production
+            - NEXT_PUBLIC_API_URL=http://localhost:4001
+        depends_on:
+            - dia-backend
 
-  sv-frontend:
-    build:
-      context: .
-      dockerfile: apps/sv/frontend/Dockerfile
-      cache_from:
-        - sv-frontend:latest
-    container_name: sv-frontend
-    restart: unless-stopped
-    ports:
-      - "3002:3000"
-    environment:
-      - NODE_ENV=production
-      - NEXT_PUBLIC_API_URL=http://localhost:4002
-    depends_on:
-      - sv-backend
+    sv-frontend:
+        build:
+            context: .
+            dockerfile: apps/sv/frontend/Dockerfile
+            cache_from:
+                - sv-frontend:latest
+        container_name: sv-frontend
+        restart: unless-stopped
+        ports:
+            - "3002:3000"
+        environment:
+            - NODE_ENV=production
+            - NEXT_PUBLIC_API_URL=http://localhost:4002
+        depends_on:
+            - sv-backend
 
-  docs-frontend:
-    build:
-      context: .
-      dockerfile: apps/docs/frontend/Dockerfile
-      cache_from:
-        - docs-frontend:latest
-    container_name: docs-frontend
-    restart: unless-stopped
-    ports:
-      - "3003:3000"
-    environment:
-      - NODE_ENV=production
-      - NEXT_PUBLIC_API_URL=http://localhost:4003
-    depends_on:
-      - docs-backend
+    docs-frontend:
+        build:
+            context: .
+            dockerfile: apps/docs/frontend/Dockerfile
+            cache_from:
+                - docs-frontend:latest
+        container_name: docs-frontend
+        restart: unless-stopped
+        ports:
+            - "3003:3000"
+        environment:
+            - NODE_ENV=production
+            - NEXT_PUBLIC_API_URL=http://localhost:4003
+        depends_on:
+            - docs-backend
+
+    systemicainstitutwebsite-frontend:
+        build:
+            context: .
+            dockerfile: apps/systemicainstitutwebsite/frontend/Dockerfile
+            cache_from:
+                - systemicainstitutwebsite-frontend:latest
+        container_name: systemicainstitutwebsite-frontend
+        restart: unless-stopped
+        ports:
+            - "3004:3000"
+        environment:
+            - NODE_ENV=production
+
+    systemicaambulanzwebsite-frontend:
+        build:
+            context: .
+            dockerfile: apps/systemicaambulanzwebsite/frontend/Dockerfile
+            cache_from:
+                - systemicaambulanzwebsite-frontend:latest
+        container_name: systemicaambulanzwebsite-frontend
+        restart: unless-stopped
+        ports:
+            - "3005:3000"
+        environment:
+            - NODE_ENV=production
 
 volumes:
-  dia_mongodb_data:
-    driver: local
-  sv_mongodb_data:
-    driver: local
-  docs_mongodb_data:
-    driver: local
+    dia_mongodb_data:
+        driver: local
+    sv_mongodb_data:
+        driver: local
+    docs_mongodb_data:
+        driver: local

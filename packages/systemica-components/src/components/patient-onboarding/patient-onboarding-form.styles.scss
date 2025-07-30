@@ -1,0 +1,108 @@
+systemica-patient-onboarding-form {
+
+  display: block;
+  width: 100%;
+
+  systemica-panel {
+    font-size: inherit;
+  }
+
+  .systemica-patient-onboarding-form-heading {
+    margin: 0;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    margin-bottom: 16px;
+    color: #363F4A;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    .form-fields {
+      display: grid;
+      column-gap: 30px;
+      row-gap: 24px;
+      grid-template-columns: 1fr;
+      margin: 24px 0;
+
+      @media screen and (min-width: 720px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    ion-checkbox a {
+      pointer-events: all;
+    }
+
+    ion-radio-group {
+      margin-top: 32px;
+      width: fit-content;
+
+      ion-item {
+        margin-bottom: 16px;
+        --min-height: 72px;
+        --border-width: 1px;
+        --border-radius: 12px;
+        --border-color: #D6D8DC;
+        --inner-border-width: 0px;
+
+        &:has(.radio-checked) {
+          --border-width: 2px;
+          --border-color: var(--systemica-primary);
+        }
+
+        div[slot="start"] {
+          background: var(--systemica-primary-light);
+          width: 40px;
+          height: 40px;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          ion-icon {
+            color: var(--systemica-primary-lighter);
+          }
+        }
+
+        ion-radio {
+          font-size: clamp(16px, 3vw, 18px) !important;
+          line-height: 18px !important;
+          font-weight: 600;
+          font-family: var(--font-heading) !important;
+          color: #363F4A !important;
+          hyphens: auto;
+        }
+      }
+    }
+
+  }
+
+  systemica-availability-picker {
+    margin-top: 32px;
+    margin-bottom: 24px;
+  }
+
+  .systemica-onboarding-form-actions {
+
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    flex-wrap: wrap;
+    row-gap: 8px;
+
+    ion-button:only-child {
+      margin-left: auto;
+    }
+
+  }
+
+  *:has(+ .systemica-onboarding-form-actions) {
+    margin-bottom: 48px !important;
+  }
+
+}

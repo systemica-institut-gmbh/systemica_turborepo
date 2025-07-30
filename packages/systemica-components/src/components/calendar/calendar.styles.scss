@@ -1,0 +1,422 @@
+/* FullCalendar CSS imports removed - will be loaded via CDN or local files */
+
+.systemica-calendar {
+  display: block;
+
+  .systemica-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    margin-bottom: 2rem;
+
+    .calendar-title {
+      margin: 0;
+      justify-self: flex-start;
+      font-family: var(--font-heading);
+      color: var(--systemica-text-dark);
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    ion-chip {
+      --background: var(--systemica-primary-light);
+      --color: var(--systemica-primary);
+
+      ion-icon {
+        color: var(--color);
+      }
+    }
+
+    ion-select {
+      height: 40px;
+      box-sizing: border-box;
+      background: #f2f4f5;
+      --padding-end: 16px;
+      --highlight-color: transparent;
+      --padding-start: 16px;
+      border-radius: 100px;
+      width: fit-content;
+      min-height: 40px;
+
+      &::part(icon) {
+        --highlight-color: var(--systemica-primary);
+      }
+
+      .select-highlight {
+        display: none;
+      }
+    }
+
+    ion-input {
+      --background: #f2f4f5;
+      border-radius: 100px;
+      --padding-end: 8px;
+      --padding-start: 16px;
+      min-width: 200px;
+      width: fit-content;
+      overflow: hidden;
+      min-height: 40px;
+
+      input {
+        background-color: transparent !important;
+        border: none !important;
+      }
+
+      .input-highlight {
+        display: none;
+      }
+
+      .input-clear-icon {
+        margin-right: 8px;
+        cursor: pointer;
+      }
+    }
+
+    .systemica-calendar-prev-next {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      ion-fab-button {
+        width: 40px;
+        height: 40px;
+
+        --background: #f2f4f5;
+        --box-shadow: none;
+        --color: #363f4a;
+      }
+    }
+
+    ion-segment {
+      width: fit-content;
+      border-radius: 100px;
+      height: 40px;
+
+      ion-segment-button {
+        --border-radius: 100px;
+        --border-color: transparent;
+        --color-checked: var(--systemica-primary);
+      }
+    }
+  }
+
+  .fc-list {
+    border: none;
+  }
+
+  .systemica-list-view {
+    .no-events {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+      color: var(--systemica-text);
+
+      ion-icon {
+        font-size: 44px;
+        color: var(--systemica-primary-lighter);
+      }
+
+      .no-events-message {
+        text-align: center;
+      }
+    }
+  }
+
+  .systemica-list-view-month {
+    font-family: var(--font-heading);
+    color: var(--systemica-text-dark);
+    font-size: 18px;
+    font-weight: bold;
+
+    &:not(:first-child) {
+      padding-top: 40px;
+    }
+  }
+
+  .systemica-list-view-day {
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-bottom: 1px solid var(--systemica-border);
+
+    @media screen and (min-width: 920px) {
+      flex-direction: row;
+      gap: 0px;
+    }
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .systemica-list-view-day-events {
+      display: flex;
+      flex-direction: column;
+      row-gap: 24px;
+      flex: 1;
+    }
+
+    .systemica-list-view-day-date {
+      line-height: 40px;
+
+      @media screen and (min-width: 920px) {
+        flex: 0 0 100px;
+      }
+
+      .day,
+      .day + .literal {
+        font-weight: bold;
+      }
+    }
+
+    .systemica-list-view-event {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+
+      @media screen and (max-width: 719px) {
+        padding: 16px;
+        gap: 1rem;
+        border-radius: 10px;
+        background: #f2f4f5;
+      }
+
+      @media screen and (min-width: 720px) {
+        display: grid;
+        grid-template-columns: 40% 20% 20% 20%;
+      }
+
+      .systemica-list-view-event-main {
+        color: var(--systemica-text-dark);
+        font-size: var(--fc-small-font-size);
+        font-weight: 500;
+        line-height: 40px;
+        border-radius: 100px;
+        padding: 0 8px 0 calc(var(--fc-small-font-size) * 2 + 0.3em + 4px);
+        width: 100%;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        position: relative;
+
+        grid-column: 1/-1;
+
+        @media screen and (min-width: 720px) {
+          width: fit-content;
+          grid-column: 1/2;
+          background: var(--systemica-primary-light);
+          color: var(--systemica-primary);
+
+          &.past {
+            background: #f2f4f5;
+            color: var(--systemica-text-dark);
+          }
+        }
+
+        .systemica-list-view-event-avatar {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          object-fit: cover;
+          object-position: center;
+
+          @media screen and (min-width: 720px) {
+            left: 4px;
+          }
+        }
+      }
+
+      .systemica-list-view-event-link {
+        display: flex;
+        justify-content: flex-end;
+
+        @media screen and (max-width: 719px) {
+          justify-content: flex-start;
+          width: 100%;
+
+          ion-button {
+            --padding-start: 0px;
+          }
+        }
+      }
+
+      .systemica-list-view-event-time,
+      .systemica-list-view-event-location {
+        color: var(--systemica-text-darker);
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+
+        @media screen and (min-width: 720px) {
+          font-size: 16px;
+        }
+
+        ion-icon {
+          margin-right: 8px;
+          flex-shrink: 0;
+        }
+      }
+    }
+  }
+
+  .fc {
+    .fc-daygrid {
+      .fc-daygrid-day-frame {
+        min-height: 150px;
+      }
+
+      a.fc-daygrid-day-number {
+        display: none;
+      }
+
+      .fc-daygrid-day-number {
+        border-radius: 5px;
+      }
+
+      .fc-daygrid-event {
+        border-radius: 100px;
+        padding: 0 4px 0 2px;
+        margin-top: 2px;
+
+        cursor: pointer;
+
+        box-shadow: none !important;
+
+        &::before,
+        &::after {
+          content: none !important;
+        }
+
+        .fc-event-main {
+          display: block;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          line-height: 40px;
+          position: relative;
+          padding-left: calc(var(--fc-small-font-size) * 2 + 0.3em);
+
+          strong {
+            font-weight: 500;
+          }
+        }
+
+        .fc-event-avatar {
+          width: calc(var(--fc-small-font-size) * 2);
+          height: calc(var(--fc-small-font-size) * 2);
+          display: block;
+          border-radius: 50%;
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          object-fit: cover;
+          object-position: center;
+        }
+      }
+
+      .fc-daygrid-day-number {
+        margin-right: 4px;
+        min-width: 1.5ch;
+        text-align: center;
+      }
+
+      .fc-day-today {
+        color: var(--systemica-primary);
+
+        --fc-event-bg-color: var(--systemica-primary-contrast);
+
+        .fc-daygrid-day-number {
+          background: var(--systemica-primary);
+          color: var(--systemica-primary-contrast);
+        }
+      }
+    }
+
+    .fc-daygrid-day-top > div {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex: 1;
+      z-index: 4;
+      padding: 8px;
+      font-family: var(--font-heading);
+      color: var(--systemica-text-dark);
+
+      span:not(:last-child) {
+        font-weight: 500;
+      }
+
+      span:last-child {
+        opacity: 0.54;
+      }
+    }
+
+    .fc-scrollgrid {
+      border-radius: 10px;
+
+      .fc-scrollgrid-section-body > td {
+        border-radius: 10px;
+      }
+
+      > thead {
+        display: none;
+      }
+    }
+  }
+}
+
+systemica-calendar {
+  --fc-small-font-size: 16px;
+  --fc-page-bg-color: #fff;
+  --fc-neutral-bg-color: #fff;
+  --fc-neutral-text-color: #808080;
+  --fc-border-color: var(--systemica-border);
+
+  --fc-button-text-color: #fff;
+  --fc-button-bg-color: #2c3e50;
+  --fc-button-border-color: #2c3e50;
+  --fc-button-hover-bg-color: #1e2b37;
+  --fc-button-hover-border-color: #1a252f;
+  --fc-button-active-bg-color: #1a252f;
+  --fc-button-active-border-color: #151e27;
+
+  --fc-event-bg-color: var(--systemica-primary-light);
+  --fc-event-border-color: var(--systemica-primary-light);
+  --fc-event-text-color: var(--systemica-primary);
+  --fc-event-selected-overlay-color: rgba(0, 0, 0, 0.25);
+
+  --fc-more-link-bg-color: #d0d0d0;
+  --fc-more-link-text-color: inherit;
+
+  --fc-event-resizer-thickness: 8px;
+  --fc-event-resizer-dot-total-width: 8px;
+  --fc-event-resizer-dot-border-width: 1px;
+
+  --fc-non-business-color: rgba(215, 215, 215, 0.3);
+  --fc-bg-event-color: rgb(143, 223, 130);
+  --fc-bg-event-opacity: 0.3;
+  --fc-highlight-color: rgba(188, 232, 241, 0.3);
+  --fc-today-bg-color: var(--systemica-primary-light);
+  --fc-now-indicator-color: red;
+
+  .fc-event-past {
+    --fc-event-bg-color: #f2f4f5;
+    --fc-event-border-color: #f2f4f5;
+    --fc-event-text-color: var(--systemica-text-dark);
+  }
+}

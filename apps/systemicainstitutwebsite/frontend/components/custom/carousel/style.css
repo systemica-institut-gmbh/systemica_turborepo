@@ -1,0 +1,18 @@
+.react-multi-carousel-track {
+  margin-bottom: 2rem;
+}
+
+.react-multi-carousel-dot-list {
+  gap: 0.5rem;
+}
+
+.react-multi-carousel-dot button {
+  background-color: #ddd;
+  border: none;
+  height: 7px;
+  width: 7px;
+}
+
+.react-multi-carousel-dot--active button {
+  background-color: #686868;
+}
