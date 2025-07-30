@@ -1,12 +1,13 @@
-import {Metadata} from 'next';
-import {getCurriculum, getCurriculumMetadata} from "@/utils/api";
-import {notFound} from "next/navigation";
+import { Metadata } from "next";
+import { getCurriculum, getCurriculumMetadata } from "@/utils/api";
+import { notFound } from "next/navigation";
 
+type MetadataProps = {
+    searchParams: Promise<{ curriculumId?: string }>;
+};
 
-
-export const generateMetadata = async ({searchParams}: MetadataProps): Promise<Metadata> => {
-
-    const {curriculumId} = await searchParams;
+export const generateMetadata = async ({ searchParams }: MetadataProps): Promise<Metadata> => {
+    const { curriculumId } = await searchParams;
 
     try {
         const curriculum = await getCurriculum(curriculumId as string);
@@ -14,11 +15,12 @@ export const generateMetadata = async ({searchParams}: MetadataProps): Promise<M
     } catch (e) {
         notFound();
     }
-}
+};
 
 const Curriculum = () => {
     return (
-        <div className='bg-[#fff] pb-12 grid gap-2'>
+        <div className="grid gap-2 bg-[#fff] pb-12">
+            {/* @ts-ignore */}
             <systemica-event />
         </div>
     );

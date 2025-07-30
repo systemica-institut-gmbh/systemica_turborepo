@@ -1,14 +1,14 @@
-import { Metadata } from 'next';
-
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: 'Institut - Curriculum',
-    description: 'Systemica Institut Curriculum',
+    title: "Institut - Curriculum",
+    description: "Systemica Institut Curriculum",
 };
 
 const Curriculum = () => {
     return (
-        <div className='bg-[#fff] pb-12 grid gap-2'>
+        <div className="grid gap-2 bg-[#fff] pb-12">
+            {/* @ts-ignore */}
             <systemica-checkout />
         </div>
     );

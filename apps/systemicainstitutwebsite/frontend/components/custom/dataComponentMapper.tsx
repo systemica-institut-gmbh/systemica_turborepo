@@ -329,6 +329,7 @@ export const InfoEventsSection = ({ section }: { section: InfoEventsType }) => {
     return (
         <section>
             {section.title && <Heading text={section.title} size="text-xl" mdSize="md:text-2xl" />}
+            {/* @ts-ignore */}
             <systemica-info-event-widget {...infoEventWidgetProps} />
         </section>
     );
