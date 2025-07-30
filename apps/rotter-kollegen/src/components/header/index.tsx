@@ -2,6 +2,7 @@
 
 import React, { type JSX } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@repo/ui-shadcn/accordion";
 import { Button } from "@repo/ui-shadcn/button";
@@ -47,9 +48,9 @@ interface HeaderProps {
 const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     const [isScrolled, setIsScrolled] = React.useState(false);
     const [isSheetOpen, setIsSheetOpen] = React.useState(false);
+    const pathname = usePathname();
 
     React.useEffect(() => {
-        // Check scroll position on initial load
         setIsScrolled(window.scrollY > 10);
 
         const handleScroll = () => {
@@ -67,7 +68,6 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     return (
         <header>
             {/* Desktop Menu */}
-            {/* Main container for both navs */}
             {/* Primary Nav */}
             <nav
                 className={cn(
@@ -77,21 +77,16 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             >
                 <div className={"container"}>
                     <div className={"flex w-full items-center justify-between md:px-24"}>
-                        {/* Logo on the left */}
                         <Link className={"bg-primary group hidden flex-shrink-0 p-5 pt-10 md:block"} href={"/"}>
                             {logo}
                         </Link>
-
-                        {/* Centered Navigation */}
                         <div className={"flex p-4 pt-10"}>
                             <NavigationMenu>
                                 <NavigationMenuList className={"text-secondary gap-6"}>
-                                    {menu?.map((item) => renderMenuItem(item))}
+                                    {menu?.map((item) => renderMenuItem(item, pathname))}
                                 </NavigationMenuList>
                             </NavigationMenu>
                         </div>
-
-                        {/* Auth buttons on the right */}
                         {auth && (
                             <div className={"ml-auto flex flex-shrink-0 items-center gap-2"}>
                                 <Button asChild variant={"outline"} size={"sm"}>
@@ -115,21 +110,16 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             >
                 <div className={"container"}>
                     <div className={"flex w-full items-center justify-between md:px-24"}>
-                        {/* Logo on the left */}
                         <Link className={"bg-primary group hidden flex-shrink-0 md:block"} href={"/"}>
                             {logo2}
                         </Link>
-
-                        {/* Centered Navigation */}
                         <div className={"flex px-4"}>
                             <NavigationMenu>
                                 <NavigationMenuList className={"hover:bg-primary gap-6"}>
-                                    {menu?.map((item) => renderMenuItem(item))}
+                                    {menu?.map((item) => renderMenuItem(item, pathname))}
                                 </NavigationMenuList>
                             </NavigationMenu>
                         </div>
-
-                        {/* Auth buttons on the right */}
                         {auth && (
                             <div className={"ml-auto flex flex-shrink-0 items-center gap-2"}>
                                 <Button asChild variant={"outline"} size={"sm"}>
@@ -202,6 +192,8 @@ interface MobileSheetContentProps extends HeaderProps {
 }
 
 const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContentProps) => {
+    const currentPath = usePathname();
+
     return (
         <>
             <SheetHeader>
@@ -215,7 +207,7 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContent
             </SheetHeader>
             <div className={"my-12 flex flex-col gap-6"}>
                 <Accordion type={"single"} collapsible className={"flex w-full flex-col gap-4"}>
-                    {menu?.map((item) => renderMobileMenuItem(item, onNavigate))}
+                    {menu?.map((item) => renderMobileMenuItem(item, onNavigate, currentPath))}
                 </Accordion>
                 {auth && (
                     <div className={"flex flex-col gap-3"}>
@@ -236,17 +228,19 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContent
     );
 };
 
-const renderMenuItem = (item: MenuItem) => {
+const renderMenuItem = (item: MenuItem, currentPath: string) => {
     if (item.items) {
+        const isActive = item.items.some((subItem) => subItem.url === currentPath);
         return (
             <NavigationMenuItem key={item.title}>
                 <NavigationMenuTrigger className={"text-md group bg-inherit font-normal uppercase hover:bg-inherit"}>
                     <span className={"relative"}>
                         {item.title}
                         <span
-                            className={
-                                "absolute bottom-0 left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
-                            }
+                            className={cn(
+                                "absolute bottom-0 left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full",
+                                isActive && "w-full"
+                            )}
                         />
                     </span>
                 </NavigationMenuTrigger>
@@ -268,7 +262,7 @@ const renderMenuItem = (item: MenuItem) => {
     return (
         <NavigationMenuItem key={item.title}>
             <NavigationMenuLink asChild>
-                <UnderlineLink href={item.url} glowing={item.title == "Kontakt"}>
+                <UnderlineLink href={item.url} glowing={item.title == "Kontakt"} underlined={currentPath === item.url}>
                     <span className={"uppercase"}>{item.title}</span>
                 </UnderlineLink>
             </NavigationMenuLink>
@@ -280,15 +274,17 @@ const UnderlineLink = ({
     children,
     glowing = false,
     href,
+    underlined = false,
     onClick,
 }: {
     children: React.ReactNode;
     glowing?: boolean;
     href: string;
+    underlined?: boolean;
     onClick?: () => void;
 }) => (
     <span className={"group relative ml-4"}>
-        <Link href={href} className={"relative inline-block"} onClick={onClick}>
+        <Link href={href} className={cn("relative inline-block", underlined && "font-semibold")} onClick={onClick}>
             {glowing && <GlowingDot variant={"secondary"} />}
             {children}
             <span
@@ -300,7 +296,7 @@ const UnderlineLink = ({
     </span>
 );
 
-const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void) => {
+const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void, currentPath: string) => {
     if (item.items) {
         return (
             <AccordionItem key={item.title} value={item.title} className={"border-b-0"}>
@@ -318,7 +314,12 @@ const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void) => {
 
     return (
         <div className={"text-paragraph uppercase"} key={item.title}>
-            <UnderlineLink href={item.url} glowing={item.title == "Kontakt"} onClick={onNavigate}>
+            <UnderlineLink
+                href={item.url}
+                glowing={item.title == "Kontakt"}
+                underlined={currentPath === item.url}
+                onClick={onNavigate}
+            >
                 {item.title}
             </UnderlineLink>
         </div>
