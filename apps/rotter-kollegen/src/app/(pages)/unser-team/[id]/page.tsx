@@ -3,11 +3,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
-import { ChevronLeft } from "lucide-react";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@repo/ui-shadcn/accordion";
+import { ChevronLeft, Mail, Phone } from "lucide-react";
 
 import { getTeamMemberById } from "@/config/team-members-detailed";
-import { UnderlineLink } from "@/components/underlink";
 import { MemberLanguages } from "@/components/unser-team/languages-component";
 
 interface Props {
@@ -40,13 +38,27 @@ async function page({ params }: Props) {
     }
 
     return (
-        <div className={"mt-44 px-24"}>
-            <Link href={"/unser-team"} className={"text-secondary flex uppercase"}>
+        <div className={"mt-24 md:mt-44 md:px-24"}>
+            <Link
+                href={"/unser-team"}
+                className={"md:text-paragraph text-secondary flex w-fit items-center gap-2 font-medium"}
+            >
                 <ChevronLeft />
                 Zurück
             </Link>
-            <div className={"mt-10 grid grid-cols-5"}>
-                <div className={"col-span-3"}>
+            <div className={"mt-10 grid lg:grid-cols-5"}>
+                <div className={"relative mb-8 aspect-[3/2.5] w-full md:hidden"}>
+                    <Image
+                        src={member.image}
+                        alt={member.title}
+                        fill
+                        className={"object-cover"}
+                        sizes={"437.5px"}
+                        quality={85}
+                        loading={"lazy"}
+                    />
+                </div>
+                <div className={"lg:col-span-3"}>
                     <>
                         <h1
                             className={
@@ -58,132 +70,122 @@ async function page({ params }: Props) {
                     </>
 
                     <div className={"mt-8 flex flex-col gap-8"}>
-                        <div className={"text-md text-secondary"}>
+                        <div className={"text-md md:text-paragraph text-secondary-foreground"}>
                             <p>{member.academicDegree}</p>
                             <p>{member.title}</p>
                         </div>
-                        <div className={"grid grid-cols-2"}>
-                            <div className={"flex flex-col"}>
-                                <h1 className={"text-md text-secondary font-semibold uppercase"}>Standort:</h1>
-                                <UnderlineLink
-                                    href={`standort/${member.locationId}`}
-                                    className={"md:text-paragraph text-primary items-center justify-start gap-2"}
-                                >
-                                    {member.locations.map((location, index) => (
-                                        <p key={index} className={"text-md text-secondary"}>
-                                            {location}
-                                        </p>
-                                    ))}
-                                </UnderlineLink>
-                            </div>
-                            <div className={"flex flex-col"}>
-                                <h1 className={"text-md text-secondary font-semibold uppercase"}>Telefon:</h1>
-                                <UnderlineLink href={`tel:${member.telephone}`}>{member.telephone}</UnderlineLink>
-                            </div>
-                        </div>
-                        <div className={"grid grid-cols-2"}>
-                            <MemberLanguages languages={member.languages} />
-                            <div className={"flex flex-col"}>
-                                <h1 className={"text-md text-secondary font-semibold uppercase"}>E-Mail:</h1>
-                                <UnderlineLink href={`mailto:${member.mail}`}>{member.mail}</UnderlineLink>
-                            </div>
-                        </div>
-                        <div className={"space-y-4"}>
-                            <div className={"space-y-4"}>
-                                <h1
+                        <div className={"grid gap-8 sm:grid-cols-2 sm:gap-0"}>
+                            <div className={"flex flex-col gap-2"}>
+                                <h2 className={"md:text-paragraph text-secondary font-medium"}>Standort</h2>
+                                <a
+                                    href={`/standort/${member.locationId}`}
                                     className={
-                                        "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                                        "md:text-paragraph text-secondary-foreground items-center justify-start gap-2 hover:opacity-75"
                                     }
                                 >
-                                    Vita
-                                </h1>
-                                <p className={"text-md text-secondary md:text-paragraph"}>{member.description}</p>
+                                    {member.locations.map((location, index) => (
+                                        <p key={index}>{location}</p>
+                                    ))}
+                                </a>
                             </div>
-                            <>
-                                <Accordion type={"single"} collapsible className={"w-full"}>
-                                    <AccordionItem value={"qualifications"}>
-                                        <AccordionTrigger className={"text-left"}>
-                                            <div className={"flex items-center gap-2"}>
-                                                <span className={"text-md text-secondary"}>Qualifikationen</span>
-                                            </div>
-                                        </AccordionTrigger>
-                                        <AccordionContent>
-                                            <div className={"space-y-3 pt-2"}>
-                                                <ul className={"list-disc pl-5"}>
-                                                    {member.qualifications.map((qualification, index) => (
-                                                        <li key={index} className={"text-md text-secondary"}>
-                                                            <div className={"flex items-start gap-2"}>
-                                                                {qualification}
-                                                            </div>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        </AccordionContent>
-                                    </AccordionItem>
-
-                                    <AccordionItem value={"focus-areas"}>
-                                        <AccordionTrigger className={"text-left"}>
-                                            <div className={"flex items-center gap-2"}>
-                                                <span className={"text-md text-secondary"}>Schwerpunkte:</span>
-                                            </div>
-                                        </AccordionTrigger>
-                                        <AccordionContent>
-                                            <div className={"space-y-3 pt-2"}>
-                                                <ul className={"list-disc pl-5"}>
-                                                    {member.focusAreas.map((area, index) => (
-                                                        <li key={index} className={"text-md text-secondary"}>
-                                                            <div className={"flex items-start gap-2"}>{area}</div>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        </AccordionContent>
-                                    </AccordionItem>
-
-                                    <AccordionItem value={"education"}>
-                                        <AccordionTrigger className={"text-left"}>
-                                            <div className={"flex items-center gap-2"}>
-                                                <span className={"text-md text-secondary"}>Ausbildung:</span>
-                                            </div>
-                                        </AccordionTrigger>
-                                        <AccordionContent>
-                                            <div className={"space-y-4 pt-2"}>
-                                                <ul className={"list-disc pl-5"}>
-                                                    {member.education.map((item, index) => (
-                                                        <li key={index} className={"text-md text-secondary"}>
-                                                            <div className={"flex items-start gap-2"}>{item}</div>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        </AccordionContent>
-                                    </AccordionItem>
-
-                                    <AccordionItem value={"memberships"}>
-                                        <AccordionTrigger className={"text-left"}>
-                                            <div className={"flex items-center gap-2"}>
-                                                <span className={"text-md text-secondary"}>Mitgliedschaften</span>
-                                            </div>
-                                        </AccordionTrigger>
-                                        <AccordionContent>
-                                            <div className={"space-y-3 pt-2"}>
-                                                <ul className={"list-disc pl-5"}>
-                                                    {member.memberships.map((membership, index) => (
-                                                        <li key={index} className={"text-md text-secondary"}>
-                                                            <div className={"flex items-start gap-2"}>{membership}</div>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        </AccordionContent>
-                                    </AccordionItem>
-                                </Accordion>
-                            </>
+                            <div className={"md:text-paragraph flex flex-col gap-2"}>
+                                <h2 className={"text-secondary font-medium"}>Telefon</h2>
+                                <a
+                                    href={`tel:${member.telephone}`}
+                                    className={"text-secondary-foreground flex gap-2 hover:opacity-75"}
+                                >
+                                    <Phone width={18} />
+                                    {member.telephone}
+                                </a>
+                            </div>
+                        </div>
+                        <div className={"grid gap-8 sm:grid-cols-2 sm:gap-0"}>
+                            <MemberLanguages languages={member.languages} />
+                            <div className={"md:text-paragraph flex flex-col gap-2"}>
+                                <h2 className={"text-secondary font-medium"}>E-Mail</h2>
+                                <a
+                                    href={`mailto:${member.mail}`}
+                                    className={"text-secondary-foreground flex gap-2 hover:opacity-75"}
+                                >
+                                    <Mail width={18} />
+                                    {member.mail}
+                                </a>
+                            </div>
+                        </div>
+                        <div className={"relative hidden h-[437.5px] w-[332px] md:block lg:hidden"}>
+                            <Image
+                                src={member.image}
+                                alt={member.title}
+                                fill
+                                className={"object-cover"}
+                                sizes={"437.5px"}
+                                quality={85}
+                                loading={"lazy"}
+                            />
+                        </div>
+                        <div className={"space-y-8"}>
+                            <div className={"space-y-4"}>
+                                <h2 className={"md:text-paragraph text-secondary font-medium"}>Beschreibung</h2>
+                                <p className={"text-md text-secondary-foreground md:text-paragraph"}>
+                                    {member.description}
+                                </p>
+                            </div>
+                            <div className={"space-y-4"}>
+                                <h2 className={"md:text-paragraph text-secondary font-medium"}>Qualifikationen</h2>
+                                <ul className={"list-disc space-y-2 sm:pl-5"}>
+                                    {member.qualifications.map((qualification, index) => (
+                                        <li
+                                            key={index}
+                                            className={"text-md text-secondary-foreground md:text-paragraph"}
+                                        >
+                                            <div className={"flex items-start gap-2"}>{qualification}</div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <div className={"space-y-4"}>
+                                <h2 className={"md:text-paragraph text-secondary font-medium"}>Schwerpunkte</h2>
+                                <ul className={"list-disc space-y-2 sm:pl-5"}>
+                                    {member.focusAreas.map((area, index) => (
+                                        <li
+                                            key={index}
+                                            className={"text-md text-secondary-foreground md:text-paragraph"}
+                                        >
+                                            <div className={"flex items-start gap-2"}>{area}</div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <div className={"space-y-4"}>
+                                <h2 className={"md:text-paragraph text-secondary font-medium"}>Ausbildung</h2>
+                                <ul className={"list-disc space-y-2 sm:pl-5"}>
+                                    {member.education.map((item, index) => (
+                                        <li
+                                            key={index}
+                                            className={"text-md text-secondary-foreground md:text-paragraph"}
+                                        >
+                                            <div className={"flex items-start gap-2"}>{item}</div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <div className={"space-y-4"}>
+                                <h2 className={"md:text-paragraph text-secondary font-medium"}>Mitgliedschaften</h2>
+                                <ul className={"list-disc space-y-2 sm:pl-5"}>
+                                    {member.memberships.map((membership, index) => (
+                                        <li
+                                            key={index}
+                                            className={"text-md text-secondary-foreground md:text-paragraph"}
+                                        >
+                                            <div className={"flex items-start gap-2"}>{membership}</div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div className={"col-span-2 ml-auto px-4"}>
+                <div className={"ml-auto hidden px-4 lg:col-span-2 lg:block"}>
                     <div className={"relative h-[437.5px] w-[332px]"}>
                         <Image
                             src={member.image}

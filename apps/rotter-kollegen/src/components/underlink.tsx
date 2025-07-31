@@ -4,15 +4,20 @@ const UnderlineLink = ({
     children,
     href,
     className,
+    absolute = false,
 }: {
     children: React.ReactNode;
     href: string;
     className?: string;
+    absolute?: boolean;
 }) => {
     const absoluteHref = href.startsWith("/") ? href : `/${href}`;
     return (
         <span className={"group relative"}>
-            <a href={absoluteHref} className={cn("text-md text-secondary relative inline-block", className)}>
+            <a
+                href={absolute ? absoluteHref : href}
+                className={cn("text-md text-secondary relative inline-block", className)}
+            >
                 {children}
                 <span
                     className={
