@@ -16,19 +16,21 @@ interface MemberLanguagesProps {
 
 function MemberLanguages({ languages }: MemberLanguagesProps) {
     return (
-        <div className={"flex flex-col"}>
-            <h1 className={"text-md text-secondary font-semibold uppercase"}>Sprachen:</h1>
-            {languages.map((language, index) => {
-                const countryCode = languageToCountryCode[language];
-                return (
-                    <p key={index} className={"text-md text-secondary flex items-center gap-2"}>
-                        {language}
-                        {countryCode && (
-                            <ReactCountryFlag countryCode={countryCode} svg className={"w-5"} title={language} />
-                        )}
-                    </p>
-                );
-            })}
+        <div className={"flex flex-col gap-2"}>
+            <h2 className={"md:text-paragraph text-secondary font-medium"}>Sprachen</h2>
+            <div>
+                {languages.map((language, index) => {
+                    const countryCode = languageToCountryCode[language];
+                    return (
+                        <p key={index} className={"text-md text-secondary-foreground flex items-center gap-2"}>
+                            {language}
+                            {countryCode && (
+                                <ReactCountryFlag countryCode={countryCode} svg className={"w-5"} title={language} />
+                            )}
+                        </p>
+                    );
+                })}
+            </div>
         </div>
     );
 }

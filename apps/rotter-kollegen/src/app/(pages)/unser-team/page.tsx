@@ -5,7 +5,7 @@ import { teamMembers } from "@/config/team-members";
 
 function page() {
     return (
-        <div className={"mt-44 px-24"}>
+        <div className={"mt-24 md:mt-44 md:px-24"}>
             <h1
                 className={
                     "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"

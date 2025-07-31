@@ -29,13 +29,13 @@ const Banner = ({ title, description, buttonText, buttonUrl, isGermany, items }:
                     !items && "px-6 md:w-full md:items-center md:px-32 md:text-center"
                 )}
             >
-                <h1
+                <h2
                     className={
                         "text-secondary mb-1 font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                     }
                 >
                     {renderText(title, isGermany)}
-                </h1>
+                </h2>
                 <p className={"text-md md:text-paragraph text-[#6F7680]"}>{renderText(description, isGermany)}</p>
                 <Link href={buttonUrl}>
                     <Button size={"custom"} className={"text-md mt-6 font-normal uppercase text-white"}>
