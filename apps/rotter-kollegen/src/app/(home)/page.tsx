@@ -3,7 +3,7 @@ import React from "react";
 import { Banner } from "@/components/banner";
 import { TeamWithFour } from "@/components/team-with-four";
 import { bannerDetails } from "@/config/nav";
-import { teamMembers } from "@/config/team-member";
+import { teamMembers } from "@/config/team-members";
 import HeroSection from "@/components/home/hero-section";
 
 export default function Home() {

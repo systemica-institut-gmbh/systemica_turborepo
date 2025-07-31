@@ -262,7 +262,11 @@ const renderMenuItem = (item: MenuItem, currentPath: string) => {
     return (
         <NavigationMenuItem key={item.title}>
             <NavigationMenuLink asChild>
-                <UnderlineLink href={item.url} glowing={item.title == "Kontakt"} underlined={currentPath === item.url}>
+                <UnderlineLink
+                    href={item.url}
+                    glowing={item.title == "Kontakt"}
+                    underlined={isItemActive(item.url, currentPath)}
+                >
                     <span className={"uppercase"}>{item.title}</span>
                 </UnderlineLink>
             </NavigationMenuLink>
@@ -317,7 +321,7 @@ const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void, currentPat
             <UnderlineLink
                 href={item.url}
                 glowing={item.title == "Kontakt"}
-                underlined={currentPath === item.url}
+                underlined={isItemActive(item.url, currentPath)}
                 onClick={onNavigate}
             >
                 {item.title}
@@ -343,5 +347,19 @@ const SubMenuLink = ({ item, onClick }: { item: MenuItem; onClick?: () => void }
         </a>
     );
 };
+
+function isItemActive(itemUrl, currentPath) {
+    if (currentPath === itemUrl) return true;
+
+    if (itemUrl === "/unser-team" && currentPath.startsWith("/unser-team/")) {
+        return true;
+    }
+
+    if (currentPath.startsWith(`${itemUrl}/`)) {
+        return true;
+    }
+
+    return false;
+}
 
 export { Header };
