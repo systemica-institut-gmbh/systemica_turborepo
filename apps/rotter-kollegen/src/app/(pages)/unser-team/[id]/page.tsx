@@ -65,20 +65,16 @@ async function page({ params }: Props) {
                         <div className={"grid grid-cols-2"}>
                             <div className={"flex flex-col"}>
                                 <h1 className={"text-md text-secondary font-semibold uppercase"}>Standort:</h1>
-                                <Link
-                                    href={member.locationNavigation}
-                                    target={"_blank"}
-                                    rel={"noopener noreferrer"}
-                                    className={
-                                        "md:text-paragraph text-primary items-center justify-start gap-2 font-medium hover:opacity-70"
-                                    }
+                                <UnderlineLink
+                                    href={`standort/${member.locationId}`}
+                                    className={"md:text-paragraph text-primary items-center justify-start gap-2"}
                                 >
                                     {member.locations.map((location, index) => (
                                         <p key={index} className={"text-md text-secondary"}>
                                             {location}
                                         </p>
                                     ))}
-                                </Link>
+                                </UnderlineLink>
                             </div>
                             <div className={"flex flex-col"}>
                                 <h1 className={"text-md text-secondary font-semibold uppercase"}>Telefon:</h1>
