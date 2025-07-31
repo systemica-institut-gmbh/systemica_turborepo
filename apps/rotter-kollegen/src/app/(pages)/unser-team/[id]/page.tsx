@@ -11,14 +11,12 @@ import { UnderlineLink } from "@/components/underlink";
 import { MemberLanguages } from "@/components/unser-team/languages-component";
 
 interface Props {
-    params: {
-        id: string;
-    };
+    params: Promise<{ id: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const param = await params;
-    const member = getTeamMemberById(param.id);
+    const { id } = await params;
+    const member = getTeamMemberById(id);
 
     if (!member) {
         notFound();
@@ -34,8 +32,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 async function page({ params }: Props) {
-    const param = await params;
-    const member = getTeamMemberById(param.id);
+    const { id } = await params;
+    const member = getTeamMemberById(id);
+
+    if (!member) {
+        notFound();
+    }
 
     return (
         <div className={"mt-44 px-24"}>

@@ -29,7 +29,9 @@ const Card = (iTeamMember: ITeamMember) => (
                 <h3 className={"text-md text-secondary font-bold uppercase"}>{iTeamMember.name}</h3>
                 <p className={"text-secondary-foreground text-base leading-5"}>{iTeamMember.title}</p>
             </Link>
-            <p className={"text-secondary-foreground text-base leading-5"}>{iTeamMember.location}</p>
+            <Link href={`standort/${iTeamMember.location.toLowerCase()}`}>
+                <p className={"text-secondary-foreground text-base leading-5"}>{iTeamMember.location}</p>
+            </Link>
         </div>
     </div>
 );
