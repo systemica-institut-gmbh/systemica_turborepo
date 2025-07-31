@@ -82,9 +82,11 @@ const TeamWithFour = ({
                                                 {renderText(member.title, isGermany)}
                                             </p>
                                         </Link>
-                                        <p className={"text-secondary-foreground text-base leading-5"}>
-                                            {renderText(member.location, isGermany)}
-                                        </p>
+                                        <Link href={`standort/${member.location.toLowerCase()}`}>
+                                            <p className={"text-secondary-foreground text-base leading-5"}>
+                                                {renderText(member.location, isGermany)}
+                                            </p>
+                                        </Link>
                                     </div>
                                 </div>
                             </CarouselItem>

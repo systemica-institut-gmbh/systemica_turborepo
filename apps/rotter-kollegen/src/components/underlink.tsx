@@ -1,7 +1,17 @@
-const UnderlineLink = ({ children, href }: { children: React.ReactNode; href: string }) => {
+import { cn } from "@repo/utils";
+
+const UnderlineLink = ({
+    children,
+    href,
+    className,
+}: {
+    children: React.ReactNode;
+    href: string;
+    className?: string;
+}) => {
     return (
         <span className={"group relative"}>
-            <a href={href} className={"text-md text-secondary relative inline-block"}>
+            <a href={href} className={cn("text-md text-secondary relative inline-block", className)}>
                 {children}
                 <span
                     className={
