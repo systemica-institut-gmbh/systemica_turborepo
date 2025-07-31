@@ -9,9 +9,10 @@ const UnderlineLink = ({
     href: string;
     className?: string;
 }) => {
+    const absoluteHref = href.startsWith("/") ? href : `/${href}`;
     return (
         <span className={"group relative"}>
-            <a href={href} className={cn("text-md text-secondary relative inline-block", className)}>
+            <a href={absoluteHref} className={cn("text-md text-secondary relative inline-block", className)}>
                 {children}
                 <span
                     className={

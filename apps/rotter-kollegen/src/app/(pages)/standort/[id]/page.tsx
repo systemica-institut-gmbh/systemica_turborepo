@@ -73,7 +73,7 @@ async function page({ params }: Props) {
                                 target={"_blank"}
                                 rel={"noopener noreferrer"}
                                 className={
-                                    "md:text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
+                                    "text-md text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
                                 }
                             >
                                 Navigation
