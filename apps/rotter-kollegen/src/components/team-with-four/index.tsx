@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import React from "react";
+import Link from "next/link";
 
 import AutoScroll from "embla-carousel-auto-scroll";
 import { Carousel, CarouselContent, CarouselItem } from "@repo/ui-shadcn/carousel";
@@ -8,15 +9,11 @@ import { Carousel, CarouselContent, CarouselItem } from "@repo/ui-shadcn/carouse
 import { renderText } from "../render-text";
 
 interface ITeamMember {
+    id: string;
     name: string;
     title: string;
     location: string;
     image: string;
-    specializations?: string[];
-    bio?: string;
-    languages?: string[];
-    quote?: string;
-    highlights?: string[];
 }
 
 interface TeamWithFourProps {
@@ -63,24 +60,28 @@ const TeamWithFour = ({
                         {teamMembers.map((member, index) => (
                             <CarouselItem key={index} className={"ml-2 basis-[312px] lg:ml-0"}>
                                 <div className={"group flex flex-col"}>
-                                    <div className={"relative h-[320px] w-[312px]"}>
-                                        <Image
-                                            src={member.image}
-                                            alt={member.title}
-                                            fill
-                                            className={"object-cover"}
-                                            sizes={"312px"}
-                                            quality={85}
-                                            loading={"lazy"}
-                                        />
-                                    </div>
+                                    <Link href={`unser-team/${member.id}`}>
+                                        <div className={"relative h-[320px] w-[312px]"}>
+                                            <Image
+                                                src={member.image}
+                                                alt={member.title}
+                                                fill
+                                                className={"object-cover"}
+                                                sizes={"312px"}
+                                                quality={85}
+                                                loading={"lazy"}
+                                            />
+                                        </div>
+                                    </Link>
                                     <div className={"mt-2 flex flex-col gap-1"}>
-                                        <h3 className={"text-md text-secondary font-bold uppercase"}>
-                                            {renderText(member.name, isGermany)}
-                                        </h3>
-                                        <p className={"text-secondary-foreground text-base leading-5"}>
-                                            {renderText(member.title, isGermany)}
-                                        </p>
+                                        <Link href={`unser-team/${member.id}`}>
+                                            <h3 className={"text-md text-secondary font-bold uppercase"}>
+                                                {renderText(member.name, isGermany)}
+                                            </h3>
+                                            <p className={"text-secondary-foreground text-base leading-5"}>
+                                                {renderText(member.title, isGermany)}
+                                            </p>
+                                        </Link>
                                         <p className={"text-secondary-foreground text-base leading-5"}>
                                             {renderText(member.location, isGermany)}
                                         </p>
