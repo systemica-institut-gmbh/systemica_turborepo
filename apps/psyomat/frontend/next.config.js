@@ -18,6 +18,10 @@ const nextConfig = {
                 source: "/impressum",
                 destination: "/legalNotice",
             },
+            {
+                source: "/kontakt",
+                destination: "/contact",
+            },
         ];
     },
 };
