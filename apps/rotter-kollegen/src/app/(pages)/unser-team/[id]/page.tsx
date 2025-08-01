@@ -38,7 +38,7 @@ async function page({ params }: Props) {
     }
 
     return (
-        <div className={"mt-24 md:mt-36 md:px-24"}>
+        <div className={"mt-24 md:mt-40 md:px-24"}>
             <Link
                 href={"/unser-team"}
                 className={"md:text-paragraph text-primary flex w-fit items-center gap-2 font-medium"}
@@ -157,11 +157,13 @@ async function page({ params }: Props) {
                                 >
                                     Qualifikationen
                                 </h2>
-                                <ul className={"list-disc space-y-2 sm:pl-5"}>
+                                <ul className={"[&>li::marker]:text-primary list-disc space-y-2 sm:pl-5"}>
                                     {member.qualifications.map((qualification, index) => (
                                         <li
                                             key={index}
-                                            className={"text-md text-secondary-foreground md:text-paragraph"}
+                                            className={
+                                                "text-md marker:text-primary text-secondary-foreground md:text-paragraph"
+                                            }
                                         >
                                             <div className={"flex items-start gap-2"}>{qualification}</div>
                                         </li>
@@ -180,7 +182,9 @@ async function page({ params }: Props) {
                                     {member.focusAreas.map((area, index) => (
                                         <li
                                             key={index}
-                                            className={"text-md text-secondary-foreground md:text-paragraph"}
+                                            className={
+                                                "text-md marker:text-primary text-secondary-foreground md:text-paragraph"
+                                            }
                                         >
                                             <div className={"flex items-start gap-2"}>{area}</div>
                                         </li>
@@ -199,7 +203,9 @@ async function page({ params }: Props) {
                                     {member.education.map((item, index) => (
                                         <li
                                             key={index}
-                                            className={"text-md text-secondary-foreground md:text-paragraph"}
+                                            className={
+                                                "text-md marker:text-primary text-secondary-foreground md:text-paragraph"
+                                            }
                                         >
                                             <div className={"flex items-start gap-2"}>{item}</div>
                                         </li>
@@ -218,7 +224,9 @@ async function page({ params }: Props) {
                                     {member.memberships.map((membership, index) => (
                                         <li
                                             key={index}
-                                            className={"text-md text-secondary-foreground md:text-paragraph"}
+                                            className={
+                                                "text-md text-secondary-foreground md:text-paragraph marker:text-primary"
+                                            }
                                         >
                                             <div className={"flex items-start gap-2"}>{membership}</div>
                                         </li>
