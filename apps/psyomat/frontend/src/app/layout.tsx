@@ -4,6 +4,8 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { CookiesConsent } from "../contants/contants";
 import CookieConsent from "@components/cookieConsent/cookieConsent";
+import Header from "@components/header/header";
+import Footer from "@components/footer/footer";
 
 // Configure Inter font from Google Fonts
 const inter = Inter({
@@ -39,9 +41,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 />
             </head>
             <body className={`${inter.className} ${interTight.className}`}>
+                <Header />
                 <div className="main-content">{children}</div>
                 <Toaster position="top-right" />
                 {(CookiesConsent as number) === 1 && <CookieConsent />}
+                <Footer />
             </body>
         </html>
     );

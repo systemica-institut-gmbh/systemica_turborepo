@@ -1,3 +1,5 @@
+"use client";
+
 import { DropupBalckIcon, DropupIcon } from "@utils/svg";
 import React, { useRef, useState } from "react";
 

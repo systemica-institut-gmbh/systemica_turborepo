@@ -1,3 +1,5 @@
+"use client";
+
 import { RightArrowIcon } from "@utils/svg";
 import { useRouter } from "next/navigation";
 
