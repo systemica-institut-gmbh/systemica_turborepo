@@ -12,7 +12,11 @@ const nextConfig = {
             // Legal pages - German URLs to English folders
             {
                 source: "/datenschutz",
-                destination: "/privacy-policy",
+                destination: "/privacyPolicy",
+            },
+            {
+                source: "/impressum",
+                destination: "/legalNotice",
             },
         ];
     },
