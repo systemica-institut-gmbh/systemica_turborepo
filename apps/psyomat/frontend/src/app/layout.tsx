@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
+import { CookiesConsent } from "../contants/contants";
+import CookieConsent from "@components/cookieConsent/cookieConsent";
 
 // Configure Inter font from Google Fonts
 const inter = Inter({
@@ -39,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <body className={`${inter.className} ${interTight.className}`}>
                 <div className="main-content">{children}</div>
                 <Toaster position="top-right" />
+                {(CookiesConsent as number) === 1 && <CookieConsent />}
             </body>
         </html>
     );
