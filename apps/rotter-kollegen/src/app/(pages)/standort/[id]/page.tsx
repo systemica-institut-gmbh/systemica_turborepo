@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import React from "react";
 
-import { Calendar, Mail, Phone } from "lucide-react";
+import { Calendar, ChevronLeft, Mail, Phone } from "lucide-react";
 
 import { getLocationById } from "@/config/location";
 import { openingHours } from "@/config/opening-hours";
@@ -46,7 +46,14 @@ async function page({ params }: Props) {
     };
 
     return (
-        <div className={"mt-24 md:mt-44 md:px-24"}>
+        <div className={"mt-24 md:mt-40 md:px-24"}>
+            <Link
+                href={"/unser-team"}
+                className={"md:text-paragraph text-primary flex w-fit items-center gap-5 font-medium"}
+            >
+                <ChevronLeft />
+                Zurück
+            </Link>
             <div className={"mt-10 grid lg:grid-cols-2"}>
                 <div className={"relative mb-8 aspect-[3/2.5] w-full md:hidden"}>
                     <Image
@@ -67,11 +74,11 @@ async function page({ params }: Props) {
                     >
                         Rotter & Kolleg:innen in {location.name}
                     </h1>
-                    <div className={"mt-16 flex flex-col gap-14"}>
-                        <div className={"flex flex-col gap-4"}>
+                    <div className={"mt-10 flex flex-col gap-10"}>
+                        <div className={"flex flex-col gap-5"}>
                             <div
                                 className={
-                                    "md:text-paragraph text-secondary-foreground items-center justify-start gap-2"
+                                    "md:text-paragraph text-secondary-foreground items-center justify-start gap-5"
                                 }
                             >
                                 {location.address.map((address, index) => (
@@ -83,7 +90,7 @@ async function page({ params }: Props) {
                                 target={"_blank"}
                                 rel={"noopener noreferrer"}
                                 className={
-                                    "md:text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
+                                    "md:text-paragraph text-primary flex items-center justify-start gap-5 font-medium hover:opacity-70"
                                 }
                             >
                                 Navigation
@@ -101,8 +108,14 @@ async function page({ params }: Props) {
                                 loading={"lazy"}
                             />
                         </div>
-                        <div className={"md:text-paragraph flex flex-col gap-4"}>
-                            <h2 className={"text-secondary font-medium"}>Öffnungszeiten:</h2>
+                        <div className={"md:text-paragraph flex flex-col gap-5"}>
+                            <h2
+                                className={
+                                    "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                                }
+                            >
+                                Öffnungszeiten:
+                            </h2>
                             <ul className={"text-secondary-foreground grid gap-x-7 sm:w-1/2"}>
                                 {openingHours.map((item, index) => (
                                     <li key={index} className={"flex items-center justify-between py-2"}>
@@ -113,8 +126,14 @@ async function page({ params }: Props) {
                             </ul>
                         </div>
 
-                        <div className={"md:text-paragraph flex flex-col gap-4"}>
-                            <h1 className={"text-secondary font-medium"}>Kontaktdaten</h1>
+                        <div className={"md:text-paragraph flex flex-col gap-5"}>
+                            <h1
+                                className={
+                                    "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                                }
+                            >
+                                Kontaktdaten
+                            </h1>
                             <ul className={"space-y-3"}>
                                 {contactUs.map((item, index) => {
                                     const IconComponent = LucideIcons[item.icon];
