@@ -1,15 +1,5 @@
 import axiosInstance from "@utils/axiosInstance";
 
-interface KontaktFormData {
-    salutation: string;
-    title?: string;
-    firstName: string;
-    lastName: string;
-    email: string;
-    message: string;
-    attachment?: File;
-}
-
 export const kontaktsService = {
     submit: async (formData: FormData): Promise<any> => {
         try {

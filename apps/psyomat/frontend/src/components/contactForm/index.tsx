@@ -39,12 +39,9 @@ const ContactForm = () => {
     };
 
     const onSubmit = async (data) => {
-        // Validate salutation field
-        if (!selectedAnrede || selectedAnrede.trim() === "") {
-            setError("salutation", {
-                type: "required",
-                message: "Dieses Feld ist ein Pflichtfeld",
-            });
+        // Trigger validation for all fields
+        const isValid = await trigger();
+        if (!isValid) {
             return;
         }
 
@@ -125,15 +122,15 @@ const ContactForm = () => {
     const errorSx = {
         "& .MuiOutlinedInput-root": {
             "& fieldset": {
-                borderColor: "#ea3b4a !important",
+                borderColor: "#d32f2f !important",
                 borderWidth: "1px",
             },
             "&:hover fieldset": {
-                borderColor: "#ea3b4a !important",
+                borderColor: "#d32f2f !important",
                 borderWidth: "1px",
             },
             "&.Mui-focused fieldset": {
-                borderColor: "#ea3b4a !important",
+                borderColor: "#d32f2f !important",
                 borderWidth: "1px",
             },
         },
@@ -143,13 +140,13 @@ const ContactForm = () => {
             fontFamily: "Assistant, sans-serif",
         },
         "& .MuiInputLabel-root.Mui-focused": {
-            color: "#ea3b4a !important",
+            color: "#d32f2f !important",
             fontSize: "16px",
             fontWeight: "400",
             fontFamily: "Assistant, sans-serif",
         },
         "& .MuiInputLabel-root.Mui-error": {
-            color: "#ea3b4a !important",
+            color: "#d32f2f !important",
             fontSize: "16px",
             fontWeight: "400",
             fontFamily: "Assistant, sans-serif",
@@ -179,6 +176,15 @@ const ContactForm = () => {
                                 errorObject={errors?.salutation as any}
                                 focusColor="#646464"
                                 sx={errors?.salutation ? errorSx : baseSx}
+                                {...register("salutation", {
+                                    required: "Dieses Feld ist ein Pflichtfeld",
+                                    validate: (value) => {
+                                        if (!value || value.trim() === "") {
+                                            return "Dieses Feld ist ein Pflichtfeld";
+                                        }
+                                        return true;
+                                    },
+                                })}
                                 onChange={(value) => {
                                     const stringValue = value as string;
                                     setSelectedAnrede(stringValue);
