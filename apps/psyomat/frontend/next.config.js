@@ -22,6 +22,10 @@ const nextConfig = {
                 source: "/kontakt",
                 destination: "/contact",
             },
+            {
+                source: "/psychoanalyse",
+                destination: "/psychoanalysis",
+            },
         ];
     },
 };

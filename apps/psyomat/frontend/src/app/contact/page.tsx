@@ -12,6 +12,11 @@ export const metadata: Metadata = {
         type: "website",
         url: "/kontakt",
     },
+    twitter: {
+        card: "summary_large_image",
+        title: "Kontakt - Psyomat",
+        description: "Für Fragen, Anmerkungen und Weiteres können Sie unser Kontaktformular verwenden.",
+    },
 };
 
 const Kontakt = () => {
