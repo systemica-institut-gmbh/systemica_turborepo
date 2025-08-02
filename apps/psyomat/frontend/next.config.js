@@ -26,6 +26,10 @@ const nextConfig = {
                 source: "/psychoanalyse",
                 destination: "/psychoanalysis",
             },
+            {
+                source: "/systemischetherapie",
+                destination: "/systemicTherapy",
+            },
         ];
     },
 };
