@@ -30,6 +30,14 @@ const nextConfig = {
                 source: "/systemischetherapie",
                 destination: "/systemicTherapy",
             },
+            {
+                source: "/tiefenpsychologie",
+                destination: "/depthPsychology",
+            },
+            {
+                source: "/verhaltenstherapie",
+                destination: "/behavioralTherapy",
+            },
         ];
     },
 };
