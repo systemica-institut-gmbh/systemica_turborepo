@@ -39,10 +39,7 @@ async function page({ params }: Props) {
 
     return (
         <div className={"mt-24 md:mt-40 md:px-24"}>
-            <Link
-                href={"/unser-team"}
-                className={"md:text-paragraph text-primary flex w-fit items-center gap-2 font-medium"}
-            >
+            <Link href={"/unser-team"} className={"md:text-paragraph text-primary flex w-fit items-center font-medium"}>
                 <ChevronLeft />
                 Zurück
             </Link>
@@ -93,7 +90,7 @@ async function page({ params }: Props) {
                                     href={`/standort/${member.locationId}`}
                                     rel={"noopener noreferrer"}
                                     className={
-                                        "md:text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
+                                        "md:text-paragraph text-primary flex items-center justify-start font-medium hover:opacity-70"
                                     }
                                 >
                                     Standort
