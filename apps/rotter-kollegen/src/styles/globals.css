@@ -35,9 +35,6 @@
     --tertiary: 331 25% 95%; /* Light pink background */
     --tertiary-foreground: 0 2% 23%; /* Dark text */
 
-    --quaternary: 346 49% 36%; /* More lighter burgundy */
-    --quaternary-foreground: 331 15% 92; /* Light text */
-
     --accent: 331 25% 95%; /* Light pink accent #FAE9EC */
     --accent-foreground: 343 77% 21%; /* Burgundy text */
 
@@ -104,14 +101,11 @@
     --primary: 343 65% 45%; /* Lighter burgundy for dark mode */
     --primary-foreground: 0 2% 8%; /* Dark text on burgundy */
 
-    --secondary: 0 2% 18%; /* Dark secondary */
-    --secondary-foreground: 331 15% 85%; /* Light text */
+    --secondary: 346 49% 36%; /* Dark secondary */
+    --secondary-foreground: 331 15% 92; /* Light text */
 
-    --tertiary: 0 2% 15%; /* Dark tertiary */
+    --tertiary: 0 2% 15%; /* lighter Backgournd */
     --tertiary-foreground: 331 15% 85%; /* Light text */
-
-    --quaternary: 346 49% 36%; /* More lighter burgundy */
-    --quaternary-foreground: 331 15% 92; /* Light text */
 
     --accent: 0 2% 15%; /* Dark accent background */
     --accent-foreground: 343 65% 45%; /* Burgundy text */
