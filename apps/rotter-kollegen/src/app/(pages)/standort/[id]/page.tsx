@@ -131,17 +131,12 @@ async function page({ params }: Props) {
                                 {contactUs.map((item, index) => {
                                     const IconComponent = LucideIcons[item.icon];
                                     return (
-                                        <li
-                                            key={index}
-                                            className={"text-primary-foreground flex items-center space-x-2"}
-                                        >
+                                        <li key={index} className={"text-secondary flex items-center space-x-2"}>
                                             <IconComponent className={"h-5 w-5"} />
 
                                             <Link
                                                 href={item.href}
-                                                className={
-                                                    "text-primary-foreground text-md md:text-paragraph hover:opacity-75"
-                                                }
+                                                className={"text-md md:text-paragraph hover:opacity-75"}
                                             >
                                                 {item.text}
                                             </Link>
