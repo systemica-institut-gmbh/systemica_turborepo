@@ -4,152 +4,139 @@
 
 @layer base {
   :root {
-    /* Font families */
-    /* --font-sans:
-      "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-      sans-serif;
-    --font-serif: ui-serif, "Charter", "Georgia", "Times New Roman", serif;
-    --font-source-serif: var(--font-source-serif), ui-serif, "Charter", "Georgia", "Times New Roman", serif;
-    --font-mono:
-      ui-monospace, "JetBrains Mono", "SF Mono", "Consolas", monospace; */
-
-    /* Light Mode Colors */
-    --background: 0 0% 98%;              /* Very light neutral background */
-    --foreground: 0 2% 15%;              /* Dark neutral for text */
-
-    --muted: 331 25% 95%;                /* Soft pink background */
-    --muted-foreground: 0 0% 45%;        /* Medium gray text #736F70 */
-
-    --popover: 0 0% 100%;                /* Pure white for popups */
-    --popover-foreground: 0 2% 15%;      /* Dark text */
-
-    --border: 331 15% 88%;               /* Subtle pink border */
-    --input: 0 0% 100%;                  /* White inputs */
-
-    --card: 0 0% 100%;                   /* White cards */
-    --card-foreground: 0 2% 15%;         /* Dark text */
-
+    /* Brand Colors */
     --primary: 343 77% 21%;              /* Main burgundy #5C0E23 */
     --primary-foreground: 0 0% 100%;     /* White text on burgundy */
-
-    --secondary: 0 2% 23%;               /* Neutral dark #3C3A3B */
-    --secondary-foreground: 0 0% 100%;   /* White text on dark */
-
-    --tertiary: 331 25% 95%;             /* Light pink background */
-    --tertiary-foreground: 0 2% 23%;     /* Dark text */
-
+    
+    --secondary: 348 66% 36%;            /* Secondary burgundy #8B2F45 */
+    --secondary-foreground: 0 0% 100%;   /* White text on secondary */
+    
     --accent: 331 25% 95%;               /* Light pink accent #FAE9EC */
-    --accent-foreground: 343 77% 21%;    /* Burgundy text */
+    --accent-foreground: 343 77% 21%;    /* Burgundy text on accent */
 
-    --destructive: 0 84% 60%;            /* Red for errors */
-    --destructive-foreground: 0 0% 100%; /* White text */
+    /* Text Hierarchy */
+    --headline: 0 2% 23%;                /* Dark gray for headings #3C3A3B */
+    --body: 0 0% 45%;                    /* Medium gray for paragraphs #736F70 */
+    --muted: 0 0% 65%;                   /* Light gray for secondary info */
 
+    /* Background & Surface */
+    --background: 0 0% 98%;              /* Very light neutral background */
+    --surface: 0 0% 100%;                /* White cards/surfaces */
+    --border: 331 15% 88%;               /* Subtle pink border */
+
+    /* Input & Interactive */
+    --input: 0 0% 100%;                  /* White inputs */
     --ring: 343 77% 21%;                 /* Burgundy focus ring */
 
-    /* Cohesive chart colors using burgundy palette */
-    --chart-1: 343 77% 21%;              /* Primary burgundy */
-    --chart-2: 348 66% 36%;              /* Medium burgundy #8B2F45 */
+    /* Functional Colors */
+    --destructive: 0 84% 60%;            /* Red for errors */
+    --destructive-foreground: 0 0% 100%; /* White text */
+    
+    --success: 142 71% 45%;              /* Green for success states */
+    --success-foreground: 0 0% 100%;     /* White text */
+
+    /* Component-specific (using base colors) */
+    --popover: var(--surface);           /* Use surface color */
+    --popover-foreground: var(--headline); /* Use headline color */
+    
+    --card: var(--surface);              /* Use surface color */
+    --card-foreground: var(--headline);  /* Use headline color */
+
+    /* Sidebar (using brand colors) */
+    --sidebar: var(--accent);            /* Light pink background */
+    --sidebar-foreground: var(--headline); /* Dark text */
+    --sidebar-primary: var(--primary);   /* Burgundy highlights */
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: 331 15% 90%;       /* Slightly darker pink */
+    --sidebar-accent-foreground: var(--headline);
+    --sidebar-border: var(--border);     /* Use base border */
+    --sidebar-ring: var(--ring);         /* Use base ring */
+
+    /* Charts (using brand palette) */
+    --chart-1: var(--primary);           /* Primary burgundy */
+    --chart-2: var(--secondary);         /* Secondary burgundy */
     --chart-3: 331 45% 75%;              /* Light burgundy/pink */
-    --chart-4: 0 2% 23%;                 /* Dark neutral */
+    --chart-4: var(--headline);          /* Dark neutral */
     --chart-5: 331 15% 85%;              /* Very light pink */
 
-    /* Consistent sidebar using same palette */
-    --sidebar: 331 25% 95%;              /* Light pink background */
-    --sidebar-foreground: 0 2% 15%;      /* Dark text */
-
-    --sidebar-primary: 343 77% 21%;      /* Burgundy highlights */
-    --sidebar-primary-foreground: 0 0% 100%; /* White text */
-
-    --sidebar-accent: 331 15% 90%;       /* Slightly darker pink */
-    --sidebar-accent-foreground: 0 2% 15%; /* Dark text */
-
-    --sidebar-border: 331 15% 88%;       /* Subtle borders */
-    --sidebar-ring: 343 77% 21%;         /* Burgundy focus */
-
+    /* Layout */
     --radius: 0.5rem;
 
+    /* Shadows */
     --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
     --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
-    --shadow-sm:
-      0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
-    --shadow:
-      0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
-    --shadow-md:
-      0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -2px hsl(0 0% 0% / 0.1);
-    --shadow-lg:
-      0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.1);
-    --shadow-xl:
-      0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 8px 10px -2px hsl(0 0% 0% / 0.1);
+    --shadow-sm: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+    --shadow: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+    --shadow-md: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -2px hsl(0 0% 0% / 0.1);
+    --shadow-lg: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.1);
+    --shadow-xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 8px 10px -2px hsl(0 0% 0% / 0.1);
     --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
   }
 
   .dark {
-    /* Dark Mode Colors */
-    --background: 0 2% 8%;               /* Very dark background */
-    --foreground: 331 15% 92%;           /* Light pink-white text */
-
-    --muted: 0 2% 12%;                   /* Dark muted background */
-    --muted-foreground: 0 0% 65%;        /* Medium gray text */
-
-    --popover: 0 2% 10%;                 /* Dark popup background */
-    --popover-foreground: 331 15% 92%;   /* Light text */
-
-    --border: 0 2% 18%;                  /* Dark borders */
-    --input: 0 2% 12%;                   /* Dark input background */
-
-    --card: 0 2% 10%;                    /* Dark card background */
-    --card-foreground: 331 15% 92%;      /* Light text */
-
+    /* Brand Colors (adjusted for dark mode) */
     --primary: 343 65% 45%;              /* Lighter burgundy for dark mode */
     --primary-foreground: 0 2% 8%;       /* Dark text on burgundy */
-
-    --secondary: 0 2% 18%;               /* Dark secondary */
-    --secondary-foreground: 331 15% 85%; /* Light text */
-
-    --tertiary: 0 2% 15%;                /* Dark tertiary */
-    --tertiary-foreground: 331 15% 85%;  /* Light text */
-
+    
+    --secondary: 348 55% 55%;            /* Lighter secondary for dark mode */
+    --secondary-foreground: 0 2% 8%;     /* Dark text on secondary */
+    
     --accent: 0 2% 15%;                  /* Dark accent background */
-    --accent-foreground: 343 65% 45%;    /* Burgundy text */
+    --accent-foreground: 343 65% 45%;    /* Burgundy text on dark accent */
 
-    --destructive: 0 84% 65%;            /* Brighter red for dark mode */
-    --destructive-foreground: 0 2% 8%;   /* Dark text */
+    /* Text Hierarchy (for dark backgrounds) */
+    --headline: 331 15% 92%;             /* Light pink-white for headings */
+    --body: 0 0% 75%;                    /* Light gray for paragraphs */
+    --muted: 0 0% 65%;                   /* Medium gray for secondary info */
 
+    /* Background & Surface */
+    --background: 0 2% 8%;               /* Very dark background */
+    --surface: 0 2% 10%;                 /* Dark cards/surfaces */
+    --border: 0 2% 18%;                  /* Dark borders */
+
+    /* Input & Interactive */
+    --input: 0 2% 12%;                   /* Dark input background */
     --ring: 343 65% 45%;                 /* Burgundy focus ring */
 
-    /* Dark mode chart colors */
-    --chart-1: 343 65% 45%;              /* Primary burgundy */
-    --chart-2: 348 55% 55%;              /* Medium burgundy */
+    /* Functional Colors */
+    --destructive: 0 84% 65%;            /* Brighter red for dark mode */
+    --destructive-foreground: 0 2% 8%;   /* Dark text */
+    
+    --success: 142 71% 55%;              /* Brighter green for dark mode */
+    --success-foreground: 0 2% 8%;       /* Dark text */
+
+    /* Component-specific (inherit from base) */
+    --popover: var(--surface);
+    --popover-foreground: var(--headline);
+    
+    --card: var(--surface);
+    --card-foreground: var(--headline);
+
+    /* Sidebar (dark mode) */
+    --sidebar: 0 2% 6%;                  /* Very dark sidebar */
+    --sidebar-foreground: var(--headline);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+
+    /* Charts (dark mode) */
+    --chart-1: var(--primary);
+    --chart-2: var(--secondary);
     --chart-3: 331 40% 65%;              /* Light burgundy/pink */
     --chart-4: 0 2% 35%;                 /* Medium neutral */
     --chart-5: 0 2% 25%;                 /* Dark neutral */
 
-    /* Dark sidebar */
-    --sidebar: 0 2% 6%;                  /* Very dark sidebar */
-    --sidebar-foreground: 331 15% 92%;   /* Light text */
-
-    --sidebar-primary: 343 65% 45%;      /* Burgundy highlights */
-    --sidebar-primary-foreground: 0 2% 8%; /* Dark text */
-
-    --sidebar-accent: 0 2% 15%;          /* Dark accent */
-    --sidebar-accent-foreground: 331 15% 85%; /* Light text */
-
-    --sidebar-border: 0 2% 18%;          /* Dark borders */
-    --sidebar-ring: 343 65% 45%;         /* Burgundy focus */
-
     /* Enhanced dark mode shadows */
     --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.3);
     --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.3);
-    --shadow-sm:
-      0px 4px 8px -1px hsl(0 0% 0% / 0.4), 0px 1px 2px -2px hsl(0 0% 0% / 0.4);
-    --shadow:
-      0px 4px 8px -1px hsl(0 0% 0% / 0.4), 0px 1px 2px -2px hsl(0 0% 0% / 0.4);
-    --shadow-md:
-      0px 4px 8px -1px hsl(0 0% 0% / 0.4), 0px 2px 4px -2px hsl(0 0% 0% / 0.4);
-    --shadow-lg:
-      0px 4px 8px -1px hsl(0 0% 0% / 0.4), 0px 4px 6px -2px hsl(0 0% 0% / 0.4);
-    --shadow-xl:
-      0px 4px 8px -1px hsl(0 0% 0% / 0.4), 0px 8px 10px -2px hsl(0 0% 0% / 0.4);
+    --shadow-sm: 0px 4px 8px -1px hsl(0 0% 0% / 0.4), 0px 1px 2px -2px hsl(0 0% 0% / 0.4);
+    --shadow: 0px 4px 8px -1px hsl(0 0% 0% / 0.4), 0px 1px 2px -2px hsl(0 0% 0% / 0.4);
+    --shadow-md: 0px 4px 8px -1px hsl(0 0% 0% / 0.4), 0px 2px 4px -2px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0px 4px 8px -1px hsl(0 0% 0% / 0.4), 0px 4px 6px -2px hsl(0 0% 0% / 0.4);
+    --shadow-xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.4), 0px 8px 10px -2px hsl(0 0% 0% / 0.4);
     --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.6);
   }
 }
