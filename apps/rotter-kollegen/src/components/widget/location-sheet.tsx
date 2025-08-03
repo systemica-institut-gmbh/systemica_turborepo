@@ -37,7 +37,7 @@ export default function LocationSheet() {
                     variant={"ghost"}
                     size={"icon"}
                     className={
-                        "bg-quaternary hover:bg-quaternary group fixed bottom-4 right-4 h-12 w-12 rounded-full shadow-lg hover:opacity-80"
+                        "bg-secondary hover:bg-secondary group fixed bottom-4 right-4 h-12 w-12 rounded-full shadow-lg hover:opacity-80"
                     }
                     aria-label={"Open locations and contact information"}
                 >

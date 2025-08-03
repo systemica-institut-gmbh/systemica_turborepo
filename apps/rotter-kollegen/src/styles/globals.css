@@ -29,7 +29,7 @@
     --primary: 343 77% 21%; /* Main burgundy #5C0E23 */
     --primary-foreground: 0 0% 100%; /* White text on burgundy */
 
-    --secondary: 0 2% 23%; /* Neutral dark #3C3A3B */
+    --secondary: 346, 49%, 36%; /* Neutral dark #3C3A3B */
     --secondary-foreground: 0 0% 100%; /* White text on dark */
 
     --tertiary: 331 25% 95%; /* Light pink background */
