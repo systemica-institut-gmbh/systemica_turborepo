@@ -49,7 +49,7 @@ export const administrativeSection = {
     title: "Administratives",
     links: [
         { name: "Impressum", href: "/impressum" },
-        { name: "AGB", href: "/agb" },
+        { name: "Allgemeine Behandlungsbedingungen", href: "/allgemeine-behandlungsbedingungen" },
         { name: "Datenschutz", href: "/datenschutz" },
     ],
 };

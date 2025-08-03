@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@repo/ui-shadcn/sheet";
 import { Button } from "@repo/ui-shadcn/button";
 import { Card } from "@repo/ui-shadcn/card";
@@ -19,6 +20,7 @@ interface SheetContentsProps {
     selectedLocationId: string | null;
     setSelectedLocationId: (id: string | null) => void;
     handleBack: () => void;
+    setIsOpen: (open: boolean) => void;
 }
 
 export default function LocationSheet() {
@@ -52,6 +54,7 @@ export default function LocationSheet() {
                         selectedLocationId={selectedLocationId}
                         setSelectedLocationId={setSelectedLocationId}
                         handleBack={handleBack}
+                        setIsOpen={setIsOpen}
                     />
                 </SheetContent>
             ) : (
@@ -60,6 +63,7 @@ export default function LocationSheet() {
                         selectedLocationId={selectedLocationId}
                         setSelectedLocationId={setSelectedLocationId}
                         handleBack={handleBack}
+                        setIsOpen={setIsOpen}
                     />
                 </SheetContent>
             )}
@@ -67,7 +71,7 @@ export default function LocationSheet() {
     );
 }
 
-function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }: SheetContentsProps) {
+function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack, setIsOpen }: SheetContentsProps) {
     const selectedLocation = selectedLocationId ? locationsData.find((loc) => loc.id === selectedLocationId) : null;
 
     return (
@@ -75,16 +79,21 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
             <SheetHeader className={"relative p-0 pb-0"}>
                 <div className={"flex w-fit items-center justify-between"}>
                     {selectedLocationId && (
-                        <Button
-                            variant={"ghost"}
-                            size={"icon"}
-                            onClick={handleBack}
-                            className={
-                                "bg-tertiary ml-6 mt-5 flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200"
-                            }
-                        >
-                            <ChevronLeft className={"text-primary h-8 w-8"} />
-                        </Button>
+                        <>
+                            <VisuallyHidden>
+                                <SheetTitle>Standortdetails</SheetTitle>
+                            </VisuallyHidden>
+                            <Button
+                                variant={"ghost"}
+                                size={"icon"}
+                                onClick={handleBack}
+                                className={
+                                    "bg-tertiary ml-6 mt-5 flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200"
+                                }
+                            >
+                                <ChevronLeft className={"text-primary h-8 w-8"} />
+                            </Button>
+                        </>
                     )}
                     {!selectedLocationId && (
                         <SheetTitle
@@ -185,6 +194,7 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                                 </Link>
                                 <Link
                                     href={selectedLocation.locationLink}
+                                    onClick={() => setIsOpen(false)}
                                     className={
                                         "md:text-paragraph text-primary flex items-center justify-start font-medium hover:opacity-70"
                                     }
