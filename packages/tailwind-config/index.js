@@ -39,6 +39,18 @@ module.exports = {
                     DEFAULT: "hsl(var(--tertiary))",
                     foreground: "hsl(var(--tertiary-foreground))",
                 },
+                quaternary: {
+                    DEFAULT: "hsl(var(--quaternary))",
+                    foreground: "hsl(var(--quaternary-foreground))",
+                },
+                "primary-text": {
+                    DEFAULT: "hsl(var(--primary-text))",
+                    foreground: "hsl(var(--primary-text-foreground))",
+                },
+                "secondary-text": {
+                    DEFAULT: "hsl(var(--secondary-text))",
+                    foreground: "hsl(var(--secondary-text-foreground))",
+                },
                 destructive: {
                     DEFAULT: "hsl(var(--destructive))",
                     foreground: "hsl(var(--destructive-foreground))",

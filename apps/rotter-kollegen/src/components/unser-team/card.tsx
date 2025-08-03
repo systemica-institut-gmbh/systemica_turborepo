@@ -26,11 +26,11 @@ const Card = (iTeamMember: ITeamMember) => (
         </Link>
         <div className={"mt-2 flex flex-col gap-1"}>
             <Link href={`unser-team/${iTeamMember.id}`}>
-                <h3 className={"text-md text-secondary font-bold uppercase"}>{iTeamMember.name}</h3>
-                <p className={"text-secondary-foreground text-base leading-5"}>{iTeamMember.title}</p>
+                <h3 className={"text-md text-primary-text font-bold uppercase"}>{iTeamMember.name}</h3>
+                <p className={"text-secondary-text text-base leading-5"}>{iTeamMember.title}</p>
             </Link>
             <Link href={`standort/${iTeamMember.location.toLowerCase()}`}>
-                <p className={"text-secondary-foreground text-base leading-5"}>{iTeamMember.location}</p>
+                <p className={"text-secondary-text text-base leading-5"}>{iTeamMember.location}</p>
             </Link>
         </div>
     </div>

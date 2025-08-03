@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
-import { ChevronLeft, Mail, Phone } from "lucide-react";
+import { ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 
 import { getTeamMemberById } from "@/config/team-members-detailed";
 import { MemberLanguages } from "@/components/unser-team/languages-component";
@@ -62,7 +62,7 @@ async function page({ params }: Props) {
                     <>
                         <h1
                             className={
-                                "text-secondary font-serif text-3xl font-bold leading-tight tracking-tight md:text-4xl lg:text-6xl"
+                                "text-primary-text font-serif text-3xl font-bold leading-tight tracking-tight md:text-4xl lg:text-6xl"
                             }
                         >
                             {member.name}
@@ -70,19 +70,19 @@ async function page({ params }: Props) {
                     </>
 
                     <div className={"mt-10 flex flex-col gap-10"}>
-                        <div className={"text-md md:text-paragraph text-secondary-foreground"}>
+                        <div className={"text-md md:text-paragraph text-secondary-text"}>
                             <p>{member.academicDegree}</p>
                             <p>{member.title}</p>
                         </div>
                         <div className={"grid gap-10 sm:grid-cols-2 sm:gap-0"}>
                             <div className={"flex flex-col"}>
-                                <h2 className={"md:text-paragraph text-secondary font-medium"}>Standort</h2>
+                                <h2 className={"md:text-paragraph text-primary-text font-medium"}>Standort</h2>
                                 <div className={"mt-5"}>
                                     {member.locations.map((location, index) => (
                                         <p
                                             key={index}
                                             className={
-                                                "md:text-paragraph text-secondary-foreground items-center justify-start"
+                                                "md:text-paragraph text-secondary-text items-center justify-start"
                                             }
                                         >
                                             {location}
@@ -97,15 +97,15 @@ async function page({ params }: Props) {
                                     }
                                 >
                                     Standort
-                                    <Image src={"/ChevronRight.svg"} width={7} height={12} alt={"ChevronRight"} />
+                                    <ChevronRight width={20} height={20} />
                                 </Link>
                             </div>
 
                             <div className={"md:text-paragraph flex flex-col gap-5"}>
-                                <h2 className={"text-secondary font-medium"}>Telefon</h2>
+                                <h2 className={"text-primary-text font-medium"}>Telefon</h2>
                                 <Link
                                     href={`tel:${member.telephone}`}
-                                    className={"text-primary-foreground flex items-center gap-2 hover:opacity-75"}
+                                    className={"text-quaternary flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Phone width={18} />
                                     {member.telephone}
@@ -115,13 +115,13 @@ async function page({ params }: Props) {
                         <div className={"grid gap-10 sm:grid-cols-2 sm:gap-0"}>
                             <MemberLanguages languages={member.languages} />
                             <div className={"md:text-paragraph flex flex-col gap-5"}>
-                                <h2 className={"text-secondary font-medium"}>E-Mail</h2>
+                                <h2 className={"text-primary-text font-medium"}>E-Mail</h2>
                                 <Link
                                     href={`mailto:${member.mail}`}
-                                    className={"text-primary-foreground flex items-center gap-2 hover:opacity-75"}
+                                    className={"text-quaternary flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Mail className={"h-5 w-5"} />
-                                    <span className={"md:text-paragraph text-primary-foreground"}>{member.mail}</span>
+                                    <span className={"md:text-paragraph text-quaternary"}>{member.mail}</span>
                                 </Link>
                             </div>
                         </div>
@@ -140,19 +140,17 @@ async function page({ params }: Props) {
                             <div className={"space-y-5"}>
                                 <h2
                                     className={
-                                        "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                                     }
                                 >
                                     Beschreibung
                                 </h2>
-                                <p className={"text-md text-secondary-foreground md:text-paragraph"}>
-                                    {member.description}
-                                </p>
+                                <p className={"text-md text-secondary-text md:text-paragraph"}>{member.description}</p>
                             </div>
                             <div className={"space-y-5"}>
                                 <h2
                                     className={
-                                        "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                                     }
                                 >
                                     Qualifikationen
@@ -162,7 +160,7 @@ async function page({ params }: Props) {
                                         <li
                                             key={index}
                                             className={
-                                                "text-md marker:text-primary text-secondary-foreground md:text-paragraph"
+                                                "text-md marker:text-primary text-secondary-text md:text-paragraph"
                                             }
                                         >
                                             <div className={"flex items-start gap-2"}>{qualification}</div>
@@ -173,7 +171,7 @@ async function page({ params }: Props) {
                             <div className={"space-y-5"}>
                                 <h2
                                     className={
-                                        "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                                     }
                                 >
                                     Schwerpunkte
@@ -183,7 +181,7 @@ async function page({ params }: Props) {
                                         <li
                                             key={index}
                                             className={
-                                                "text-md marker:text-primary text-secondary-foreground md:text-paragraph"
+                                                "text-md marker:text-primary text-secondary-text md:text-paragraph"
                                             }
                                         >
                                             <div className={"flex items-start gap-2"}>{area}</div>
@@ -194,7 +192,7 @@ async function page({ params }: Props) {
                             <div className={"space-y-5"}>
                                 <h2
                                     className={
-                                        "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                                     }
                                 >
                                     Ausbildung
@@ -204,7 +202,7 @@ async function page({ params }: Props) {
                                         <li
                                             key={index}
                                             className={
-                                                "text-md marker:text-primary text-secondary-foreground md:text-paragraph"
+                                                "text-md marker:text-primary text-secondary-text md:text-paragraph"
                                             }
                                         >
                                             <div className={"flex items-start gap-2"}>{item}</div>
@@ -215,7 +213,7 @@ async function page({ params }: Props) {
                             <div className={"space-y-5"}>
                                 <h2
                                     className={
-                                        "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                                     }
                                 >
                                     Mitgliedschaften
@@ -225,7 +223,7 @@ async function page({ params }: Props) {
                                         <li
                                             key={index}
                                             className={
-                                                "text-md text-secondary-foreground md:text-paragraph marker:text-primary"
+                                                "text-md text-secondary-text md:text-paragraph marker:text-primary"
                                             }
                                         >
                                             <div className={"flex items-start gap-2"}>{membership}</div>

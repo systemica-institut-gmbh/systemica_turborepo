@@ -7,7 +7,6 @@ const languageToCountryCode = {
     Spanisch: "ES",
     Chinesisch: "CN",
     Japanisch: "JP",
-    // Add more as needed
 };
 
 interface MemberLanguagesProps {
@@ -24,7 +23,7 @@ function MemberLanguages({ languages }: MemberLanguagesProps) {
                     return (
                         <p
                             key={index}
-                            className={"text-md text-secondary-foreground md:text-paragraph flex items-center gap-2"}
+                            className={"text-md text-secondary-text md:text-paragraph flex items-center gap-2"}
                         >
                             {language}
                             {countryCode && (
