@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import React from "react";
 
-import { Calendar, ChevronLeft, Mail, Phone } from "lucide-react";
+import { Calendar, ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 
 import { getLocationById } from "@/config/location";
 import { openingHours } from "@/config/opening-hours";
@@ -69,18 +69,14 @@ async function page({ params }: Props) {
                 <div className={"lg:col-span-1"}>
                     <h1
                         className={
-                            "text-secondary font-serif text-3xl font-bold leading-tight tracking-tight md:text-4xl lg:text-6xl"
+                            "text-primary-text font-serif text-3xl font-bold leading-tight tracking-tight md:text-4xl lg:text-6xl"
                         }
                     >
                         Rotter & Kolleg:innen in {location.name}
                     </h1>
                     <div className={"mt-10 flex flex-col gap-10"}>
                         <div className={"flex flex-col gap-5"}>
-                            <div
-                                className={
-                                    "md:text-paragraph text-secondary-foreground items-center justify-start gap-5"
-                                }
-                            >
+                            <div className={"md:text-paragraph text-secondary-text items-center justify-start gap-5"}>
                                 {location.address.map((address, index) => (
                                     <p key={index}>{address}</p>
                                 ))}
@@ -94,7 +90,7 @@ async function page({ params }: Props) {
                                 }
                             >
                                 Navigation
-                                <Image src={"/ChevronRight.svg"} width={7} height={12} alt={"ChevronRight"} />
+                                <ChevronRight width={20} height={20} />
                             </Link>
                         </div>
                         <div className={"relative hidden h-[478px] w-[520px] md:block lg:hidden"}>
@@ -111,15 +107,15 @@ async function page({ params }: Props) {
                         <div className={"md:text-paragraph flex flex-col gap-5"}>
                             <h2
                                 className={
-                                    "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                                    "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                                 }
                             >
                                 Öffnungszeiten:
                             </h2>
-                            <ul className={"text-secondary-foreground grid gap-x-7 sm:w-1/2"}>
+                            <ul className={"text-secondary-text grid gap-x-7 sm:w-1/2"}>
                                 {openingHours.map((item, index) => (
                                     <li key={index} className={"flex items-center justify-between py-2"}>
-                                        <span className={"text-secondary font-medium"}>{item.day}</span>
+                                        <span className={"text-primary-text font-medium"}>{item.day}</span>
                                         <span>{item.hours}</span>
                                     </li>
                                 ))}
@@ -129,7 +125,7 @@ async function page({ params }: Props) {
                         <div className={"md:text-paragraph flex flex-col gap-5"}>
                             <h1
                                 className={
-                                    "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                                    "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                                 }
                             >
                                 Kontaktdaten

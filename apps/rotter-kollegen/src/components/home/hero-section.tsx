@@ -6,7 +6,7 @@ import TypewriterText from "./TypewriterText";
 
 export default function HeroSection({ animatedText }: { animatedText: string }) {
     return (
-        <section className={"text-secondary grid w-full"}>
+        <section className={"grid w-full"}>
             <div
                 className={
                     "mt-16 flex flex-col items-center justify-center gap-4 overflow-hidden md:mt-6 lg:flex-row lg:gap-8"
@@ -30,9 +30,9 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                     ></video>
                 </div>
             </div>
-            <div className={"hidden lg:block"}>
+            <div className={"text-secondary-text hidden lg:block"}>
                 {/* Container for desktop view */}
-                <div className={"text-paragraph text-secondary-foreground mt-5 flex gap-8"}>
+                <div className={"text-paragraph mt-5 flex gap-8"}>
                     <p>
                         Herausforderungen, Schwierigkeiten und Krisen gehören zu unserem Leben. Gelingt die Anpassung
                         oder Bewältigung nicht aus eigener Kraft, können daraus behandlungswürdige psychische Störungen
@@ -62,7 +62,7 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                     </p>
                 </div>
             </div>
-            <div className={"text-md text-secondary-foreground mt-12 block space-y-4 lg:mt-0 lg:hidden"}>
+            <div className={"text-md text-secondary-text mt-12 block space-y-4 lg:mt-0 lg:hidden"}>
                 <p>
                     Herausforderungen, Schwierigkeiten und Krisen gehören zu unserem Leben. Gelingt die Anpassung oder
                     Bewältigung nicht aus eigener Kraft, können daraus behandlungswürdige psychische Störungen

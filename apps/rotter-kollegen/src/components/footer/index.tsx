@@ -30,7 +30,7 @@ export const Footer = ({ contentSections = [], administrativeSection, isGermany 
     }
 
     return (
-        <section className={"bg-primary border-t text-white"}>
+        <section className={"bg-primary text-primary-foreground border-t"}>
             <div className={"container"}>
                 <footer className={"py-20 md:px-24"}>
                     {/*

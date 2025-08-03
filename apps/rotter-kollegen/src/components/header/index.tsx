@@ -82,7 +82,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                         </Link>
                         <div className={"flex p-4 pt-10"}>
                             <NavigationMenu>
-                                <NavigationMenuList className={"text-secondary gap-6"}>
+                                <NavigationMenuList className={"text-primary-text gap-6"}>
                                     {menu?.map((item) => renderMenuItem(item, pathname))}
                                 </NavigationMenuList>
                             </NavigationMenu>
@@ -104,7 +104,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             {/* Secondary Colored Navbar */}
             <nav
                 className={cn(
-                    "bg-primary fixed top-0 z-50 hidden w-full -translate-y-full py-4 text-white lg:flex",
+                    "bg-primary text-primary-foreground fixed top-0 z-50 hidden w-full -translate-y-full py-4 lg:flex",
                     isScrolled && "translate-y-0 opacity-100 transition-all duration-300"
                 )}
             >
@@ -154,7 +154,9 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                                 <HamburgerIcon />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent className={"bg-primary border-primary w-full overflow-y-auto text-white"}>
+                        <SheetContent
+                            className={"bg-primary border-primary text-primary-foreground w-full overflow-y-auto"}
+                        >
                             <MobileSheetContent logo={logo} menu={menu} auth={auth} onNavigate={closeSheet} />
                         </SheetContent>
                     </Sheet>
@@ -163,7 +165,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             {/* Secondary Mobile Menu */}
             <div
                 className={cn(
-                    "bg-primary container fixed top-0 z-50 block w-full -translate-y-full text-white lg:hidden",
+                    "bg-primary text-primary-foreground container fixed top-0 z-50 block w-full -translate-y-full lg:hidden",
                     isScrolled && "translate-y-0 opacity-100 transition-all duration-300"
                 )}
             >
@@ -173,11 +175,13 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                     </Link>
                     <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                         <SheetTrigger asChild>
-                            <Button variant={"ghost"} className={"rounded-full text-white"} size={"icon"}>
+                            <Button variant={"ghost"} className={"text-primary-foreground rounded-full"} size={"icon"}>
                                 <HamburgerIcon />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent className={"bg-primary border-primary w-full overflow-y-auto text-white"}>
+                        <SheetContent
+                            className={"bg-primary border-primary text-primary-foreground w-full overflow-y-auto"}
+                        >
                             <MobileSheetContent logo={logo} menu={menu} auth={auth} onNavigate={closeSheet} />
                         </SheetContent>
                     </Sheet>
@@ -339,10 +343,10 @@ const SubMenuLink = ({ item, onClick }: { item: MenuItem; onClick?: () => void }
             href={item.url}
             onClick={onClick}
         >
-            <div className={"text-secondary"}>{item.icon}</div>
+            <div className={"text-primary-text"}>{item.icon}</div>
             <div>
                 <div className={"text-sm font-semibold"}>{item.title}</div>
-                {item.description && <p className={"text-secondary text-sm leading-snug"}>{item.description}</p>}
+                {item.description && <p className={"text-primary-text text-sm leading-snug"}>{item.description}</p>}
             </div>
         </a>
     );
