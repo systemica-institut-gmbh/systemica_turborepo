@@ -1,11 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
-import { useStepContext } from "@context/stepContext";
-import { fromQuestions } from "../../functions/formQuestions";
-import { formInitialValues } from "../../functions/formInitialValues";
 import { Metadata } from "next";
-import ProgressBarHeader from "@components/progressBar/header";
-import QuestionnaireForm from "@components/questionnaireForm/questionnaireForm";
-import { shuffle } from "../../utils/shuffle";
+import React from "react";
+import QuestionnairePageWrapper from "./questionnairePageWrapper";
 
 export const metadata: Metadata = {
     title: "Psyomat",
@@ -14,121 +9,26 @@ export const metadata: Metadata = {
 };
 
 const HexacoQuestions101to150 = () => {
-    const { formQuestionsOptions, personallyCheckTest2Questions } = fromQuestions();
-    const { personallyCheckTest2InitialValues, personallyCheckTest2InitialScores } = formInitialValues();
-    const { activeStep, nextStep, setAssessmentData, addResultData, resultData } = useStepContext();
-    const [isSubmitted, setIsSubmitted] = useState(false);
-    const [formValues, setFormValues] = useState(personallyCheckTest2InitialValues);
-    const [formScore, setFormScore] = useState(personallyCheckTest2InitialScores);
-    const [shuffledQuestions, setShuffledQuestions] = useState([]);
-
-    // Refs to keep track of question elements
-    const questionRefs = useRef({});
-
-    const handleRadioChange = (question, value, score) => {
-        setFormValues((prevValues) => ({
-            ...prevValues,
-            [question]: value,
-        }));
-        setFormScore((prevValues) => ({
-            ...prevValues,
-            [question]: score,
-        }));
-    };
-
-    const onSubmit = (event) => {
-        event.preventDefault();
-        setIsSubmitted(true);
-        const isValid = !Object.values(formValues).some((value) => value.trim() === "");
-        if (isValid) {
-            // Store assessment data (convert objects to strings for compatibility)
-            setAssessmentData({
-                assestment_1a_1: JSON.stringify(formValues),
-                assestment_1a_2: JSON.stringify(formScore),
-            });
-
-            // Move to next step
-            nextStep();
-
-            // Process and store result data
-            const newData = Object.fromEntries(
-                Object.entries(formValues).map(([key, value]) => {
-                    const splitData = key.split("h101_150group");
-                    return [`HEXACO ${parseInt(splitData[1]) + 100}`, value as string];
-                })
-            );
-
-            const desiredIndex = resultData.findIndex((item) => item.section === "hexaco");
-            if (desiredIndex !== -1) {
-                const updatedData = {
-                    ...resultData[desiredIndex].data,
-                    ...newData,
-                };
-
-                const updatedObject = {
-                    ...resultData[desiredIndex],
-                    data: updatedData,
-                };
-
-                addResultData(updatedObject);
-            }
-        } else {
-            // Scroll to the first invalid field
-            const firstInvalidKey = Object.keys(formValues).find((key) => formValues[key].trim() === "");
-            if (firstInvalidKey && questionRefs.current[firstInvalidKey]) {
-                questionRefs.current[firstInvalidKey].scrollIntoView({
-                    behavior: "smooth",
-                    block: "center",
-                });
-            }
-        }
-    };
-
-    useEffect(() => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-        });
-    }, [activeStep]);
-
-    useEffect(() => {
-        setShuffledQuestions(shuffle([...personallyCheckTest2Questions]));
-    }, []);
-
     return (
-        <>
-            <ProgressBarHeader percentage={75} />
-
-            <div className="m-auto max-w-[1140px]">
-                <div className="m-auto !mt-[32px] pb-[100px] md:!mt-[64px]">
-                    <h2 className="mb-[0.5em] break-words px-[26px] text-lg font-bold text-[#282828] md:px-0 md:text-center">
-                        Persönlichkeitstest (gemäß HEXACO-Modell)
-                    </h2>
-
-                    <div className="m-auto !mt-[12px] rounded-[8px] px-[10px] md:!mt-[25px] md:w-[90%] md:px-0 md:shadow-[0px_0px_10px_0px_rgba(17,17,17,0.25)]">
-                        <p className="max-w-[1300px] p-[0px_26px_0px_26px] text-base font-normal text-[#646464] md:p-[23px_24px_0px_24px]">
-                            Die folgenden Items beeinhalten konsentierte Aussagen von erfahrenen Verteter:innen der
-                            psychotherapeutischen Verfahren. Sie sollen Ihrer Orientierung für die Wahl des für Sie
-                            passenden Psychotherapieverfahrens dienen. Sie erheben nicht den Anspruch das jeweilige
-                            Verfahren in seiner Komplexität vollumfänglich zu erfassen und zu beschreiben. Bitte
-                            beurteilen Sie für jedes Item einzeln, inwiefern Sie ihm zustimmen oder nicht zustimmen
-                            würden.
-                        </p>
-
-                        <QuestionnaireForm
-                            questions={shuffledQuestions}
-                            questionsOptions={formQuestionsOptions}
-                            questionTag="h101_150group"
-                            isSubmitted={isSubmitted}
-                            formValues={formValues}
-                            onSubmit={onSubmit}
-                            handleRadioChange={handleRadioChange}
-                            questionRefs={questionRefs}
-                        />
-                    </div>
-                </div>
-            </div>
-        </>
+        <QuestionnairePageWrapper
+            title="Persönlichkeitstest (gemäß HEXACO-Modell)"
+            description="Die folgenden Items beeinhalten konsentierte Aussagen von erfahrenen Verteter:innen der psychotherapeutischen Verfahren. Sie sollen Ihrer Orientierung für die Wahl des für Sie passenden Psychotherapieverfahrens dienen. Sie erheben nicht den Anspruch das jeweilige Verfahren in seiner Komplexität vollumfänglich zu erfassen und zu beschreiben. Bitte beurteilen Sie für jedes Item einzeln, inwiefern Sie ihm zustimmen oder nicht zustimmen würden."
+            percentage={70}
+            questionTag="h101_150group"
+            sectionName="hexaco"
+            questionsKey="personallyCheckTest2Questions"
+            initialValuesKey="personallyCheckTest2InitialValues"
+            initialScoresKey="personallyCheckTest2InitialScores"
+            dataPrefix="HEXACO"
+            onDataTransform={(formValues) => {
+                return Object.fromEntries(
+                    Object.entries(formValues).map(([key, value]) => {
+                        const splitData = key.split("h101_150group");
+                        return [`HEXACO ${parseInt(splitData[1]) + 100}`, value as string];
+                    })
+                );
+            }}
+        />
     );
 };
 
