@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import { useStepContext } from "@context/stepContext";
-import { fromQuestions } from "../../functions/formQuestions";
-import { formInitialValues } from "../../functions/formInitialValues";
 import ProgressBarHeader from "@components/progressBar/header";
 import QuestionnaireForm from "@components/questionnaireForm/questionnaireForm";
-import { shuffle } from "../../utils/shuffle";
+import { shuffle } from "@utils/shuffle";
+import { fromQuestions } from "../../../functions/formQuestions";
+import { formInitialValues } from "../../../functions/formInitialValues";
 
 interface QuestionnairePageWrapperProps {
     title: string;

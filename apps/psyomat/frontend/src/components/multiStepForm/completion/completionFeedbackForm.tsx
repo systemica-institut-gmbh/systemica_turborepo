@@ -1,4 +1,3 @@
-import { Metadata } from "next";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useStepContext } from "@context/stepContext";
@@ -7,15 +6,10 @@ import { BFortfahren } from "@components/button/button";
 import LoadingOverlay from "@components/loadingOverlay";
 import { assessmentService } from "@services/assessmentService";
 
-export const metadata: Metadata = {
-    title: "Psyomat",
-    description:
-        "Der Psy-o-mat® ist eine internetbasierte Entscheidungshilfe für die Wahl des passenden Richtlinienverfahrens für die Aus- oder Weiterbildung zur Psychotherapeut:in. Psychologiestudierenden und designierten Psychotherapeut:innen bietet der Psy-o-mat® die Möglichkeit, unkompliziert Ihre Übereinstimmung mit den verschiedenen Richtlinienverfahren zu ermitteln. Die Bearbeitung ist kostenfrei möglich.",
-};
-
 const CompletionFeedbackForm = () => {
     const router = useRouter();
-    const { resultData, setAssessmentData, addResultData } = useStepContext();
+    const { resultData, setAssessmentData, setAssessmentScoreData, setResultData, setPdfData, clearAssessmentData } =
+        useStepContext();
     const [isValidData, setIsValidData] = useState(true);
     const [clicked, setClicked] = useState(false);
     const [formData, setFormData] = useState({
@@ -41,11 +35,9 @@ const CompletionFeedbackForm = () => {
         setFormData(updatedFormData);
         setFormScore(updatedFormScore);
 
-        // Store assessment data (convert objects to strings for compatibility)
-        setAssessmentData({
-            assestment_1a_1: JSON.stringify(updatedFormData),
-            assestment_1a_2: JSON.stringify(updatedFormScore),
-        });
+        // Store assessment data (matches original Redux behavior)
+        setAssessmentData(updatedFormData);
+        setAssessmentScoreData(updatedFormScore);
     };
 
     const onSubmit = async (event) => {
@@ -54,7 +46,7 @@ const CompletionFeedbackForm = () => {
 
         const getDateTime = resultData?.find((item) => item.section === "angabenZurAusfuellabsicht");
 
-        const resultItem = {
+        const newObj = {
             DATETIME: new Date().toISOString(),
             section: "abschluss",
             data: {
@@ -65,23 +57,27 @@ const CompletionFeedbackForm = () => {
             },
         };
 
-        addResultData(resultItem);
+        const updatedData = [...resultData, newObj];
+        setResultData(updatedData);
 
         try {
             const response = await assessmentService.saveFormData({
-                resultData: [...resultData, resultItem],
+                resultData: updatedData,
             });
 
             if (response.status === 200) {
-                // Note: setPdfData functionality would need to be added to Context if needed
+                setPdfData(response.data);
                 setOpen(false);
                 router.push("/assessment6");
             }
         } catch (error) {
             setOpen(false);
-            console.error("Error submitting assessment data:", error);
+            console.error("Error submitting assessmentData form:", error);
         }
-        // Note: clearAllData functionality would need to be added to Context if needed
+
+        // Clear data after submission (matches original behavior)
+        setResultData([]);
+        clearAssessmentData();
     };
 
     useEffect(() => {
@@ -92,12 +88,18 @@ const CompletionFeedbackForm = () => {
             } else {
                 setIsValidData(false);
             }
+        } else {
+            setIsValidData(true);
         }
-    }, [formData.email]);
+    }, [formData]);
+
+    useEffect(() => {
+        setPdfData({});
+    }, []);
 
     return (
         <>
-            <ProgressBarHeader percentage={100} />
+            <ProgressBarHeader percentage={90} />
 
             <div className="m-auto max-w-[1140px]">
                 <div className="m-auto !mt-0 px-[12px] pb-[100px] md:!mt-[64px] md:px-0">

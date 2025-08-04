@@ -1,28 +1,7 @@
 import { useEffect, useState } from "react";
-import { useStepContext } from "../../context/stepContext";
-import { Metadata } from "next";
 import ProgressBarHeader from "@components/progressBar/header";
 import { BFortfahren } from "@components/button/button";
-
-export const metadata: Metadata = {
-    title: "Einverständnis zur Teilnahme am Psy-o-mat®",
-    description:
-        "Der Psy-o-mat® ist eine internetbasierte Entscheidungshilfe für die Wahl des passenden Richtlinienverfahrens für die Aus- oder Weiterbildung zur Psychotherapeut:in. Psychologiestudierenden und designierten Psychotherapeut:innen bietet der Psy-o-mat® die Möglichkeit, unkompliziert Ihre Übereinstimmung mit den verschiedenen Richtlinienverfahren zu ermitteln. Die Bearbeitung ist kostenfrei möglich.",
-    keywords: "Einverständnis zur Teilnahme am Psy-o-mat®",
-    openGraph: {
-        title: "Einverständnis zur Teilnahme am Psy-o-mat®",
-        description:
-            "Der Psy-o-mat® ist eine internetbasierte Entscheidungshilfe für die Wahl des passenden Richtlinienverfahrens für die Aus- oder Weiterbildung zur Psychotherapeut:in. Psychologiestudierenden und designierten Psychotherapeut:innen bietet der Psy-o-mat® die Möglichkeit, unkompliziert Ihre Übereinstimmung mit den verschiedenen Richtlinienverfahren zu ermitteln. Die Bearbeitung ist kostenfrei möglich.",
-        type: "website",
-        url: "/multistep-form",
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: "Einverständnis zur Teilnahme am Psy-o-mat®",
-        description:
-            "Der Psy-o-mat® ist eine internetbasierte Entscheidungshilfe für die Wahl des passenden Richtlinienverfahrens für die Aus- oder Weiterbildung zur Psychotherapeut:in. Psychologiestudierenden und designierten Psychotherapeut:innen bietet der Psy-o-mat® die Möglichkeit, unkompliziert Ihre Übereinstimmung mit den verschiedenen Richtlinienverfahren zu ermitteln. Die Bearbeitung ist kostenfrei möglich.",
-    },
-};
+import { useStepContext } from "@context/stepContext";
 
 const ConsentForm = () => {
     const { activeStep, nextStep, setAssessmentData, addResultData } = useStepContext();

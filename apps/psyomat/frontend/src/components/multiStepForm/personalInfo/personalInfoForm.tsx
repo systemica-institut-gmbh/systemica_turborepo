@@ -1,25 +1,7 @@
 import React, { useEffect, useState } from "react";
 import ProgressBarHeader from "@components/progressBar/header";
 import { BFortfahren, SelectionButton } from "@components/button/button";
-import { Metadata } from "next";
 import { useStepContext } from "@context/stepContext";
-
-export const metadata: Metadata = {
-    title: "Psyomat",
-    description:
-        "Der Psy-o-mat® ist eine internetbasierte Entscheidungshilfe für die Wahl des passenden Richtlinienverfahrens für die Aus- oder Weiterbildung zur Psychotherapeut:in. Psychologiestudierenden und designierten Psychotherapeut:innen bietet der Psy-o-mat® die Möglichkeit, unkompliziert Ihre Übereinstimmung mit den verschiedenen Richtlinienverfahren zu ermitteln. Die Bearbeitung ist kostenfrei möglich.",
-    openGraph: {
-        title: "Psyomat",
-        description:
-            "Der Psy-o-mat® ist eine internetbasierte Entscheidungshilfe für die Wahl des passenden Richtlinienverfahrens für die Aus- oder Weiterbildung zur Psychotherapeut:in. Psychologiestudierenden und designierten Psychotherapeut:innen bietet der Psy-o-mat® die Möglichkeit, unkompliziert Ihre Übereinstimmung mit den verschiedenen Richtlinienverfahren zu ermitteln. Die Bearbeitung ist kostenfrei möglich.",
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: "Psyomat",
-        description:
-            "Der Psy-o-mat® ist eine internetbasierte Entscheidungshilfe für die Wahl des passenden Richtlinienverfahrens für die Aus- oder Weiterbildung zur Psychotherapeut:in. Psychologiestudierenden und designierten Psychotherapeut:innen bietet der Psy-o-mat® die Möglichkeit, unkompliziert Ihre Übereinstimmung mit den verschiedenen Richtlinienverfahren zu ermitteln. Die Bearbeitung ist kostenfrei möglich.",
-    },
-};
 
 const PersonalInfoForm = () => {
     const { activeStep, nextStep, setAssessmentData, addResultData } = useStepContext();

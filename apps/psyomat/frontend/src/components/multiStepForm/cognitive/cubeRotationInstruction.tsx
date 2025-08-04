@@ -3,13 +3,6 @@ import Image from "next/image";
 import { useStepContext } from "@context/stepContext";
 import ProgressBarHeader from "@components/progressBar/header";
 import { BFortfahren } from "@components/button/button";
-import { Metadata } from "next";
-
-export const metadata: Metadata = {
-    title: "Psyomat",
-    description:
-        "Der Psy-o-mat® ist eine internetbasierte Entscheidungshilfe für die Wahl des passenden Richtlinienverfahrens für die Aus- oder Weiterbildung zur Psychotherapeut:in. Psychologiestudierenden und designierten Psychotherapeut:innen bietet der Psy-o-mat® die Möglichkeit, unkompliziert Ihre Übereinstimmung mit den verschiedenen Richtlinienverfahren zu ermitteln. Die Bearbeitung ist kostenfrei möglich.",
-};
 
 const CubeRotationInstruction = () => {
     const { activeStep, nextStep, setAssessmentData } = useStepContext();

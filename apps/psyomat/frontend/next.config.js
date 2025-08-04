@@ -38,6 +38,14 @@ const nextConfig = {
                 source: "/verhaltenstherapie",
                 destination: "/behavioralTherapy",
             },
+            {
+                source: "/multistep-form",
+                destination: "/multistepForm",
+            },
+            {
+                source: "/assessment6",
+                destination: "/results",
+            },
         ];
     },
 };

@@ -1,12 +1,5 @@
-import { Metadata } from "next";
 import React from "react";
 import QuestionnairePageWrapper from "./questionnairePageWrapper";
-
-export const metadata: Metadata = {
-    title: "Psyomat",
-    description:
-        "Der Psy-o-mat® ist eine internetbasierte Entscheidungshilfe für die Wahl des passenden Richtlinienverfahrens für die Aus- oder Weiterbildung zur Psychotherapeut:in. Psychologiestudierenden und designierten Psychotherapeut:innen bietet der Psy-o-mat® die Möglichkeit, unkompliziert Ihre Übereinstimmung mit den verschiedenen Richtlinienverfahren zu ermitteln. Die Bearbeitung ist kostenfrei möglich.",
-};
 
 const HexacoQuestions1to50 = () => {
     return (
