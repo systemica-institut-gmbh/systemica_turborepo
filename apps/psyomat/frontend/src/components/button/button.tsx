@@ -52,3 +52,16 @@ export const BFortfahren = ({ isValidData, onClick = null, text = "Fortfahren" }
         </button>
     );
 };
+
+export const SelectionButton = ({ text, isSelected, onClick, className = "" }) => {
+    return (
+        <button
+            className={`w-full rounded-[8px] border-[1px] border-[#D9D9D9] p-[16px_0px_16px_16px] text-left text-base font-semibold text-[#282828] focus:outline-none focus:ring-0 active:bg-[#F5F5F5] ${
+                isSelected ? "bg-[#FFF1DD]" : "hover:border-[#282828] hover:bg-[#F5F5F5]"
+            } ${className}`}
+            onClick={onClick}
+        >
+            {text}
+        </button>
+    );
+};
