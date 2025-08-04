@@ -7,6 +7,8 @@ import { ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 
 import { getTeamMemberById } from "@/config/team-members-detailed";
 import { MemberLanguages } from "@/components/unser-team/languages-component";
+import { TeamMemberSidebar } from "@/components/unser-team/team-member-sidebar";
+import { teamMembers } from "@/config/team-members";
 
 interface Props {
     params: Promise<{ id: string }>;
@@ -43,7 +45,7 @@ async function page({ params }: Props) {
                 <ChevronLeft />
                 Zurück
             </Link>
-            <div className={"mt-10 grid lg:grid-cols-5"}>
+            <div className={"mt-10 grid gap-6 lg:grid-cols-9 2xl:gap-8"}>
                 <div className={"relative mb-5 aspect-[3/2.5] w-full md:hidden"}>
                     <Image
                         src={member.image}
@@ -55,7 +57,10 @@ async function page({ params }: Props) {
                         loading={"lazy"}
                     />
                 </div>
-                <div className={"lg:col-span-3"}>
+                <div className={"bg-background hidden lg:col-span-2 lg:block"}>
+                    <TeamMemberSidebar members={teamMembers} currentMemberId={id} />
+                </div>
+                <div className={"lg:col-span-7 xl:col-span-4"}>
                     <>
                         <h1
                             className={
@@ -122,7 +127,7 @@ async function page({ params }: Props) {
                                 </Link>
                             </div>
                         </div>
-                        <div className={"relative hidden h-[437.5px] w-[332px] md:block lg:hidden"}>
+                        <div className={"relative hidden h-[437.5px] w-[332px] md:block xl:hidden"}>
                             <Image
                                 src={member.image}
                                 alt={member.title}
@@ -231,7 +236,7 @@ async function page({ params }: Props) {
                         </div>
                     </div>
                 </div>
-                <div className={"ml-auto hidden px-4 lg:col-span-2 lg:block"}>
+                <div className={"ml-auto hidden px-4 xl:col-span-3 xl:block"}>
                     <div className={"relative h-[437.5px] w-[332px]"}>
                         <Image
                             src={member.image}
