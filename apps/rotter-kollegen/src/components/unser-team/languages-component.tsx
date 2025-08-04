@@ -16,7 +16,7 @@ interface MemberLanguagesProps {
 function MemberLanguages({ languages }: MemberLanguagesProps) {
     return (
         <div className={"flex flex-col gap-5"}>
-            <h2 className={"md:text-paragraph text-secondary font-medium"}>Sprachen</h2>
+            <h2 className={"md:text-paragraph text-primary-text font-medium"}>Sprachen</h2>
             <div>
                 {languages.map((language, index) => {
                     const countryCode = languageToCountryCode[language];
