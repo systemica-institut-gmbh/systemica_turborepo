@@ -7,6 +7,94 @@ import { formScoreData } from "../utils/resultCalculation";
 import sendEmail from "../../utils/sendEmail";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
 
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     FormDataRequest:
+ *       type: object
+ *       required:
+ *         - resultData
+ *       properties:
+ *         resultData:
+ *           type: array
+ *           description: Array of form data sections
+ *           items:
+ *             type: object
+ *             properties:
+ *               section:
+ *                 type: string
+ *                 description: Section name
+ *               data:
+ *                 type: object
+ *                 description: Section data
+ *     FormDataResponse:
+ *       type: object
+ *       properties:
+ *         status_code:
+ *           type: integer
+ *           example: 200
+ *         message:
+ *           type: string
+ *           example: "Added successful"
+ *         data:
+ *           type: object
+ *           properties:
+ *             file:
+ *               type: string
+ *               description: Base64 encoded PDF
+ *             fileName:
+ *               type: string
+ *               description: Generated PDF filename
+ *     SubmissionsResponse:
+ *       type: object
+ *       properties:
+ *         metadata:
+ *           type: object
+ *           properties:
+ *             pageNumber:
+ *               type: integer
+ *               example: 1
+ *             totalPages:
+ *               type: integer
+ *               example: 5
+ *             totalCount:
+ *               type: integer
+ *               example: 100
+ *             hasPreviousPage:
+ *               type: boolean
+ *               example: false
+ *             hasNextPage:
+ *               type: boolean
+ *               example: true
+ *         responses:
+ *           type: array
+ *           items:
+ *             type: object
+ *             properties:
+ *               ID:
+ *                 type: string
+ *                 description: Form data ID
+ *               DATETIME:
+ *                 type: string
+ *                 format: date-time
+ *               sections:
+ *                 type: array
+ *                 description: Form data sections
+ *     DeleteResponse:
+ *       type: object
+ *       properties:
+ *         message:
+ *           type: string
+ *           example: "FormData with id=123 was deleted successfully"
+ *     ErrorResponse:
+ *       type: object
+ *       properties:
+ *         message:
+ *           type: string
+ *           example: "Error message"
+ */
+
 interface FormDataRequest extends Request {
     body: {
         resultData: any[];
@@ -166,6 +254,80 @@ export const saveFormData = async (req: FormDataRequest, res: Response) => {
     }
 };
 
+/**
+ * @swagger
+ * /api/formData/submissions:
+ *   get:
+ *     summary: Get form data submissions
+ *     description: Retrieves paginated and filtered form data submissions from the database
+ *     tags: [Form Data]
+ *     security:
+ *       - TokenAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: pageNumber
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 1
+ *         description: Page number for pagination
+ *       - in: query
+ *         name: pageSize
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           maximum: 100
+ *           default: 10
+ *         description: Number of items per page
+ *       - in: query
+ *         name: from
+ *         schema:
+ *           type: string
+ *           pattern: '^[0-9]{8}$'
+ *         description: Start date filter (YYYYMMDD format)
+ *         example: "20250101"
+ *       - in: query
+ *         name: until
+ *         schema:
+ *           type: string
+ *           pattern: '^[0-9]{8}$'
+ *         description: End date filter (YYYYMMDD format)
+ *         example: "20250131"
+ *     responses:
+ *       200:
+ *         description: Submissions retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SubmissionsResponse'
+ *             example:
+ *               metadata:
+ *                 pageNumber: 1
+ *                 totalPages: 5
+ *                 totalCount: 100
+ *                 hasPreviousPage: false
+ *                 hasNextPage: true
+ *               responses:
+ *                 - ID: "507f1f77bcf86cd799439011"
+ *                   DATETIME: "2025-01-01T10:00:00.000Z"
+ *                   sections:
+ *                     - section: "personalInfo"
+ *                       data:
+ *                         firstName: "John"
+ *                         lastName: "Doe"
+ *       401:
+ *         description: Unauthorized - Invalid or missing authorization token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       500:
+ *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ */
 // Retrieve all FormData from the database.
 export const getSubmissions = async (req: Request, res: Response) => {
     try {
@@ -241,12 +403,75 @@ export const getSubmissions = async (req: Request, res: Response) => {
     }
 };
 
+/**
+ * @swagger
+ * /api/formData/delete/{id}:
+ *   delete:
+ *     summary: Delete form data by ID
+ *     description: Deletes a specific form data record by its ID
+ *     tags: [Form Data]
+ *     security:
+ *       - TokenAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *           pattern: '^[0-9a-fA-F]{24}$'
+ *         description: MongoDB ObjectId of the form data to delete
+ *         example: "507f1f77bcf86cd799439011"
+ *     responses:
+ *       200:
+ *         description: Form data deleted successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/DeleteResponse'
+ *             example:
+ *               message: "FormData with id=507f1f77bcf86cd799439011 was deleted successfully"
+ *       400:
+ *         description: Invalid ObjectId format
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *             example:
+ *               message: "Invalid ObjectId format: invalid-id"
+ *       401:
+ *         description: Unauthorized - Invalid or missing authorization token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       404:
+ *         description: Form data not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *             example:
+ *               message: "No FormData found with id=507f1f77bcf86cd799439011"
+ *       500:
+ *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ */
 // Delete a FormData by the specified id
 export const deleteFormData = async (req: Request, res: Response) => {
     try {
         const { authorization } = req.headers;
         if (authorization === process.env.STATIC_TOKEN) {
             const id = req.params.id;
+
+            // Check if the id is a valid ObjectId
+            if (!id || id.length !== 24 || !/^[0-9a-fA-F]{24}$/.test(id)) {
+                return res.status(400).send({
+                    message: `Invalid ObjectId format: ${id}`,
+                });
+            }
 
             const deletedCount = await FormDataSchema.deleteOne({ _id: id });
 

@@ -18,6 +18,7 @@ import { notFoundHandler, globalErrorHandler } from "@blueprint/shared/middlewar
 import logger from "@blueprint/shared/utils/logging/logger";
 import router from "./api/routes/index";
 import { initializePsyomatConfig } from "./config/psyomatConfig";
+import { setupSwagger } from "./swagger";
 
 const app = express();
 const PORT = process.env.PORT || 4006;
@@ -28,11 +29,26 @@ const allowedOrigins: string[] = JSON.parse(allowUrls);
 
 const corsOptions: CorsOptions = {
     origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
-        if (!origin || allowedOrigins.includes(origin)) {
-            callback(null, true); // Allow the request
-        } else {
-            callback(new Error("Not allowed by CORS")); // Reject the request
+        // Allow requests with no origin (like mobile apps or curl requests)
+        if (!origin) {
+            callback(null, true);
+            return;
         }
+
+        // Allow requests from allowed origins
+        if (allowedOrigins.includes(origin)) {
+            callback(null, true);
+            return;
+        }
+
+        // In development, allow all origins for easier testing
+        if (nodeEnv === "development") {
+            callback(null, true);
+            return;
+        }
+
+        // Reject the request
+        callback(new Error("Not allowed by CORS"));
     },
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE", // Allow these HTTP methods
     credentials: true, // Enable passing cookies, authorization headers, etc.
@@ -52,6 +68,9 @@ app.set("trust proxy", 1);
 
 // Apply rate limiting to API routes
 app.use("/api/", apiLimiter);
+
+// After setting up your Express app
+setupSwagger(app);
 
 (async () => {
     // Connect to the database
