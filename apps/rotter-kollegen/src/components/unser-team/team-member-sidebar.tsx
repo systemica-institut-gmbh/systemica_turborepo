@@ -8,6 +8,7 @@ import { cn } from "@repo/utils";
 interface TeamMember {
     id: string;
     name: string;
+    namen: string;
     title: string;
     image: string;
     location: string;
@@ -47,11 +48,11 @@ export function TeamMemberSidebar({ members, currentMemberId }: TeamMemberSideba
                             <div className={"min-w-0 flex-1"}>
                                 <h3
                                     className={cn(
-                                        "text-md mb-1 truncate font-medium leading-tight",
+                                        "text-md truncate font-medium leading-tight",
                                         currentMemberId === member.id ? "text-primary" : "text-primary-text"
                                     )}
                                 >
-                                    {member.name}
+                                    {member.namen}
                                 </h3>
                             </div>
                         </div>
