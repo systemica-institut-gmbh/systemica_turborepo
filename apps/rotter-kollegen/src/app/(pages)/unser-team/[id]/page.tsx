@@ -9,6 +9,7 @@ import { getTeamMemberById } from "@/config/team-members-detailed";
 import { MemberLanguages } from "@/components/unser-team/languages-component";
 import { TeamMemberSidebar } from "@/components/unser-team/team-member-sidebar";
 import { teamMembers } from "@/config/team-members";
+import { HamburgerSidebar } from "@/components/unser-team/hamburger-sidebar";
 
 interface Props {
     params: Promise<{ id: string }>;
@@ -41,10 +42,19 @@ async function page({ params }: Props) {
 
     return (
         <div className={"mt-24 md:mt-40 md:px-24"}>
-            <Link href={"/unser-team"} className={"md:text-paragraph text-primary flex w-fit items-center font-medium"}>
-                <ChevronLeft />
-                Zurück
-            </Link>
+            <div className={"flex w-full justify-between"}>
+                <Link
+                    href={"/unser-team"}
+                    className={"md:text-paragraph text-primary flex w-fit items-center font-medium"}
+                >
+                    <ChevronLeft />
+                    Zurück
+                </Link>
+                <div className={"lg:hidden"}>
+                    <HamburgerSidebar members={teamMembers} currentMemberId={id} />
+                </div>
+            </div>
+
             <div className={"mt-10 grid gap-6 lg:grid-cols-9 2xl:gap-8"}>
                 <div className={"relative mb-5 aspect-[3/2.5] w-full md:hidden"}>
                     <Image
