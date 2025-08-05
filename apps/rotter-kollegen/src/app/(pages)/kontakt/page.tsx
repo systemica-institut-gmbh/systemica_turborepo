@@ -1,22 +1,17 @@
-import Link from "next/link";
-
-import { ChevronRight } from "lucide-react";
 import { Button } from "@repo/ui-shadcn/button";
 import { Input } from "@repo/ui-shadcn/input";
 import { Label } from "@repo/ui-shadcn/label";
 import { Textarea } from "@repo/ui-shadcn/text-area";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@repo/ui-shadcn/accordion";
 import { RadioGroup, RadioGroupItem } from "@repo/ui-shadcn/radio-group";
 
-import { locationsData } from "@/config/location";
+import { ContactSection } from "@/components/kontakt/contact-section";
+import { EmergencySection } from "@/components/kontakt/emergency-section";
+import { LocationAccordion } from "@/components/kontakt/location-accordion";
 
 export default function KontaktPage() {
     return (
         <div className={"mt-24 md:mt-40 md:px-24"}>
-            {/* Header */}
-
             <div className={"space-y-10"}>
-                {/* Main Heading */}
                 <h1
                     className={
                         "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
@@ -24,6 +19,7 @@ export default function KontaktPage() {
                 >
                     Kontakt
                 </h1>
+
                 <div className={"grid gap-16 lg:grid-cols-2"}>
                     {/* Left Column - Contact Form */}
                     <div className={"space-y-8"}>
@@ -240,73 +236,10 @@ export default function KontaktPage() {
                     </div>
 
                     {/* Right Column - Locations */}
-                    <div className={""}>
-                        <h2 className={"text-primary-text mb-2 font-serif text-2xl font-bold"}>Unsere Standorte</h2>
-                        <Accordion type={"single"} collapsible className={"w-full"}>
-                            {locationsData.map((location) => (
-                                <AccordionItem
-                                    key={location.name}
-                                    value={location.name}
-                                    className={"border-border border-b"}
-                                >
-                                    <AccordionTrigger className={"hover:no-underline"}>
-                                        <span className={"text-secondary-text text-paragraph"}>{location.name}</span>
-                                    </AccordionTrigger>
-                                    <AccordionContent className={"text-secondary-text text-md space-y-4 pb-6"}>
-                                        <div className={"flex gap-8"}>
-                                            <div className={"flex flex-col justify-between"}>
-                                                <div>
-                                                    {location.address.map((addres, index) => (
-                                                        <p key={index} className={"items-center justify-start"}>
-                                                            {addres}
-                                                        </p>
-                                                    ))}
-                                                </div>
-
-                                                <Link
-                                                    href={location.navigationLink}
-                                                    target={"_blank"}
-                                                    rel={"noopener noreferrer"}
-                                                    className={
-                                                        "md:text-paragraph text-primary flex items-center justify-start font-medium hover:opacity-70"
-                                                    }
-                                                >
-                                                    Navigation
-                                                    <ChevronRight width={20} height={20} />
-                                                </Link>
-                                            </div>
-                                            <div className={"flex flex-col justify-between"}>
-                                                <div className={"flex flex-col"}>
-                                                    <a
-                                                        href={"mailto:kontakt@psydot.de"}
-                                                        className={"text-secondary-text hover:opacity-80"}
-                                                    >
-                                                        kontakt@psydot.de
-                                                    </a>
-                                                    <a
-                                                        href={"tel:073171886250"}
-                                                        className={"text-secondary-text hover:opacity-80"}
-                                                    >
-                                                        0731 718 862 50
-                                                    </a>
-                                                </div>
-
-                                                <Link
-                                                    href={"/unser-team"}
-                                                    rel={"noopener noreferrer"}
-                                                    className={
-                                                        "md:text-paragraph text-primary flex items-center justify-start font-medium hover:opacity-70"
-                                                    }
-                                                >
-                                                    Team
-                                                    <ChevronRight width={20} height={20} />
-                                                </Link>
-                                            </div>
-                                        </div>
-                                    </AccordionContent>
-                                </AccordionItem>
-                            ))}
-                        </Accordion>
+                    <div className={"space-y-8"}>
+                        <ContactSection />
+                        <LocationAccordion />
+                        <EmergencySection />
                     </div>
                 </div>
             </div>
