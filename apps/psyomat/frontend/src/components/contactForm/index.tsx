@@ -7,7 +7,7 @@ import { PButtonSubmit } from "@components/button/button";
 import CustomNotification from "@components/notificationBanner";
 import TextField from "@ui-mui/textField";
 import Select from "@ui-mui/select";
-import { kontaktsService } from "@services/kontakts";
+import { contactsService } from "@services/contactService";
 
 const ContactForm = () => {
     const [selectedAnrede, setSelectedAnrede] = useState("");
@@ -55,7 +55,7 @@ const ContactForm = () => {
         formDataToSend.append("attachment", selectedFile);
 
         try {
-            await kontaktsService.submit(formDataToSend);
+            await contactsService.submit(formDataToSend);
             setCheckBox(false);
             reset();
             setSelectedAnrede("");

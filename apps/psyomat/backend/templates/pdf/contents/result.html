@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400..700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="pagewrap">
+        <div class="pagecont">
+            <div class="pagehe">
+                <div class="content text-center">
+                    <div>
+                        <svg width="142" height="30" viewBox="0 0 142 30" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M0.176 28.984V7.16H3.728L4.048 8.76H4.176C4.816 8.20533 5.53067 7.736 6.32 7.352C7.10933 6.968 7.92 6.776 8.752 6.776C10.0533 6.776 11.1627 7.11733 12.08 7.8C12.9973 8.46133 13.7013 9.4 14.192 10.616C14.704 11.8107 14.96 13.2187 14.96 14.84C14.96 16.6533 14.64 18.2 14 19.48C13.36 20.7387 12.528 21.7093 11.504 22.392C10.5013 23.0533 9.424 23.384 8.272 23.384C7.58933 23.384 6.91733 23.2347 6.256 22.936C5.59467 22.6373 4.976 22.2213 4.4 21.688L4.528 24.248V28.984H0.176ZM7.28 19.8C7.87733 19.8 8.41067 19.6293 8.88 19.288C9.37067 18.9253 9.75467 18.3813 10.032 17.656C10.3307 16.9307 10.48 16.0027 10.48 14.872C10.48 13.8907 10.3733 13.0693 10.16 12.408C9.94667 11.7467 9.616 11.2453 9.168 10.904C8.74133 10.5413 8.18667 10.36 7.504 10.36C6.992 10.36 6.50133 10.488 6.032 10.744C5.56267 10.9787 5.06133 11.3627 4.528 11.896V18.68C4.99733 19.0853 5.46667 19.3733 5.936 19.544C6.42667 19.7147 6.87467 19.8 7.28 19.8ZM21.277 23.384C20.2317 23.384 19.1543 23.1813 18.045 22.776C16.957 22.3493 16.0183 21.816 15.229 21.176L17.213 18.424C17.9383 18.9573 18.6423 19.3733 19.325 19.672C20.0077 19.9707 20.701 20.12 21.405 20.12C22.1517 20.12 22.6957 19.9813 23.037 19.704C23.3997 19.4267 23.581 19.0533 23.581 18.584C23.581 18.2213 23.421 17.912 23.101 17.656C22.781 17.3787 22.365 17.144 21.853 16.952C21.3623 16.7387 20.8503 16.5253 20.317 16.312C19.6557 16.056 18.9943 15.736 18.333 15.352C17.6717 14.968 17.117 14.4773 16.669 13.88C16.2423 13.2827 16.029 12.5467 16.029 11.672C16.029 10.2213 16.573 9.048 17.661 8.152C18.749 7.23467 20.189 6.776 21.981 6.776C23.1757 6.776 24.221 6.97867 25.117 7.384C26.013 7.78933 26.7917 8.248 27.453 8.76L25.501 11.384C24.925 10.9787 24.3597 10.6587 23.805 10.424C23.2503 10.168 22.685 10.04 22.109 10.04C21.4477 10.04 20.9463 10.168 20.605 10.424C20.285 10.68 20.125 11.0213 20.125 11.448C20.125 11.8107 20.2743 12.1093 20.573 12.344C20.8717 12.5787 21.2663 12.792 21.757 12.984C22.2477 13.176 22.7703 13.368 23.325 13.56C24.0077 13.816 24.6797 14.136 25.341 14.52C26.0023 14.8827 26.557 15.3733 27.005 15.992C27.453 16.5893 27.677 17.368 27.677 18.328C27.677 19.2667 27.4317 20.12 26.941 20.888C26.4503 21.656 25.725 22.264 24.765 22.712C23.8263 23.16 22.6637 23.384 21.277 23.384ZM30.6995 29.272C30.2302 29.272 29.8248 29.24 29.4835 29.176C29.1422 29.112 28.8115 29.0373 28.4915 28.952L29.2915 25.624C29.4408 25.6453 29.6115 25.6773 29.8035 25.72C30.0168 25.784 30.2088 25.816 30.3795 25.816C31.1688 25.816 31.7875 25.6027 32.2355 25.176C32.7048 24.7493 33.0462 24.2053 33.2595 23.544L33.5155 22.648L27.3715 7.16H31.7875L34.1875 14.296C34.4222 15 34.6462 15.7253 34.8595 16.472C35.0728 17.2187 35.2862 17.9867 35.4995 18.776H35.6275C35.8195 18.0293 36.0008 17.2827 36.1715 16.536C36.3635 15.768 36.5555 15.0213 36.7475 14.296L38.8275 7.16H43.0195L37.4515 23.352C36.9608 24.6107 36.4275 25.6773 35.8515 26.552C35.2755 27.448 34.5715 28.12 33.7395 28.568C32.9075 29.0373 31.8942 29.272 30.6995 29.272ZM43.1698 16.472V13.336H50.9458V16.472H43.1698ZM59.589 23.384C58.245 23.384 56.9863 23.064 55.813 22.424C54.661 21.7627 53.7223 20.8133 52.997 19.576C52.293 18.3387 51.941 16.8453 51.941 15.096C51.941 13.3467 52.293 11.8533 52.997 10.616C53.7223 9.37867 54.661 8.42933 55.813 7.768C56.9863 7.10667 58.245 6.776 59.589 6.776C60.9117 6.776 62.149 7.10667 63.301 7.768C64.4743 8.42933 65.4237 9.37867 66.149 10.616C66.8743 11.8533 67.237 13.3467 67.237 15.096C67.237 16.8453 66.8743 18.3387 66.149 19.576C65.4237 20.8133 64.4743 21.7627 63.301 22.424C62.149 23.064 60.9117 23.384 59.589 23.384ZM59.589 19.832C60.2717 19.832 60.8477 19.64 61.317 19.256C61.7863 18.872 62.1383 18.328 62.373 17.624C62.629 16.8987 62.757 16.056 62.757 15.096C62.757 14.136 62.629 13.304 62.373 12.6C62.1383 11.8747 61.7863 11.32 61.317 10.936C60.8477 10.5307 60.2717 10.328 59.589 10.328C58.885 10.328 58.2983 10.5307 57.829 10.936C57.3597 11.32 57.0077 11.8747 56.773 12.6C56.5383 13.304 56.421 14.136 56.421 15.096C56.421 16.056 56.5383 16.8987 56.773 17.624C57.0077 18.328 57.3597 18.872 57.829 19.256C58.2983 19.64 58.885 19.832 59.589 19.832ZM68.2823 16.472V13.336H76.0583V16.472H68.2823ZM78.0135 23V7.16H81.5655L81.8855 9.24H82.0135C82.6535 8.57867 83.3575 8.00267 84.1255 7.512C84.8935 7.02133 85.7895 6.776 86.8135 6.776C87.9442 6.776 88.8615 7.02133 89.5655 7.512C90.2695 7.98133 90.8135 8.64267 91.1975 9.496C91.9015 8.74933 92.6482 8.10933 93.4375 7.576C94.2482 7.04267 95.1655 6.776 96.1895 6.776C97.8962 6.776 99.1442 7.34133 99.9335 8.472C100.723 9.60267 101.118 11.16 101.118 13.144V23H96.7655V13.688C96.7655 12.4933 96.5948 11.672 96.2535 11.224C95.9122 10.7547 95.3788 10.52 94.6535 10.52C94.2055 10.52 93.7468 10.6587 93.2775 10.936C92.8082 11.192 92.2962 11.608 91.7415 12.184V23H87.3895V13.688C87.3895 12.4933 87.2188 11.672 86.8775 11.224C86.5362 10.7547 86.0028 10.52 85.2775 10.52C84.4028 10.52 83.4322 11.0747 82.3655 12.184V23H78.0135ZM107.631 23.384C106.671 23.384 105.839 23.1813 105.135 22.776C104.431 22.3493 103.887 21.784 103.503 21.08C103.119 20.3547 102.927 19.544 102.927 18.648C102.927 16.984 103.641 15.6827 105.071 14.744C106.5 13.8053 108.793 13.1653 111.951 12.824C111.929 12.3333 111.833 11.896 111.663 11.512C111.492 11.128 111.215 10.8293 110.831 10.616C110.447 10.3813 109.945 10.264 109.327 10.264C108.623 10.264 107.919 10.4027 107.215 10.68C106.532 10.9573 105.817 11.3093 105.071 11.736L103.503 8.856C104.143 8.472 104.815 8.12 105.519 7.8C106.244 7.48 106.991 7.23467 107.759 7.064C108.527 6.872 109.327 6.776 110.159 6.776C111.503 6.776 112.633 7.04267 113.551 7.576C114.468 8.10933 115.161 8.89867 115.631 9.944C116.1 10.968 116.335 12.2693 116.335 13.848V23H112.751L112.431 21.336H112.335C111.652 21.9333 110.916 22.424 110.127 22.808C109.359 23.192 108.527 23.384 107.631 23.384ZM109.071 19.992C109.647 19.992 110.148 19.864 110.575 19.608C111.023 19.3307 111.481 18.968 111.951 18.52V15.48C110.735 15.6507 109.775 15.8747 109.071 16.152C108.367 16.408 107.865 16.728 107.567 17.112C107.268 17.4747 107.119 17.8693 107.119 18.296C107.119 18.872 107.3 19.2987 107.663 19.576C108.025 19.8533 108.495 19.992 109.071 19.992ZM124.265 23.384C122.345 23.384 120.979 22.8293 120.169 21.72C119.358 20.6107 118.953 19.16 118.953 17.368V10.616H116.745V7.352L119.177 7.16L119.689 2.936H123.305V7.16H127.177V10.616H123.305V17.336C123.305 18.232 123.486 18.8933 123.849 19.32C124.233 19.7253 124.755 19.928 125.417 19.928C125.694 19.928 125.971 19.896 126.249 19.832C126.526 19.768 126.771 19.6933 126.985 19.608L127.689 22.808C127.262 22.936 126.761 23.064 126.185 23.192C125.609 23.32 124.969 23.384 124.265 23.384ZM134.74 12.984C133.566 12.984 132.5 12.7173 131.54 12.184C130.601 11.6293 129.844 10.872 129.268 9.912C128.713 8.93067 128.436 7.81067 128.436 6.552C128.436 5.31467 128.713 4.216 129.268 3.256C129.844 2.27467 130.601 1.50667 131.54 0.952C132.5 0.397333 133.566 0.119999 134.74 0.119999C135.892 0.119999 136.937 0.397333 137.876 0.952C138.836 1.50667 139.593 2.27467 140.148 3.256C140.724 4.216 141.012 5.31467 141.012 6.552C141.012 7.81067 140.724 8.93067 140.148 9.912C139.593 10.872 138.836 11.6293 137.876 12.184C136.937 12.7173 135.892 12.984 134.74 12.984ZM134.74 11.48C135.636 11.48 136.425 11.2773 137.108 10.872C137.812 10.4667 138.356 9.90133 138.74 9.176C139.145 8.42933 139.348 7.55467 139.348 6.552C139.348 5.57067 139.145 4.71733 138.74 3.992C138.356 3.24533 137.812 2.66933 137.108 2.264C136.425 1.83733 135.636 1.624 134.74 1.624C133.844 1.624 133.044 1.83733 132.34 2.264C131.636 2.66933 131.081 3.24533 130.676 3.992C130.292 4.71733 130.1 5.57067 130.1 6.552C130.1 7.55467 130.292 8.42933 130.676 9.176C131.081 9.90133 131.636 10.4667 132.34 10.872C133.044 11.2773 133.844 11.48 134.74 11.48ZM132.18 9.656V3.352H134.964C135.689 3.352 136.297 3.52267 136.788 3.864C137.3 4.184 137.556 4.70667 137.556 5.432C137.556 5.79467 137.46 6.136 137.268 6.456C137.076 6.776 136.788 7.02133 136.404 7.192L137.78 9.656H135.924L134.932 7.704H133.94V9.656H132.18ZM133.94 6.456H134.612C134.974 6.456 135.241 6.37067 135.412 6.2C135.582 6.02933 135.668 5.816 135.668 5.56C135.668 5.304 135.582 5.10133 135.412 4.952C135.241 4.78133 134.985 4.696 134.644 4.696H133.94V6.456Z"
+                                fill="#282828" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-row" style="margin-top: 35px; gap: 20px">
+                        <div style="width: 67.80%; background-color: #F8F9FA; padding: 0px 20px 20px 20px;">
+                            <div class="flex flex-row">
+                                <div>
+                                    <p class="text-282828 font-semibold text-lg"
+                                        style="overflow-wrap: break-word; margin-bottom: 8px;">
+                                        Therapieorientierungsfragebogen (TOF)
+                                    </p>
+                                    <p class="font-normal text-646464 text-base">
+                                        Anbei finden Sie Ihre globalen Zustimmungswerte zu den verschiedenen
+                                        therapeutischen Grundorientierungen in Prozent.
+                                    </p>
+                                </div>
+                                <div class="w-full flex justify-center" style="margin-top: 16px">
+                                    <div class="doughnut-chart-container">
+                                        <canvas id="TherapieFragebogenChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center" style="gap: 25px;  margin-top: 32px">
+                                <div class="flex items-center" style="gap: 8px;">
+                                    <div
+                                        style="border: 1px solid #4085F4; background-color: #4085F4; width: 18px; height: 18px;">
+                                    </div>
+                                    <span class="text-282828 text-base font-normal">
+                                        Systemische Therapie
+                                    </span>
+                                </div>
+                                <div class="flex items-center" style="gap: 8px;">
+                                    <div
+                                        style="border: 1px solid #FF5964; background-color: #FF5964; width: 18px; height: 18px;">
+                                    </div>
+                                    <span class="text-282828 text-base font-normal">
+                                        Verhaltenstherapie
+                                    </span>
+                                </div>
+                                <div class="flex items-center" style="gap: 8px;">
+                                    <div
+                                        style="border: 1px solid #34A850; background-color: #34A850; width: 18px; height: 18px;">
+                                    </div>
+                                    <span class="text-282828 text-base font-normal">
+                                        Psychodynamische Therapie
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width: 33%; background-color: #F8F9FA; padding: 0px 20px 20px 20px;">
+                            <p class="text-282828 text-lg font-semibold" style="margin-bottom: 8px;">
+                                Würfelrotationstest (WOT)
+                            </p>
+                            <p class="text-646464 text-base font-normal" style="margin-top: 8px;  margin-bottom: 32px;">
+                                Sie haben {{cubeAnswer}}/18 Items richtig gelöst.
+                            </p>
+                            <img src="data:image/png;base64,{{boxImg}}" alt="box" class="flex"
+                                style="margin-left: auto; margin-right: auto;" />
+                        </div>
+                    </div>
+
+                    <div class="flex flex-row" style="gap: 20px; margin-top: 20px">
+                        <div style="width:32%; background-color: #F8F9FA; padding: 0px 20px 10px 20px;">
+                            <p class="text-282828 font-normal text-lg" style="overflow-wrap: break-word;height: 10px;">
+                                Systemische Therapie
+                            </p>
+                            <div class="flex items-center justify-center">
+                                <div class="radar-chart-container">
+                                    <canvas id="SystemischeTherapieChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width:32%; background-color: #F8F9FA; padding: 0px 20px 10px 20px;">
+                            <p class="text-282828 font-normal text-lg" style="overflow-wrap: break-word;height: 10px;">
+                                Verhaltenstherapie
+                            </p>
+                            <div class="flex items-center justify-center">
+                                <div class="radar-chart-container">
+                                    <canvas id="VerhaltenstherapieChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width:32%; background-color: #F8F9FA; padding: 0px 20px 10px 20px;">
+                            <p class="text-282828 font-normal text-lg" style="overflow-wrap: break-word;height: 10px;">
+                                Psychodynamische Therapie
+                            </p>
+                            <div class="flex items-center justify-center">
+                                <div class="radar-chart-container">
+                                    <canvas id="PsychodyTherapieChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full break-page"
+                        style="background-color: #F8F9FA; padding: 5px 20px 5px 20px;  margin-top: 20px; gap:16px;">
+                        <p class="text-282828 text-lg font-semibold">
+                            Persönlichkeitstest (gemäß HEXACO-Modell)
+                        </p>
+                    </div>
+
+                    <div class="w-full flex" style="gap: 20px; margin-top: 20px">
+                        <div style="width:32%; background-color: #F8F9FA; padding: 0px 20px 10px 20px;">
+                            <p class="text-282828 font-normal text-lg" style="overflow-wrap: break-word;height: 10px;">
+                                Ehrlichkeit-Bescheidenheit
+                            </p>
+                            <div class="flex items-center justify-center">
+                                <div class="radar-chart-container">
+                                    <canvas id="HonestyHumilityChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width:32%; background-color: #F8F9FA; padding: 0px 20px 10px 20px;">
+                            <p class="text-282828 font-normal text-lg" style="overflow-wrap: break-word;height: 10px;">
+                                Emotionalität
+                            </p>
+                            <div class="flex items-center justify-center">
+                                <div class="radar-chart-container">
+                                    <canvas id="EmotionalityChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width:32%; background-color: #F8F9FA; padding: 0px 20px 10px 20px;">
+                            <p class="text-282828 font-normal text-lg" style="overflow-wrap: break-word;height: 10px;">
+                                Extraversion
+                            </p>
+                            <div class="flex items-center justify-center">
+                                <div class="radar-chart-container">
+                                    <canvas id="ExtraversionChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full flex" style="gap: 20px; margin-top: 20px">
+                        <div style="width:32%; background-color: #F8F9FA; padding: 0px 20px 10px 20px;">
+                            <p class="text-282828 font-normal text-lg" style="overflow-wrap: break-word;height: 10px;">
+                                Verträglichkeit
+                            </p>
+                            <div class="flex items-center justify-center">
+                                <div class="radar-chart-container">
+                                    <canvas id="AgreeablenessChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width:32%; background-color: #F8F9FA; padding: 0px 20px 10px 20px;">
+                            <p class="text-282828 font-normal text-lg" style="overflow-wrap: break-word;height: 10px;">
+                                Gewissenhaftigkeit
+                            </p>
+                            <div class="flex items-center justify-center">
+                                <div class="radar-chart-container">
+                                    <canvas id="ConscientiousnessChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width:32%; background-color: #F8F9FA; padding: 0px 20px 10px 20px;">
+                            <p class="text-282828 font-normal text-lg" style="overflow-wrap: break-word;height: 10px;">
+                                Offenheit für Erfahrungen
+                            </p>
+                            <div class="flex items-center justify-center">
+                                <div class="radar-chart-container">
+                                    <canvas id="OpennessExperienceChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full break-page"
+                        style="background-color: #F8F9FA; padding: 5px 20px 5px 20px;  margin-top: 20px; gap:16px;">
+                        <p class="text-282828 text-lg font-normal">
+                            Partner und Sponsoren
+                        </p>
+                    </div>
+
+                    <div class="w-full flex" style="gap: 20px; margin-top: 20px">
+                        <a href="https://systemica-institut.de/" target="_blank"
+                            style="width:32%; text-decoration: none;">
+                            <div class="flex items-center justify-center" style="background-color: #FFF1DD;">
+                                <img height="340" src="data:image/png;base64,{{Psychotherapie}}" alt="Systemica" />
+
+                            </div>
+                            <p class="text-282828 font-normal text-lg"
+                                style="overflow-wrap: break-word; margin-bottom: 8px;">
+                                Psychotherapieausbildung bei Systemica in Ulm, Stuttgart und Karlsruhe.
+                            </p>
+                            <span style="color: #EA3B4A;" class="text-base font-normal">www.systemica-institut.de</span>
+                            <p class="text-base font-normal text-646464">Psychotherapieausbildung sowie Fort- und
+                                Weiterbildung mit systemisch-integrativem Fokus in Ulm, Stuttgart und Karlsruhe.
+                                Systemica ist eine staatlich anerkannte Ausbildungsstätte für Psychologische
+                                Psychotherapie und Kinder- und Jugendlichentherapie</p>
+
+                        </a>
+                        <!--  
+                        <a href="https://psychofy.de/" target="_blank" style="width:32%; text-decoration: none;">
+                            <div class="flex items-center justify-center" style="background-color: #FFF1DD;">
+                                <img height="340" src="data:image/png;base64,{{Psychofy}}" alt="Systemica" />
+                            </div>
+                            <p class="text-282828 font-normal text-lg"
+                                style="overflow-wrap: break-word; margin-bottom: 8px;">
+                                Psychofy®
+                            </p>
+                            <span style="color: #EA3B4A;" class="text-base font-normal">www.psychofy.de</span>
+                            <p class="text-base font-normal text-646464">Psychofy® bietet die Möglichkeit, von zu Hause
+                                aus an digitalen und akkreditierten Impulsvorträgen zu psychologischen und
+                                psychotherapeutischen Themen teilzunehmen. Die Vorträge beinhalten neben einer
+                                theoretisch-praktischen Vorstellung auch eine Diskussionsrunde.</p>
+
+                        </a>
+
+                        <a href="https://psyfobi.com/" target="_blank" style="width:32%; text-decoration: none;">
+                            <div class="flex items-center justify-center" style="background-color: #FFF1DD;">
+                                <img height="340" src="data:image/png;base64,{{Psyfobi}}" alt="Systemica" />
+                            </div>
+                            <p class="text-282828 font-normal text-lg"
+                                style="overflow-wrap: break-word; margin-bottom: 8px;">
+                                Psyfobi®
+                            </p>
+                            <span style="color: #EA3B4A;" class="text-base font-normal">www.psyfobi.com</span>
+                            <p class="text-base font-normal text-646464">Mit Psyfobi® digitale Fort- und Weiterbildungen
+                                im Bereich Psychologie und Psychotherapie entdecken. Psyfobi® bietet mit seinen
+                                kompakten und gut strukturierten Kursen die ideale Möglichkeit neue psychotherapeutische
+                                Verfahren, Methoden und Techniken kennenzulernen.</p>
+
+                        </a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function () {
+            var ctx = document.getElementById('TherapieFragebogenChart').getContext('2d');
+            const tofChartData = JSON.parse("{{tofChart}}")
+            var TherapieFragebogenChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: tofChartData,
+                    datasets: [{
+                        data: tofChartData,
+                        backgroundColor: ['#4085F4', '#FF5964', '#34A850'],
+                        borderColor: ['rgba(255, 255, 255, 1)'],
+                        borderWidth: 1,
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                        tooltip: {
+                            enabled: false
+                        },
+                        datalabels: {
+                            formatter: (value, context) => {
+                                return `${value}%`;
+                            },
+                            color: 'white',
+                            font: {
+                                size: 10,
+                                weight: 600,
+                                family: "'Assistant', sans-serif",
+                            },
+                        },
+
+                    },
+                    cutout: "65%",
+                    responsive: true,
+                    maintainAspectRatio: false
+                },
+                plugins: [ChartDataLabels]
+            });
+
+            const pluginsCommon = {
+                legend: {
+                    display: false,
+                },
+                tooltip: {
+                    enabled: false,
+                },
+            }
+
+            const scalesCommon = {
+                r: {
+                    angleLines: {
+                        display: false,
+                    },
+                    grid: {
+                        display: true, // set false to remove spider lines
+                        color: "#999999",
+                    },
+                    ticks: {
+                        display: false,
+                        beginAtZero: true,
+                        stepSize: 1,
+                    },
+                    pointLabels: {
+                        display: true,
+                        color: "#282828",
+                        font: {
+                            size: 10,
+                            weight: 500,
+                        },
+                    },
+                    suggestedMin: 0,
+                    suggestedMax: 5,
+                },
+            }
+
+            const elementsCommon = {
+                line: { borderWidth: 1 },
+            }
+
+            /* SystemischeTherapie */
+            const SystemischeTherapieCtx = document.getElementById('SystemischeTherapieChart').getContext('2d');
+            const SystemischeTherapieChart = new Chart(SystemischeTherapieCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ["Menschenbild"],
+                        ["Therapie-", "fokus"],
+                        ["Therapeutische", "Haltung"],
+                        ["Ätiologie &", "Pathiologie"],
+                    ],
+                    datasets: [
+                        {
+                            data: JSON.parse("{{systemischetherapie_data}}"),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: pluginsCommon,
+                    scales: scalesCommon,
+                    elements: elementsCommon,
+                    backgroundColor: "#4085F44D",
+                    borderColor: '#4085F4'
+                }
+            });
+
+
+            /* Verhaltenstherapie */
+            const VerhaltenstherapieCtx = document.getElementById('VerhaltenstherapieChart').getContext('2d');
+            const VerhaltenstherapieChart = new Chart(VerhaltenstherapieCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ["Menschenbild"],
+                        ["Therapie-", "fokus"],
+                        ["Therapeutische", "Haltung"],
+                        ["Ätiologie &", "Pathiologie"],
+                    ],
+                    datasets: [
+                        {
+                            data: JSON.parse("{{verhaltenstherapie_data}}"),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: pluginsCommon,
+                    scales: scalesCommon,
+                    elements: elementsCommon,
+                    backgroundColor: "#FF59644D",
+                    borderColor: '#FF5964'
+                }
+            });
+
+            /* PsychodyTherapie */
+            const PsychodyTherapieCtx = document.getElementById('PsychodyTherapieChart').getContext('2d');
+            const PsychodyTherapieChart = new Chart(PsychodyTherapieCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ["Menschenbild"],
+                        ["Therapie-", "fokus"],
+                        ["Therapeutische", "Haltung"],
+                        ["Ätiologie &", "Pathiologie"],
+                    ],
+                    datasets: [
+                        {
+                            data: JSON.parse("{{psychodynamischetherapie_data}}"),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: pluginsCommon,
+                    scales: scalesCommon,
+                    elements: elementsCommon,
+                    backgroundColor: "#34A8504D",
+                    borderColor: '#34A850'
+                }
+            });
+
+            /* HonestyHumility */
+            const HonestyHumilityCtx = document.getElementById('HonestyHumilityChart').getContext('2d');
+            const HonestyHumilityChart = new Chart(HonestyHumilityCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ["Aufrichtigkeit"],
+                        ["Beschei-", "denenheit"],
+                        ["Vermeidung von Gier"],
+                        ["Fairness"],
+                    ],
+                    datasets: [
+                        {
+                            data: JSON.parse("{{honestyHumility_data}}"),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: pluginsCommon,
+                    scales: scalesCommon,
+                    elements: elementsCommon,
+                    backgroundColor: "#FFAA004D",
+                    borderColor: '#FFAA00'
+                }
+            });
+
+            /* Emotionality */
+            const EmotionalityCtx = document.getElementById('EmotionalityChart').getContext('2d');
+            const EmotionalityChart = new Chart(EmotionalityCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ["Furchtsamkeit"],
+                        ["Angstli-", "chkeit"],
+                        ["Abhängigkeit"],
+                        ["Sentimen-", "talität"],
+                    ],
+                    datasets: [
+                        {
+                            data: JSON.parse("{{emotionality_data}}"),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: pluginsCommon,
+                    scales: scalesCommon,
+                    elements: elementsCommon,
+                    backgroundColor: "#00F5FB4D",
+                    borderColor: '#00F5FB'
+                }
+            });
+
+            /* Extraversion */
+            const ExtraversionCtx = document.getElementById('ExtraversionChart').getContext('2d');
+            const ExtraversionChart = new Chart(ExtraversionCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ["Soziales", "Selbstwertgefühl"],
+                        ["Soziale", "Kühnheit"],
+                        ["Geselligkeit"],
+                        ["Lebhaf-", "tigkeit"],
+                    ],
+                    datasets: [
+                        {
+                            data: JSON.parse("{{extraversions_data}}"),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: pluginsCommon,
+                    scales: scalesCommon,
+                    elements: elementsCommon,
+                    backgroundColor: "#FF00E34D",
+                    borderColor: '#FF00E3'
+                }
+            });
+
+            /* Agreeableness */
+
+            const AgreeablenessCtx = document.getElementById('AgreeablenessChart').getContext('2d');
+            const AgreeablenessChart = new Chart(AgreeablenessCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ["Verzeihung"],
+                        ["Sanftheit"],
+                        ["Flexibilität"],
+                        ["Geduld"],
+                    ],
+                    datasets: [
+                        {
+                            data: JSON.parse("{{agreeableness_data}}"),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: pluginsCommon,
+                    scales: scalesCommon,
+                    elements: elementsCommon,
+                    backgroundColor: "#9600FF4D",
+                    borderColor: '#9600FF'
+                }
+            });
+
+            /* Conscientiousness */
+            const ConscientiousnessCtx = document.getElementById('ConscientiousnessChart').getContext('2d');
+            const ConscientiousnessChart = new Chart(ConscientiousnessCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ["Organisation"],
+                        ["Fleiß"],
+                        ["Perfektionismus"],
+                        ["Klugheit"],
+                    ],
+                    datasets: [
+                        {
+                            data: JSON.parse("{{conscientiousness_data}}"),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: pluginsCommon,
+                    scales: scalesCommon,
+                    elements: elementsCommon,
+                    backgroundColor: "#41FB004D",
+                    borderColor: '#41FB00'
+                }
+            });
+
+            /* OpennessExperience */
+            const OpennessExperienceCtx = document.getElementById('OpennessExperienceChart').getContext('2d');
+            const OpennessExperienceChart = new Chart(OpennessExperienceCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ["Ästhetische", "Wertschätzung"],
+                        ["Wissbe-", "gierde"],
+                        ["Kreativitat"],
+                        ["Unkonven-", "tionalität"],
+                    ],
+                    datasets: [
+                        {
+                            data: JSON.parse("{{opennesstoExperience_data}}"),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: pluginsCommon,
+                    scales: scalesCommon,
+                    elements: elementsCommon,
+                    backgroundColor: "#FF0F004D",
+                    borderColor: '#FF0F00'
+                }
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

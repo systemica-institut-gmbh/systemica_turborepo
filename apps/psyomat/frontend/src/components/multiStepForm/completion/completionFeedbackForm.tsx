@@ -59,12 +59,13 @@ const CompletionFeedbackForm = () => {
 
         const updatedData = [...resultData, newObj];
         setResultData(updatedData);
+        console.log("updatedData", updatedData);
 
         try {
             const response = await assessmentService.saveFormData({
                 resultData: updatedData,
             });
-
+            console.log("response", response);
             if (response.status === 200) {
                 setPdfData(response.data);
                 setOpen(false);
@@ -76,8 +77,8 @@ const CompletionFeedbackForm = () => {
         }
 
         // Clear data after submission (matches original behavior)
-        setResultData([]);
-        clearAssessmentData();
+        // setResultData([]);
+        // clearAssessmentData();
     };
 
     useEffect(() => {

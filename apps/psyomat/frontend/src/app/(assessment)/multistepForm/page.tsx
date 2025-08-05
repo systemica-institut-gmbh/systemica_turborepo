@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import ConsentForm from "@components/multiStepForm/consent/consentForm";
 import { useStepContext } from "@context/stepContext";
 import IntentionForm from "@components/multiStepForm/intention/intentionForm";
@@ -16,10 +16,14 @@ import CompletionFeedbackForm from "@components/multiStepForm/completion/complet
 
 const Assessment1a = () => {
     const { activeStep, setActiveStep } = useStepContext();
+    const hasInitialized = useRef(false);
 
-    // Reset activeStep to 1 when the page loads
+    // Reset activeStep to 1 only on initial page load or refresh
     useEffect(() => {
-        setActiveStep(1);
+        if (!hasInitialized.current) {
+            setActiveStep(1);
+            hasInitialized.current = true;
+        }
     }, [setActiveStep]);
 
     return (

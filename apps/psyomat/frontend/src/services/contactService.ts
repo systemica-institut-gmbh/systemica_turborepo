@@ -1,9 +1,9 @@
 import axiosInstance from "@utils/axiosInstance";
 
-export const kontaktsService = {
+export const contactsService = {
     submit: async (formData: FormData): Promise<any> => {
         try {
-            const response = await axiosInstance.post("/kontakts/submit", formData, {
+            const response = await axiosInstance.post("/contacts/submit", formData, {
                 headers: {
                     "Content-Type": "multipart/form-data",
                 },
