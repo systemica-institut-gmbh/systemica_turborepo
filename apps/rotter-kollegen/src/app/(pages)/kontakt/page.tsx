@@ -4,9 +4,8 @@ import { Label } from "@repo/ui-shadcn/label";
 import { Textarea } from "@repo/ui-shadcn/text-area";
 import { RadioGroup, RadioGroupItem } from "@repo/ui-shadcn/radio-group";
 
-import { ContactSection } from "@/components/kontakt/contact-section";
 import { EmergencySection } from "@/components/kontakt/emergency-section";
-import { LocationAccordion } from "@/components/kontakt/location-accordion";
+import { Contact4 } from "@/components/kontakt/contact";
 
 export default function KontaktPage() {
     return (
@@ -19,7 +18,7 @@ export default function KontaktPage() {
                 >
                     Kontakt
                 </h1>
-
+                <Contact4 />
                 <div className={"grid gap-16 lg:grid-cols-2"}>
                     {/* Left Column - Contact Form */}
                     <div className={"space-y-8"}>
@@ -28,39 +27,6 @@ export default function KontaktPage() {
                                 Für die Kontaktaufnahme benötigen wir folgende Angaben von Ihnen. Wir melden uns zeitnah
                                 bei Ihnen zurück.
                             </p>
-                            <div>
-                                <Label
-                                    htmlFor={"betreff"}
-                                    className={"text-secondary-text mb-3 block text-sm font-medium tracking-wide"}
-                                >
-                                    BETREFF *
-                                </Label>
-                                <Input
-                                    id={"betreff"}
-                                    placeholder={"Betreff eingeben"}
-                                    className={
-                                        "text-md rounded-none border-0 border-b border-gray-300 bg-transparent px-0 py-3 focus:ring-0"
-                                    }
-                                />
-                            </div>
-
-                            <div>
-                                <Label
-                                    htmlFor={"mitteilung"}
-                                    className={
-                                        "text-secondary-text mb-3 block text-sm font-medium uppercase tracking-wide"
-                                    }
-                                >
-                                    IHRE MITTEILUNG *
-                                </Label>
-                                <Textarea
-                                    id={"mitteilung"}
-                                    placeholder={"Wie können wir Ihnen helfen?"}
-                                    className={
-                                        "border-border text-md min-h-[120px] resize-none rounded-none border-0 border-b bg-transparent px-0 py-3 focus:ring-0"
-                                    }
-                                />
-                            </div>
 
                             <div>
                                 <Label
@@ -178,7 +144,7 @@ export default function KontaktPage() {
                                         "text-secondary-text mb-3 block text-sm font-medium uppercase tracking-wide"
                                     }
                                 >
-                                    GEWÜNSCHTE LEISTUNG *
+                                    Leistung *
                                 </Label>
                                 <Input
                                     id={"leistung"}
@@ -228,7 +194,11 @@ export default function KontaktPage() {
                             </div>
 
                             <div className={"pt-8"}>
-                                <Button type={"submit"} className={""}>
+                                <Button
+                                    type={"submit"}
+                                    size={"custom"}
+                                    className={"text-md text-primary-foreground mt-6 font-normal uppercase"}
+                                >
                                     NACHRICHT SENDEN
                                 </Button>
                             </div>
@@ -237,8 +207,6 @@ export default function KontaktPage() {
 
                     {/* Right Column - Locations */}
                     <div className={"space-y-8"}>
-                        <ContactSection />
-                        <LocationAccordion />
                         <EmergencySection />
                     </div>
                 </div>
