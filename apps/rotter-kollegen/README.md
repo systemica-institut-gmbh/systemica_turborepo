@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rotter Kollegen
 
-## Getting Started
-
-First, run the development server:
+## 🎯 Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Install dependencies
+pnpm install
+
+# Start development server
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Access**: http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📋 What This Is
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js website for Rotter Kollegen. Part of the Systemica ecosystem with Shadcn UI components integration.
 
-## Learn More
+## 🏗️ Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 15** + **React 19** + **TypeScript**
+- **Shadcn UI** + **Radix UI** for components
+- **Tailwind CSS** for styling
+- **Framer Motion** for animations
+- **Lucide React** for icons
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔧 Key Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Modern UI**: Shadcn UI + Radix UI components
+- **Animations**: Framer Motion integration
+- **Icons**: Lucide React + React Icons
+- **TypeScript**: Full type safety
+- **Responsive Design**: Mobile-first approach
 
-## Deploy on Vercel
+## 📁 Quick Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/                    # Next.js App Router
+├── components/             # React components
+└── utils/                  # Utility functions
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Development
+
+### Prerequisites
+- Node.js ^20+ (or v22.1.0+)
+- pnpm 9.0.0+
+
+### Commands
+```bash
+pnpm dev              # Start dev server (port 3000)
+pnpm build            # Build for production
+pnpm start            # Start production server
+pnpm lint             # Run ESLint
+pnpm clean            # Clean build artifacts
+```
+
+## 🔍 Common Issues
+
+1. **Port conflicts**: App runs on port 3000 by default
+2. **Shadcn UI issues**: Check @ui-shadcn package integration
+3. **TypeScript errors**: Check `tsconfig.json` configuration
+
+## 📊 Performance
+
+- **Turbo mode**: Enabled for faster builds
+- **Image Optimization**: Next.js built-in
+- **Code Splitting**: Automatic with Next.js
+
+## 🐳 Docker
+
+```bash
+docker build -t rotter-kollegen .
+docker run -p 3000:3000 rotter-kollegen
+```
+
+## 🔗 Related
+
+- [UI Shadcn Package](../../packages/ui-shadcn) - Shadcn UI components
+- [UI Shadcnblocks Package](../../packages/ui-shadcnblocks) - Block components
+- [Main Repository](../../) - Overall docs
