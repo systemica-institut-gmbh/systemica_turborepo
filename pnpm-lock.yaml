@@ -186,7 +186,7 @@ importers:
         version: link:../../../packages/ui-mui
       axios:
         specifier: ^1.9.0
-        version: 1.10.0(debug@4.4.1)
+        version: 1.10.0
       date-fns:
         specifier: ^4.1.0
         version: 4.1.0
@@ -383,7 +383,7 @@ importers:
         version: link:../../../packages/ui-mui
       axios:
         specifier: ^1.9.0
-        version: 1.10.0(debug@4.4.1)
+        version: 1.10.0
       dayjs:
         specifier: ^1.11.13
         version: 1.11.13
@@ -601,7 +601,7 @@ importers:
         version: link:../../../packages/ui-mui
       axios:
         specifier: ^1.9.0
-        version: 1.10.0(debug@4.4.1)
+        version: 1.10.0
       chart.js:
         specifier: ^4.4.0
         version: 4.5.0
@@ -928,7 +928,7 @@ importers:
         version: link:../../../packages/ui-mui
       axios:
         specifier: ^1.9.0
-        version: 1.10.0(debug@4.4.1)
+        version: 1.10.0
       date-fns:
         specifier: ^4.1.0
         version: 4.1.0
@@ -982,7 +982,7 @@ importers:
         specifier: ^5.8.3
         version: 5.8.3
 
-  apps/systemicaambulanzwebsite/frontend:
+  apps/systemica-ambulanz/frontend:
     dependencies:
       '@emotion/react':
         specifier: ^11.14.0
@@ -998,7 +998,7 @@ importers:
         version: 7.2.0(@emotion/react@11.14.0(@types/react@19.1.0)(react@19.1.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.1.0)(react@19.1.0))(@types/react@19.1.0)(react@19.1.0))(@types/react@19.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       axios:
         specifier: ^1.9.0
-        version: 1.10.0(debug@4.4.1)
+        version: 1.10.0
       cookies-next:
         specifier: ^4.2.1
         version: 4.3.0
@@ -1067,7 +1067,7 @@ importers:
         specifier: ^5.8.3
         version: 5.8.3
 
-  apps/systemicainstitutwebsite/frontend:
+  apps/systemica-institut/frontend:
     dependencies:
       '@emotion/react':
         specifier: ^11.14.0
@@ -1083,7 +1083,7 @@ importers:
         version: 7.2.0(@emotion/react@11.14.0(@types/react@19.1.0)(react@19.1.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.1.0)(react@19.1.0))(@types/react@19.1.0)(react@19.1.0))(@types/react@19.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       axios:
         specifier: ^1.9.0
-        version: 1.10.0(debug@4.4.1)
+        version: 1.10.0
       cookies-next:
         specifier: ^4.2.1
         version: 4.3.0
@@ -1165,7 +1165,7 @@ importers:
         version: 13.1.2
       axios:
         specifier: ^1.7.2
-        version: 1.10.0(debug@4.4.1)
+        version: 1.10.0
       bcryptjs:
         specifier: ^2.4.3
         version: 2.4.3
@@ -1427,7 +1427,7 @@ importers:
         version: 3.0.13(@types/react@18.3.23)
       axios:
         specifier: ^1.7.2
-        version: 1.10.0(debug@4.4.1)
+        version: 1.10.0
       cookies-next:
         specifier: ^4.2.1
         version: 4.3.0
@@ -1638,7 +1638,7 @@ importers:
         version: 5.83.0(@tanstack/react-query@5.83.0(react@19.1.0))(react@19.1.0)
       axios:
         specifier: ^1.8.4
-        version: 1.10.0(debug@4.4.1)
+        version: 1.10.0
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1798,7 +1798,7 @@ importers:
         version: 6.4.17
       axios:
         specifier: ^1.7.7
-        version: 1.10.0(debug@4.4.1)
+        version: 1.10.0
       bcryptjs:
         specifier: ^2.4.3
         version: 2.4.3
@@ -21508,10 +21508,18 @@ snapshots:
 
   axe-core@4.10.3: {}
 
-  axios@1.10.0(debug@4.4.1):
+  axios@1.10.0:
     dependencies:
       follow-redirects: 1.15.9(debug@4.4.1)
       form-data: 4.0.3
+      proxy-from-env: 1.1.0
+    transitivePeerDependencies:
+      - debug
+
+  axios@1.10.0(debug@4.4.1):
+    dependencies:
+      follow-redirects: 1.15.9(debug@4.4.1)
+      form-data: 4.0.4
       proxy-from-env: 1.1.0
     transitivePeerDependencies:
       - debug
