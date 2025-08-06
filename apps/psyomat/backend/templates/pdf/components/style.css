@@ -1,0 +1,114 @@
+/* Reset default margin and padding */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Page Wrapper */
+.pagewrap {
+  margin: 0 auto;
+  overflow: hidden;
+  page-break-after: auto;
+}
+
+/* Page Content */
+.pagecont {
+  background: white;
+  margin: 0 auto;
+  font-family: "Assistant", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  color: #363f4a;
+}
+
+/* Page Break and Overflow Control */
+.content {
+  padding: 0 15mm;
+}
+
+.pagewrap * {
+  box-sizing: border-box;
+}
+
+canvas {
+  height: 100%;
+}
+
+.text-282828 {
+  color: #282828;
+}
+
+.text-646464 {
+  color: #646464;
+}
+
+.font-normal {
+  font-weight: 400;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.flex {
+  display: flex;
+}
+.flex-row {
+  flex-direction: row;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-center {
+  align-items: center;
+}
+.text-base {
+  font-size: 16px;
+  line-height: 24px;
+}
+.text-lg {
+  font-size: 18px;
+  line-height: 28px;
+}
+.justify-center {
+  justify-content: center;
+}
+.w-full {
+  width: 100%;
+}
+
+.doughnut-chart-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.doughnut-chart-label {
+  position: absolute;
+  font-family: Arial;
+  font-size: 11px;
+  color: #fff;
+  text-align: center;
+}
+
+.radar-chart-container {
+  width: 300px;
+}
+
+@media print {
+  @page {
+    margin: 0;
+    page-break-after: always;
+  }
+
+  .pagewrap {
+    margin: 0;
+    page-break-after: always;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

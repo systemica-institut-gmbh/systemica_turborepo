@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://psyomat.de
+
+# Sitemaps
+Sitemap: https://psyomat.de/sitemap.xml

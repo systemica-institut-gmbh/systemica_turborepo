@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.4
 # ===== Base Stage =====
-FROM arm64v8/node:20.8.1-alpine AS base
+FROM node:20.8.1-alpine AS base
 
 # Install system dependencies for Puppeteer and other tools
 RUN apk add --no-cache \
@@ -64,7 +64,7 @@ RUN mkdir -p dist/apps/dia/backend && cp -r templates dist/apps/dia/backend/ || 
 RUN mkdir -p dist/blueprint/shared && cp -r ../../../blueprint/shared/templates dist/blueprint/shared/ || true
 
 # ===== Production Runner =====
-FROM arm64v8/node:20.8.1-alpine AS runner
+FROM node:20.8.1-alpine AS runner
 
 # Install minimal runtime dependencies
 RUN apk add --no-cache \
