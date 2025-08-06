@@ -1,166 +1,216 @@
-import React from "react";
+import { Button } from "@repo/ui-shadcn/button";
+import { Input } from "@repo/ui-shadcn/input";
+import { Label } from "@repo/ui-shadcn/label";
+import { Textarea } from "@repo/ui-shadcn/text-area";
+import { RadioGroup, RadioGroupItem } from "@repo/ui-shadcn/radio-group";
 
-import Content from "@/components/shared/content";
+import { EmergencySection } from "@/components/kontakt/emergency-section";
+import { Contact4 } from "@/components/kontakt/contact";
 
-const sections = [
-    {
-        title: "",
-        content: [
-            {
-                type: "text",
-                text: "In Zeiten psychischer Not und großer Herausforderung ist eine unmittelbare Hilfe häufig von größter Bedeutung. Bei Psydot® bemühen wir uns um eine zügige Patient:innenaufnahme und adäquate Hilfe und Unterstützung. Selbstredend bieten wir auch Akuttermine an. In Notfällen, in denen eine Fortführung einer ambulanten Therapie ohne unterstützendes stationäres Umfeld nicht tragbar scheint, verweisen wir Sie auf ausgezeichnete Weiterbehandler:innen.",
-            },
-        ],
-    },
-    {
-        title: "Beratung Karlsruhe: Ablauf, Terminvereinbarung und Qualifikation",
-        content: [
-            {
-                type: "text",
-                text: "Um mit uns in Kontakt zu treten, können Sie unser Kontaktformular benutzen, uns eine E-Mail schreiben oder auch uns anrufen.",
-            },
-        ],
-    },
-];
-
-export default function Kontakt() {
+export default function KontaktPage() {
     return (
-        <div className={"container mx-auto px-8 sm:px-14 md:px-16"}>
-            <div className={"mx-auto my-10 grid gap-10 overflow-x-hidden lg:px-10"}>
-                {sections.slice(0, 4).map((section, idx) => (
-                    <Content key={idx} title={section.title} content={section.content} />
-                ))}
-            </div>
-            <div className={"mx-auto my-10 grid grid-cols-1 gap-10 md:grid-cols-3 lg:px-10"}>
-                {/* First Column */}
-                <div
+        <div className={"mt-24 md:mt-40 md:px-24"}>
+            <div className={"space-y-10"}>
+                <h1
                     className={
-                        "border-background flex flex-col justify-start rounded-2xl border bg-white p-8 shadow-lg"
+                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                     }
                 >
-                    <p className={"mb-2 text-xs font-medium text-black"}>
-                        Für eine zügige Terminvergabe können Sie das untenstehende Kontaktformular nutzen und ausfüllen.
-                    </p>
-                </div>
-                {/* Second Column */}
-                <div
-                    className={
-                        "border-background flex flex-col justify-start rounded-2xl border bg-white p-8 shadow-lg"
-                    }
-                >
-                    <p className={"mb-2 text-xs font-medium text-black"}>
-                        Oder Sie schreiben uns alternativ eine E-Mail an{" "}
-                        <a href={"mailto:kontakt@psydot.de"} className={"break-all underline"}>
-                            kontakt@psydot.de
-                        </a>
-                        .
-                    </p>
-                </div>
-                {/* Third Column */}
-                <div
-                    className={
-                        "border-background flex flex-col justify-start rounded-2xl border bg-white p-8 shadow-lg"
-                    }
-                >
-                    <p className={"mb-2 text-xs font-medium text-black"}>
-                        Oder Sie rufen uns unter der <span className={"font-medium"}>0731 / XXXXX</span> an. Sollten Sie
-                        uns nicht erreichen, hinterlassen Sie uns bitte eine Sprachnachricht.
-                    </p>
-                    <div className={"mt-4 text-xs text-black"}>
-                        <span className={"block font-medium"}>Telefonische Sprechzeiten:</span>
-                        <span className={"block"}>Mo – Mi, 13 – 14 Uhr</span>
-                        <span className={"block font-medium"}>0731 / XXXX</span>
-                    </div>
-                </div>
-            </div>
+                    Kontakt
+                </h1>
+                <Contact4 />
+                <div className={"grid gap-16 lg:grid-cols-2"}>
+                    {/* Left Column - Contact Form */}
+                    <div className={"space-y-8"}>
+                        <form className={"space-y-8"}>
+                            <p className={"text-secondary-text text-paragraph"}>
+                                Für die Kontaktaufnahme benötigen wir folgende Angaben von Ihnen. Wir melden uns zeitnah
+                                bei Ihnen zurück.
+                            </p>
 
-            <div className={"mx-auto my-10 flex flex-col gap-0 lg:px-10"}>
-                {/* First Box */}
-                <div
-                    className={
-                        "border-background rounded-t-2xl border border-b-0 bg-white p-8 text-xs font-medium text-black shadow-lg"
-                    }
-                >
-                    Für die Kontaktaufnahme benötigen wir folgende Angaben von Ihnen. Wir melden uns zeitnah bei Ihnen
-                    zurück.
-                </div>
-                {/* Second Box */}
-                <div
-                    className={
-                        "border-background border-x border-b-0 bg-white p-8 text-xs font-medium text-black shadow-lg"
-                    }
-                >
-                    Anrede*, Titel*
-                    <br />
-                    Vorname*, Nachname*
-                    <br />
-                    Telefon*
-                    <br />
-                    Mail*
-                    <br />
-                    Leistung (Psychotherapie, Beratung, Coaching, ADHS Diagnostik, Sonstiges)*
-                    <br />
-                    Standort*
-                    <br />
-                    Ihre Nachricht an uns*
-                </div>
-                {/* Third Box */}
-                <div
-                    className={
-                        "border-background rounded-b-2xl border bg-white p-8 text-xs font-medium text-black shadow-lg"
-                    }
-                >
-                    <div className={"mb-2"}>Akute Notfälle und Krisen</div>
-                    <div>
-                        In akuten psychischen Notfällen oder Krisen können Sie sich auch an die Krisendienste oder die
-                        Telefonseelsorge unter der 0800 111 0 111 oder der -222 wenden. Zusätzlich erhalten Sie über die
-                        112 unmittelbar Hilfe.
+                            <div>
+                                <Label
+                                    className={
+                                        "text-secondary-text mb-4 block text-sm font-medium uppercase tracking-wide"
+                                    }
+                                >
+                                    ANREDE *
+                                </Label>
+                                <RadioGroup className={"space-y-3"}>
+                                    {/* Herr Option */}
+                                    <div className={"flex items-center space-x-3"}>
+                                        <RadioGroupItem value={"Herr"} id={"herr"} />
+                                        <Label htmlFor={"herr"} className={"text-md text-secondary-text"}>
+                                            Herr
+                                        </Label>
+                                    </div>
+
+                                    {/* Frau Option */}
+                                    <div className={"flex items-center space-x-3"}>
+                                        <RadioGroupItem value={"Frau"} id={"frau"} />
+                                        <Label htmlFor={"frau"} className={"text-md text-secondary-text"}>
+                                            Frau
+                                        </Label>
+                                    </div>
+
+                                    {/* Andere Option */}
+                                    <div className={"flex items-center space-x-3"}>
+                                        <RadioGroupItem value={"Andere"} id={"andere"} />
+                                        <Label htmlFor={"andere"} className={"text-md text-secondary-text"}>
+                                            Andere
+                                        </Label>
+                                    </div>
+                                </RadioGroup>
+                            </div>
+
+                            <div>
+                                <Label
+                                    htmlFor={"vorname"}
+                                    className={
+                                        "text-secondary-text mb-3 block text-sm font-medium uppercase tracking-wide"
+                                    }
+                                >
+                                    VORNAME *
+                                </Label>
+                                <Input
+                                    id={"vorname"}
+                                    placeholder={"Ihr Vorname"}
+                                    className={
+                                        "text-md rounded-none border-0 border-b border-gray-300 bg-transparent px-0 py-3 focus:border-gray-600 focus:ring-0"
+                                    }
+                                />
+                            </div>
+
+                            <div>
+                                <Label
+                                    htmlFor={"nachname"}
+                                    className={
+                                        "text-secondary-text mb-3 block text-sm font-medium uppercase tracking-wide"
+                                    }
+                                >
+                                    NACHNAME *
+                                </Label>
+                                <Input
+                                    id={"nachname"}
+                                    placeholder={"Ihr Nachname"}
+                                    className={
+                                        "text-md text-secondary-text rounded-none border-0 border-b border-gray-300 bg-transparent px-0 py-3 focus:border-gray-600 focus:ring-0"
+                                    }
+                                />
+                            </div>
+
+                            <div>
+                                <Label
+                                    htmlFor={"telefon"}
+                                    className={
+                                        "text-secondary-text mb-3 block text-sm font-medium uppercase tracking-wide"
+                                    }
+                                >
+                                    TELEFON *
+                                </Label>
+                                <Input
+                                    id={"telefon"}
+                                    type={"tel"}
+                                    placeholder={"Ihre Telefonnummer"}
+                                    className={
+                                        "text-md rounded-none border-0 border-b border-gray-300 bg-transparent px-0 py-3 focus:border-gray-600 focus:ring-0"
+                                    }
+                                />
+                            </div>
+
+                            <div>
+                                <Label
+                                    htmlFor={"email"}
+                                    className={
+                                        "text-secondary-text mb-3 block text-sm font-medium uppercase tracking-wide"
+                                    }
+                                >
+                                    E-MAIL *
+                                </Label>
+                                <Input
+                                    id={"email"}
+                                    type={"email"}
+                                    placeholder={"Ihre E-Mail-Adresse"}
+                                    className={
+                                        "text-md rounded-none border-0 border-b border-gray-300 bg-transparent px-0 py-3 focus:border-gray-600 focus:ring-0"
+                                    }
+                                />
+                            </div>
+
+                            <div>
+                                <Label
+                                    htmlFor={"leistung"}
+                                    className={
+                                        "text-secondary-text mb-3 block text-sm font-medium uppercase tracking-wide"
+                                    }
+                                >
+                                    Leistung *
+                                </Label>
+                                <Input
+                                    id={"leistung"}
+                                    placeholder={
+                                        "Leistung (Psychotherapie, Beratung, Coaching, ADHS Diagnostik, Sonstiges)"
+                                    }
+                                    className={
+                                        "text-md rounded-none border-0 border-b border-gray-300 bg-transparent px-0 py-3 focus:border-gray-600 focus:ring-0"
+                                    }
+                                />
+                            </div>
+
+                            <div>
+                                <Label
+                                    htmlFor={"standort"}
+                                    className={
+                                        "text-secondary-text mb-3 block text-sm font-medium uppercase tracking-wide"
+                                    }
+                                >
+                                    STANDORT *
+                                </Label>
+                                <Input
+                                    id={"standort"}
+                                    placeholder={"Ihr Standort"}
+                                    className={
+                                        "text-md rounded-none border-0 border-b border-gray-300 bg-transparent px-0 py-3 focus:border-gray-600 focus:ring-0"
+                                    }
+                                />
+                            </div>
+
+                            <div>
+                                <Label
+                                    htmlFor={"ihreNachrichtAnUns"}
+                                    className={
+                                        "text-secondary-text mb-3 block text-sm font-medium uppercase tracking-wide"
+                                    }
+                                >
+                                    Ihre Nachricht an uns
+                                </Label>
+                                <Textarea
+                                    id={"ihreNachrichtAnUns"}
+                                    placeholder={"Ihre Nachricht an uns"}
+                                    className={
+                                        "text-md min-h-[120px] resize-none rounded-none border-0 border-b border-gray-300 bg-transparent px-0 py-3 focus:border-gray-600 focus:ring-0"
+                                    }
+                                />
+                            </div>
+
+                            <div className={"pt-8"}>
+                                <Button
+                                    type={"submit"}
+                                    size={"custom"}
+                                    className={"text-md text-primary-foreground mt-6 font-normal uppercase"}
+                                >
+                                    NACHRICHT SENDEN
+                                </Button>
+                            </div>
+                        </form>
+                    </div>
+
+                    {/* Right Column - Locations */}
+                    <div className={"space-y-8"}>
+                        <EmergencySection />
                     </div>
                 </div>
             </div>
-
-            {/* <div className="lg:px-10 mx-auto flex flex-col gap-0 my-10 p-8">
-                <div className="bg-white rounded-t-2xl border border-background border-b-0 text-black text-xs font-medium shadow-lg">
-                    <span className="bg-background text-black px-2 py-1 rounded font-bold">Unsere Standorte</span>
-                </div>
-                <div className="bg-white border-x border-background border-b-0 p-0 shadow-lg">
-                    <div className="grid grid-cols-1 md:grid-cols-3 divide-x divide-background">
-                        <div className="">
-                            <div className="font-bold text-xs mb-2">Psydot® in Ulm</div>
-                            <div className="text-xs font-medium mb-2">Münsterplatz 40<br />89073 Ulm</div>
-                            <a href="#" className="inline-block bg-gray-100 text-black px-1.5 py-0.5 rounded text-xs font-medium">Navigation &gt; [gmaps-Marke]</a>
-                        </div>
-                        <div className="">
-                            <div className="font-bold text-xs mb-2">Psydot® in Stuttgart</div>
-                            <div className="text-xs font-medium mb-2">Martin-Luther-Straße 22<br />70372 Stuttgart</div>
-                            <a href="#" className="inline-block bg-gray-100 text-black px-1.5 py-0.5 rounded text-xs font-medium">Navigation &gt; [gmaps-Marke]</a>
-                        </div>
-                        <div className="">
-                            <div className="font-bold text-xs mb-2">Psydot® in Karlsruhe</div>
-                            <div className="text-xs font-medium mb-2">Ettlinger Straße 59<br />76137 Karlsruhe</div>
-                            <a href="#" className="inline-block bg-gray-100 text-black px-1.5 py-0.5 rounded text-xs font-medium">Navigation &gt; [gmaps-Marke]</a>
-                        </div>
-                    </div>
-                    <div className=" p-2 text-xs font-medium">Sprechzeiten:</div>
-                </div>
-                <div className="bg-white border-x border-background border-b-0 shadow-lg">
-                    <div className="grid grid-cols-1 md:grid-cols-2">
-                        <div className="p-4 border-b md:border-b-0 md:border-r border-background text-xs font-medium">
-                            Montag<br />Dienstag<br />Mittwoch<br />Donnerstag<br />Freitag<br />Samstag<br />Sonntag
-                        </div>
-                        <div className="p-4 text-xs font-medium">
-                            07:00 – 20.00 Uhr<br />07:00 – 20.00 Uhr<br />07:00 – 20.00 Uhr<br />07:00 – 20.00 Uhr<br />07:00 – 20.00 Uhr<br />nach Absprache<br />nach Absprache
-                        </div>
-                    </div>
-                </div>
-                <div className="bg-white border-x border-background border-b-0 p-2 text-xs font-medium shadow-lg">
-                    Zentrale Aufnahme von Klient:innen und Patient:innen
-                </div>
-                <div className="bg-white rounded-b-2xl border border-background p-4 text-xs font-medium shadow-lg">
-                    <span className="text-black">Tel: 0731/ XXXX</span><br />
-                    <span className="text-black">Mail: kontakt@psydot.de</span>
-                </div>
-            </div> */}
         </div>
     );
 }

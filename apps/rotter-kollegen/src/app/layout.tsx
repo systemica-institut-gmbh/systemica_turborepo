@@ -41,7 +41,7 @@ export default function RootLayout({
         <html lang={"de-DE"}>
             <body
                 className={cn(
-                    "bg-background min-h-screen antialiased",
+                    "bg-background antialiased",
                     sourceserif.variable,
                     inter.variable,
                     "font-sans font-normal"

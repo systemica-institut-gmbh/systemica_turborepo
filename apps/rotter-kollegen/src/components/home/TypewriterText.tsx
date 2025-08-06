@@ -35,10 +35,10 @@ export default function TypewriterText({ text, className }: TypewriterTextProps)
     }, [text]);
 
     return (
-        <span className={cn("whitespace-normal break-words", className)}>
+        <span className={cn("text-primary-text whitespace-normal break-words", className)}>
             {displayText}
             <span
-                className={cn("text-primary-foreground opacity-0 transition-opacity", showCursor && "opacity-100")}
+                className={cn("text-secondary opacity-0 transition-opacity", showCursor && "opacity-100")}
                 aria-hidden={"true"}
             >
                 |

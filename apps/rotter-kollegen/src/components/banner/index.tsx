@@ -4,15 +4,18 @@ import { Check } from "lucide-react";
 import { Button } from "@repo/ui-shadcn/button";
 import { cn } from "@repo/utils";
 
+import { renderText } from "../render-text";
+
 interface BannerProps {
     title?: string;
     description?: string;
+    isGermany?: boolean;
     buttonText?: string;
     buttonUrl?: string;
     items?: string[];
 }
 
-const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProps) => {
+const Banner = ({ title, description, buttonText, buttonUrl, isGermany, items }: BannerProps) => {
     return (
         <section
             className={cn(
@@ -26,16 +29,16 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
                     !items && "px-6 md:w-full md:items-center md:px-32 md:text-center"
                 )}
             >
-                <h1
+                <h2
                     className={
-                        "text-secondary mb-1 font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                        "text-primary-text mb-1 font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                     }
                 >
-                    {title}
-                </h1>
-                <p className={"text-md md:text-paragraph text-[#6F7680]"}>{description}</p>
-                <Link href={"/kontakt"}>
-                    <Button size={"custom"} className={"text-md mt-6 font-normal uppercase text-white"}>
+                    {renderText(title, isGermany)}
+                </h2>
+                <p className={"text-md md:text-paragraph text-secondary-text"}>{renderText(description, isGermany)}</p>
+                <Link href={buttonUrl}>
+                    <Button size={"custom"} className={"text-md text-primary-foreground mt-6 font-normal uppercase"}>
                         {buttonText}
                     </Button>
                 </Link>
@@ -55,4 +58,5 @@ const Banner = ({ title, description, buttonText, buttonUrl, items }: BannerProp
         </section>
     );
 };
+
 export { Banner };

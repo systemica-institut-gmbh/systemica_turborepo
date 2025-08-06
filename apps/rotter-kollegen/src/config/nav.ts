@@ -49,13 +49,13 @@ export const administrativeSection = {
     title: "Administratives",
     links: [
         { name: "Impressum", href: "/impressum" },
-        { name: "AGB", href: "/agb" },
+        { name: "Allgemeine Behandlungsbedingungen", href: "/allgemeine-behandlungsbedingungen" },
         { name: "Datenschutz", href: "/datenschutz" },
     ],
 };
 
 export const navigationLinks = [
-    { title: "Unser Team", url: "/unser-team" },
+    { title: "Unser Team", url: "/unser-team/dominik-rotter" },
     { title: "Private Psychotherapie", url: "/private-psychotherapie" },
     { title: "Kontakt", url: "/kontakt" },
     { title: "Kosten", url: "/kosten" },

@@ -2,6 +2,7 @@
 
 import React, { type JSX } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@repo/ui-shadcn/accordion";
 import { Button } from "@repo/ui-shadcn/button";
@@ -47,9 +48,9 @@ interface HeaderProps {
 const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     const [isScrolled, setIsScrolled] = React.useState(false);
     const [isSheetOpen, setIsSheetOpen] = React.useState(false);
+    const pathname = usePathname();
 
     React.useEffect(() => {
-        // Check scroll position on initial load
         setIsScrolled(window.scrollY > 10);
 
         const handleScroll = () => {
@@ -67,7 +68,6 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     return (
         <header>
             {/* Desktop Menu */}
-            {/* Main container for both navs */}
             {/* Primary Nav */}
             <nav
                 className={cn(
@@ -77,21 +77,16 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             >
                 <div className={"container"}>
                     <div className={"flex w-full items-center justify-between md:px-24"}>
-                        {/* Logo on the left */}
                         <Link className={"bg-primary group hidden flex-shrink-0 p-5 pt-10 md:block"} href={"/"}>
                             {logo}
                         </Link>
-
-                        {/* Centered Navigation */}
                         <div className={"flex p-4 pt-10"}>
                             <NavigationMenu>
-                                <NavigationMenuList className={"text-secondary gap-6"}>
-                                    {menu?.map((item) => renderMenuItem(item))}
+                                <NavigationMenuList className={"text-primary-text gap-6"}>
+                                    {menu?.map((item) => renderMenuItem(item, pathname))}
                                 </NavigationMenuList>
                             </NavigationMenu>
                         </div>
-
-                        {/* Auth buttons on the right */}
                         {auth && (
                             <div className={"ml-auto flex flex-shrink-0 items-center gap-2"}>
                                 <Button asChild variant={"outline"} size={"sm"}>
@@ -109,27 +104,22 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             {/* Secondary Colored Navbar */}
             <nav
                 className={cn(
-                    "bg-primary fixed top-0 z-50 hidden w-full -translate-y-full py-4 text-white lg:flex",
+                    "bg-primary text-primary-foreground fixed top-0 z-50 hidden w-full -translate-y-full py-4 lg:flex",
                     isScrolled && "translate-y-0 opacity-100 transition-all duration-300"
                 )}
             >
                 <div className={"container"}>
                     <div className={"flex w-full items-center justify-between md:px-24"}>
-                        {/* Logo on the left */}
                         <Link className={"bg-primary group hidden flex-shrink-0 md:block"} href={"/"}>
                             {logo2}
                         </Link>
-
-                        {/* Centered Navigation */}
                         <div className={"flex px-4"}>
                             <NavigationMenu>
                                 <NavigationMenuList className={"hover:bg-primary gap-6"}>
-                                    {menu?.map((item) => renderMenuItem(item))}
+                                    {menu?.map((item) => renderMenuItem(item, pathname))}
                                 </NavigationMenuList>
                             </NavigationMenu>
                         </div>
-
-                        {/* Auth buttons on the right */}
                         {auth && (
                             <div className={"ml-auto flex flex-shrink-0 items-center gap-2"}>
                                 <Button asChild variant={"outline"} size={"sm"}>
@@ -164,7 +154,9 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                                 <HamburgerIcon />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent className={"bg-primary border-primary w-full overflow-y-auto text-white"}>
+                        <SheetContent
+                            className={"bg-primary border-primary text-primary-foreground w-full overflow-y-auto"}
+                        >
                             <MobileSheetContent logo={logo} menu={menu} auth={auth} onNavigate={closeSheet} />
                         </SheetContent>
                     </Sheet>
@@ -173,7 +165,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             {/* Secondary Mobile Menu */}
             <div
                 className={cn(
-                    "bg-primary container fixed top-0 z-50 block w-full -translate-y-full text-white lg:hidden",
+                    "bg-primary text-primary-foreground container fixed top-0 z-50 block w-full -translate-y-full lg:hidden",
                     isScrolled && "translate-y-0 opacity-100 transition-all duration-300"
                 )}
             >
@@ -183,11 +175,13 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                     </Link>
                     <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                         <SheetTrigger asChild>
-                            <Button variant={"ghost"} className={"rounded-full text-white"} size={"icon"}>
+                            <Button variant={"ghost"} className={"text-primary-foreground rounded-full"} size={"icon"}>
                                 <HamburgerIcon />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent className={"bg-primary border-primary w-full overflow-y-auto text-white"}>
+                        <SheetContent
+                            className={"bg-primary border-primary text-primary-foreground w-full overflow-y-auto"}
+                        >
                             <MobileSheetContent logo={logo} menu={menu} auth={auth} onNavigate={closeSheet} />
                         </SheetContent>
                     </Sheet>
@@ -202,6 +196,8 @@ interface MobileSheetContentProps extends HeaderProps {
 }
 
 const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContentProps) => {
+    const currentPath = usePathname();
+
     return (
         <>
             <SheetHeader>
@@ -215,7 +211,7 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContent
             </SheetHeader>
             <div className={"my-12 flex flex-col gap-6"}>
                 <Accordion type={"single"} collapsible className={"flex w-full flex-col gap-4"}>
-                    {menu?.map((item) => renderMobileMenuItem(item, onNavigate))}
+                    {menu?.map((item) => renderMobileMenuItem(item, onNavigate, currentPath))}
                 </Accordion>
                 {auth && (
                     <div className={"flex flex-col gap-3"}>
@@ -236,17 +232,19 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContent
     );
 };
 
-const renderMenuItem = (item: MenuItem) => {
+const renderMenuItem = (item: MenuItem, currentPath: string) => {
     if (item.items) {
+        const isActive = item.items.some((subItem) => subItem.url === currentPath);
         return (
             <NavigationMenuItem key={item.title}>
                 <NavigationMenuTrigger className={"text-md group bg-inherit font-normal uppercase hover:bg-inherit"}>
                     <span className={"relative"}>
                         {item.title}
                         <span
-                            className={
-                                "absolute bottom-0 left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
-                            }
+                            className={cn(
+                                "absolute bottom-0 left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full",
+                                isActive && "w-full"
+                            )}
                         />
                     </span>
                 </NavigationMenuTrigger>
@@ -268,7 +266,11 @@ const renderMenuItem = (item: MenuItem) => {
     return (
         <NavigationMenuItem key={item.title}>
             <NavigationMenuLink asChild>
-                <UnderlineLink href={item.url} glowing={item.title == "Kontakt"}>
+                <UnderlineLink
+                    href={item.url}
+                    glowing={item.title == "Kontakt"}
+                    underlined={isItemActive(item.url, currentPath)}
+                >
                     <span className={"uppercase"}>{item.title}</span>
                 </UnderlineLink>
             </NavigationMenuLink>
@@ -280,15 +282,17 @@ const UnderlineLink = ({
     children,
     glowing = false,
     href,
+    underlined = false,
     onClick,
 }: {
     children: React.ReactNode;
     glowing?: boolean;
     href: string;
+    underlined?: boolean;
     onClick?: () => void;
 }) => (
     <span className={"group relative ml-4"}>
-        <Link href={href} className={"relative inline-block"} onClick={onClick}>
+        <Link href={href} className={cn("relative inline-block", underlined && "font-semibold")} onClick={onClick}>
             {glowing && <GlowingDot variant={"secondary"} />}
             {children}
             <span
@@ -300,7 +304,7 @@ const UnderlineLink = ({
     </span>
 );
 
-const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void) => {
+const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void, currentPath: string) => {
     if (item.items) {
         return (
             <AccordionItem key={item.title} value={item.title} className={"border-b-0"}>
@@ -318,7 +322,12 @@ const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void) => {
 
     return (
         <div className={"text-paragraph uppercase"} key={item.title}>
-            <UnderlineLink href={item.url} glowing={item.title == "Kontakt"} onClick={onNavigate}>
+            <UnderlineLink
+                href={item.url}
+                glowing={item.title == "Kontakt"}
+                underlined={isItemActive(item.url, currentPath)}
+                onClick={onNavigate}
+            >
                 {item.title}
             </UnderlineLink>
         </div>
@@ -334,13 +343,27 @@ const SubMenuLink = ({ item, onClick }: { item: MenuItem; onClick?: () => void }
             href={item.url}
             onClick={onClick}
         >
-            <div className={"text-secondary"}>{item.icon}</div>
+            <div className={"text-primary-text"}>{item.icon}</div>
             <div>
                 <div className={"text-sm font-semibold"}>{item.title}</div>
-                {item.description && <p className={"text-secondary text-sm leading-snug"}>{item.description}</p>}
+                {item.description && <p className={"text-primary-text text-sm leading-snug"}>{item.description}</p>}
             </div>
         </a>
     );
 };
+
+function isItemActive(itemUrl, currentPath) {
+    if (currentPath === itemUrl) return true;
+
+    if (itemUrl === "/unser-team" && currentPath.startsWith("/unser-team/")) {
+        return true;
+    }
+
+    if (currentPath.startsWith(`${itemUrl}/`)) {
+        return true;
+    }
+
+    return false;
+}
 
 export { Header };

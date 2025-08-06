@@ -1,28 +1,32 @@
 "use client";
 import Image from "next/image";
 import React from "react";
+import Link from "next/link";
 
 import AutoScroll from "embla-carousel-auto-scroll";
 import { Carousel, CarouselContent, CarouselItem } from "@repo/ui-shadcn/carousel";
 
+import { renderText } from "../render-text";
+
 interface ITeamMember {
+    id: string;
     name: string;
     title: string;
     location: string;
     image: string;
-    specializations?: string[];
-    bio?: string;
-    languages?: string[];
-    quote?: string;
-    highlights?: string[];
 }
 
 interface TeamWithFourProps {
     teamMembers: ITeamMember[];
     title?: string;
+    isGermany?: boolean;
 }
 
-const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }: TeamWithFourProps) => {
+const TeamWithFour = ({
+    teamMembers,
+    title = "Das sind Rotter & Kolleg:innen",
+    isGermany = false,
+}: TeamWithFourProps) => {
     const autoScroll = React.useRef(
         AutoScroll({
             speed: 1, // Adjust speed as needed
@@ -37,10 +41,10 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }:
             <div className={"flex flex-col gap-6"}>
                 <h2
                     className={
-                        "text-secondary font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
+                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
                     }
                 >
-                    {title}
+                    {renderText(title, isGermany)}
                 </h2>
             </div>
             <div className={"mt-10"}>
@@ -56,25 +60,33 @@ const TeamWithFour = ({ teamMembers, title = "Das sind Rotter & Kolleg:innen" }:
                         {teamMembers.map((member, index) => (
                             <CarouselItem key={index} className={"ml-2 basis-[312px] lg:ml-0"}>
                                 <div className={"group flex flex-col"}>
-                                    <div className={"relative h-[320px] w-[312px]"}>
-                                        <Image
-                                            src={member.image}
-                                            alt={member.title}
-                                            fill
-                                            className={"object-cover"}
-                                            sizes={"312px"}
-                                            quality={85}
-                                            loading={"lazy"}
-                                        />
-                                    </div>
+                                    <Link href={`unser-team/${member.id}`}>
+                                        <div className={"relative h-[320px] w-[312px]"}>
+                                            <Image
+                                                src={member.image}
+                                                alt={member.title}
+                                                fill
+                                                className={"object-cover"}
+                                                sizes={"312px"}
+                                                quality={85}
+                                                loading={"lazy"}
+                                            />
+                                        </div>
+                                    </Link>
                                     <div className={"mt-2 flex flex-col gap-1"}>
-                                        <h3 className={"text-md text-secondary font-bold uppercase"}>{member.name}</h3>
-                                        <p className={"text-secondary-foreground text-base leading-5"}>
-                                            {member.title}
-                                        </p>
-                                        <p className={"text-secondary-foreground text-base leading-5"}>
-                                            {member.location}
-                                        </p>
+                                        <Link href={`unser-team/${member.id}`}>
+                                            <h3 className={"text-md text-primary-text font-bold uppercase"}>
+                                                {renderText(member.name, isGermany)}
+                                            </h3>
+                                            <p className={"text-secondary-text text-base leading-5"}>
+                                                {renderText(member.title, isGermany)}
+                                            </p>
+                                        </Link>
+                                        <Link href={`standort/${member.location.toLowerCase()}`}>
+                                            <p className={"text-secondary-text text-base leading-5"}>
+                                                {renderText(member.location, isGermany)}
+                                            </p>
+                                        </Link>
                                     </div>
                                 </div>
                             </CarouselItem>

@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@repo/ui-shadcn/sheet";
 import { Button } from "@repo/ui-shadcn/button";
 import { Card } from "@repo/ui-shadcn/card";
 import { Separator } from "@repo/ui-shadcn/separator";
-import { Calendar, ChevronLeft, Phone } from "lucide-react";
+import { Calendar, ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { cn } from "@repo/utils";
 
 import { locationsData } from "@/config/location";
@@ -20,6 +20,7 @@ interface SheetContentsProps {
     selectedLocationId: string | null;
     setSelectedLocationId: (id: string | null) => void;
     handleBack: () => void;
+    setIsOpen: (open: boolean) => void;
 }
 
 export default function LocationSheet() {
@@ -38,12 +39,12 @@ export default function LocationSheet() {
                     variant={"ghost"}
                     size={"icon"}
                     className={
-                        "bg-primary-foreground group fixed bottom-4 right-4 h-12 w-12 rounded-full shadow-lg hover:bg-teal-700"
+                        "bg-secondary hover:bg-secondary group fixed bottom-4 right-4 h-12 w-12 rounded-full shadow-lg hover:opacity-80"
                     }
                     aria-label={"Open locations and contact information"}
                 >
                     <Phone className={"text-background relative z-10 h-5 w-5"} />
-                    {/* Glowing dot */}
+
                     <GlowingDot />
                 </Button>
             </SheetTrigger>
@@ -53,6 +54,7 @@ export default function LocationSheet() {
                         selectedLocationId={selectedLocationId}
                         setSelectedLocationId={setSelectedLocationId}
                         handleBack={handleBack}
+                        setIsOpen={setIsOpen}
                     />
                 </SheetContent>
             ) : (
@@ -61,6 +63,7 @@ export default function LocationSheet() {
                         selectedLocationId={selectedLocationId}
                         setSelectedLocationId={setSelectedLocationId}
                         handleBack={handleBack}
+                        setIsOpen={setIsOpen}
                     />
                 </SheetContent>
             )}
@@ -68,7 +71,7 @@ export default function LocationSheet() {
     );
 }
 
-function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }: SheetContentsProps) {
+function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack, setIsOpen }: SheetContentsProps) {
     const selectedLocation = selectedLocationId ? locationsData.find((loc) => loc.id === selectedLocationId) : null;
 
     return (
@@ -76,21 +79,26 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
             <SheetHeader className={"relative p-0 pb-0"}>
                 <div className={"flex w-fit items-center justify-between"}>
                     {selectedLocationId && (
-                        <Button
-                            variant={"ghost"}
-                            size={"icon"}
-                            onClick={handleBack}
-                            className={
-                                "bg-tertiary ml-6 mt-5 flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200 hover:bg-[#E6E8E8]"
-                            }
-                        >
-                            <ChevronLeft className={"text-primary h-8 w-8"} />
-                        </Button>
+                        <>
+                            <VisuallyHidden>
+                                <SheetTitle>Standortdetails</SheetTitle>
+                            </VisuallyHidden>
+                            <Button
+                                variant={"ghost"}
+                                size={"icon"}
+                                onClick={handleBack}
+                                className={
+                                    "bg-tertiary ml-6 mt-5 flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200"
+                                }
+                            >
+                                <ChevronLeft className={"text-primary h-8 w-8"} />
+                            </Button>
+                        </>
                     )}
                     {!selectedLocationId && (
                         <SheetTitle
                             className={
-                                "text-secondary ml-6 mt-6 flex-grow text-center font-serif text-lg font-bold md:mt-5 md:text-2xl"
+                                "text-primary-text ml-6 mt-6 flex-grow text-center font-serif text-lg font-bold md:mt-5 md:text-2xl"
                             }
                         >
                             Unsere Standorte
@@ -116,16 +124,11 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                                             key={location.id}
                                             onClick={() => setSelectedLocationId(location.id)}
                                             className={
-                                                "md:text-paragraph flex w-fit items-center gap-2 font-medium transition-colors hover:opacity-70"
+                                                "md:text-paragraph flex w-fit items-center font-medium transition-colors hover:opacity-70"
                                             }
                                         >
                                             {location.name}
-                                            <Image
-                                                src={"/ChevronRight.svg"}
-                                                width={7}
-                                                height={12}
-                                                alt={"ChevronRight"}
-                                            />
+                                            <ChevronRight width={20} height={20} />
                                         </button>
                                     );
                                 })}
@@ -134,8 +137,8 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                             <Separator className={"mt-6 2xl:mt-8"} />
 
                             <div className={"mt-6 grid 2xl:mt-8"}>
-                                <h3 className={"md:text-paragraph text-secondary font-medium"}>Kontaktaufnahme</h3>
-                                <p className={"md:text-paragraph text-[#6F7680]"}>
+                                <h3 className={"md:text-paragraph text-primary-text font-medium"}>Kontaktaufnahme</h3>
+                                <p className={"md:text-paragraph text-secondary-text"}>
                                     Bitte kontaktieren Sie uns telefonisch oder mittels unseres Kontaktformulars.
                                 </p>
                                 <Link
@@ -170,10 +173,10 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                     <div className={"w-1/2 shrink-0 overflow-y-auto px-6 pb-5 pt-4"}>
                         {selectedLocation && (
                             <div className={"grid space-y-4"}>
-                                <div className={"text-secondary font-serif text-lg font-bold md:text-2xl"}>
+                                <div className={"text-primary-text font-serif text-lg font-bold md:text-2xl"}>
                                     {selectedLocation?.name}
                                 </div>
-                                <div className={"md:text-paragraph leading-relaxed text-[#6F7680]"}>
+                                <div className={"md:text-paragraph text-secondary-text leading-relaxed"}>
                                     {selectedLocation.address.map((line, index) => (
                                         <p key={index}>{line}</p>
                                     ))}
@@ -183,20 +186,21 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack }
                                     target={"_blank"}
                                     rel={"noopener noreferrer"}
                                     className={
-                                        "md:text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
+                                        "md:text-paragraph text-primary flex items-center justify-start font-medium hover:opacity-70"
                                     }
                                 >
                                     Navigation
-                                    <Image src={"/ChevronRight.svg"} width={7} height={12} alt={"ChevronRight"} />
+                                    <ChevronRight width={20} height={20} />
                                 </Link>
                                 <Link
                                     href={selectedLocation.locationLink}
+                                    onClick={() => setIsOpen(false)}
                                     className={
-                                        "md:text-paragraph text-primary flex items-center justify-start gap-2 font-medium hover:opacity-70"
+                                        "md:text-paragraph text-primary flex items-center justify-start font-medium hover:opacity-70"
                                     }
                                 >
                                     Zum Standort
-                                    <Image src={"/ChevronRight.svg"} width={7} height={12} alt={"ChevronRight"} />
+                                    <ChevronRight width={20} height={20} />
                                 </Link>
                             </div>
                         )}
