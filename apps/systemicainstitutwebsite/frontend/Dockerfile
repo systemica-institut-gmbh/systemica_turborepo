@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.4
 # ===== Base Stage =====
-FROM arm64v8/node:20.8.1-alpine AS base
+FROM node:20.8.1-alpine AS base
 
 # Install git and pnpm
 RUN apk add --no-cache git && npm install -g pnpm
@@ -54,7 +54,7 @@ WORKDIR /app/apps/systemicainstitutwebsite/frontend
 RUN pnpm run build
 
 # ===== Production Runner =====
-FROM arm64v8/node:20.8.1-alpine AS runner
+FROM node:20.8.1-alpine AS runner
 
 # Install only runtime dependencies
 RUN apk add --no-cache git && npm install -g pnpm

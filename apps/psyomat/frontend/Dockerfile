@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.4
 # ===== Base Stage =====
-FROM arm64v8/node:20.8.1-alpine AS base
+FROM node:20.8.1-alpine AS base
 
 # Install git and pnpm
 RUN apk add --no-cache git && npm install -g pnpm
@@ -28,7 +28,7 @@ COPY packages/eslint-config ./packages/eslint-config/
 COPY packages/tailwind-config ./packages/tailwind-config/
 
 # Copy frontend package.json first
-COPY apps/dia/frontend/package.json ./apps/dia/frontend/
+COPY apps/psyomat/frontend/package.json ./apps/psyomat/frontend/
 
 # Install dependencies (cached if package.json unchanged)
 RUN pnpm install
@@ -40,17 +40,17 @@ ENV PATH="/app/node_modules/.bin:$PATH"
 FROM deps AS builder
 
 # Copy source code
-COPY apps/dia/frontend/src ./apps/dia/frontend/src/
-COPY apps/dia/frontend/public ./apps/dia/frontend/public/
-COPY apps/dia/frontend/*.config.* ./apps/dia/frontend/
-COPY apps/dia/frontend/tsconfig.json ./apps/dia/frontend/
+COPY apps/psyomat/frontend/src ./apps/psyomat/frontend/src/
+COPY apps/psyomat/frontend/public ./apps/psyomat/frontend/public/
+COPY apps/psyomat/frontend/*.config.* ./apps/psyomat/frontend/
+COPY apps/psyomat/frontend/tsconfig.json ./apps/psyomat/frontend/
 
 # Build the application
-WORKDIR /app/apps/dia/frontend
+WORKDIR /app/apps/psyomat/frontend
 RUN pnpm run build
 
 # ===== Production Runner =====
-FROM arm64v8/node:20.8.1-alpine AS runner
+FROM node:20.8.1-alpine AS runner
 
 # Install only runtime dependencies
 RUN apk add --no-cache git && npm install -g pnpm
@@ -62,17 +62,17 @@ COPY --from=deps /app/package.json /app/pnpm-workspace.yaml ./
 COPY --from=deps /app/packages/ui-mui ./packages/ui-mui/
 COPY --from=deps /app/packages/typescript-config ./packages/typescript-config/
 COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/
-COPY --from=deps /app/apps/dia/frontend/package.json ./apps/dia/frontend/
+COPY --from=deps /app/apps/psyomat/frontend/package.json ./apps/psyomat/frontend/
 
 # Install only production dependencies
 RUN pnpm install --production --ignore-scripts
 
 # Copy built application
-COPY --from=builder /app/apps/dia/frontend/.next ./apps/dia/frontend/.next/
-COPY --from=builder /app/apps/dia/frontend/public ./apps/dia/frontend/public/
+COPY --from=builder /app/apps/psyomat/frontend/.next ./apps/psyomat/frontend/.next/
+COPY --from=builder /app/apps/psyomat/frontend/public ./apps/psyomat/frontend/public/
 
 # Set working directory
-WORKDIR /app/apps/dia/frontend
+WORKDIR /app/apps/psyomat/frontend
 
 # Create non-root user
 RUN addgroup --system --gid 1001 nodejs && \

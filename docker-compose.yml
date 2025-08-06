@@ -27,6 +27,15 @@ services:
         volumes:
             - docs_mongodb_data:/data/db
 
+    psyomat-mongodb:
+        image: mongo:8.0
+        container_name: psyomat-mongodb
+        restart: unless-stopped
+        ports:
+            - "27020:27017"
+        volumes:
+            - psyomat_mongodb_data:/data/db
+
     # Backend services
     dia-backend:
         build:
@@ -72,6 +81,21 @@ services:
             - NODE_ENV=production
         depends_on:
             - docs-mongodb
+
+    psyomat-backend:
+        build:
+            context: .
+            dockerfile: apps/psyomat/backend/Dockerfile
+            cache_from:
+                - psyomat-backend:latest
+        container_name: psyomat-backend
+        restart: unless-stopped
+        ports:
+            - "4006:4006"
+        environment:
+            - NODE_ENV=production
+        depends_on:
+            - psyomat-mongodb
 
     # Frontend services
     dia-frontend:
@@ -122,6 +146,22 @@ services:
         depends_on:
             - docs-backend
 
+    psyomat-frontend:
+        build:
+            context: .
+            dockerfile: apps/psyomat/frontend/Dockerfile
+            cache_from:
+                - psyomat-frontend:latest
+        container_name: psyomat-frontend
+        restart: unless-stopped
+        ports:
+            - "3006:3000"
+        environment:
+            - NODE_ENV=production
+            - NEXT_PUBLIC_API_URL=http://localhost:4006
+        depends_on:
+            - psyomat-backend
+
     systemicainstitutwebsite-frontend:
         build:
             context: .
@@ -154,4 +194,6 @@ volumes:
     sv_mongodb_data:
         driver: local
     docs_mongodb_data:
+        driver: local
+    psyomat_mongodb_data:
         driver: local

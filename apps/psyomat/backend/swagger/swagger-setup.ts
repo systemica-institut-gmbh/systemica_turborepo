@@ -25,5 +25,5 @@ export const setupSwagger = (app: any) => {
         res.send(specs);
     });
 
-    console.log("📚 Swagger documentation available at: process.env.FRONTEND_URL/apis-docs");
+    console.log(`📚 Swagger documentation available at: ${process.env.FRONTEND_URL}apis-docs`);
 };
