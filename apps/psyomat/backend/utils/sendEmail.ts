@@ -44,6 +44,6 @@ const sendEmail = async ({ email, subject, emailTemplate, attachments, bcc, cc, 
     }
 };
 
-export const teamEmail = "shwishan3006@gmail.com";
+export const teamEmail = "app@psyomat.de";
 
 export default sendEmail;
