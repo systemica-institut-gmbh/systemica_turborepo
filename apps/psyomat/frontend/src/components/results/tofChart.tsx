@@ -2,37 +2,47 @@ import React from "react";
 import { Doughnut } from "react-chartjs-2";
 import { Chart as ChartJS, ArcElement, Legend } from "chart.js";
 import ChartDataLabels from "chartjs-plugin-datalabels";
-import { formScoreData } from "../../functions/scoreFunctions";
+import { formScoreData } from "../../utils/scoreFunctions";
 import Image from "next/image";
 
 ChartJS.register(ArcElement, Legend, ChartDataLabels);
 
 const TofChart = () => {
-    const { systemischetherapie_data, verhaltenstherapie_data, psychodynamischetherapie_data, cubeAnswer } =
-        formScoreData();
+    const { systemicTherapyData, behavioralTherapyData, psychodynamicTherapyData, cubeAnswer } = formScoreData();
 
     const total =
-        systemischetherapie_data.reduce((sum, value) => sum + value, 0) +
-        verhaltenstherapie_data.reduce((sum, value) => sum + value, 0) +
-        psychodynamischetherapie_data.reduce((sum, value) => sum + value, 0);
+        systemicTherapyData.reduce((sum, value) => sum + value, 0) +
+        behavioralTherapyData.reduce((sum, value) => sum + value, 0) +
+        psychodynamicTherapyData.reduce((sum, value) => sum + value, 0);
 
-    const systemischetherapiePer = Math.round(
-        (systemischetherapie_data.reduce((sum, value) => sum + value, 0) * 100) / total
+    const systemicTherapyPercentage = Math.round(
+        (systemicTherapyData.reduce((sum, value) => sum + value, 0) * 100) / total
     );
 
-    const verhaltenstherapiePer = Math.round(
-        (verhaltenstherapie_data.reduce((sum, value) => sum + value, 0) * 100) / total
+    const behavioralTherapyPercentage = Math.round(
+        (behavioralTherapyData.reduce((sum, value) => sum + value, 0) * 100) / total
     );
 
-    const psychodynamischetherapiepPer = Math.round(
-        (psychodynamischetherapie_data.reduce((sum, value) => sum + value, 0) * 100) / total
+    const psychodynamicTherapyPercentage = Math.round(
+        (psychodynamicTherapyData.reduce((sum, value) => sum + value, 0) * 100) / total
     );
+
+    // Debug logging
+    console.log("=== TofChart Component Debug ===");
+    console.log("systemicTherapyData:", systemicTherapyData);
+    console.log("behavioralTherapyData:", behavioralTherapyData);
+    console.log("psychodynamicTherapyData:", psychodynamicTherapyData);
+    console.log("total:", total);
+    console.log("systemicTherapyPercentage:", systemicTherapyPercentage);
+    console.log("behavioralTherapyPercentage:", behavioralTherapyPercentage);
+    console.log("psychodynamicTherapyPercentage:", psychodynamicTherapyPercentage);
+    console.log("=== End TofChart Component Debug ===");
 
     const data = {
         labels: ["Systemische Therapie", "Verhaltenstherapie", "Psychodynamische Therapie"],
         datasets: [
             {
-                data: [systemischetherapiePer, verhaltenstherapiePer, psychodynamischetherapiepPer],
+                data: [systemicTherapyPercentage, behavioralTherapyPercentage, psychodynamicTherapyPercentage],
                 backgroundColor: ["#4085F4", "#FF5964", "#34A850"],
                 borderColor: ["rgba(255, 255, 255, 1)"],
                 borderWidth: 1,

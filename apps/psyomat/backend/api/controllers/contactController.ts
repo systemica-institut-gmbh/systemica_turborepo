@@ -77,14 +77,14 @@ export const createContact = async (req: Request, res: Response) => {
         });
 
         const response = {
-            status_code: 200,
+            statusCode: 200,
             message: "Success",
             data: newContact,
         };
         return res.status(200).send(response);
     } catch (error: any) {
         const response = {
-            status_code: 500,
+            statusCode: 500,
             message: "Failed",
             error: "Internal Server Error",
         };

@@ -1,24 +1,18 @@
-import { formScoreData, radarGraphLabels } from "../../functions/scoreFunctions";
+import { formScoreData, radarGraphLabels } from "../../utils/scoreFunctions";
 import RadarChart from "../radarchart";
 
 const HexacoModel = () => {
     const {
-        honestyHumility_data,
-        emotionality_data,
-        extraversions_data,
-        agreeableness_data,
-        conscientiousness_data,
-        opennesstoExperience_data,
+        honestyHumilityData,
+        emotionalityData,
+        extraversionData,
+        agreeablenessData,
+        conscientiousnessData,
+        opennessToExperienceData,
     } = formScoreData();
 
-    const {
-        Ehrlichkeit_Bescheidenheit,
-        Emotionalität,
-        Extraversion,
-        Verträglichkeit,
-        Gewissenhaftigkeit,
-        Offenheit_für_Erfahrungen,
-    } = radarGraphLabels();
+    const { honestyHumility, emotionality, extraversion, agreeableness, conscientiousness, opennessToExperience } =
+        radarGraphLabels();
 
     return (
         <>
@@ -34,8 +28,8 @@ const HexacoModel = () => {
                         <RadarChart
                             color="#FFAA00"
                             backgroundColor="#FFAA004D"
-                            labels={Ehrlichkeit_Bescheidenheit}
-                            data={honestyHumility_data}
+                            labels={honestyHumility}
+                            data={honestyHumilityData}
                         />
                     </div>
                 </div>
@@ -45,8 +39,8 @@ const HexacoModel = () => {
                         <RadarChart
                             color="#00F5FB"
                             backgroundColor="#00F5FB4D"
-                            labels={Emotionalität}
-                            data={emotionality_data}
+                            labels={emotionality}
+                            data={emotionalityData}
                         />
                     </div>
                 </div>
@@ -56,8 +50,8 @@ const HexacoModel = () => {
                         <RadarChart
                             color="#FF00E3"
                             backgroundColor="#FF00E34D"
-                            labels={Extraversion}
-                            data={extraversions_data}
+                            labels={extraversion}
+                            data={extraversionData}
                         />
                     </div>
                 </div>
@@ -69,8 +63,8 @@ const HexacoModel = () => {
                         <RadarChart
                             color="#9600FF"
                             backgroundColor="#9600FF4D"
-                            labels={Verträglichkeit}
-                            data={agreeableness_data}
+                            labels={agreeableness}
+                            data={agreeablenessData}
                         />
                     </div>
                 </div>
@@ -80,8 +74,8 @@ const HexacoModel = () => {
                         <RadarChart
                             color="#41FB00"
                             backgroundColor="#41FB004D"
-                            labels={Gewissenhaftigkeit}
-                            data={conscientiousness_data}
+                            labels={conscientiousness}
+                            data={conscientiousnessData}
                         />
                     </div>
                 </div>
@@ -91,8 +85,8 @@ const HexacoModel = () => {
                         <RadarChart
                             color="#FF0F00"
                             backgroundColor="#FF0F004D"
-                            labels={Offenheit_für_Erfahrungen}
-                            data={opennesstoExperience_data}
+                            labels={opennessToExperience}
+                            data={opennessToExperienceData}
                         />
                     </div>
                 </div>

@@ -3,8 +3,8 @@ import { useStepContext } from "@context/stepContext";
 import ProgressBarHeader from "@components/progressBar/header";
 import QuestionnaireForm from "@components/questionnaireForm/questionnaireForm";
 import { shuffle } from "@utils/shuffle";
-import { fromQuestions } from "../../../functions/formQuestions";
-import { formInitialValues } from "../../../functions/formInitialValues";
+import { fromQuestions } from "../../../utils/formQuestions";
+import { formInitialValues } from "../../../utils/formInitialValues";
 
 interface QuestionnairePageWrapperProps {
     title: string;
@@ -32,7 +32,7 @@ const QuestionnairePageWrapper: React.FC<QuestionnairePageWrapperProps> = ({
     onDataTransform,
 }) => {
     const { formQuestionsOptions } = fromQuestions();
-    const { activeStep, nextStep, setAssessmentData, addResultData } = useStepContext();
+    const { activeStep, nextStep, setAssessmentData, setAssessmentScoreData, addResultData } = useStepContext();
 
     // Dynamically get questions and initial values based on keys
     const questions = useMemo(
@@ -75,9 +75,12 @@ const QuestionnairePageWrapper: React.FC<QuestionnairePageWrapperProps> = ({
         if (isValid) {
             // Store assessment data (convert objects to strings for compatibility)
             setAssessmentData({
-                assestment_1a_1: JSON.stringify(formValues),
-                assestment_1a_2: JSON.stringify(formScore),
+                assessment1a1: JSON.stringify(formValues),
+                assessment1a2: JSON.stringify(formScore),
             });
+
+            // Store assessment score data (this is what the scoreFunctions needs)
+            setAssessmentScoreData(formScore);
 
             // Move to next step
             nextStep();

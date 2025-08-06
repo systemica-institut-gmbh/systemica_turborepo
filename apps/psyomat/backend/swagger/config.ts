@@ -44,7 +44,7 @@ const options = {
                             type: "string",
                             description: "Error message",
                         },
-                        status_code: {
+                        statusCode: {
                             type: "integer",
                             description: "HTTP status code",
                         },

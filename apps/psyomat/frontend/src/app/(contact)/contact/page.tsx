@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     },
 };
 
-const Kontakt = () => {
+const Contact = () => {
     return (
         <>
             <div className="bg-[#F8F9FA] pt-[38px] md:pt-[53px]">
@@ -38,4 +38,4 @@ const Kontakt = () => {
     );
 };
 
-export default Kontakt;
+export default Contact;

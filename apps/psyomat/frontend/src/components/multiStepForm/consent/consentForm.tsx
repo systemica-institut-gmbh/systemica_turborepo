@@ -9,8 +9,8 @@ const ConsentForm = () => {
     const [isVerstehe, setIsVerstehe] = useState(false);
     const [isValidData, setIsValidData] = useState(false);
     const [formData, setFormData] = useState({
-        assestment_1a_1: "",
-        assestment_1a_2: "",
+        assessment1a1: "",
+        assessment1a2: "",
     });
 
     const onSubmit = (event) => {
@@ -24,8 +24,8 @@ const ConsentForm = () => {
             DATETIME: new Date().toISOString(),
             section: "angabenZurAusfuellabsicht",
             data: {
-                ANONYM1: formData?.assestment_1a_1 === "yes" ? "ja" : "nein",
-                ANONYM2: formData?.assestment_1a_2 === "yes" ? "ja" : "nein",
+                ANONYM1: formData?.assessment1a1 === "yes" ? "ja" : "nein",
+                ANONYM2: formData?.assessment1a2 === "yes" ? "ja" : "nein",
             },
         };
         addResultData(resultData);
@@ -35,8 +35,8 @@ const ConsentForm = () => {
 
         // Reset form data
         setFormData({
-            assestment_1a_1: "",
-            assestment_1a_2: "",
+            assessment1a1: "",
+            assessment1a2: "",
         });
     };
 
@@ -45,8 +45,8 @@ const ConsentForm = () => {
             setIsValidData(true);
             setFormData({
                 ...formData,
-                assestment_1a_1: isEinverstanden ? "yes" : "",
-                assestment_1a_2: isVerstehe ? "yes" : "",
+                assessment1a1: isEinverstanden ? "yes" : "",
+                assessment1a2: isVerstehe ? "yes" : "",
             });
         } else {
             setIsValidData(false);

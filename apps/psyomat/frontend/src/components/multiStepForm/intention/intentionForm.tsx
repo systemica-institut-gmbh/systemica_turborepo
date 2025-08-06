@@ -7,22 +7,22 @@ const IntentionForm = () => {
     const { activeStep, nextStep, setAssessmentData, resultData, addResultData } = useStepContext();
     const [isValidData, setIsValidData] = useState(false);
     const [formData, setFormData] = useState({
-        view_only: "",
-        new_user: "",
+        viewOnly: "",
+        newUser: "",
     });
 
     const handleButtonClick = (buttonType, value) => {
         setFormData({
             ...formData,
-            view_only: buttonType === "view_only" ? value : formData.view_only,
-            new_user: buttonType === "new_user" ? value : formData.new_user,
+            viewOnly: buttonType === "viewOnly" ? value : formData.viewOnly,
+            newUser: buttonType === "newUser" ? value : formData.newUser,
         });
     };
 
     const handleSubmit = () => {
         setAssessmentData({
-            assestment_1a_1: formData.view_only,
-            assestment_1a_2: formData.new_user,
+            assessment1a1: formData.viewOnly,
+            assessment1a2: formData.newUser,
         });
         nextStep();
         const desiredIndex = resultData.findIndex((item) => item.section === "angabenZurAusfuellabsicht");
@@ -30,8 +30,8 @@ const IntentionForm = () => {
         if (desiredIndex !== -1) {
             const updatedData = {
                 ...resultData[desiredIndex].data,
-                VIEWONLY: formData?.view_only === "yes" ? "ja" : "nein",
-                NEWUSER: formData?.new_user === "yes" ? "ja" : "nein",
+                VIEWONLY: formData?.viewOnly === "yes" ? "ja" : "nein",
+                NEWUSER: formData?.newUser === "yes" ? "ja" : "nein",
             };
 
             const updatedObject = {
@@ -47,13 +47,13 @@ const IntentionForm = () => {
         }
 
         setFormData({
-            view_only: "",
-            new_user: "",
+            viewOnly: "",
+            newUser: "",
         });
     };
 
     useEffect(() => {
-        if (formData.view_only.trim() !== "" && formData.new_user.trim() !== "") {
+        if (formData.viewOnly.trim() !== "" && formData.newUser.trim() !== "") {
             setIsValidData(true);
         } else {
             setIsValidData(false);
@@ -86,13 +86,13 @@ const IntentionForm = () => {
                             <div className="mt-[24px] grid grid-cols-1 items-center gap-[20px] md:grid-cols-2 lg:grid-cols-3">
                                 <SelectionButton
                                     text="ja"
-                                    isSelected={formData.view_only === "ja"}
-                                    onClick={() => handleButtonClick("view_only", "ja")}
+                                    isSelected={formData.viewOnly === "ja"}
+                                    onClick={() => handleButtonClick("viewOnly", "ja")}
                                 />
                                 <SelectionButton
                                     text="nein"
-                                    isSelected={formData.view_only === "nein"}
-                                    onClick={() => handleButtonClick("view_only", "nein")}
+                                    isSelected={formData.viewOnly === "nein"}
+                                    onClick={() => handleButtonClick("viewOnly", "nein")}
                                 />
                             </div>
                         </div>
@@ -104,13 +104,13 @@ const IntentionForm = () => {
                             <div className="mt-[24px] grid grid-cols-1 items-center gap-[20px] md:grid-cols-2 lg:grid-cols-3">
                                 <SelectionButton
                                     text="ja"
-                                    isSelected={formData.new_user === "ja"}
-                                    onClick={() => handleButtonClick("new_user", "ja")}
+                                    isSelected={formData.newUser === "ja"}
+                                    onClick={() => handleButtonClick("newUser", "ja")}
                                 />
                                 <SelectionButton
                                     text="nein"
-                                    isSelected={formData.new_user === "nein"}
-                                    onClick={() => handleButtonClick("new_user", "nein")}
+                                    isSelected={formData.newUser === "nein"}
+                                    onClick={() => handleButtonClick("newUser", "nein")}
                                 />
                             </div>
                         </div>

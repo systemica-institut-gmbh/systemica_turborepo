@@ -5,7 +5,7 @@ import ProgressBarHeader from "@components/progressBar/header";
 import { SelectionButton } from "@components/button/button";
 
 const CubeRotationTest = () => {
-    const { activeStep, nextStep, setAssessmentData, addResultData } = useStepContext();
+    const { activeStep, nextStep, setAssessmentData, setAssessmentScoreData, addResultData } = useStepContext();
     const [currentImageIndex, setCurrentImageIndex] = useState(1);
     const [submissionCounter, setSubmissionCounter] = useState(0);
     const [cubeAnswer, setCubeAnswer] = useState(1);
@@ -82,8 +82,13 @@ const CubeRotationTest = () => {
         } else {
             // Store assessment data
             setAssessmentData({
-                assestment_1a_1: cubeAnswer.toString(),
-                assestment_1a_2: "",
+                assessment1a1: cubeAnswer.toString(),
+                assessment1a2: "",
+            });
+
+            // Store assessment score data (this is what the scoreFunctions needs)
+            setAssessmentScoreData({
+                cubeAnswer: cubeAnswer,
             });
 
             // Move to next step

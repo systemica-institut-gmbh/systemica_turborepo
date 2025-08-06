@@ -11,7 +11,7 @@ export const contactsService = {
 
             return response.data;
         } catch (error) {
-            console.error("Error submitting Kontakt form:", error);
+            console.error("Error submitting contact form:", error);
             throw error;
         }
     },

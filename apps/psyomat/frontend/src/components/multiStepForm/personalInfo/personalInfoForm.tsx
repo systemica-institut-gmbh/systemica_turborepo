@@ -11,7 +11,7 @@ const PersonalInfoForm = () => {
         placeOfDegree: "",
         interest: [],
         interest2: [],
-        age_group: [],
+        ageGroup: [],
         training: "",
     });
 
@@ -54,12 +54,12 @@ const PersonalInfoForm = () => {
         setFormData({ ...formData, interest2: updatedInterest });
     };
 
-    const handleage_groupClick = (value) => {
-        const updatedAgeGroup = formData.age_group.includes(value)
-            ? formData.age_group.filter((item) => item !== value)
-            : [...formData.age_group, value];
+    const handleAgeGroupClick = (value) => {
+        const updatedAgeGroup = formData.ageGroup.includes(value)
+            ? formData.ageGroup.filter((item) => item !== value)
+            : [...formData.ageGroup, value];
 
-        setFormData({ ...formData, age_group: updatedAgeGroup });
+        setFormData({ ...formData, ageGroup: updatedAgeGroup });
     };
 
     const handleViewOnlyClick = (value) => {
@@ -70,8 +70,8 @@ const PersonalInfoForm = () => {
     const handleSubmit = () => {
         // Store form data in context (mapping to AssessmentData structure)
         setAssessmentData({
-            assestment_1a_1: formData.gender,
-            assestment_1a_2: formData.age,
+            assessment1a1: formData.gender,
+            assessment1a2: formData.age,
         });
 
         // Move to next step
@@ -87,7 +87,7 @@ const PersonalInfoForm = () => {
                 DEGREE: formData?.placeOfDegree,
                 INTEREST: formData?.interest.join(", "),
                 INTEREST2: formData?.interest2.join(", "),
-                "AGE GROUP": formData?.age_group.join(", "),
+                "AGE GROUP": formData?.ageGroup.join(", "),
                 TRAINING: formData?.training,
             },
         };
@@ -100,7 +100,7 @@ const PersonalInfoForm = () => {
             placeOfDegree: "",
             interest: [],
             interest2: [],
-            age_group: [],
+            ageGroup: [],
             training: "",
         });
     };
@@ -264,21 +264,21 @@ const PersonalInfoForm = () => {
                             <div className="mt-[24px] grid grid-cols-1 items-center gap-[20px] sm:grid-cols-2 xl:grid-cols-3">
                                 <button
                                     className={`w-full rounded-[8px] border-[1px] border-[#D9D9D9] p-[16px_0px_16px_16px] text-left text-base font-semibold text-[#282828] focus:outline-none focus:ring-0 active:bg-[#F5F5F5] ${
-                                        formData.age_group.indexOf("Erwachsene") >= 0
+                                        formData.ageGroup.indexOf("Erwachsene") >= 0
                                             ? "bg-[#FFF1DD]"
                                             : "hover:border-[#282828] hover:bg-[#F5F5F5]"
                                     }`}
-                                    onClick={() => handleage_groupClick("Erwachsene")}
+                                    onClick={() => handleAgeGroupClick("Erwachsene")}
                                 >
                                     Erwachsene
                                 </button>
                                 <button
                                     className={`w-full rounded-[8px] border-[1px] border-[#D9D9D9] p-[16px_0px_16px_16px] text-left text-base font-semibold text-[#282828] focus:outline-none focus:ring-0 active:bg-[#F5F5F5] ${
-                                        formData.age_group.indexOf("Kinder- und Jugendliche") >= 0
+                                        formData.ageGroup.indexOf("Kinder- und Jugendliche") >= 0
                                             ? "bg-[#FFF1DD]"
                                             : "hover:border-[#282828] hover:bg-[#F5F5F5]"
                                     }`}
-                                    onClick={() => handleage_groupClick("Kinder- und Jugendliche")}
+                                    onClick={() => handleAgeGroupClick("Kinder- und Jugendliche")}
                                 >
                                     Kinder- und Jugendliche
                                 </button>

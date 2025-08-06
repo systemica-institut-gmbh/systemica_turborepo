@@ -11,20 +11,25 @@ import { DownloadSimpleIcon } from "@utils/svg";
 import ProgressBarHeader from "@components/progressBar/header";
 
 const Results = () => {
-    const { resultData } = useStepContext();
-    const pdfData = resultData?.find((item) => item.section === "pdfData")?.data;
+    const { pdfData } = useStepContext();
 
     const handlePrint = async () => {
         try {
+            const finalPdf = pdfData.data;
+
+            if (!finalPdf || !finalPdf.file) {
+                console.log("PDF data not available. Please try submitting the form again.");
+                return;
+            }
+
             const link = document.createElement("a");
-            link.href = "data:application/pdf;base64," + pdfData?.file;
-            link.setAttribute("download", pdfData?.fileName);
-            link.setAttribute("target", "_blank");
+            link.href = "data:application/pdf;base64," + finalPdf.file;
+            link.setAttribute("download", finalPdf.fileName || "assessment.pdf");
             document.body.appendChild(link);
             link.click();
             link.parentNode.removeChild(link);
         } catch (error) {
-            console.log("error", error);
+            console.log("Error downloading PDF. Please try again.");
         }
     };
 
@@ -50,12 +55,12 @@ const Results = () => {
 
                             <Advertisement />
 
-                            <Link href="" download="pdf" onClick={handlePrint}>
+                            <button onClick={handlePrint} className="w-full">
                                 <div className="flex items-center justify-center gap-[4px] py-[24px] shadow-none hover:bg-[#FFF1DD] hover:text-[#282828] sm:px-[24px] sm:shadow-[0px_25px_50px_-12px_rgba(17,17,17,0.25)]">
                                     <DownloadSimpleIcon />
                                     <p>Diese Seite als PDF abspeichern</p>
                                 </div>
-                            </Link>
+                            </button>
                         </div>
                     </div>
                 </div>

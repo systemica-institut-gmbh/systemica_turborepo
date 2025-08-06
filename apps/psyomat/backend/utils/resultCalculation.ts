@@ -10,15 +10,15 @@ interface AssessmentData {
 }
 
 interface FormScoreResult {
-    systemischetherapie_data: number[];
-    verhaltenstherapie_data: number[];
-    psychodynamischetherapie_data: number[];
-    honestyHumility_data: number[];
-    emotionality_data: number[];
-    extraversions_data: number[];
-    agreeableness_data: number[];
-    conscientiousness_data: number[];
-    opennesstoExperience_data: number[];
+    systemicTherapyData: number[];
+    behavioralTherapyData: number[];
+    psychodynamicTherapyData: number[];
+    honestyHumilityData: number[];
+    emotionalityData: number[];
+    extraversionData: number[];
+    agreeablenessData: number[];
+    conscientiousnessData: number[];
+    opennessToExperienceData: number[];
     cubeAnswer: number;
 }
 
@@ -57,12 +57,12 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
 
     // Calculation of various scores
 
-    //systemischetherapie===========================================================
+    //systemicTherapy===========================================================
 
     const tofData = assessmentScoreData.find((item: AssessmentData) => item.section === "tof");
     const tofDataSafe = tofData?.data || {};
 
-    const systemischetherapie_Menschenbild =
+    const systemicTherapyHumanImage =
         (getActualValue(tofDataSafe["TOF 1"] || "") +
             getActualValue(tofDataSafe["TOF 2"] || "") +
             getActualValue(tofDataSafe["TOF 3"] || "") +
@@ -70,7 +70,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 5"] || "")) /
         5;
 
-    const systemischetherapie_Therapiefokus =
+    const systemicTherapyTherapyFocus =
         (getActualValue(tofDataSafe["TOF 6"] || "") +
             getActualValue(tofDataSafe["TOF 7"] || "") +
             getActualValue(tofDataSafe["TOF 8"] || "") +
@@ -78,7 +78,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 10"] || "")) /
         5;
 
-    const systemischetherapie_TherapeutischeHaltung =
+    const systemicTherapyTherapeuticAttitude =
         (getActualValue(tofDataSafe["TOF 16"] || "") +
             getActualValue(tofDataSafe["TOF 17"] || "") +
             getActualValue(tofDataSafe["TOF 18"] || "") +
@@ -86,7 +86,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 20"] || "")) /
         5;
 
-    const systemischetherapie_AtiologiePathiologie =
+    const systemicTherapyEtiologyPathology =
         (getActualValue(tofDataSafe["TOF 11"] || "") +
             getActualValue(tofDataSafe["TOF 12"] || "") +
             getActualValue(tofDataSafe["TOF 13"] || "") +
@@ -94,9 +94,9 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 15"] || "")) /
         5;
 
-    // Verhaltenstherapie =============================================================
+    // BehavioralTherapy =============================================================
 
-    const Verhaltenstherapie_Menschenbild =
+    const behavioralTherapyHumanImage =
         (getActualValue(tofDataSafe["TOF 21"] || "") +
             getActualValue(tofDataSafe["TOF 22"] || "") +
             getActualValue(tofDataSafe["TOF 23"] || "") +
@@ -104,7 +104,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 25"] || "")) /
         5;
 
-    const Verhaltenstherapie_Therapiefokus =
+    const behavioralTherapyTherapyFocus =
         (getActualValue(tofDataSafe["TOF 26"] || "") +
             getActualValue(tofDataSafe["TOF 27"] || "") +
             getActualValue(tofDataSafe["TOF 28"] || "") +
@@ -112,7 +112,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 30"] || "")) /
         5;
 
-    const Verhaltenstherapie_TherapeutischeHaltung =
+    const behavioralTherapyTherapeuticAttitude =
         (getActualValue(tofDataSafe["TOF 36"] || "") +
             getActualValue(tofDataSafe["TOF 37"] || "") +
             getActualValue(tofDataSafe["TOF 38"] || "") +
@@ -120,7 +120,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 40"] || "")) /
         5;
 
-    const Verhaltenstherapie_AtiologiePathiologie =
+    const behavioralTherapyEtiologyPathology =
         (getActualValue(tofDataSafe["TOF 31"] || "") +
             getActualValue(tofDataSafe["TOF 32"] || "") +
             getActualValue(tofDataSafe["TOF 33"] || "") +
@@ -128,9 +128,9 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 35"] || "")) /
         5;
 
-    // Psychodynamische======================================================
+    // PsychodynamicTherapy======================================================
 
-    const Psychodynamische_Therapie_Menschenbild =
+    const psychodynamicTherapyHumanImage =
         (getActualValue(tofDataSafe["TOF 41"] || "") +
             getActualValue(tofDataSafe["TOF 42"] || "") +
             getActualValue(tofDataSafe["TOF 43"] || "") +
@@ -138,7 +138,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 45"] || "")) /
         5;
 
-    const Psychodynamische_Therapie_Therapiefokus =
+    const psychodynamicTherapyTherapyFocus =
         (getActualValue(tofDataSafe["TOF 46"] || "") +
             getActualValue(tofDataSafe["TOF 47"] || "") +
             getActualValue(tofDataSafe["TOF 48"] || "") +
@@ -146,7 +146,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 50"] || "")) /
         5;
 
-    const Psychodynamische_Therapie_TherapeutischeHaltung =
+    const psychodynamicTherapyTherapeuticAttitude =
         (getActualValue(tofDataSafe["TOF 56"] || "") +
             getActualValue(tofDataSafe["TOF 57"] || "") +
             getActualValue(tofDataSafe["TOF 58"] || "") +
@@ -154,7 +154,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(tofDataSafe["TOF 60"] || "")) /
         5;
 
-    const Psychodynamische_Therapie_AtiologiePathiologie =
+    const psychodynamicTherapyEtiologyPathology =
         (getActualValue(tofDataSafe["TOF 51"] || "") +
             getActualValue(tofDataSafe["TOF 52"] || "") +
             getActualValue(tofDataSafe["TOF 53"] || "") +
@@ -167,7 +167,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
     const hexacoData = assessmentScoreData.find((item: AssessmentData) => item.section === "hexaco");
     const hexacoDataSafe = hexacoData?.data || {};
 
-    const HonestyHumility_Sincerity =
+    const honestyHumilitySincerity =
         (getReverseValue(getActualValue(hexacoDataSafe["HEXACO 1"] || "")) +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 25"] || "")) +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 49"] || "")) +
@@ -178,7 +178,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 169"] || ""))) /
         8;
 
-    const HonestyHumility_Fairness =
+    const honestyHumilityFairness =
         (getReverseValue(getActualValue(hexacoDataSafe["HEXACO 7"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 31"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 55"] || "")) +
@@ -189,7 +189,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 175"] || ""))) /
         8;
 
-    const HonestyHumility_GreedAvoidance =
+    const honestyHumilityGreedAvoidance =
         (getActualValue(hexacoDataSafe["HEXACO 13"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 37"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 61"] || "")) +
@@ -200,7 +200,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 181"] || ""))) /
         8;
 
-    const HonestyHumility_Modesty =
+    const honestyHumilityModesty =
         (getReverseValue(getActualValue(hexacoDataSafe["HEXACO 19"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 43"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 67"] || "") +
@@ -213,7 +213,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
 
     // Emotionality====================================================================
 
-    const Emotionality_Fearfulness =
+    const emotionalityFearfulness =
         (getActualValue(hexacoDataSafe["HEXACO 2"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 26"] || "")) +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 50"] || "")) +
@@ -224,7 +224,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 170"] || ""))) /
         8;
 
-    const Emotionality_Anxiety =
+    const emotionalityAnxiety =
         (getActualValue(hexacoDataSafe["HEXACO 8"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 32"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 56"] || "") +
@@ -235,7 +235,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(hexacoDataSafe["HEXACO 176"] || "")) /
         8;
 
-    const Emotionality_Dependence =
+    const emotionalityDependence =
         (getActualValue(hexacoDataSafe["HEXACO 14"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 38"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 62"] || "") +
@@ -246,7 +246,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 182"] || ""))) /
         8;
 
-    const Emotionality_Sentimentality =
+    const emotionalitySentimentality =
         (getActualValue(hexacoDataSafe["HEXACO 20"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 44"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 68"] || "") +
@@ -259,7 +259,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
 
     // Extraversions=================================================================
 
-    const Extraversion_SocialSelfEsteem =
+    const extraversionSocialSelfEsteem =
         (getActualValue(hexacoDataSafe["HEXACO 3"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 27"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 51"] || "") +
@@ -270,7 +270,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 171"] || ""))) /
         8;
 
-    const Extraversion_SocialBoldness =
+    const extraversionSocialBoldness =
         (getActualValue(hexacoDataSafe["HEXACO 9"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 33"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 57"] || "") +
@@ -281,7 +281,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 177"] || ""))) /
         8;
 
-    const Extraversion_Sociability =
+    const extraversionSociability =
         (getActualValue(hexacoDataSafe["HEXACO 15"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 39"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 63"] || "") +
@@ -292,7 +292,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(hexacoDataSafe["HEXACO 183"] || "")) /
         8;
 
-    const Extraversion_Liveliness =
+    const extraversionLiveliness =
         (getReverseValue(getActualValue(hexacoDataSafe["HEXACO 21"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 45"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 69"] || "") +
@@ -305,7 +305,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
 
     //Agreeableness-----------------------------------------------------------------------------------------
 
-    const Agreeableness_Forgiveness =
+    const agreeablenessForgiveness =
         (getActualValue(hexacoDataSafe["HEXACO 4"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 28"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 52"] || "") +
@@ -316,7 +316,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 172"] || ""))) /
         8;
 
-    const Agreeableness_Gentleness =
+    const agreeablenessGentleness =
         (getActualValue(hexacoDataSafe["HEXACO 10"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 34"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 58"] || "") +
@@ -327,7 +327,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 178"] || ""))) /
         8;
 
-    const Agreeableness_Flexibility =
+    const agreeablenessFlexibility =
         (getReverseValue(getActualValue(hexacoDataSafe["HEXACO 16"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 40"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 64"] || "")) +
@@ -338,7 +338,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 184"] || ""))) /
         8;
 
-    const Agreeableness_Patience =
+    const agreeablenessPatience =
         (getReverseValue(getActualValue(hexacoDataSafe["HEXACO 22"] || "")) +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 46"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 70"] || "") +
@@ -351,7 +351,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
 
     //Conscientiousness---------------------
 
-    const Conscientiousness_Organization =
+    const conscientiousnessOrganization =
         (getActualValue(hexacoDataSafe["HEXACO 5"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 29"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 53"] || "") +
@@ -362,7 +362,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 173"] || ""))) /
         8;
 
-    const Conscientiousness_Diligence =
+    const conscientiousnessDiligence =
         (getActualValue(hexacoDataSafe["HEXACO 11"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 35"] || "") +
             getActualValue(hexacoDataSafe["HEXACO 59"] || "") +
@@ -373,7 +373,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 179"] || ""))) /
         8;
 
-    const Conscientiousness_Perfectionism =
+    const conscientiousnessPerfectionism =
         (getActualValue(hexacoDataSafe["HEXACO 17"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 41"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 65"] || "") +
@@ -384,7 +384,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(hexacoDataSafe["HEXACO 185"] || "")) /
         8;
 
-    const Conscientiousness_Prudence =
+    const conscientiousnessPrudence =
         (getActualValue(hexacoDataSafe["HEXACO 23"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 47"] || "")) +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 71"] || "")) +
@@ -397,7 +397,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
 
     //OpennesstoExperience======================================================
 
-    const OpennesstoExperience_AestheticAppreciation =
+    const opennessToExperienceAestheticAppreciation =
         (getReverseValue(getActualValue(hexacoDataSafe["HEXACO 6"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 30"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 54"] || "")) +
@@ -408,7 +408,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getActualValue(hexacoDataSafe["HEXACO 174"] || "")) /
         8;
 
-    const OpennesstoExperience_Inquisitiveness =
+    const opennessToExperienceInquisitiveness =
         (getActualValue(hexacoDataSafe["HEXACO 12"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 36"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 60"] || "") +
@@ -419,7 +419,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 180"] || ""))) /
         8;
 
-    const OpennesstoExperience_Creativity =
+    const opennessToExperienceCreativity =
         (getReverseValue(getActualValue(hexacoDataSafe["HEXACO 18"] || "")) +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 42"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 66"] || "") +
@@ -430,7 +430,7 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 186"] || ""))) /
         8;
 
-    const OpennesstoExperience_Unconventionality =
+    const opennessToExperienceUnconventionality =
         (getActualValue(hexacoDataSafe["HEXACO 24"] || "") +
             getReverseValue(getActualValue(hexacoDataSafe["HEXACO 48"] || "")) +
             getActualValue(hexacoDataSafe["HEXACO 72"] || "") +
@@ -443,67 +443,67 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
 
     // graph array data ======================================================
 
-    const systemischetherapie_data = [
-        systemischetherapie_Menschenbild,
-        systemischetherapie_Therapiefokus,
-        systemischetherapie_TherapeutischeHaltung,
-        systemischetherapie_AtiologiePathiologie,
+    const systemicTherapyData = [
+        systemicTherapyHumanImage,
+        systemicTherapyTherapyFocus,
+        systemicTherapyTherapeuticAttitude,
+        systemicTherapyEtiologyPathology,
     ];
 
-    const verhaltenstherapie_data = [
-        Verhaltenstherapie_Menschenbild,
-        Verhaltenstherapie_Therapiefokus,
-        Verhaltenstherapie_TherapeutischeHaltung,
-        Verhaltenstherapie_AtiologiePathiologie,
+    const behavioralTherapyData = [
+        behavioralTherapyHumanImage,
+        behavioralTherapyTherapyFocus,
+        behavioralTherapyTherapeuticAttitude,
+        behavioralTherapyEtiologyPathology,
     ];
 
-    const psychodynamischetherapie_data = [
-        Psychodynamische_Therapie_Menschenbild,
-        Psychodynamische_Therapie_Therapiefokus,
-        Psychodynamische_Therapie_TherapeutischeHaltung,
-        Psychodynamische_Therapie_AtiologiePathiologie,
+    const psychodynamicTherapyData = [
+        psychodynamicTherapyHumanImage,
+        psychodynamicTherapyTherapyFocus,
+        psychodynamicTherapyTherapeuticAttitude,
+        psychodynamicTherapyEtiologyPathology,
     ];
 
-    const honestyHumility_data = [
-        HonestyHumility_Sincerity,
-        HonestyHumility_Fairness,
-        HonestyHumility_GreedAvoidance,
-        HonestyHumility_Modesty,
+    const honestyHumilityData = [
+        honestyHumilitySincerity,
+        honestyHumilityFairness,
+        honestyHumilityGreedAvoidance,
+        honestyHumilityModesty,
     ];
 
-    const emotionality_data = [
-        Emotionality_Fearfulness,
-        Emotionality_Anxiety,
-        Emotionality_Dependence,
-        Emotionality_Sentimentality,
+    const emotionalityData = [
+        emotionalityFearfulness,
+        emotionalityAnxiety,
+        emotionalityDependence,
+        emotionalitySentimentality,
     ];
 
-    const extraversions_data = [
-        Extraversion_SocialSelfEsteem,
-        Extraversion_SocialBoldness,
-        Extraversion_Sociability,
-        Extraversion_Liveliness,
+    const extraversionData = [
+        extraversionSocialSelfEsteem,
+        extraversionSocialBoldness,
+        extraversionSociability,
+        extraversionLiveliness,
     ];
 
-    const agreeableness_data = [
-        Agreeableness_Forgiveness,
-        Agreeableness_Gentleness,
-        Agreeableness_Flexibility,
-        Agreeableness_Patience,
+    const agreeablenessData = [
+        agreeablenessForgiveness,
+        agreeablenessGentleness,
+        agreeablenessFlexibility,
+        agreeablenessPatience,
     ];
 
-    const conscientiousness_data = [
-        Conscientiousness_Organization,
-        Conscientiousness_Diligence,
-        Conscientiousness_Perfectionism,
-        Conscientiousness_Prudence,
+    const conscientiousnessData = [
+        conscientiousnessOrganization,
+        conscientiousnessDiligence,
+        conscientiousnessPerfectionism,
+        conscientiousnessPrudence,
     ];
 
-    const opennesstoExperience_data = [
-        OpennesstoExperience_AestheticAppreciation,
-        OpennesstoExperience_Inquisitiveness,
-        OpennesstoExperience_Creativity,
-        OpennesstoExperience_Unconventionality,
+    const opennessToExperienceData = [
+        opennessToExperienceAestheticAppreciation,
+        opennessToExperienceInquisitiveness,
+        opennessToExperienceCreativity,
+        opennessToExperienceUnconventionality,
     ];
 
     const wotData = assessmentScoreData.find((item: AssessmentData) => item.section === "wot");
@@ -539,55 +539,50 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
 
     // Return data
     return {
-        systemischetherapie_data,
-        verhaltenstherapie_data,
-        psychodynamischetherapie_data,
-        honestyHumility_data,
-        emotionality_data,
-        extraversions_data,
-        agreeableness_data,
-        conscientiousness_data,
-        opennesstoExperience_data,
+        systemicTherapyData,
+        behavioralTherapyData,
+        psychodynamicTherapyData,
+        honestyHumilityData,
+        emotionalityData,
+        extraversionData,
+        agreeablenessData,
+        conscientiousnessData,
+        opennessToExperienceData,
         cubeAnswer,
     };
 };
 
 export const radarGraphLabels = () => {
     // Radar graph labels
-    const Systemische_Therapie = [
+    const systemicTherapy = [
         ["Menschenbild"],
         ["Therapie-", "fokus"],
         ["Therapeutische", "Haltung"],
         ["Ätiologie &", "Pathiologie"],
     ];
-    const Verhaltenstherapie = [
+    const behavioralTherapy = [
         ["Menschenbild"],
         ["Therapie-", "fokus"],
         ["Therapeutische", "Haltung"],
         ["Ätiologie &", "Pathologie"],
     ];
-    const Psychodynamische_Therapie = [
+    const psychodynamicTherapy = [
         ["Menschenbild"],
         ["Therapie-", "fokus"],
         ["Therapeutische", "Haltung"],
         ["Ätiologie &", "Pathiologie"],
     ];
-    const Ehrlichkeit_Bescheidenheit = [
-        ["Aufrichtigkeit"],
-        ["Beschei-", "denenheit"],
-        ["Vermeidung von Gier"],
-        ["Fairness"],
-    ];
-    const Emotionalität = [["Furchtsamkeit"], ["Angstli-", "chkeit"], ["Abhängigkeit"], ["Sentimen-", "talität"]];
-    const Extraversion = [
+    const honestyHumility = [["Aufrichtigkeit"], ["Beschei-", "denenheit"], ["Vermeidung von Gier"], ["Fairness"]];
+    const emotionality = [["Furchtsamkeit"], ["Angstli-", "chkeit"], ["Abhängigkeit"], ["Sentimen-", "talität"]];
+    const extraversion = [
         ["Soziales", "Selbstwertgefühl"],
         ["Soziale", "Kühnheit"],
         ["Geselligkeit"],
         ["Lebhaf-", "tigkeit"],
     ];
-    const Verträglichkeit = [["Verzeihung"], ["Sanftheit"], ["Flexibilität"], ["Geduld"]];
-    const Gewissenhaftigkeit = [["Organisation"], ["Fleiß"], ["Perfektionismus"], ["Klugheit"]];
-    const Offenheit_für_Erfahrungen = [
+    const agreeableness = [["Verzeihung"], ["Sanftheit"], ["Flexibilität"], ["Geduld"]];
+    const conscientiousness = [["Organisation"], ["Fleiß"], ["Perfektionismus"], ["Klugheit"]];
+    const opennessToExperience = [
         ["Ästhetische", "Wertschätzung"],
         ["Wissbe-", "gierde"],
         ["Kreativitat"],
@@ -595,14 +590,14 @@ export const radarGraphLabels = () => {
     ];
 
     return {
-        Systemische_Therapie,
-        Verhaltenstherapie,
-        Psychodynamische_Therapie,
-        Ehrlichkeit_Bescheidenheit,
-        Emotionalität,
-        Extraversion,
-        Verträglichkeit,
-        Gewissenhaftigkeit,
-        Offenheit_für_Erfahrungen,
+        systemicTherapy,
+        behavioralTherapy,
+        psychodynamicTherapy,
+        honestyHumility,
+        emotionality,
+        extraversion,
+        agreeableness,
+        conscientiousness,
+        opennessToExperience,
     };
 };

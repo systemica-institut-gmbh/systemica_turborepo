@@ -12,8 +12,8 @@ const CubeRotationInstruction = () => {
             let date = new Date().toISOString();
             // Store cognitive time in assessment data
             setAssessmentData({
-                assestment_1a_1: date,
-                assestment_1a_2: "",
+                assessment1a1: date,
+                assessment1a2: "",
             });
         }
         nextStep();

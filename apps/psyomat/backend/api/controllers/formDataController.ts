@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { FormDataSchema } from "../models/formDataModel";
 import pdfGenerator from "../../utils/pdfGenerator";
-import { formScoreData } from "../utils/resultCalculation";
+import { formScoreData } from "../../utils/resultCalculation";
 import sendEmail from "../../utils/sendEmail";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
 
@@ -31,7 +31,7 @@ import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
  *     FormDataResponse:
  *       type: object
  *       properties:
- *         status_code:
+ *         statusCode:
  *           type: integer
  *           example: 200
  *         message:
@@ -117,8 +117,8 @@ export const saveFormData = async (req: FormDataRequest, res: Response) => {
             resultData: resultData,
         });
 
-        const abschlussSection = resultData?.find((item: any) => item.section === "abschluss");
-        let email = abschlussSection?.data?.EMAIL || "";
+        const completionSection = resultData?.find((item: any) => item.section === "abschluss");
+        let email = completionSection?.data?.EMAIL || "";
         const currentDate = new Date();
         // Get year, month, and day components
         const year = currentDate.getFullYear();
@@ -127,35 +127,37 @@ export const saveFormData = async (req: FormDataRequest, res: Response) => {
         let pdfName = `${year}${month}${day} Psyomat Auswertung.pdf`;
 
         // Calculate form score data
+        const formScoreResult = await formScoreData(resultData);
+
         const {
-            systemischetherapie_data,
-            verhaltenstherapie_data,
-            psychodynamischetherapie_data,
-            honestyHumility_data,
-            emotionality_data,
-            extraversions_data,
-            agreeableness_data,
-            conscientiousness_data,
-            opennesstoExperience_data,
+            systemicTherapyData,
+            behavioralTherapyData,
+            psychodynamicTherapyData,
+            honestyHumilityData,
+            emotionalityData,
+            extraversionData,
+            agreeablenessData,
+            conscientiousnessData,
+            opennessToExperienceData,
             cubeAnswer,
-        } = await formScoreData(resultData);
+        } = formScoreResult;
 
         // Calculate percentages
         const total =
-            systemischetherapie_data.reduce((sum, value) => sum + value, 0) +
-            verhaltenstherapie_data.reduce((sum, value) => sum + value, 0) +
-            psychodynamischetherapie_data.reduce((sum, value) => sum + value, 0);
+            systemicTherapyData.reduce((sum: number, value: number) => sum + value, 0) +
+            behavioralTherapyData.reduce((sum: number, value: number) => sum + value, 0) +
+            psychodynamicTherapyData.reduce((sum: number, value: number) => sum + value, 0);
 
-        const systemischetherapiePer = Math.round(
-            (systemischetherapie_data.reduce((sum, value) => sum + value, 0) * 100) / total
+        const systemicTherapyPercentage = Math.round(
+            (systemicTherapyData.reduce((sum: number, value: number) => sum + value, 0) * 100) / total
         );
 
-        const verhaltenstherapiePer = Math.round(
-            (verhaltenstherapie_data.reduce((sum, value) => sum + value, 0) * 100) / total
+        const behavioralTherapyPercentage = Math.round(
+            (behavioralTherapyData.reduce((sum: number, value: number) => sum + value, 0) * 100) / total
         );
 
-        const psychodynamischetherapiepPer = Math.round(
-            (psychodynamischetherapie_data.reduce((sum, value) => sum + value, 0) * 100) / total
+        const psychodynamicTherapyPercentage = Math.round(
+            (psychodynamicTherapyData.reduce((sum: number, value: number) => sum + value, 0) * 100) / total
         );
 
         const BOXIMG = path.resolve(process.cwd(), "templates", "pdf", "components", "images", "box-img.png");
@@ -175,17 +177,17 @@ export const saveFormData = async (req: FormDataRequest, res: Response) => {
 
         // Prepare template variables with image placeholders
         const templateVariables = {
-            tofChart: [systemischetherapiePer, verhaltenstherapiePer, psychodynamischetherapiepPer],
+            tofChart: [systemicTherapyPercentage, behavioralTherapyPercentage, psychodynamicTherapyPercentage],
             cubeAnswer: cubeAnswer,
-            systemischetherapie_data: systemischetherapie_data,
-            verhaltenstherapie_data: verhaltenstherapie_data,
-            psychodynamischetherapie_data: psychodynamischetherapie_data,
-            honestyHumility_data: honestyHumility_data,
-            emotionality_data: emotionality_data,
-            extraversions_data: extraversions_data,
-            agreeableness_data: agreeableness_data,
-            conscientiousness_data: conscientiousness_data,
-            opennesstoExperience_data: opennesstoExperience_data,
+            systemicTherapyData: systemicTherapyData,
+            behavioralTherapyData: behavioralTherapyData,
+            psychodynamicTherapyData: psychodynamicTherapyData,
+            honestyHumilityData: honestyHumilityData,
+            emotionalityData: emotionalityData,
+            extraversionData: extraversionData,
+            agreeablenessData: agreeablenessData,
+            conscientiousnessData: conscientiousnessData,
+            opennessToExperienceData: opennessToExperienceData,
             // Add image placeholders as base64
             boxImg: fs.existsSync(BOXIMG) ? fs.readFileSync(BOXIMG).toString("base64") : "",
             Psychotherapie: fs.existsSync(SYSTEMICAIMG) ? fs.readFileSync(SYSTEMICAIMG).toString("base64") : "",
@@ -240,14 +242,14 @@ export const saveFormData = async (req: FormDataRequest, res: Response) => {
         const response = pdfResult;
 
         const responseData = {
-            status_code: 200,
+            statusCode: 200,
             message: "Added successful",
             data: response,
         };
         return res.status(200).send(responseData);
     } catch (err: any) {
         const responseData = {
-            status_code: 500,
+            statusCode: 500,
             message: err.message,
         };
         return res.status(500).send(responseData);

@@ -9,7 +9,7 @@ const router: Router = Router();
 // Set up multer for file uploads to public folder
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
-        const uploadDir = "public/uploads/anlagen/";
+        const uploadDir = "public/uploads/attachments/";
         // Check if the directory exists, if not create it
         if (!fs.existsSync(uploadDir)) {
             fs.mkdirSync(uploadDir, { recursive: true });
