@@ -1,0 +1,53 @@
+
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-heading-text: var(--heading-text);
+  --color-body-text: var(--body-text);
+  --color-image-bg: var(--image-bg);
+  --color-background: var(--background);
+  --color-border: var(--border);
+}
+
+:root {
+  /* Light theme colors */
+  --primary: #255FDD;
+  --heading-text: #1A202C;
+  --body-text: #2D3748;
+  --image-bg: #f2f2f2;
+  --background: #ffffff;
+  --border: #e2e8f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark theme colors - same as light for now, you can change later */
+    --primary: #255FDD;
+    --heading-text: #1A202C;
+    --body-text: #2D3748;
+    --image-bg: #f2f2f2;
+    --background: #ffffff;
+    --border: #e2e8f0;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-body-text;
+    font-weight: 400;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+  }
+  
+  p, span, a, nav a {
+    font-weight: 400;
+  }
+}
+
+/* Fallback utility */
+.bg-image-bg {
+  background-color: #f2f2f2 !important;
+}
