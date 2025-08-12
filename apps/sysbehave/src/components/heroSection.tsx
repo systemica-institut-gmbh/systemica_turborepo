@@ -7,6 +7,7 @@ interface HeroSectionProps {
     imageHeight?: number;
     heading: string;
     children?: React.ReactNode;
+    page?: string;
 }
 
 const HeroSection = ({
@@ -16,14 +17,17 @@ const HeroSection = ({
     imageHeight = 306,
     heading,
     children,
+    page,
 }: HeroSectionProps) => {
     return (
         <>
-            <div className="py-26">
-                <div className="bg-image-bg h-30 flex w-full items-center">
+            <div className={`${page === "about" ? "pt-30 pb-12" : "py-26"}`}>
+                <div
+                    className={`${page === "about" ? "h-36 items-end" : "h-30 w-full items-center"} bg-image-bg flex w-full`}
+                >
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="flex justify-center">
-                            <div className="h-77 w-77 relative">
+                            <div className="relative">
                                 <Image
                                     src={imageSrc}
                                     alt={imageAlt}
@@ -40,7 +44,7 @@ const HeroSection = ({
 
             <main className="mx-auto max-w-lg px-8 pb-32">
                 {/* Main Heading */}
-                <h2 className="text-heading-text mb-8 pt-4 text-left text-[32px] font-bold leading-[38px]">
+                <h2 className="text-heading-text mb-9 pt-4 text-left text-[32px] font-bold leading-[38px]">
                     {heading}
                 </h2>
                 {children}

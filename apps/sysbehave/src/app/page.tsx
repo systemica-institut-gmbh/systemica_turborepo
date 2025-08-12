@@ -1,6 +1,6 @@
-import HeroSection from "../../components/heroSection";
 import { Metadata } from "next";
-import { SEO_CONSTANTS } from "../../constants/seo";
+import HeroSection from "@/components/heroSection";
+import { SEO_CONSTANTS } from "@/constants/seo";
 
 export const metadata: Metadata = {
     // Page-specific metadata

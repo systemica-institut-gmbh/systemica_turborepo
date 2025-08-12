@@ -9,11 +9,11 @@ const Header = () => {
 
     const navItems = [
         { href: "/", label: "home" },
-        { href: "/ueber-mich", label: "über mich" },
-        { href: "/therapie-beratung", label: "therapie- und beratungsangebote" },
+        { href: "/uber-mich", label: "über mich" },
+        { href: "/therapie-und-beratungsangebote", label: "therapie- und beratungsangebote" },
         { href: "/psychotherapie", label: "psychotherapie" },
         { href: "/kosten", label: "kosten" },
-        { href: "/kontakt", label: "kontakt und impressum" },
+        { href: "/kontakt-und-impressum", label: "kontakt und impressum" },
         { href: "/hd", label: "h/d" },
     ];
 

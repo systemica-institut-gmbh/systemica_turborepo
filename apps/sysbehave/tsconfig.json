@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/blueprint/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@blueprint/*": ["../blueprint/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
