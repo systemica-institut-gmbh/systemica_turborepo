@@ -22,7 +22,10 @@ const Header = () => {
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 {/* Logo */}
                 <div className="mb-8 flex justify-center">
-                    <Link href="/" className="text-primary text-3xl font-bold">
+                    <Link
+                        href="/"
+                        className="text-primary text-3xl font-bold transition-transform duration-200 hover:scale-105"
+                    >
                         <Image src="/logo.png" alt="sysbehave" width={148} height={56} />
                     </Link>
                 </div>
@@ -34,11 +37,15 @@ const Header = () => {
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className={`text-[17px] font-normal transition-colors ${
+                                className={`group relative text-[17px] font-normal transition-all duration-200 ease-in-out ${
                                     pathname === item.href ? "text-primary" : "text-heading-text hover:text-primary"
                                 }`}
                             >
                                 {item.label}
+                                {/* Hover underline effect */}
+                                <span
+                                    className={`bg-primary absolute bottom-[3px] left-0 h-px w-0 transition-all duration-200 ease-in-out group-hover:w-full`}
+                                ></span>
                             </Link>
                         ))}
                     </div>
@@ -46,7 +53,7 @@ const Header = () => {
 
                 {/* Mobile menu button */}
                 <div className="mt-4 flex justify-center md:hidden">
-                    <button className="text-heading-text hover:text-primary">
+                    <button className="text-heading-text hover:text-primary transition-colors duration-200">
                         <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path
                                 strokeLinecap="round"

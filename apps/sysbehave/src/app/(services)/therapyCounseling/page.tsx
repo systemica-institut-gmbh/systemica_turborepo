@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { SEO_CONSTANTS } from "@/constants/seo";
-import Link from "next/link";
+import { StyledLink } from "@/components/ui";
 
 export const metadata: Metadata = {
     // Page-specific metadata
@@ -251,14 +251,14 @@ export default function TherapyCounselingPage() {
                 <div className="flex justify-center">
                     <div className="grid max-w-4xl grid-cols-1 gap-8 px-10 md:grid-cols-2 lg:grid-cols-4">
                         {services.map((service, index) => (
-                            <Link href={service.url} key={index}>
+                            <StyledLink href={service.url} key={index}>
                                 <div className="bg-image-bg flex w-full items-center justify-center p-8">
                                     <img src={service.image} alt={service.title} width={128} height={128} />
                                 </div>
-                                <p className="text-heading-text ml-0.5 mt-2.5 text-left text-[20px] font-normal">
+                                <p className="text-heading-text hover:text-primary ml-0.5 mt-2.5 text-left text-[20px] font-normal hover:underline">
                                     {service.title}
                                 </p>
-                            </Link>
+                            </StyledLink>
                         ))}
                     </div>
                 </div>
