@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
                 source: "/psychotherapie",
                 destination: "/psychotherapy",
             },
+            {
+                source: "/kosten",
+                destination: "/cost",
+            },
         ];
     },
 };

@@ -30,6 +30,9 @@ export const SEO_CONSTANTS = {
 
     // Language
     language: "de_DE",
+    author: {
+        name: "Dominik Rotter",
+    },
 
     // Robots
     robots: "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",

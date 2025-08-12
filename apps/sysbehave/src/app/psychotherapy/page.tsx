@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import HeroSection from "@/components/heroSection";
+import ListSection from "@/components/listSection";
 import { SEO_CONSTANTS } from "@/constants/seo";
 
 export const metadata: Metadata = {
@@ -199,37 +200,42 @@ export const metadata: Metadata = {
     },
 };
 
-export default function Home() {
+export default function PsychotherapyPage() {
     return (
         <HeroSection imageSrc="/psychotherapy.png" imageAlt="psychotherapie" heading="Psychotherapie">
             <div className="text-heading-text mx-auto max-w-4xl space-y-8 text-lg leading-relaxed">
-                <p className="text-left text-lg font-semibold leading-[24px]">Behandlungsschwerpunkte</p>
                 <p className="text-left text-lg leading-[24px]">
                     Durch meinen systemisch-behavioralen Ansatz kann ich verschiedene psychische Störungen und Probleme
                     behandeln. Meine besonderen Schwerpunkte gelten dabei:
                 </p>
+                <p className="text-left text-lg font-semibold leading-[24px]">Behandlungsschwerpunkte</p>
                 <div className="leading-1.6 text-left text-lg">
-                    <ul className="flex list-disc flex-col gap-y-0.5 pl-5">
-                        <li>Angststörungen, Phobien und Panik</li>
-                        <li>Somatoforme und Schmerzstörungen</li>
-                        <li>
-                            Persönlichkeits- und Interaktionsstörungen Darüber hinaus behandle ich jedoch alle
-                            psychischen Störungen mit Krankheitswert:
-                        </li>
-                    </ul>
+                    <ListSection
+                        items={[
+                            { text: "Angststörungen, Phobien und Panik" },
+                            { text: "Somatoforme und Schmerzstörungen" },
+                            {
+                                text: "Persönlichkeits- und Interaktionsstörungen Darüber hinaus behandle ich jedoch alle psychischen Störungen mit Krankheitswert:",
+                            },
+                        ]}
+                        spacing="tight"
+                    />
                 </div>
                 <div className="leading-1.6 text-left text-lg">
-                    <ul className="flex list-disc flex-col gap-y-0.5 pl-5">
-                        <li>Anpassungsstörungen und Belastungsreaktionen</li>
-                        <li>Depressive Störungen</li>
-                        <li>Burnout- und Erschöpfung</li>
-                        <li>Zwangsstörungen</li>
-                        <li>Essstörungen</li>
-                        <li>Nichtorganische Schlafstörungen</li>
-                        <li>Posttraumatische Belastungsstörungen</li>
-                        <li>Dissoziative Störungen</li>
-                        <li>Sexuelle Funktionsstörungen</li>
-                    </ul>
+                    <ListSection
+                        items={[
+                            { text: "Anpassungsstörungen und Belastungsreaktionen" },
+                            { text: "Depressive Störungen" },
+                            { text: "Burnout- und Erschöpfung" },
+                            { text: "Zwangsstörungen" },
+                            { text: "Essstörungen" },
+                            { text: "Nichtorganische Schlafstörungen" },
+                            { text: "Posttraumatische Belastungsstörungen" },
+                            { text: "Dissoziative Störungen" },
+                            { text: "Sexuelle Funktionsstörungen" },
+                        ]}
+                        spacing="tight"
+                    />
                     <p className="pt-1 text-left text-lg font-semibold">Ablauf</p>
                 </div>
                 <p className="text-left text-lg leading-[24px]">

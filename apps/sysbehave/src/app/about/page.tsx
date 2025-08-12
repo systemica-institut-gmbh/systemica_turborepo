@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { SEO_CONSTANTS } from "@/constants/seo";
 import HeroSection from "@/components/heroSection";
+import ListSection from "@/components/listSection";
 
 export const metadata: Metadata = {
     // Page-specific metadata
@@ -199,7 +200,7 @@ export const metadata: Metadata = {
     },
 };
 
-export default function Home() {
+export default function AboutPage() {
     return (
         <HeroSection
             imageSrc="/dominik_rotter.png"
@@ -234,23 +235,24 @@ export default function Home() {
                 <p className="text-left text-lg font-bold leading-[24px]">Werdegang:</p>
 
                 <div className="leading-1.6 text-left text-lg">
-                    <ul className="flex list-disc flex-col gap-y-0.5 pl-5">
-                        <li>09/2009 – 08/2012 Ausbildung zum KFZ-Mechatroniker</li>
-                        <li>09/2012 – 07/2014 Allgemeine Hochschulreife</li>
-                        <li>
-                            10/2014 – 02/2018 Kombiniertes Bachelor- und Masterstudium der Psychologie, Universität Ulm
-                        </li>
-                        <li>02/2018 – 04/2022 Ausbildung zum Psychologischen Psychotherapeuten</li>
-                        <li>seit 11/2019 Externe Doktorarbeit an der Universität Duisburg-Essen</li>
-                        <li>05/2022 Approbation als Psychologischer Psychotherapeut</li>
-                        <li>
-                            seit 05/2022 Lehrdozierender am Systemica Institut in Ulm im Rahmen der
-                            Psychotherapieausbildung (u.a. zu Systemtheorien, Allgemeine Krankheitslehre & Systemische
-                            Diagnostik, ..)
-                        </li>
-                        <li>09/2022 – 03/2023 Ausbildung in Schematherapie</li>
-                        <li>seit 04/2023 Ausbildung in Hypnose & Hypnotherapie</li>
-                    </ul>
+                    <ListSection
+                        items={[
+                            { text: "09/2009 – 08/2012 Ausbildung zum KFZ-Mechatroniker" },
+                            { text: "09/2012 – 07/2014 Allgemeine Hochschulreife" },
+                            {
+                                text: "10/2014 – 02/2018 Kombiniertes Bachelor- und Masterstudium der Psychologie, Universität Ulm",
+                            },
+                            { text: "02/2018 – 04/2022 Ausbildung zum Psychologischen Psychotherapeuten" },
+                            { text: "seit 11/2019 Externe Doktorarbeit an der Universität Duisburg-Essen" },
+                            { text: "05/2022 Approbation als Psychologischer Psychotherapeut" },
+                            {
+                                text: "seit 05/2022 Lehrdozierender am Systemica Institut in Ulm im Rahmen der Psychotherapieausbildung (u.a. zu Systemtheorien, Allgemeine Krankheitslehre & Systemische Diagnostik, ..)",
+                            },
+                            { text: "09/2022 – 03/2023 Ausbildung in Schematherapie" },
+                            { text: "seit 04/2023 Ausbildung in Hypnose & Hypnotherapie" },
+                        ]}
+                        spacing="tight"
+                    />
                 </div>
             </div>
         </HeroSection>
