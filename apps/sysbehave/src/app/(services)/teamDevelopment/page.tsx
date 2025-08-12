@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import HeroSection from "@/components/heroSection";
-import ListSection from "@/components/listSection";
 import { SEO_CONSTANTS } from "@/constants/seo";
+import { Paragraph, StyledLink } from "@/components/ui";
 
 export const metadata: Metadata = {
     // Page-specific metadata
@@ -200,70 +200,25 @@ export const metadata: Metadata = {
     },
 };
 
-export default function PsychotherapyPage() {
+export default function TeamDevelopmentPage() {
     return (
-        <HeroSection imageSrc="/psychotherapy.png" imageAlt="psychotherapie" heading="Psychotherapie">
+        <HeroSection imageSrc="/services/team_development.png" imageAlt="teamentwicklung" heading="Teamentwicklung">
             <div className="text-heading-text mx-auto max-w-4xl space-y-8 text-lg leading-relaxed">
-                <p className="text-left text-lg leading-[24px]">
-                    Durch meinen systemisch-behavioralen Ansatz kann ich verschiedene psychische Störungen und Probleme
-                    behandeln. Meine besonderen Schwerpunkte gelten dabei:
-                </p>
-                <p className="text-left text-lg font-semibold leading-[24px]">Behandlungsschwerpunkte</p>
-                <div className="leading-1.6 text-left text-lg">
-                    <ListSection
-                        items={[
-                            { text: "Angststörungen, Phobien und Panik" },
-                            { text: "Somatoforme und Schmerzstörungen" },
-                            {
-                                text: "Persönlichkeits- und Interaktionsstörungen Darüber hinaus behandle ich jedoch alle psychischen Störungen mit Krankheitswert:",
-                            },
-                        ]}
-                        spacing="tight"
-                    />
-                </div>
-                <div className="leading-1.6 text-left text-lg">
-                    <ListSection
-                        items={[
-                            { text: "Anpassungsstörungen und Belastungsreaktionen" },
-                            { text: "Depressive Störungen" },
-                            { text: "Burnout- und Erschöpfung" },
-                            { text: "Zwangsstörungen" },
-                            { text: "Essstörungen" },
-                            { text: "Nichtorganische Schlafstörungen" },
-                            { text: "Posttraumatische Belastungsstörungen" },
-                            { text: "Dissoziative Störungen" },
-                            { text: "Sexuelle Funktionsstörungen" },
-                        ]}
-                        spacing="tight"
-                    />
-                    <p className="pt-1 text-left text-lg font-semibold">Ablauf</p>
-                </div>
-                <p className="text-left text-lg leading-[24px]">
-                    Falls Sie eine Zusammenarbeit mit mir wünschen, können Sie mich jederzeit kontaktieren. Nach einem
-                    Erstgespräch gebe ich Ihnen eine Einschätzung, ob ich Ihnen weiterhelfen kann. Im Anschluss erfolgt
-                    im Rahmen der sogenannten probatorischen Sitzungen die nähere Exploration und Anamnese sowie das
-                    gegenseitige Kennenlernen, um die „Passung“ zu ermitteln. Nach Abschluss von ca. fünf Sitzungen
-                    entscheiden wir gemeinsam, ob wir eine Psychotherapie beginnen.
-                </p>
-                <p className="text-left text-lg leading-[24px]">
-                    Der Umfang und die Dauer eine Psychotherapie richtet sich dabei nach der Komplexität der psychischen
-                    Symptomatik, sowie Ihrem persönlichen Anliegen und Ihrer Zielsetzungen.
-                </p>
-                <p className="text-left text-lg leading-[24px]">
-                    Alle psychotherapeutischen Sitzungen dauern ca. 50min und unterliegen selbstredend der{" "}
-                    <a
-                        href="https://en.wikipedia.org/wiki/Psychotherapy"
-                        target="_blank"
-                        className="text-primary underline"
-                    >
-                        therapeutischen
-                    </a>{" "}
-                    Schweigepflicht.
-                </p>
-                <p className="text-left text-lg leading-[24px]">
-                    Bitte nehmen Sie zur Kenntnis, dass ich gesetzlich krankenversicherte Patient:innen nicht zu Lasten
-                    der gesetzlichen Krankenkasse behandeln kann.
-                </p>
+                <Paragraph>
+                    Manchmal kann es in Teams oder anderen Organisationen notwendig sein sich externe Hilfe bei der
+                    Bearbeitung und Klärung von Konfliktsituationen zu suchen. Hierzu arbeite ich fokussiert, im Einzel-
+                    und im Gruppensetting, um Störfaktoren, die sich negativ auf Arbeitsklima und Produktivität
+                    auswirken, zu beheben.
+                </Paragraph>
+                <Paragraph>
+                    Durch meinen Hintergrund als Psychotherapeut kann ich dabei auch schnelle Hilfe anbieten, insofern
+                    begleitende psychische Faktoren oder Belastungshintergründe eine größere Rolle spielen und diese
+                    indiziert scheint. Insbesondere für Betroffene kann es dabei besonders entlastend sein sich einer
+                    externen Mediator:in anzuvertrauen, die allen Beteiligten gleichermaßen verbunden ist.
+                </Paragraph>
+                <StyledLink href="/therapie-und-beratungsangebote" className="font-medium hover:underline">
+                    Zurück
+                </StyledLink>
             </div>
         </HeroSection>
     );

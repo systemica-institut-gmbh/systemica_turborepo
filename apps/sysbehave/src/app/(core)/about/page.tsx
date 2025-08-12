@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { SEO_CONSTANTS } from "@/constants/seo";
 import HeroSection from "@/components/heroSection";
 import ListSection from "@/components/listSection";
+import { Paragraph, StrongText, StyledLink } from "@/components/ui";
 
 export const metadata: Metadata = {
     // Page-specific metadata
@@ -211,29 +212,28 @@ export default function AboutPage() {
             page="about"
         >
             <div className="text-heading-text mx-auto max-w-4xl space-y-8 text-lg leading-relaxed">
-                <p className="text-left text-lg leading-[24px]">
+                <Paragraph>
                     Als Psychologischer{" "}
-                    <a href="/teamentwicklung" className="text-primary underline">
+                    <StyledLink href="/teamentwicklung" className="underline">
                         Psychotherapeut
-                    </a>{" "}
+                    </StyledLink>{" "}
                     biete ich Ihnen in meiner psychotherapeutischen Praxis in Ulm diagnostische und therapeutische Hilfe
                     bei psychischen Störungen und belastenden Problemen.
-                </p>
+                </Paragraph>
 
-                <p className="text-left text-lg leading-[24px]">
+                <Paragraph>
                     Neben meiner psychotherapeutischen Tätigkeit bin ich als Lehrdozierender im Rahmen der
                     Psychotherapieausbildung am Systemica Institut in Ulm, Stuttgart und Karlsruhe tätig. Zusätzlich
                     promoviere ich an der Universität Duisburg-Essen mit dem Thema „Kognitive Leistungsmessung“.
-                </p>
+                </Paragraph>
 
-                <p className="text-left text-lg leading-[24px]">
+                <Paragraph>
                     Neben der berufsrechtlichen Pflicht zur Fortbildung bilde ich mich in verschiedenen
                     psychotherapeutischen Verfahren, Techniken und Methoden weiter, um Ihnen eine evidenzbasierte
                     Psychotherapie lege artis anzubieten.
-                </p>
+                </Paragraph>
 
-                <p className="text-left text-lg font-bold leading-[24px]">Werdegang:</p>
-
+                <StrongText>Werdegang:</StrongText>
                 <div className="leading-1.6 text-left text-lg">
                     <ListSection
                         items={[

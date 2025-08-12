@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Heading from "@/components/ui/heading";
 
 interface HeroSectionProps {
     imageSrc: string;
@@ -45,9 +46,9 @@ const HeroSection = ({
             <main className="mx-auto max-w-lg px-8 pb-32">
                 {/* Main Heading */}
                 {heading && (
-                    <h2 className="text-heading-text mb-9 pt-4 text-left text-[32px] font-bold leading-[38px]">
+                    <Heading level={2} className="text-heading-text mb-9 pt-4 text-[32px] leading-[38px]" align="left">
                         {heading}
-                    </h2>
+                    </Heading>
                 )}
                 {children}
             </main>

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import HeroSection from "@/components/heroSection";
 import PricingTable from "@/components/pricingTable";
 import { SEO_CONSTANTS } from "@/constants/seo";
+import { Paragraph, StyledLink } from "@/components/ui";
 
 export const metadata: Metadata = {
     // Page-specific metadata
@@ -322,61 +323,55 @@ export default function CostPage() {
         <>
             <HeroSection imageSrc="/cost.png" imageAlt="kosten" heading="Kosten">
                 <div className="text-heading-text mx-auto max-w-4xl space-y-8 text-lg leading-relaxed">
-                    <p className="text-left text-lg leading-[24px]">
+                    <Paragraph>
                         Die Kosten entsprechen der Gebührenordnung für{" "}
-                        <a href="/" className="text-primary underline">
+                        <StyledLink href="/" className="underline">
                             Psychotherapeuten
-                        </a>{" "}
+                        </StyledLink>{" "}
                         (GOP).
-                    </p>
+                    </Paragraph>
 
                     <div className="space-y-8">
-                        <p className="text-left text-lg font-semibold leading-[24px]">
-                            Private Krankenkassen und Beihilfe
-                        </p>
-                        <p className="text-left text-lg leading-[24px]">
+                        <Paragraph className="font-semibold">Private Krankenkassen und Beihilfe</Paragraph>
+                        <Paragraph>
                             Grundsätzlich besteht die Möglichkeit, dass Private Krankenkassen sowie die Beihilfe die
                             Kosten einer psychotherapeutischen Behandlung übernehmen. Bitte erfragen Sie hierzu vorab
                             bei Ihrem Kostenträger die Konditionen für eine ambulant durchgeführte Psychotherapie.
-                        </p>
+                        </Paragraph>
                     </div>
 
                     <div className="space-y-8">
-                        <p className="text-left text-lg font-semibold leading-[24px]">Selbstzahler:innen</p>
-                        <p className="text-left text-lg leading-[24px]">
+                        <Paragraph className="font-semibold">Selbstzahler:innen</Paragraph>
+                        <Paragraph>
                             Selbstverständlich besteht die Möglichkeit, dass Sie die Kosten einer Therapie oder einer
                             psychologischen Beratung und Unterstützung selbst bezahlen. Häufig äußern Klient:innen den
                             Vorteil, dass dadurch keine psychischen Diagnosen bekannt werden. Die resultierenden Kosten
                             können Sie zusätzlich in der Regel im Rahmen Ihrer Steuerklärung steuermindernd anbringen.
-                        </p>
+                        </Paragraph>
                     </div>
 
                     <div className="space-y-8">
-                        <p className="text-left text-lg font-semibold leading-[24px]">
-                            Gesetzlich krankenversicherte Patient:innen
-                        </p>
-                        <p className="text-left text-lg leading-[24px]">
+                        <Paragraph className="font-semibold">Gesetzlich krankenversicherte Patient:innen</Paragraph>
+                        <Paragraph>
                             Leider kann ich gesetzlich krankenversicherte Patient:innen derzeit aufgrund eines fehlenden
                             Kassensitzes nicht psychotherapeutisch behandeln.
-                        </p>
+                        </Paragraph>
                     </div>
 
                     <div className="space-y-8">
-                        <p className="text-left text-lg font-semibold leading-[24px]">
+                        <Paragraph className="font-semibold">
                             Auszug der wichtigsten Gebührenziffern gemäß Gebührenordnung für Psychotherapeuten (GOP)
-                        </p>
-                        <p className="text-left text-lg leading-[24px]">
+                        </Paragraph>
+                        <Paragraph>
                             Die psychotherapeutische Behandlung bemisst sich in der Regel am 2,3-fachen Satz. Er kann
                             bis zum 3,5-fachen Satz gesteigert werden, sofern die Erbringung psychotherapeutischer
                             Leistungen besonders schwierig ist, außergewöhnlich lange dauert oder andere Umstände
                             vorherrschen, die die Ausführung psychotherapeutischer Leistungen erschweren.
-                        </p>
+                        </Paragraph>
                     </div>
                     <div className="space-y-8">
-                        <p className="text-left text-lg font-semibold leading-[24px]">Kostenüberblick</p>
-                        <p className="text-left text-lg leading-[24px]">
-                            Die folgende Tabelle gibt einen Überblick über mögliche Kosten.
-                        </p>
+                        <Paragraph className="font-semibold">Kostenüberblick</Paragraph>
+                        <Paragraph>Die folgende Tabelle gibt einen Überblick über mögliche Kosten.</Paragraph>
                     </div>
                 </div>
             </HeroSection>

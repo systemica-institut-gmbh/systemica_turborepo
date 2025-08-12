@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import HeroSection from "@/components/heroSection";
 import { SEO_CONSTANTS } from "@/constants/seo";
+import { Paragraph, StyledLink } from "@/components/ui";
 
 export const metadata: Metadata = {
     // Page-specific metadata
@@ -94,30 +95,30 @@ export default function Home() {
             heading="sysbehave – Privatpraxis für Psychotherapie, Beratung & Coaching"
         >
             <div className="text-heading-text mx-auto max-w-4xl space-y-8 text-lg leading-relaxed">
-                <p className="text-left text-lg leading-[24px]">
-                    <a href="/psychotherapie" className="text-primary underline">
+                <Paragraph>
+                    <StyledLink href="/psychotherapie" className="underline">
                         Psychotherapie
-                    </a>{" "}
+                    </StyledLink>{" "}
                     bedeutet für mich den Gewinn an individueller Freiheit und die Wiederentdeckung von Ressourcen.
                     Gemeinsam werden wir uns lösungsorientiert auf die Suche nach neuen Möglichkeitsräumen begeben.
-                </p>
+                </Paragraph>
 
-                <p className="text-left text-lg leading-[24px]">
+                <Paragraph>
                     Meine Aufgabe ist dabei die Verstärkung Ihrer eigenen Bewältigungsmöglichkeiten sowie die
                     prozessuale Begleitung beim Erschließen neuer Fühl-, Denk- und Verhaltensmuster.
-                </p>
+                </Paragraph>
 
-                <p className="text-left text-lg leading-[24px]">
+                <Paragraph>
                     Hierzu bediene ich mich verschiedener Methoden, die sowohl durch die Systemische Therapie als auch
                     durch die kognitive Verhaltenstherapie motiviert sind.
-                </p>
+                </Paragraph>
 
-                <p className="text-left text-lg leading-[24px]">
+                <Paragraph>
                     In meiner psychotherapeutischen Praxis biete ich Ihnen eine professionelle und
                     bewältigungsorientierte Hilfe bei Ihren psychischen Problemen und Herausforderungen an. Im
                     Vordergrund steht dabei eine vertrauensvolle Beziehung. Ich lege sehr viel Wert darauf Ihnen und
                     Ihren Schwierigkeiten angemessen Zeit zu geben.
-                </p>
+                </Paragraph>
             </div>
         </HeroSection>
     );

@@ -22,8 +22,8 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="de">
-            <body className={assistant.className}>
-                <div className="bg-background min-h-screen">
+            <body>
+                <div className={`${assistant.className} bg-background min-h-screen`}>
                     <Header />
                     {children}
                 </div>

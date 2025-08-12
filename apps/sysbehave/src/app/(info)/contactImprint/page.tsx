@@ -2,12 +2,15 @@ import { Metadata } from "next";
 import HeroSection from "@/components/heroSection";
 import { SEO_CONSTANTS } from "@/constants/seo";
 import ListSection from "@/components/listSection";
+import StrongText from "@/components/ui/strongText";
+import Heading from "@/components/ui/heading";
+import { StyledLink } from "@/components/ui";
 
 export const metadata: Metadata = {
     // Page-specific metadata
-    title: "Psychotherapie Kosten - sysbehave",
-    description: "Die Kosten entsprechen der Gebührenordnung für Psychotherapeuten (GOP).",
-    keywords: "kosten",
+    title: "kontakt und impressum - sysbehave",
+    description: "Terminanfragen vorzugsweise per Email an kontakt@sysbehave.de",
+    keywords: "kontakt, impressum",
 
     // Common metadata from constants
     robots: SEO_CONSTANTS.robots,
@@ -15,9 +18,9 @@ export const metadata: Metadata = {
     openGraph: {
         locale: SEO_CONSTANTS.language,
         type: "article",
-        title: "Psychotherapie Kosten - sysbehave",
-        description: "Die Kosten entsprechen der Gebührenordnung für Psychotherapeuten (GOP).",
-        url: `${SEO_CONSTANTS.siteUrl}/kosten/`,
+        title: "kontakt und impressum - sysbehave",
+        description: "Terminanfragen vorzugsweise per Email an kontakt@sysbehave.de",
+        url: `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/`,
         siteName: SEO_CONSTANTS.siteName,
         images: [
             {
@@ -32,17 +35,17 @@ export const metadata: Metadata = {
 
     twitter: {
         card: "summary_large_image",
-        title: "Psychotherapie Kosten - sysbehave",
-        description: "Die Kosten entsprechen der Gebührenordnung für Psychotherapeuten (GOP).",
+        title: "kontakt und impressum - sysbehave",
+        description: "Terminanfragen vorzugsweise per Email an kontakt@sysbehave.de",
         images: ["/contactImprint.png"],
         site: SEO_CONSTANTS.twitter.site,
         creator: SEO_CONSTANTS.twitter.creator,
     },
 
     alternates: {
-        canonical: `${SEO_CONSTANTS.siteUrl}/kosten/`,
+        canonical: `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/`,
         languages: {
-            [SEO_CONSTANTS.language]: `${SEO_CONSTANTS.siteUrl}/kosten/`,
+            [SEO_CONSTANTS.language]: `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/`,
         },
     },
 
@@ -130,7 +133,7 @@ export const metadata: Metadata = {
                 },
                 {
                     "@type": "BreadcrumbList",
-                    "@id": `${SEO_CONSTANTS.siteUrl}/kosten/#breadcrumb`,
+                    "@id": `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/#breadcrumb`,
                     itemListElement: [
                         {
                             "@type": "ListItem",
@@ -144,47 +147,45 @@ export const metadata: Metadata = {
                             "@type": "ListItem",
                             position: "2",
                             item: {
-                                "@id": `${SEO_CONSTANTS.siteUrl}/kosten/`,
-                                name: "kosten",
+                                "@id": `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/`,
+                                name: "kontakt und impressum",
                             },
                         },
                     ],
                 },
                 {
                     "@type": "WebPage",
-                    "@id": `${SEO_CONSTANTS.siteUrl}/kosten/#webpage`,
-                    url: `${SEO_CONSTANTS.siteUrl}/kosten/`,
-                    name: "Psychotherapie Kosten - sysbehave",
+                    "@id": `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/#webpage`,
+                    url: `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/`,
+                    name: "kontakt und impressum - sysbehave",
                     isPartOf: { "@id": `${SEO_CONSTANTS.siteUrl}/#website` },
                     primaryImageOfPage: {
                         "@id": "/contactImprint.png",
                     },
                     inLanguage: SEO_CONSTANTS.language,
-                    breadcrumb: { "@id": `${SEO_CONSTANTS.siteUrl}/kosten/#breadcrumb` },
+                    breadcrumb: { "@id": `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/#breadcrumb` },
                 },
                 {
                     "@type": "Person",
                     "@id": `${SEO_CONSTANTS.siteUrl}/#person`,
                     name: "Dominik Rotter",
-                    url: `${SEO_CONSTANTS.siteUrl}/kosten/`,
+                    url: `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/`,
                     jobTitle: "Psychologischer Psychotherapeut",
                     worksFor: { "@id": `${SEO_CONSTANTS.siteUrl}/#organization` },
                 },
                 {
                     "@type": "Article",
-                    headline: "Psychotherapie Kosten - sysbehave",
+                    headline: "kontakt und impressum - sysbehave",
                     keywords: "kosten",
-                    datePublished: "2023-02-11T10:19:40+01:00",
-                    dateModified: "2023-11-29T11:18:08+01:00",
                     author: { "@id": `${SEO_CONSTANTS.siteUrl}/#person`, name: "Dominik Rotter" },
                     publisher: { "@id": `${SEO_CONSTANTS.siteUrl}/#organization` },
-                    description: "Die Kosten entsprechen der Gebührenordnung für Psychotherapeuten (GOP).",
-                    name: "Psychotherapie Kosten - sysbehave",
-                    "@id": `${SEO_CONSTANTS.siteUrl}/kosten/#richSnippet`,
-                    isPartOf: { "@id": `${SEO_CONSTANTS.siteUrl}/kosten/#webpage` },
+                    description: "Terminanfragen vorzugsweise per Email an kontakt@sysbehave.de",
+                    name: "kontakt und impressum - sysbehave",
+                    "@id": `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/#richSnippet`,
+                    isPartOf: { "@id": `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/#webpage` },
                     image: { "@id": "/contactImprint.png" },
                     inLanguage: SEO_CONSTANTS.language,
-                    mainEntityOfPage: { "@id": `${SEO_CONSTANTS.siteUrl}/kosten/#webpage` },
+                    mainEntityOfPage: { "@id": `${SEO_CONSTANTS.siteUrl}/kontakt-und-impressum/#webpage` },
                 },
             ],
         }),
@@ -194,162 +195,39 @@ export const metadata: Metadata = {
     },
 };
 
-const items = [
-    {
-        code: "1",
-        description: "Beratung (Telefon/Mail)",
-        unit: "1",
-        value: "4.66",
-        multiplier: "2.3",
-        fee: "10.72€",
-    },
-    {
-        code: "3",
-        description: "Beratung (Telefon/Mail, über 10 min)",
-        unit: "1",
-        value: "8.74",
-        multiplier: "2.3",
-        fee: "20.10€",
-    },
-    {
-        code: "4",
-        description: "Fremdanamnese oder Unterweisung von Angehörigen",
-        unit: "1",
-        value: "12.82",
-        multiplier: "2.3",
-        fee: "29.49€",
-    },
-    {
-        code: "5",
-        description: "Symptombezogene Untersuchung",
-        unit: "1",
-        value: "4.66",
-        multiplier: "2.3",
-        fee: "10.72€",
-    },
-    {
-        code: "15",
-        description: "Einleitung und Koordination flankierender Maßnahmen",
-        unit: "1",
-        value: "17.49",
-        multiplier: "2.3",
-        fee: "40.23€",
-    },
-    {
-        code: "60",
-        description: "Konsiliarische Erörterung",
-        unit: "1",
-        value: "12.59",
-        multiplier: "2.3",
-        fee: "28.96€",
-    },
-    {
-        code: "75",
-        description: "Ausführlicher Bericht",
-        unit: "1",
-        value: "17.43",
-        multiplier: "2.3",
-        fee: "40.09€",
-    },
-    {
-        code: "85",
-        description: "Therapieantrag für die Krankenkasse/ Beihilfe",
-        unit: "je angefangene Stunde Arbeitszeit",
-        value: "29.14",
-        multiplier: "2.3",
-        fee: "67.02€",
-    },
-    {
-        code: "95",
-        description: "Schreibgebühr",
-        unit: "je DIN A4 – Seite",
-        value: "3.50",
-        multiplier: "1x",
-        fee: "3.50€",
-    },
-    {
-        code: "801",
-        description: "Psychopathologischer Befund",
-        unit: "1",
-        value: "14.97",
-        multiplier: "2.3",
-        fee: "33.51€",
-    },
-    {
-        code: "860",
-        description: "Erhebung der biographischen Anamnese – einmalig zu Beginn der Therapie",
-        unit: "einmalig zu Beginn der Therapie",
-        value: "53.62",
-        multiplier: "2.3",
-        fee: "123.33€",
-    },
-    {
-        code: "857",
-        description: "Psychodiagnostik",
-        unit: "1",
-        value: "6.76",
-        multiplier: "1.8",
-        fee: "12.17€",
-    },
-    {
-        code: "870",
-        description: "Psychotherapeutische Einzelsitzung",
-        unit: "1",
-        value: "43.72",
-        multiplier: "2.3",
-        fee: "100.56€",
-    },
-    {
-        code: "-",
-        description: "Paartherapie",
-        unit: "1",
-        value: "",
-        multiplier: "",
-        fee: "180.00€",
-    },
-    {
-        code: "-",
-        description: "Coaching",
-        unit: "1",
-        value: "",
-        multiplier: "",
-        fee: "180.00€",
-    },
-];
-
-export default function CostPage() {
+export default function ContactImprintPage() {
     return (
         <HeroSection imageSrc="/contactImprint.png" imageAlt="kontakt" heading="Kontakt">
             <div className="text-heading-text mx-auto max-w-4xl space-y-8 text-lg leading-relaxed">
                 <div className="text-left text-lg leading-[24px]">
-                    <p className="font-bold">Dominik Rotter, M.Sc.</p>
+                    <StrongText>Dominik Rotter, M.Sc.</StrongText>
                     <p>Münsterplatz 40</p>
                     <p>89073 Ulm</p>
                     <p>+49 (0)1522 244 9765</p>
                 </div>
 
                 <div className="text-left text-lg leading-[24px]">
-                    <p className="font-bold">Telefonische Sprechzeiten</p>
+                    <StrongText>Telefonische Sprechzeiten</StrongText>
                     <p>Freitag von 14.00 Uhr bis 15.00 Uhr</p>
                 </div>
 
                 <div className="text-left text-lg leading-[24px]">
                     <p>Terminanfragen vorzugsweise per Email an</p>
                     <p className="text-primary hover:underline">
-                        <a href="mailto:kontakt@sysbehave.de">kontakt@sysbehave.de</a>
+                        <StyledLink href="mailto:kontakt@sysbehave.de">kontakt@sysbehave.de</StyledLink>
                     </p>
                 </div>
 
                 <div className="leading-1.6 text-body-text text-left text-[17px]">
-                    <p className="font-bold">Bankverbindung</p>
+                    <StrongText>Bankverbindung</StrongText>
                     <p>PNL Fintech B.V.</p>
                     <p>IBAN DE94 1101 0101 594 796 1589</p>
                     <p>BIC SOBKDEB2XXX</p>
                 </div>
 
-                <h2 className="text-heading-text mb-9 pt-4 text-left text-[32px] font-bold leading-[38px]">
+                <Heading level={2} className="text-heading-text mb-9 pt-4 text-[32px] leading-[38px]" align="left">
                     Berufliches
-                </h2>
+                </Heading>
 
                 <div className="max-w-sm text-left text-lg leading-[24px]">
                     <p className="font-bold">Berufsbezeichnung</p>
@@ -372,7 +250,9 @@ export default function CostPage() {
                     <p>Geltungsraum der Versicherung: Deutschland</p>
                 </div>
 
-                <h2 className="text-heading-text mb-9 pt-4 text-left text-[32px] font-bold leading-[38px]">Links</h2>
+                <Heading level={2} className="text-heading-text mb-9 pt-4 text-[32px] leading-[38px]" align="left">
+                    Links
+                </Heading>
 
                 <div className="max-w-sm text-left text-lg leading-[24px]">
                     <p className="font-bold">Kooperationen & Ausbildungsinstitute</p>
@@ -380,9 +260,9 @@ export default function CostPage() {
 
                 <div className="max-w-lg text-left text-lg leading-[24px]">
                     <p>
-                        <a href="https://systemica-institut.de/ausbildung" className="text-primary hover:underline">
+                        <StyledLink href="https://systemica-institut.de/ausbildung" className="hover:underline">
                             Psychotherapieausbildung
-                        </a>{" "}
+                        </StyledLink>{" "}
                         sowie Fort- und{" "}
                     </p>
                     <p>Weiterbildung mit systemisch-integrativem Fokus in</p>
@@ -396,28 +276,30 @@ export default function CostPage() {
                     <p>Telefon: 0731/ 141 139 22</p>
                     <p>
                         Mail:{" "}
-                        <a className="text-primary hover:underline" href="mailto:kontakt@systemica-institut.de">
+                        <StyledLink className="hover:underline" href="mailto:kontakt@systemica-institut.de">
                             kontakt@systemica-institut.de
-                        </a>
+                        </StyledLink>
                     </p>
                     <p>
                         Homepage:{" "}
-                        <a className="text-primary hover:underline" href="www.systemica-institut.de">
+                        <StyledLink className="hover:underline" href="www.systemica-institut.de">
                             www.systemica-institut.de
-                        </a>
+                        </StyledLink>
                     </p>
                 </div>
 
-                <h2 className="text-heading-text mb-9 pt-4 text-left text-[32px] font-bold leading-[38px]">Links</h2>
+                <Heading level={2} className="text-heading-text mb-9 pt-4 text-[32px] leading-[38px]" align="left">
+                    Links
+                </Heading>
                 <div className="max-w-sm text-left text-lg leading-[24px]">
                     <p className="font-bold">Haftung</p>
                 </div>
                 <div className="max-w-lg text-left text-lg leading-[24px]">
                     <p>
                         Alle Texte und Inhalte auf dieser{" "}
-                        <a className="text-primary underline" href="/">
+                        <StyledLink className="underline" href="/">
                             Website
-                        </a>{" "}
+                        </StyledLink>{" "}
                         wurden gründlich und gewissenhaft geprüft. Dennoch übernehme ich keine Gewährleistung oder
                         Garantie auf Richtigkeit, Vollständigkeit und Aktualität der Angaben.
                     </p>
@@ -446,9 +328,9 @@ export default function CostPage() {
                     <p>Für alles weitere kontaktieren Sie mich bitte unter den oben angegebenen Kontaktdaten.</p>
                 </div>
 
-                <h2 className="text-heading-text mb-9 pt-4 text-left text-[32px] font-bold leading-[38px]">
+                <Heading level={2} className="text-heading-text mb-9 pt-4 text-[32px] leading-[38px]" align="left">
                     Datenschutz
-                </h2>
+                </Heading>
                 <div className="max-w-sm text-left text-lg leading-[24px]">
                     <p className="font-bold">Geltungsbereich und Allgemeine Hinweise</p>
                 </div>
@@ -509,14 +391,14 @@ export default function CostPage() {
                         Datenschutzbeauftragten sowie deren Kontaktdaten können folgendem Link entnommen werden:
                     </p>
                     <p>
-                        <a
-                            className="text-primary underline"
+                        <StyledLink
+                            className="underline"
                             href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html"
                         >
                             https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/
                             <br />
                             Laender-node.html.
-                        </a>
+                        </StyledLink>
                     </p>
                 </div>
 
