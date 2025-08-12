@@ -8,6 +8,7 @@ import { renderText } from "../render-text";
 
 interface BannerProps {
     title?: string;
+    subtitle?: string;
     description?: string;
     isGermany?: boolean;
     buttonText?: string;
@@ -15,7 +16,7 @@ interface BannerProps {
     items?: string[];
 }
 
-const Banner = ({ title, description, buttonText, buttonUrl, isGermany, items }: BannerProps) => {
+const Banner = ({ title, subtitle, description, buttonText, buttonUrl, isGermany, items }: BannerProps) => {
     return (
         <section
             className={cn(
@@ -36,12 +37,25 @@ const Banner = ({ title, description, buttonText, buttonUrl, isGermany, items }:
                 >
                     {renderText(title, isGermany)}
                 </h2>
+                {subtitle && (
+                    <h3
+                        className={"text-secondary-text text-sm font-medium leading-tight md:text-base"}
+                        style={{ lineHeight: "0.9" }}
+                    >
+                        {renderText(subtitle, isGermany)}
+                    </h3>
+                )}
                 <p className={"text-md md:text-paragraph text-secondary-text"}>{renderText(description, isGermany)}</p>
-                <Link href={buttonUrl}>
-                    <Button size={"custom"} className={"text-md text-primary-foreground mt-6 font-normal uppercase"}>
-                        {buttonText}
-                    </Button>
-                </Link>
+                {buttonText && buttonUrl && (
+                    <Link href={buttonUrl}>
+                        <Button
+                            size={"custom"}
+                            className={"text-md text-primary-foreground mt-6 font-normal uppercase"}
+                        >
+                            {buttonText}
+                        </Button>
+                    </Link>
+                )}
             </div>
             {items && (
                 <div className={cn(items && "md:w-1/3")}>

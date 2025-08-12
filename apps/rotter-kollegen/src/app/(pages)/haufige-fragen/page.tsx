@@ -1,6 +1,6 @@
 import React from "react";
 
-import Content from "../../../components/shared/content";
+import Content from "@/components/shared/content";
 
 interface ContentItem {
     type: "text";

@@ -1,9 +1,9 @@
 import React from "react";
 
-import { Banner } from "@repo/ui-shadcnblocks/common";
+import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 
-import Content from "../../../components/shared/content";
+import Content from "@/components/shared/content";
 
 interface ContentItem {
     type: string;
@@ -80,16 +80,18 @@ export default function CoachStuttgart() {
                 </div>
             </div>
             <div className={"bg-[--accent]"}>
-                <div className={"container mx-auto px-0 sm:px-6 lg:px-20"}>
-                    <Banner
-                        title={"Psydot® - Coaching in Ulm, Stuttgart und Karlsruhe"}
-                        subtitle={"Coaching gemeinsam gestalten"}
-                        description={
-                            "Unser Team aus Psycholog:innen und Psychotherapeut:innen bietet passgenaue und individuell auf Sie zugeschnittene Coachings."
-                        }
-                        activeButton={"Zur Terminvereinbarung"}
-                        secondaryButton={"Zu Psydot®"}
-                    />
+                <div className={"container mx-auto px-8 sm:px-14 lg:px-16"}>
+                    <div className={"mx-auto my-10 lg:px-10"}>
+                        <Banner
+                            title={"Psydot® - Coaching in Ulm, Stuttgart und Karlsruhe"}
+                            subtitle={"Coaching gemeinsam gestalten"}
+                            description={
+                                "Unser Team aus Psycholog:innen und Psychotherapeut:innen bietet passgenaue und individuell auf Sie zugeschnittene Coachings."
+                            }
+                            buttonText={"Zur Terminvereinbarung"}
+                            buttonUrl={"Zu Psydot®"}
+                        />
+                    </div>
                 </div>
             </div>
             <div className={"container mx-auto px-8 sm:px-14 lg:px-16"}>

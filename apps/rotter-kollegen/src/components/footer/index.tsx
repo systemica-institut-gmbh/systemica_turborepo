@@ -127,15 +127,8 @@ const UnderlineLink = ({
     isGermany?: boolean;
 }) => {
     return (
-        <span className={"group relative"}>
-            <Link href={href} className={"relative inline-block"}>
-                {renderText(children, isGermany)}
-                <span
-                    className={
-                        "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
-                    }
-                />
-            </Link>
-        </span>
+        <Link href={href} className={"underline-offset-4 transition-all duration-300 hover:underline"}>
+            {renderText(children, isGermany)}
+        </Link>
     );
 };
