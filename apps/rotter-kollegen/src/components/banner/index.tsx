@@ -1,9 +1,9 @@
+import React from "react";
 import Link from "next/link";
-
 import { Check } from "lucide-react";
 import { Button } from "@repo/ui-shadcn/button";
 import { cn } from "@repo/utils";
-
+import { Heading, Text } from "../ui/typography";
 import { renderText } from "../render-text";
 
 interface BannerProps {
@@ -30,22 +30,19 @@ const Banner = ({ title, subtitle, description, buttonText, buttonUrl, isGermany
                     !items && "px-6 md:w-full md:items-center md:px-32 md:text-center"
                 )}
             >
-                <h2
-                    className={
-                        "text-primary-text mb-1 font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
-                    }
-                >
+                <Heading level="h2" className="mb-1">
                     {renderText(title, isGermany)}
-                </h2>
+                </Heading>
                 {subtitle && (
-                    <h3
-                        className={"text-secondary-text text-sm font-medium leading-tight md:text-base"}
+                    <Heading
+                        level="h3"
+                        className="text-secondary-text font-medium leading-tight md:text-base"
                         style={{ lineHeight: "0.9" }}
                     >
                         {renderText(subtitle, isGermany)}
-                    </h3>
+                    </Heading>
                 )}
-                <p className={"text-md md:text-paragraph text-secondary-text"}>{renderText(description, isGermany)}</p>
+                <Text variant="body">{renderText(description, isGermany)}</Text>
                 {buttonText && buttonUrl && (
                     <Link href={buttonUrl}>
                         <Button

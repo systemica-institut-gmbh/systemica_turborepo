@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import AutoScroll from "embla-carousel-auto-scroll";
 import { Carousel, CarouselContent, CarouselItem } from "@repo/ui-shadcn/carousel";
-
+import { Heading, Text } from "../ui/typography";
 import { renderText } from "../render-text";
 
 interface ITeamMember {
@@ -39,13 +39,7 @@ const TeamWithFour = ({
     return (
         <section className={"overflow-hidden"}>
             <div className={"flex flex-col gap-6"}>
-                <h2
-                    className={
-                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
-                    }
-                >
-                    {renderText(title, isGermany)}
-                </h2>
+                <Heading level="h2">{renderText(title, isGermany)}</Heading>
             </div>
             <div className={"mt-10"}>
                 <Carousel
@@ -75,17 +69,17 @@ const TeamWithFour = ({
                                     </Link>
                                     <div className={"mt-2 flex flex-col gap-1"}>
                                         <Link href={`unser-team/${member.id}`}>
-                                            <h3 className={"text-md text-primary-text font-bold uppercase"}>
+                                            <Text as="h3" variant="medium" weight="bold" className="uppercase">
                                                 {renderText(member.name, isGermany)}
-                                            </h3>
-                                            <p className={"text-secondary-text text-base leading-5"}>
+                                            </Text>
+                                            <Text variant="muted" className="text-base leading-5">
                                                 {renderText(member.title, isGermany)}
-                                            </p>
+                                            </Text>
                                         </Link>
                                         <Link href={`standort/${member.location.toLowerCase()}`}>
-                                            <p className={"text-secondary-text text-base leading-5"}>
+                                            <Text variant="muted" className="text-base leading-5">
                                                 {renderText(member.location, isGermany)}
-                                            </p>
+                                            </Text>
                                         </Link>
                                     </div>
                                 </div>

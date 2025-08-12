@@ -10,6 +10,7 @@ import { MemberLanguages } from "@/components/unser-team/languages-component";
 import { TeamMemberSidebar } from "@/components/unser-team/team-member-sidebar";
 import { teamMembers } from "@/config/team-members";
 import { HamburgerSidebar } from "@/components/unser-team/hamburger-sidebar";
+import { Heading, Text } from "@/components/ui/typography";
 
 interface Props {
     params: Promise<{ id: string }>;
@@ -72,33 +73,35 @@ async function page({ params }: Props) {
                 </div>
                 <div className={"lg:col-span-7 xl:col-span-4"}>
                     <>
-                        <h1
-                            className={
-                                "text-primary-text font-serif text-3xl font-bold leading-tight tracking-tight md:text-4xl lg:text-6xl"
-                            }
-                        >
+                        <Heading as="h1" level="h1">
                             {member.name}
-                        </h1>
+                        </Heading>
                     </>
 
                     <div className={"mt-10 flex flex-col gap-10"}>
                         <div className={"text-md md:text-paragraph text-secondary-text"}>
-                            <p>{member.academicDegree}</p>
-                            <p>{member.title}</p>
+                            <Text as="p" variant="body">
+                                {member.academicDegree}
+                            </Text>
+                            <Text as="p" variant="body">
+                                {member.title}
+                            </Text>
                         </div>
                         <div className={"grid gap-10 sm:grid-cols-2 sm:gap-0"}>
                             <div className={"flex flex-col"}>
-                                <h2 className={"md:text-paragraph text-primary-text font-medium"}>Standort</h2>
+                                <Heading level="h4" weight="medium" className="md:text-paragraph">
+                                    Standort
+                                </Heading>
                                 <div className={"mt-5"}>
                                     {member.locations.map((location, index) => (
-                                        <p
+                                        <Text
+                                            as="p"
                                             key={index}
-                                            className={
-                                                "md:text-paragraph text-secondary-text items-center justify-start"
-                                            }
+                                            variant="body"
+                                            className={"md:text-paragraph items-center justify-start"}
                                         >
                                             {location}
-                                        </p>
+                                        </Text>
                                     ))}
                                 </div>
                                 <Link
@@ -114,7 +117,9 @@ async function page({ params }: Props) {
                             </div>
 
                             <div className={"md:text-paragraph flex flex-col gap-5"}>
-                                <h2 className={"text-primary-text font-medium"}>Telefon</h2>
+                                <Heading level="h4" weight="medium">
+                                    Telefon
+                                </Heading>
                                 <Link
                                     href={`tel:${member.telephone}`}
                                     className={"text-secondary flex items-center gap-2 hover:opacity-75"}
@@ -127,7 +132,9 @@ async function page({ params }: Props) {
                         <div className={"grid gap-10 sm:grid-cols-2 sm:gap-0"}>
                             <MemberLanguages languages={member.languages} />
                             <div className={"md:text-paragraph flex flex-col gap-5"}>
-                                <h2 className={"text-primary-text font-medium"}>E-Mail</h2>
+                                <Heading level="h4" weight="medium">
+                                    E-Mail
+                                </Heading>
                                 <Link
                                     href={`mailto:${member.mail}`}
                                     className={"text-secondary flex items-center gap-2 hover:opacity-75"}
@@ -150,95 +157,53 @@ async function page({ params }: Props) {
                         </div>
                         <div className={"space-y-10"}>
                             <div className={"space-y-5"}>
-                                <h2
-                                    className={
-                                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
-                                    }
-                                >
-                                    Beschreibung
-                                </h2>
-                                <p className={"text-md text-secondary-text md:text-paragraph"}>{member.description}</p>
+                                <Heading level="h2">Beschreibung</Heading>
+                                <Text variant="body">{member.description}</Text>
                             </div>
                             <div className={"space-y-5"}>
-                                <h2
-                                    className={
-                                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
-                                    }
-                                >
-                                    Qualifikationen
-                                </h2>
+                                <Heading level="h2">Qualifikationen</Heading>
                                 <ul className={"[&>li::marker]:text-primary list-disc space-y-2 sm:pl-5"}>
                                     {member.qualifications.map((qualification, index) => (
-                                        <li
-                                            key={index}
-                                            className={
-                                                "text-md marker:text-primary text-secondary-text md:text-paragraph"
-                                            }
-                                        >
-                                            <div className={"flex items-start gap-2"}>{qualification}</div>
+                                        <li key={index} className={"marker:text-primary"}>
+                                            <Text variant="body" className={"flex items-start gap-2"}>
+                                                {qualification}
+                                            </Text>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
                             <div className={"space-y-5"}>
-                                <h2
-                                    className={
-                                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
-                                    }
-                                >
-                                    Schwerpunkte
-                                </h2>
+                                <Heading level="h2">Schwerpunkte</Heading>
                                 <ul className={"list-disc space-y-2 sm:pl-5"}>
                                     {member.focusAreas.map((area, index) => (
-                                        <li
-                                            key={index}
-                                            className={
-                                                "text-md marker:text-primary text-secondary-text md:text-paragraph"
-                                            }
-                                        >
-                                            <div className={"flex items-start gap-2"}>{area}</div>
+                                        <li key={index} className={"marker:text-primary"}>
+                                            <Text variant="body" className={"flex items-start gap-2"}>
+                                                {area}
+                                            </Text>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
                             <div className={"space-y-5"}>
-                                <h2
-                                    className={
-                                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
-                                    }
-                                >
-                                    Ausbildung
-                                </h2>
+                                <Heading level="h2">Ausbildung</Heading>
                                 <ul className={"list-disc space-y-2 sm:pl-5"}>
                                     {member.education.map((item, index) => (
-                                        <li
-                                            key={index}
-                                            className={
-                                                "text-md marker:text-primary text-secondary-text md:text-paragraph"
-                                            }
-                                        >
-                                            <div className={"flex items-start gap-2"}>{item}</div>
+                                        <li key={index} className={"marker:text-primary"}>
+                                            <Text variant="body" className={"flex items-start gap-2"}>
+                                                {item}
+                                            </Text>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
                             <div className={"space-y-5"}>
-                                <h2
-                                    className={
-                                        "text-primary-text font-serif text-xl font-bold leading-tight tracking-tight md:text-2xl lg:text-3xl"
-                                    }
-                                >
-                                    Mitgliedschaften
-                                </h2>
+                                <Heading level="h2">Mitgliedschaften</Heading>
                                 <ul className={"list-disc space-y-2 sm:pl-5"}>
                                     {member.memberships.map((membership, index) => (
-                                        <li
-                                            key={index}
-                                            className={
-                                                "text-md text-secondary-text md:text-paragraph marker:text-primary"
-                                            }
-                                        >
-                                            <div className={"flex items-start gap-2"}>{membership}</div>
+                                        <li key={index} className={"marker:text-primary"}>
+                                            <Text variant="body" className={"flex items-start gap-2"}>
+                                                {membership}
+                                            </Text>
                                         </li>
                                     ))}
                                 </ul>
