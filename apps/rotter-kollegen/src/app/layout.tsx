@@ -48,7 +48,13 @@ export default function RootLayout({
                 )}
             >
                 <Header menu={navigationLinks} logo={<Logo />} logo2={<Logo2 />} logo3={<Logo3 />} />
-                <div className={"container mt-12 md:mt-[111.67px]"}>{children}</div>
+                {/* 
+                Updated spacing to account for fixed header:
+                - Mobile: pt-24 (96px) - accounts for mobile header height
+                - Desktop: lg:pt-32 (128px) - accounts for desktop header height
+                Using padding-top instead of margin-top for more reliable spacing
+                */}
+                <div className={"container pt-24 lg:pt-32"}>{children}</div>
                 <div className={"mt-14 md:mt-24"}>
                     <Footer contentSections={contentSections} administrativeSection={administrativeSection} />
                     <LocationSheet />
