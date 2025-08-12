@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
                 source: "/kosten",
                 destination: "/cost",
             },
+            {
+                source: "/kontakt-und-impressum",
+                destination: "/contactImprint",
+            },
         ];
     },
 };
