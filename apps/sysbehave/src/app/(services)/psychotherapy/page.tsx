@@ -159,8 +159,6 @@ export const metadata: Metadata = {
                     "@id": `${SEO_CONSTANTS.siteUrl}/psychotherapie/#webpage`,
                     url: `${SEO_CONSTANTS.siteUrl}/psychotherapie/`,
                     name: "psychotherapie - sysbehave",
-                    datePublished: "2023-02-11T10:17:00+01:00",
-                    dateModified: "2023-04-28T01:06:52+02:00",
                     isPartOf: { "@id": `${SEO_CONSTANTS.siteUrl}/#website` },
                     primaryImageOfPage: {
                         "@id": "/psychotherapy.png",
@@ -180,8 +178,6 @@ export const metadata: Metadata = {
                     "@type": "Article",
                     headline: "psychotherapie - sysbehave",
                     keywords: "psychotherapie",
-                    datePublished: "2023-02-11T10:17:00+01:00",
-                    dateModified: "2023-04-28T01:06:52+02:00",
                     author: { "@id": `${SEO_CONSTANTS.siteUrl}/#person`, name: "Dominik Rotter" },
                     publisher: { "@id": `${SEO_CONSTANTS.siteUrl}/#organization` },
                     description:

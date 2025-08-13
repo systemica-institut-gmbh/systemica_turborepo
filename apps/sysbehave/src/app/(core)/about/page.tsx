@@ -159,8 +159,6 @@ export const metadata: Metadata = {
                     "@id": `${SEO_CONSTANTS.siteUrl}/uber-mich/#webpage`,
                     url: `${SEO_CONSTANTS.siteUrl}/uber-mich/`,
                     name: "über mich - sysbehave",
-                    datePublished: "2023-02-11T10:22:17+01:00",
-                    dateModified: "2023-04-28T01:47:22+02:00",
                     isPartOf: { "@id": `${SEO_CONSTANTS.siteUrl}/#website` },
                     primaryImageOfPage: {
                         "@id": "/dominik_rotter.png",
@@ -180,8 +178,6 @@ export const metadata: Metadata = {
                     "@type": "Article",
                     headline: "über mich - sysbehave",
                     keywords: "über mich",
-                    datePublished: "2023-02-11T10:22:17+01:00",
-                    dateModified: "2023-04-28T01:47:22+02:00",
                     author: { "@id": `${SEO_CONSTANTS.siteUrl}/#person`, name: "Dominik Rotter" },
                     publisher: { "@id": `${SEO_CONSTANTS.siteUrl}/#organization` },
                     description:

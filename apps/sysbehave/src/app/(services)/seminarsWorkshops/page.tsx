@@ -5,10 +5,10 @@ import { Paragraph, StyledLink } from "@/components";
 
 export const metadata: Metadata = {
     // Page-specific metadata
-    title: "psychotherapie - sysbehave",
+    title: "Seminare und Workshops - sysbehave",
     description:
-        "Sysbehave bietet evidenzbasierte Psychotherapiedienste an, um Menschen mit psychischen Problemen zu helfen. Holen Sie sich noch heute die Hilfe, die Sie brauchen!",
-    keywords: "psychotherapie",
+        "Sysbehave bietet Seminare und Workshops an, um Ihrem Unternehmen zu helfen, klügere Entscheidungen schneller zu treffen...",
+    keywords: "Seminare und Workshops",
 
     // Common metadata from constants
     robots: SEO_CONSTANTS.robots,
@@ -16,17 +16,17 @@ export const metadata: Metadata = {
     openGraph: {
         locale: SEO_CONSTANTS.language,
         type: "article",
-        title: "psychotherapie - sysbehave",
+        title: "Seminare und Workshops - sysbehave",
         description:
-            "Sysbehave bietet evidenzbasierte Psychotherapiedienste an, um Menschen mit psychischen Problemen zu helfen. Holen Sie sich noch heute die Hilfe, die Sie brauchen!",
-        url: `${SEO_CONSTANTS.siteUrl}/psychotherapie/`,
+            "Sysbehave bietet Seminare und Workshops an, um Ihrem Unternehmen zu helfen, klügere Entscheidungen schneller zu treffen...",
+        url: `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/`,
         siteName: SEO_CONSTANTS.siteName,
         images: [
             {
-                url: "/psychotherapy.png",
+                url: "/seminars_workshops.png",
                 width: 306,
                 height: 306,
-                alt: "psychotherapie",
+                alt: "seminare-und-workshops",
                 type: "image/png",
             },
         ],
@@ -34,18 +34,18 @@ export const metadata: Metadata = {
 
     twitter: {
         card: "summary_large_image",
-        title: "psychotherapie - sysbehave",
+        title: "Seminare und Workshops - sysbehave",
         description:
-            "Sysbehave bietet evidenzbasierte Psychotherapiedienste an, um Menschen mit psychischen Problemen zu helfen. Holen Sie sich noch heute die Hilfe, die Sie brauchen!",
-        images: ["/psychotherapy.png"],
+            "Sysbehave bietet Seminare und Workshops an, um Ihrem Unternehmen zu helfen, klügere Entscheidungen schneller zu treffen...",
+        images: ["/seminars_workshops.png"],
         site: SEO_CONSTANTS.twitter.site,
         creator: SEO_CONSTANTS.twitter.creator,
     },
 
     alternates: {
-        canonical: `${SEO_CONSTANTS.siteUrl}/psychotherapie/`,
+        canonical: `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/`,
         languages: {
-            [SEO_CONSTANTS.language]: `${SEO_CONSTANTS.siteUrl}/psychotherapie/`,
+            [SEO_CONSTANTS.language]: `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/`,
         },
     },
 
@@ -125,15 +125,15 @@ export const metadata: Metadata = {
                 },
                 {
                     "@type": "ImageObject",
-                    "@id": "/psychotherapy.png",
-                    url: "/psychotherapy.png",
+                    "@id": "/seminars_workshops.png",
+                    url: "/seminars_workshops.png",
                     width: "200",
                     height: "200",
                     inLanguage: "en-US",
                 },
                 {
                     "@type": "BreadcrumbList",
-                    "@id": `${SEO_CONSTANTS.siteUrl}/psychotherapie/#breadcrumb`,
+                    "@id": `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/#breadcrumb`,
                     itemListElement: [
                         {
                             "@type": "ListItem",
@@ -147,50 +147,46 @@ export const metadata: Metadata = {
                             "@type": "ListItem",
                             position: "2",
                             item: {
-                                "@id": `${SEO_CONSTANTS.siteUrl}/psychotherapie/`,
-                                name: "psychotherapie",
+                                "@id": `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/`,
+                                name: "seminare-und-workshops",
                             },
                         },
                     ],
                 },
                 {
                     "@type": "WebPage",
-                    "@id": `${SEO_CONSTANTS.siteUrl}/psychotherapie/#webpage`,
-                    url: `${SEO_CONSTANTS.siteUrl}/psychotherapie/`,
-                    name: "psychotherapie - sysbehave",
-                    datePublished: "2023-02-11T10:17:00+01:00",
-                    dateModified: "2023-04-28T01:06:52+02:00",
+                    "@id": `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/#webpage`,
+                    url: `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/`,
+                    name: "Seminare und Workshops - sysbehave",
                     isPartOf: { "@id": `${SEO_CONSTANTS.siteUrl}/#website` },
                     primaryImageOfPage: {
-                        "@id": "/psychotherapy.png",
+                        "@id": "/seminars_workshops.png",
                     },
                     inLanguage: "en-US",
-                    breadcrumb: { "@id": `${SEO_CONSTANTS.siteUrl}/psychotherapie/#breadcrumb` },
+                    breadcrumb: { "@id": `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/#breadcrumb` },
                 },
                 {
                     "@type": "Person",
                     "@id": `${SEO_CONSTANTS.siteUrl}/#person`,
                     name: "Dominik Rotter",
-                    url: `${SEO_CONSTANTS.siteUrl}/psychotherapie/`,
+                    url: `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/`,
                     jobTitle: "Psychologischer Psychotherapeut",
                     worksFor: { "@id": `${SEO_CONSTANTS.siteUrl}/#organization` },
                 },
                 {
                     "@type": "Article",
-                    headline: "psychotherapie - sysbehave",
-                    keywords: "psychotherapie",
-                    datePublished: "2023-02-11T10:17:00+01:00",
-                    dateModified: "2023-04-28T01:06:52+02:00",
+                    headline: "Seminare und Workshops - sysbehave",
+                    keywords: "seminare-und-workshops",
                     author: { "@id": `${SEO_CONSTANTS.siteUrl}/#person`, name: "Dominik Rotter" },
                     publisher: { "@id": `${SEO_CONSTANTS.siteUrl}/#organization` },
                     description:
-                        "Sysbehave bietet evidenzbasierte Psychotherapiedienste an, um Menschen mit psychischen Problemen zu helfen. Holen Sie sich noch heute die Hilfe, die Sie brauchen!",
-                    name: "psychotherapie - sysbehave",
-                    "@id": `${SEO_CONSTANTS.siteUrl}/psychotherapie/#richSnippet`,
-                    isPartOf: { "@id": `${SEO_CONSTANTS.siteUrl}/psychotherapie/#webpage` },
-                    image: { "@id": "/psychotherapy.png" },
+                        "Sysbehave bietet Seminare und Workshops an, um Ihrem Unternehmen zu helfen, klügere Entscheidungen schneller zu treffen...",
+                    name: "Seminare und Workshops - sysbehave",
+                    "@id": `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/#richSnippet`,
+                    isPartOf: { "@id": `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/#webpage` },
+                    image: { "@id": "/seminars_workshops.png" },
                     inLanguage: "en-US",
-                    mainEntityOfPage: { "@id": `${SEO_CONSTANTS.siteUrl}/psychotherapie/#webpage` },
+                    mainEntityOfPage: { "@id": `${SEO_CONSTANTS.siteUrl}/seminare-und-workshops/#webpage` },
                 },
             ],
         }),

@@ -124,8 +124,6 @@ export const SEO_CONSTANTS = {
                 "@id": "https://sysbehave.de/#webpage",
                 url: pageData.pageUrl,
                 name: pageData.pageTitle,
-                datePublished: pageData.publishedDate,
-                dateModified: pageData.modifiedDate,
                 about: {
                     "@id": "https://sysbehave.de/#organization",
                 },

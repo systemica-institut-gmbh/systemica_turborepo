@@ -175,8 +175,6 @@ export const metadata: Metadata = {
                     "@type": "Article",
                     headline: "Psychotherapie Kosten - sysbehave",
                     keywords: "kosten",
-                    datePublished: "2023-02-11T10:19:40+01:00",
-                    dateModified: "2023-11-29T11:18:08+01:00",
                     author: { "@id": `${SEO_CONSTANTS.siteUrl}/#person`, name: "Dominik Rotter" },
                     publisher: { "@id": `${SEO_CONSTANTS.siteUrl}/#organization` },
                     description: "Die Kosten entsprechen der Gebührenordnung für Psychotherapeuten (GOP).",
