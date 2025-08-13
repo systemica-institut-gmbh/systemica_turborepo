@@ -20,14 +20,18 @@ const Banner = ({ title, subtitle, description, buttonText, buttonUrl, isGermany
     return (
         <section
             className={cn(
-                "bg-tertiary flex flex-col items-start justify-between gap-2 py-10 md:flex-row lg:px-20",
-                !items && "items-center px-0"
+                "bg-tertiary flex flex-col gap-2 py-10 md:flex-row md:justify-between lg:px-20",
+                // Different alignment based on whether items exist
+                items ? "items-start" : "items-center px-0"
             )}
         >
             <div
                 className={cn(
-                    "flex flex-col items-start gap-4 md:w-1/2",
-                    !items && "px-6 md:w-full md:items-center md:px-32 md:text-center"
+                    "flex flex-col gap-4",
+                    // When no items: center everything and full width
+                    !items && "items-center px-6 text-center md:w-full md:px-32",
+                    // When items exist: start alignment and half width on md+
+                    items && "items-start md:w-1/2"
                 )}
             >
                 <Heading level="h2" className="mb-1">
@@ -55,7 +59,7 @@ const Banner = ({ title, subtitle, description, buttonText, buttonUrl, isGermany
                 )}
             </div>
             {items && (
-                <div className={cn(items && "md:w-1/3")}>
+                <div className="md:w-1/3">
                     <ul className={"flex flex-col space-y-2 text-sm font-medium"}>
                         {items.map((item, idx) => (
                             <li className={"flex items-center"} key={idx}>
