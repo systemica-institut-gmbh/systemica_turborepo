@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { SEO_CONSTANTS } from "@/constants/seo";
-import { StyledLink } from "@/components/ui";
+import { StyledLink } from "@/components";
 
 export const metadata: Metadata = {
     // Page-specific metadata

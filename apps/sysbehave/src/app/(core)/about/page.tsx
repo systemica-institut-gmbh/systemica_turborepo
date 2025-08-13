@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { SEO_CONSTANTS } from "@/constants/seo";
 import HeroSection from "@/components/heroSection";
 import ListSection from "@/components/listSection";
-import { Paragraph, StrongText, StyledLink } from "@/components/ui";
+import { Paragraph, StrongText, StyledLink } from "@/components";
 
 export const metadata: Metadata = {
     // Page-specific metadata

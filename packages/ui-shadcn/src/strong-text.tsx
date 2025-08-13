@@ -1,13 +1,13 @@
-import { ReactNode } from "react";
+import React, { ReactNode } from "react";
 
-interface ParagraphProps {
+interface StrongTextProps {
     children: ReactNode;
     className?: string;
     align?: "left" | "center" | "right";
 }
 
-const Paragraph = ({ children, className = "", align = "left" }: ParagraphProps) => {
-    const baseClasses = "text-lg leading-[24px]";
+const StrongText = ({ children, className = "", align = "left" }: StrongTextProps) => {
+    const baseClasses = "font-bold";
 
     const alignClasses = {
         left: "text-left",
@@ -20,4 +20,4 @@ const Paragraph = ({ children, className = "", align = "left" }: ParagraphProps)
     return <p className={combinedClasses}>{children}</p>;
 };
 
-export default Paragraph;
+export default StrongText;

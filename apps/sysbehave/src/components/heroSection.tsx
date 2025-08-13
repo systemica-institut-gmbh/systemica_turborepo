@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Heading from "@/components/ui/heading";
+import Heading from "@repo/ui-shadcn/heading";
 
 interface HeroSectionProps {
     imageSrc: string;
