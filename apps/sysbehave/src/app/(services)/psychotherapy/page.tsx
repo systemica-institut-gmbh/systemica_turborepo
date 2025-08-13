@@ -237,8 +237,8 @@ export default function PsychotherapyPage() {
                         ]}
                         spacing="tight"
                     />
-                    <Paragraph className="pt-1 font-semibold">Ablauf</Paragraph>
                 </div>
+                <Paragraph className="font-semibold">Ablauf</Paragraph>
                 <Paragraph>
                     Falls Sie eine Zusammenarbeit mit mir wünschen, können Sie mich jederzeit kontaktieren. Nach einem
                     Erstgespräch gebe ich Ihnen eine Einschätzung, ob ich Ihnen weiterhelfen kann. Im Anschluss erfolgt
@@ -252,11 +252,7 @@ export default function PsychotherapyPage() {
                 </Paragraph>
                 <Paragraph>
                     Alle psychotherapeutischen Sitzungen dauern ca. 50min und unterliegen selbstredend der{" "}
-                    <StyledLink
-                        href="https://en.wikipedia.org/wiki/Psychotherapy"
-                        target="_blank"
-                        className="underline"
-                    >
+                    <StyledLink href="/familientherapie" className="underline">
                         therapeutischen
                     </StyledLink>{" "}
                     Schweigepflicht.

@@ -249,7 +249,7 @@ export default function TherapyCounselingPage() {
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
                 {/* Services Grid - Centered */}
                 <div className="flex justify-center">
-                    <div className="grid max-w-4xl grid-cols-1 gap-7 px-10 md:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid max-w-4xl grid-cols-1 gap-7 px-0 md:grid-cols-4 lg:grid-cols-4 lg:px-10">
                         {services.map((service, index) => (
                             <StyledLink href={service.url} key={index}>
                                 <div className="bg-image-bg-dark flex w-full items-center justify-center p-8">

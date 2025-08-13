@@ -375,7 +375,7 @@ export default function CostPage() {
                     </div>
                 </div>
             </HeroSection>
-            <div className="mx-auto mt-[-50px] max-w-[790px] pb-32">
+            <div className="mx-auto mt-[-50px] max-w-[840px] px-[25px] pb-32">
                 <PricingTable items={items} />
             </div>
         </>

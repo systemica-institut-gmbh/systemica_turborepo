@@ -393,6 +393,7 @@ export default function ContactImprintPage() {
                     <p>
                         <StyledLink
                             className="underline"
+                            target="_blank"
                             href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html"
                         >
                             https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/
