@@ -47,7 +47,7 @@ const contactInfo: ContactInfo[] = [
 // Emergency Section Component
 const EmergencySection = () => {
     return (
-        <Card className="rounded-md border border-red-200 bg-red-50 p-4 dark:border-red-800 dark:bg-red-950">
+        <Card className="rounded-none border border-red-200 bg-red-50 p-4 dark:border-red-800 dark:bg-red-950">
             <CardContent className="p-0">
                 <div className="flex items-start space-x-3">
                     <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-600 dark:text-red-400" />
@@ -175,7 +175,7 @@ export default function KontaktPage() {
                         <div className="space-y-6">
                             <div className="space-y-4">
                                 {contactInfo.map((info, index) => (
-                                    <Card key={index} className="border-0 shadow-none">
+                                    <Card key={index} className="rounded-none border-0 shadow-none">
                                         <CardContent className="p-6">
                                             <div className="flex items-start gap-4">
                                                 <div className="text-primary flex h-12 w-12 flex-shrink-0 items-center justify-center">
@@ -187,7 +187,7 @@ export default function KontaktPage() {
                                                             {info.title}
                                                         </h3>
                                                         {info.badge && (
-                                                            <span className="bg-primary/10 text-primary rounded-full px-2 py-1 text-sm font-medium">
+                                                            <span className="bg-primary/10 text-primary px-2 py-1 text-sm font-medium">
                                                                 {info.badge}
                                                             </span>
                                                         )}
@@ -215,7 +215,7 @@ export default function KontaktPage() {
                         </div>
 
                         {/* Contact Form */}
-                        <Card className="border-0 bg-transparent shadow-none" id="contact-form">
+                        <Card className="rounded-none border-0 bg-transparent shadow-none" id="contact-form">
                             <CardHeader>
                                 <CardTitle className="text-primary-text text-xl font-semibold">
                                     Nachricht senden
@@ -246,7 +246,7 @@ export default function KontaktPage() {
                                                         id="anrede"
                                                         value={formData.anrede}
                                                         onChange={(e) => handleInputChange("anrede", e.target.value)}
-                                                        className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary h-10 w-full appearance-none rounded-md border px-3 py-2 pr-8 text-sm focus:outline-none focus:ring-1 md:text-base ${errors.anrede ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                        className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary h-10 w-full appearance-none rounded-none border px-3 py-2 pr-8 text-sm focus:outline-none focus:ring-1 md:text-base ${errors.anrede ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
                                                         required
                                                         aria-describedby={errors.anrede ? "anrede-error" : undefined}
                                                     >
@@ -276,7 +276,7 @@ export default function KontaktPage() {
                                                     value={formData.vorname}
                                                     onChange={(e) => handleInputChange("vorname", e.target.value)}
                                                     placeholder="Ihr Vorname"
-                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary text-sm md:text-base ${errors.vorname ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary rounded-none text-sm md:text-base ${errors.vorname ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
                                                     required
                                                     aria-describedby={errors.vorname ? "vorname-error" : undefined}
                                                 />
@@ -299,7 +299,7 @@ export default function KontaktPage() {
                                                     value={formData.nachname}
                                                     onChange={(e) => handleInputChange("nachname", e.target.value)}
                                                     placeholder="Ihr Nachname"
-                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary text-sm md:text-base ${errors.nachname ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary rounded-none text-sm md:text-base ${errors.nachname ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
                                                     required
                                                     aria-describedby={errors.nachname ? "nachname-error" : undefined}
                                                 />
@@ -334,7 +334,7 @@ export default function KontaktPage() {
                                                     value={formData.telefon}
                                                     onChange={handlePhoneInput}
                                                     placeholder="Ihre Telefonnummer"
-                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary text-sm md:text-base ${errors.telefon ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary rounded-none text-sm md:text-base ${errors.telefon ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
                                                     required
                                                     aria-describedby={errors.telefon ? "telefon-error" : undefined}
                                                 />
@@ -358,7 +358,7 @@ export default function KontaktPage() {
                                                     value={formData.email}
                                                     onChange={(e) => handleInputChange("email", e.target.value)}
                                                     placeholder="Ihre E-Mail-Adresse"
-                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary text-sm md:text-base ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary rounded-none text-sm md:text-base ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
                                                     required
                                                     aria-describedby={errors.email ? "email-error" : undefined}
                                                 />
@@ -382,7 +382,7 @@ export default function KontaktPage() {
                                                 value={formData.standort}
                                                 onChange={(e) => handleInputChange("standort", e.target.value)}
                                                 placeholder="Ulm, Stuttgart oder Karlsruhe"
-                                                className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary text-sm md:text-base ${errors.standort ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary rounded-none text-sm md:text-base ${errors.standort ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
                                                 required
                                                 aria-describedby={errors.standort ? "standort-error" : undefined}
                                             />
@@ -411,7 +411,7 @@ export default function KontaktPage() {
                                                     value={formData.leistung}
                                                     onChange={(e) => handleInputChange("leistung", e.target.value)}
                                                     placeholder="Gewünschte Leistung eingeben"
-                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary text-sm md:text-base ${errors.leistung ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary rounded-none text-sm md:text-base ${errors.leistung ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
                                                     required
                                                     aria-describedby={
                                                         errors.leistung ? "leistung-error" : "leistung-help"
@@ -445,7 +445,7 @@ export default function KontaktPage() {
                                                     onChange={(e) => handleInputChange("nachricht", e.target.value)}
                                                     placeholder="Teilen Sie uns weitere Details zu Ihrem Anliegen mit..."
                                                     rows={4}
-                                                    className="border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary resize-none text-sm md:text-base"
+                                                    className="border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary resize-none rounded-none text-sm md:text-base"
                                                 />
                                             </div>
                                         </div>
@@ -454,7 +454,7 @@ export default function KontaktPage() {
                                     {/* Status Messages */}
                                     {submitStatus === "success" && (
                                         <div
-                                            className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 p-3 dark:border-green-800 dark:bg-green-950"
+                                            className="flex items-center gap-2 rounded-none border border-green-200 bg-green-50 p-3 dark:border-green-800 dark:bg-green-950"
                                             role="alert"
                                             aria-live="polite"
                                         >
@@ -467,7 +467,7 @@ export default function KontaktPage() {
 
                                     {submitStatus === "error" && (
                                         <div
-                                            className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 dark:border-red-800 dark:bg-red-950"
+                                            className="flex items-center gap-2 rounded-none border border-red-200 bg-red-50 p-3 dark:border-red-800 dark:bg-red-950"
                                             role="alert"
                                             aria-live="polite"
                                         >
@@ -489,7 +489,7 @@ export default function KontaktPage() {
                                         >
                                             {isSubmitting ? (
                                                 <div className="flex items-center gap-4">
-                                                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                                                    <div className="h-4 w-4 animate-spin border-2 border-current border-t-transparent" />
                                                     <span>Nachricht wird gesendet...</span>
                                                 </div>
                                             ) : (
