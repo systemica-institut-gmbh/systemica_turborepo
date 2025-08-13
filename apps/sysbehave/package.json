@@ -9,8 +9,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@repo/ui-shadcn": "workspace:*",
-    "@repo/ui-shadcnblocks": "workspace:*",
     "next": "15.4.6",
     "react": "19.1.0",
     "react-dom": "19.1.0"

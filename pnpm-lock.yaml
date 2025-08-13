@@ -984,12 +984,6 @@ importers:
 
   apps/sysbehave:
     dependencies:
-      '@repo/ui-shadcn':
-        specifier: workspace:*
-        version: link:../../packages/ui-shadcn
-      '@repo/ui-shadcnblocks':
-        specifier: workspace:*
-        version: link:../../packages/ui-shadcnblocks
       next:
         specifier: 15.4.6
         version: 15.4.6(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0)
