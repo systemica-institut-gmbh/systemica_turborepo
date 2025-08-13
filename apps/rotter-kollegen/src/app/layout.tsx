@@ -16,14 +16,14 @@ import { Logo3 } from "@/components/logo3";
 const inter = Inter({
     subsets: ["latin"],
     variable: "--font-inter",
-    weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
+    weight: ["300", "400", "500", "600", "700"],
     display: "swap",
 });
 
 const sourceserif = Source_Serif_4({
     subsets: ["latin"],
     variable: "--font-source-serif",
-    weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
+    weight: ["300", "400", "500", "600", "700"],
     display: "swap",
 });
 
