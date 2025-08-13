@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 interface StyledLinkProps {
     href: string;
     children: React.ReactNode;
@@ -12,9 +10,9 @@ const StyledLink = ({ href, children, className = "", target }: StyledLinkProps)
     const combinedClasses = `${baseClasses} ${className}`.trim();
 
     return (
-        <Link href={href} className={combinedClasses} target={target}>
+        <a href={href} className={combinedClasses} target={target}>
             {children}
-        </Link>
+        </a>
     );
 };
 
