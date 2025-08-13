@@ -19,7 +19,7 @@ export default function PricingTable({ items, className = "" }: PricingTableProp
         <div className={`overflow-x-auto ${className}`}>
             <table className="border-border w-full border-collapse border">
                 <thead>
-                    <tr className="border-b-[3px] border-b-[#207aff] text-[17px] text-[#000]">
+                    <tr className="text-heading-text border-b-table-border-primary border-b-[3px] text-[17px]">
                         <th className="border-border border px-2 py-[9.5px] text-center font-bold">Ziffer</th>
                         <th className="border-border border px-2 py-[9.5px] text-left font-bold">Beschreibung</th>
                         <th className="border-border border px-2 py-[9.5px] text-center font-bold">Einheit</th>
@@ -32,7 +32,7 @@ export default function PricingTable({ items, className = "" }: PricingTableProp
                 </thead>
                 <tbody>
                     {items.map((item, index) => (
-                        <tr key={index} className="text-table-body bg-white text-[17px]">
+                        <tr key={index} className="text-table-body bg-background text-[17px]">
                             <td className="border-border border px-2 py-[9.5px] text-center align-top">{item.code}</td>
                             <td className="border-border border px-2 py-[9.5px] text-left align-top">
                                 {item.description}

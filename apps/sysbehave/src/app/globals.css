@@ -9,6 +9,8 @@
   --color-background: var(--background);
   --color-border: var(--border);
   --color-table-body: var(--table-body);
+  --color-image-bg-dark: var(--image-bg-dark);
+  --color-table-border-primary: var(--table-border-primary);
 }
 
 :root {
@@ -20,37 +22,19 @@
   --background: #ffffff;
   --border: #d6d8dc;
   --table-body: #6f7680;
+  --image-bg-dark: #f2f2f2;
+  --table-border-primary: #207aff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Dark theme colors - same as light for now, you can change later */
-    --primary: #255FDD;
-    --heading-text: #1A202C;
-    --body-text: #2D3748;
-    --image-bg: #f2f2f2;
-    --background: #ffffff;
-    --border: #d6d8dc;
-    --table-body: #6f7680;
-  }
-}
-
-@layer base {
-  body {
-    @apply bg-background text-body-text;
-    font-weight: 400;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-weight: 600;
-  }
-  
-  p, span, a, nav a {
-    font-weight: 400;
-  }
-}
-
-/* Fallback utility */
-.bg-image-bg {
-  background-color: #f2f2f2 !important;
+/* Dark theme colors - matching image 1 (true black background) */
+.dark {
+  --primary: #3296ff;
+  --heading-text: #FFFFFF;
+  --body-text: #FFFFFF;
+  --image-bg: #f2f2f2;
+  --background: #000000;
+  --border: #ffffff;
+  --table-body: #CCCCCC;
+  --image-bg-dark: #373636;
+  --table-border-primary: #ffffff;
 }

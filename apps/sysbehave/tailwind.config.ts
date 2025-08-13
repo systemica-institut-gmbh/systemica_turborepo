@@ -8,6 +8,7 @@ module.exports = {
         "../../packages/ui-shadcn/src/**/*.{js,ts,jsx,tsx,mdx}",
         "../../packages/ui-shadcnblocks/src/components/**/*.{js,ts,jsx,tsx,mdx}",
     ],
+    darkMode: "class", // Enable dark mode with class strategy
     theme: {
         extend: {},
     },
