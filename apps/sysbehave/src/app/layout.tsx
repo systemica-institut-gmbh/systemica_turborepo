@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     title: "sysbehave - Privatpraxis für Psychotherapie, Beratung & Coaching",
     description:
         "Sysbehave ist ein innovatives psychotherapeutisches Programm, das Unterstützung und Techniken zur Verbesserung Ihrer psychischen Gesundheit bietet. Erfahren Sie heute mehr!",
+    icons: {
+        icon: "/favicon.svg",
+    },
 };
 
 export default function RootLayout({
