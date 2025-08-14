@@ -6,8 +6,8 @@ import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import Content from "@/components/shared/content";
 
-import { services } from "@/config/services"; // Use your existing service imports
-import { locationsData, getLocationById } from "@/config/location"; // Use your existing location imports
+import { services } from "@/config/services";
+import { locationsData, getLocationById } from "@/config/location";
 import { processServiceData } from "@/lib/content-processor";
 
 interface ServiceLocationPageProps {
