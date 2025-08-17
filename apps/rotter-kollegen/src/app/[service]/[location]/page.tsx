@@ -72,41 +72,32 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
     const secondHalf = processedData.sections.slice(midpoint);
 
     return (
-        <>
+        <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
             {/* First half of content */}
-            <div className="container mx-auto px-8 sm:px-14 lg:px-16">
-                <div className="mx-auto my-10 grid gap-10 overflow-x-hidden lg:px-10">
-                    {firstHalf.map((section, idx) => (
-                        <Content key={idx} title={section.title} content={section.content} />
-                    ))}
-                </div>
+            <div className={"space-y-10"}>
+                {firstHalf.map((section, idx) => (
+                    <Content key={idx} title={section.title} content={section.content} />
+                ))}
             </div>
 
             {/* Banner section (if exists) */}
             {processedData.banner && (
-                <div className="bg-[--accent]">
-                    <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
-                        <div className={"space-y-10"}>
-                            <Banner
-                                title={processedData.banner.title}
-                                subtitle={processedData.banner.subtitle}
-                                description={processedData.banner.description}
-                                buttonText={processedData.banner.buttonText}
-                                buttonUrl={processedData.banner.buttonUrl}
-                            />
-                        </div>
-                    </div>
-                </div>
+                <Banner
+                    title={processedData.banner.title}
+                    subtitle={processedData.banner.subtitle}
+                    description={processedData.banner.description}
+                    buttonText={processedData.banner.buttonText}
+                    buttonUrl={processedData.banner.buttonUrl}
+                    isGermany={true}
+                />
             )}
 
             {/* Second half of content */}
             {secondHalf.length > 0 && (
-                <div className="container mx-auto px-8 sm:px-14 lg:px-16">
-                    <div className="mx-auto my-10 grid gap-10 overflow-x-hidden lg:px-10">
-                        {secondHalf.map((section, idx) => (
-                            <Content key={idx} title={section.title} content={section.content} />
-                        ))}
-                    </div>
+                <div className={"space-y-10"}>
+                    {secondHalf.map((section, idx) => (
+                        <Content key={idx} title={section.title} content={section.content} />
+                    ))}
                 </div>
             )}
 
@@ -120,6 +111,55 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
                     { text: "Therapie-und Beratungsangebote", href: "/therapie-beratung" },
                 ]}
             />
-        </>
+        </div>
+        // <>
+        //     {/* First half of content */}
+        //     <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
+        //         <div className={"space-y-10"}>
+        //             {firstHalf.map((section, idx) => (
+        //                 <Content key={idx} title={section.title} content={section.content} />
+        //             ))}
+        //         </div>
+        //     </div>
+
+        //     {/* Banner section (if exists) */}
+        //     {processedData.banner && (
+        //         <div className="bg-[--accent]">
+        //             <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
+        //                 <div className={"space-y-10"}>
+        //                     <Banner
+        //                         title={processedData.banner.title}
+        //                         subtitle={processedData.banner.subtitle}
+        //                         description={processedData.banner.description}
+        //                         buttonText={processedData.banner.buttonText}
+        //                         buttonUrl={processedData.banner.buttonUrl}
+        //                     />
+        //                 </div>
+        //             </div>
+        //         </div>
+        //     )}
+
+        //     {/* Second half of content */}
+        //     {secondHalf.length > 0 && (
+        //         <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
+        //             <div className={"space-y-10"}>
+        //                 {secondHalf.map((section, idx) => (
+        //                     <Content key={idx} title={section.title} content={section.content} />
+        //                 ))}
+        //             </div>
+        //         </div>
+        //     )}
+
+        //     {/* Footer banner */}
+        //     <FooterBanner
+        //         title="Sie haben Fragen? Nutzen Sie unser Kontaktformular oder rufen Sie uns an."
+        //         boosterKeywords={["Kontaktformular", "rufen"]}
+        //         links={[
+        //             { text: "Ambulanz", href: "/ambulanz" },
+        //             { text: "Psychotherapie", href: "/psychotherapie" },
+        //             { text: "Therapie-und Beratungsangebote", href: "/therapie-beratung" },
+        //         ]}
+        //     />
+        // </>
     );
 }

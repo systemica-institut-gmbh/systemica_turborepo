@@ -290,29 +290,41 @@ const UnderlineLink = ({
     href: string;
     underlined?: boolean;
     onClick?: () => void;
-}) => (
-    <span className={"group relative ml-4"}>
-        <Link
-            href={href}
-            className="relative inline-block transition-all duration-200"
-            onClick={onClick}
-            style={{
-                // Use multiple text-shadows to simulate bold without any layout changes
-                textShadow: underlined ? "0.5px 0 0 currentColor, -0.5px 0 0 currentColor" : "none",
-                // Ensure no font-weight changes that could cause layout shift
-                fontWeight: "inherit",
-            }}
-        >
-            {glowing && <GlowingDot variant={"secondary"} />}
-            {children}
-            <span
-                className={
-                    "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
+}) => {
+    const [mounted, setMounted] = React.useState(false);
+
+    React.useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    return (
+        <span className={"group relative ml-4"}>
+            <Link
+                href={href}
+                className="relative inline-block transition-all duration-200"
+                onClick={onClick}
+                style={
+                    mounted
+                        ? {
+                              // Use multiple text-shadows to simulate bold without any layout changes
+                              textShadow: underlined ? "0.5px 0 0 currentColor, -0.5px 0 0 currentColor" : "none",
+                              // Ensure no font-weight changes that could cause layout shift
+                              fontWeight: "inherit",
+                          }
+                        : {}
                 }
-            />
-        </Link>
-    </span>
-);
+            >
+                {glowing && <GlowingDot variant={"secondary"} />}
+                {children}
+                <span
+                    className={
+                        "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
+                    }
+                />
+            </Link>
+        </span>
+    );
+};
 
 const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void, currentPath: string) => {
     if (item.items) {
