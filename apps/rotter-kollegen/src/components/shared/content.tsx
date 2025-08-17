@@ -1,4 +1,5 @@
 import React from "react";
+import { Heading, Text } from "@/components/ui/typography";
 
 interface ContentItem {
     type: string;
@@ -15,21 +16,29 @@ interface ContentProps {
 export default function Content({ title, content }: ContentProps) {
     return (
         <div className={"flex flex-col gap-10"}>
-            {title && <h1 className={"text-2xl font-semibold md:w-1/2"}>{title}</h1>}
+            {title && (
+                <Heading level="h2" className="md:w-1/2">
+                    {title}
+                </Heading>
+            )}
+
+            {/* Two-column layout with homepage typography */}
             <div className={"gap-20 md:columns-2"}>
                 {content.map((item, index) => {
                     if (item.type === "text") {
                         return (
-                            <p
-                                className={`text-sm text-gray-700 md:text-base ${index < content.length - 1 && "mb-10"}`}
+                            <Text
+                                as="p"
+                                variant="paragraph"
+                                className={`text-secondary-text ${index < content.length - 1 && "mb-10"}`}
                                 key={index}
                             >
                                 {item.text}
-                            </p>
+                            </Text>
                         );
                     } else if (item.type === "list" && item.listItems) {
                         return (
-                            <ul key={index} className={"list-disc pl-6 text-sm text-gray-700 md:text-base"}>
+                            <ul key={index} className={"list-disc space-y-2 pl-6"}>
                                 {item.listItems.map((listItem, liIndex) => {
                                     const colonIndex = listItem.indexOf(":");
                                     if (colonIndex !== -1) {
@@ -37,12 +46,20 @@ export default function Content({ title, content }: ContentProps) {
                                         const restPart = listItem.slice(colonIndex + 1);
                                         return (
                                             <li key={liIndex}>
-                                                <span className={"font-semibold"}>{boldPart}:</span>
-                                                {restPart}
+                                                <Text as="span" variant="paragraph" className="text-secondary-text">
+                                                    <span className={"font-semibold"}>{boldPart}:</span>
+                                                    {restPart}
+                                                </Text>
                                             </li>
                                         );
                                     } else {
-                                        return <li key={liIndex}>{listItem}</li>;
+                                        return (
+                                            <li key={liIndex}>
+                                                <Text as="span" variant="paragraph" className="text-secondary-text">
+                                                    {listItem}
+                                                </Text>
+                                            </li>
+                                        );
                                     }
                                 })}
                             </ul>
