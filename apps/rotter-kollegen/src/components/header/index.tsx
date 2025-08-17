@@ -292,7 +292,17 @@ const UnderlineLink = ({
     onClick?: () => void;
 }) => (
     <span className={"group relative ml-4"}>
-        <Link href={href} className={cn("relative inline-block", underlined && "font-semibold")} onClick={onClick}>
+        <Link
+            href={href}
+            className="relative inline-block transition-all duration-200"
+            onClick={onClick}
+            style={{
+                // Use multiple text-shadows to simulate bold without any layout changes
+                textShadow: underlined ? "0.5px 0 0 currentColor, -0.5px 0 0 currentColor" : "none",
+                // Ensure no font-weight changes that could cause layout shift
+                fontWeight: "inherit",
+            }}
+        >
             {glowing && <GlowingDot variant={"secondary"} />}
             {children}
             <span
