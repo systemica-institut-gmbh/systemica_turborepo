@@ -89,72 +89,45 @@ const sections = [
 
 export default function PrivatePsychotherapie() {
     return (
-        <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
-            <div className={"space-y-10"}>
-                {sections.slice(0, 3).map((section, idx) => (
-                    <Content key={idx} title={section.title} content={section.content} />
-                ))}
+        <div className="relative">
+            {/* Main content with container */}
+            <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
+                <div className={"space-y-10"}>
+                    {sections.slice(0, 3).map((section, idx) => (
+                        <Content key={idx} title={section.title} content={section.content} />
+                    ))}
+                </div>
+
+                <Banner
+                    title={"Psydot® - Psychotherapeutische Privatpraxis in Ulm, Stuttgart und Karlsruhe"}
+                    description={
+                        "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler:innen schnelle Hilfe bei psychischen Problemen und Schwierigkeiten."
+                    }
+                    subtitle={"Psychotherapie, Beratung und Coaching gemeinsam gestalten"}
+                    buttonText={"Zur Terminvereinbarung"}
+                    buttonUrl={"/kontakt"}
+                    isGermany={true}
+                />
+
+                <div className={"space-y-10"}>
+                    {sections.slice(3).map((section, idx) => (
+                        <Content key={idx + 3} title={section.title} content={section.content} />
+                    ))}
+                </div>
             </div>
 
-            <Banner
-                title={"Psydot® - Psychotherapeutische Privatpraxis in Ulm, Stuttgart und Karlsruhe"}
-                description={
-                    "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler:innen schnelle Hilfe bei psychischen Problemen und Schwierigkeiten."
-                }
-                subtitle={"Psychotherapie, Beratung und Coaching gemeinsam gestalten"}
-                buttonText={"Zur Terminvereinbarung"}
-                buttonUrl={"/kontakt"}
-                isGermany={true}
-            />
-
-            <div className={"space-y-10"}>
-                {sections.slice(3).map((section, idx) => (
-                    <Content key={idx + 3} title={section.title} content={section.content} />
-                ))}
+            {/* Footer banner - positioned to connect directly with footer */}
+            <div className="-mb-14 mt-14 md:-mb-24 md:mt-24">
+                <FooterBanner
+                    title="Sie haben Fragen? Nutzen Sie unser Kontaktformular oder rufen Sie uns an."
+                    boosterKeywords={["Kontaktformular", "rufen"]}
+                    links={[
+                        { text: "Ambulanz", href: "/ambulanz" },
+                        { text: "Psychotherapie", href: "/psychotherapie" },
+                        { text: "Therapie-und Beratungsangebote", href: "/therapie-beratung" },
+                    ]}
+                />
             </div>
-
-            <FooterBanner
-                title="Sie haben Fragen? Nutzen Sie unser Kontaktformular oder rufen Sie uns an."
-                boosterKeywords={["Kontaktformular", "rufen"]}
-                links={[
-                    { text: "Ambulanz", href: "/ambulanz" },
-                    { text: "Psychotherapie", href: "/psychotherapie" },
-                    { text: "Therapie-und Beratungsangebote", href: "/therapie-beratung" },
-                ]}
-            />
         </div>
-        // <>
-        //     <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
-        //         <div className={"space-y-10"}>
-        //             {sections.slice(0, 3).map((section, idx) => (
-        //                 <Content key={idx} title={section.title} content={section.content} />
-        //             ))}
-        //         </div>
-        //     </div>
-
-        //     <div className={"bg-[--accent]"}>
-        //         <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
-        //             <div className={"space-y-10"}>
-        //                 <Banner
-        //                     title={"Psydot® - Psychotherapeutische Privatpraxis in Ulm, Stuttgart und Karlsruhe"}
-        //                     description={
-        //                         "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler:innen schnelle Hilfe bei psychischen Problemen und Schwierigkeiten."
-        //                     }
-        //                     subtitle={"Psychotherapie, Beratung und Coaching gemeinsam gestalten"}
-        //                     buttonText={"Zur Terminvereinbarung"}
-        //                     buttonUrl={"/kontakt"}
-        //                 />
-        //             </div>
-        //         </div>
-        //     </div>
-
-        //     <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
-        //         <div className={"space-y-10"}>
-        //             {sections.slice(3).map((section, idx) => (
-        //                 <Content key={idx} title={section.title} content={section.content} />
-        //             ))}
-        //         </div>
-        //     </div>
-        // </>
     );
 }

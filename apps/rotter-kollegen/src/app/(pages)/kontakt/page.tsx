@@ -142,16 +142,16 @@ export default function KontaktPage() {
                 <div className="space-y-10">
                     {/* Header */}
                     <div className="text-center">
-                        <h1 className="text-primary-text text-2xl font-semibold">Kontakt</h1>
+                        <h1 className="text-primary-text font-serif text-3xl font-semibold md:text-4xl">Kontakt</h1>
                         <p className="text-secondary-text mx-auto mt-4 max-w-2xl text-sm text-gray-700 md:text-base">
                             Sie suchen psychologischen Beistand? Wir freuen uns auf Ihre Mitteilung und nehmen für eine
                             Terminvereinbarung gerne mit Ihnen Kontakt auf.
                         </p>
                     </div>
 
-                    <div className="grid gap-12 lg:grid-cols-2">
+                    <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
                         {/* Contact Information */}
-                        <div className="space-y-6">
+                        <div className="space-y-6 text-left">
                             <div className="space-y-4">
                                 {contactInfo.map((info, index) => (
                                     <Card key={index} className="border-0 shadow-none">
@@ -214,16 +214,16 @@ export default function KontaktPage() {
 
                         {/* Contact Form */}
                         <Card className="border-0 bg-transparent shadow-none" id="contact-form">
-                            <CardHeader>
-                                <CardTitle className="text-primary-text text-xl font-semibold">
-                                    Nachricht senden
-                                </CardTitle>
-                                <p className="text-secondary-text text-sm md:text-base">
-                                    Für die Kontaktaufnahme benötigen wir folgende Angaben von Ihnen. Wir melden uns
-                                    zeitnah bei Ihnen zurück.
-                                </p>
-                            </CardHeader>
-                            <CardContent>
+                            <CardContent className="p-0 text-left">
+                                <div className="mb-6">
+                                    <h2 className="text-primary-text mb-2 text-left text-xl font-semibold">
+                                        Nachricht senden
+                                    </h2>
+                                    <p className="text-secondary-text text-left text-sm md:text-base">
+                                        Für die Kontaktaufnahme benötigen wir folgende Angaben von Ihnen. Wir melden uns
+                                        zeitnah bei Ihnen zurück.
+                                    </p>
+                                </div>
                                 <div className="space-y-6">
                                     {/* Personal Information Section */}
                                     <div className="space-y-4">
@@ -235,7 +235,7 @@ export default function KontaktPage() {
                                             <div className="space-y-2">
                                                 <Label
                                                     htmlFor="anrede"
-                                                    className="text-secondary-text text-semi-bold text-sm md:text-base"
+                                                    className="text-secondary-text text-semi-bold text-left text-sm md:text-base"
                                                 >
                                                     Anrede *
                                                 </Label>
@@ -244,7 +244,7 @@ export default function KontaktPage() {
                                                         id="anrede"
                                                         value={formData.anrede}
                                                         onChange={(e) => handleInputChange("anrede", e.target.value)}
-                                                        className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary h-10 w-full appearance-none border px-3 py-2 pr-8 text-sm focus:outline-none focus:ring-1 md:text-base ${errors.anrede ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                        className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary h-10 w-full appearance-none rounded-md border px-3 py-2 pr-8 text-sm focus:outline-none focus:ring-1 md:text-base ${errors.anrede ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
                                                         required
                                                         aria-describedby={errors.anrede ? "anrede-error" : undefined}
                                                     >
@@ -265,7 +265,7 @@ export default function KontaktPage() {
                                             <div className="space-y-2">
                                                 <Label
                                                     htmlFor="vorname"
-                                                    className="text-secondary-text text-semi-bold text-sm md:text-base"
+                                                    className="text-secondary-text text-semi-bold text-left text-sm md:text-base"
                                                 >
                                                     Vorname *
                                                 </Label>
@@ -288,7 +288,7 @@ export default function KontaktPage() {
                                             <div className="space-y-2">
                                                 <Label
                                                     htmlFor="nachname"
-                                                    className="text-secondary-text text-semi-bold text-sm md:text-base"
+                                                    className="text-secondary-text text-semi-bold text-left text-sm md:text-base"
                                                 >
                                                     Nachname *
                                                 </Label>
@@ -322,7 +322,7 @@ export default function KontaktPage() {
                                             <div className="space-y-2">
                                                 <Label
                                                     htmlFor="telefon"
-                                                    className="text-secondary-text text-semi-bold text-sm md:text-base"
+                                                    className="text-secondary-text text-semi-bold text-left text-sm md:text-base"
                                                 >
                                                     Telefon *
                                                 </Label>
@@ -346,7 +346,7 @@ export default function KontaktPage() {
                                             <div className="space-y-2">
                                                 <Label
                                                     htmlFor="email"
-                                                    className="text-secondary-text text-semi-bold text-sm md:text-base"
+                                                    className="text-secondary-text text-semi-bold text-left text-sm md:text-base"
                                                 >
                                                     E-Mail *
                                                 </Label>
@@ -371,7 +371,7 @@ export default function KontaktPage() {
                                         <div className="space-y-2">
                                             <Label
                                                 htmlFor="standort"
-                                                className="text-secondary-text text-semi-bold text-sm md:text-base"
+                                                className="text-secondary-text text-semi-bold text-left text-sm md:text-base"
                                             >
                                                 Gewünschter Standort *
                                             </Label>
@@ -400,7 +400,7 @@ export default function KontaktPage() {
                                             <div className="space-y-2">
                                                 <Label
                                                     htmlFor="leistung"
-                                                    className="text-secondary-text text-semi-bold text-sm md:text-base"
+                                                    className="text-secondary-text text-semi-bold text-left text-sm md:text-base"
                                                 >
                                                     Gewünschte Leistung *
                                                 </Label>
@@ -433,7 +433,7 @@ export default function KontaktPage() {
                                             <div className="space-y-2">
                                                 <Label
                                                     htmlFor="nachricht"
-                                                    className="text-secondary-text text-semi-bold text-sm md:text-base"
+                                                    className="text-secondary-text text-semi-bold text-left text-sm md:text-base"
                                                 >
                                                     Ihre Nachricht an uns
                                                 </Label>
