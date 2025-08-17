@@ -85,8 +85,8 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
             {/* Banner section (if exists) */}
             {processedData.banner && (
                 <div className="bg-[--accent]">
-                    <div className="container mx-auto px-8 sm:px-14 lg:px-16">
-                        <div className="mx-auto my-10 lg:px-10">
+                    <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
+                        <div className={"space-y-10"}>
                             <Banner
                                 title={processedData.banner.title}
                                 subtitle={processedData.banner.subtitle}

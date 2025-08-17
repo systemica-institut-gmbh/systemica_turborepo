@@ -74,8 +74,8 @@ const sections: Section[] = [
 
 export default function HaufigeFragen() {
     return (
-        <div className={"container mx-auto px-8 sm:px-14 lg:px-16"}>
-            <div className={"mx-auto my-10 grid gap-10 overflow-x-hidden lg:px-10"}>
+        <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
+            <div className={"space-y-10"}>
                 {sections.map((section, idx) => (
                     <Content key={idx} title={section.title} content={section.content} />
                 ))}

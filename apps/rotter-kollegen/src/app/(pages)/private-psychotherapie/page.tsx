@@ -90,8 +90,8 @@ const sections = [
 export default function PrivatePsychotherapie() {
     return (
         <>
-            <div className={"container mx-auto px-8 sm:px-14 lg:px-16"}>
-                <div className={"mx-auto my-10 grid gap-10 overflow-x-hidden lg:px-10"}>
+            <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
+                <div className={"space-y-10"}>
                     {sections.slice(0, 3).map((section, idx) => (
                         <Content key={idx} title={section.title} content={section.content} />
                     ))}
@@ -99,8 +99,8 @@ export default function PrivatePsychotherapie() {
             </div>
 
             <div className={"bg-[--accent]"}>
-                <div className={"container mx-auto px-8 sm:px-14 lg:px-16"}>
-                    <div className={"mx-auto my-10 lg:px-10"}>
+                <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
+                    <div className={"space-y-10"}>
                         <Banner
                             title={"Psydot® - Psychotherapeutische Privatpraxis in Ulm, Stuttgart und Karlsruhe"}
                             description={
@@ -114,8 +114,8 @@ export default function PrivatePsychotherapie() {
                 </div>
             </div>
 
-            <div className={"container mx-auto px-8 sm:px-14 lg:px-16"}>
-                <div className={"mx-auto my-10 grid gap-10 overflow-x-hidden lg:px-10"}>
+            <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
+                <div className={"space-y-10"}>
                     {sections.slice(3).map((section, idx) => (
                         <Content key={idx} title={section.title} content={section.content} />
                     ))}
