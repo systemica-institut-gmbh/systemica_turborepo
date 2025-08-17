@@ -178,7 +178,7 @@ export default function KontaktPage() {
                                     <Card key={index} className="border-0 shadow-none">
                                         <CardContent className="p-6">
                                             <div className="flex items-start gap-4">
-                                                <div className="text-primary flex h-12 w-12 flex-shrink-0 items-center justify-center">
+                                                <div className="text-primary flex flex-shrink-0 items-start justify-start pt-1">
                                                     {info.icon}
                                                 </div>
                                                 <div className="min-w-0 flex-1">
@@ -479,24 +479,22 @@ export default function KontaktPage() {
                                     )}
 
                                     {/* Submit Button */}
-                                    <div className="flex justify-center">
-                                        <Button
-                                            onClick={handleSubmit}
-                                            disabled={isSubmitting}
-                                            size="custom"
-                                            className="text-md w-full max-w-md md:text-base"
-                                            aria-describedby="submit-status"
-                                        >
-                                            {isSubmitting ? (
-                                                <div className="flex items-center gap-4">
-                                                    <div className="h-4 w-4 animate-spin border-2 border-current border-t-transparent" />
-                                                    <span>Nachricht wird gesendet...</span>
-                                                </div>
-                                            ) : (
-                                                "Jetzt Kontakt aufnehmen"
-                                            )}
-                                        </Button>
-                                    </div>
+                                    <Button
+                                        onClick={handleSubmit}
+                                        disabled={isSubmitting}
+                                        size="custom"
+                                        className="text-md w-full md:text-base"
+                                        aria-describedby="submit-status"
+                                    >
+                                        {isSubmitting ? (
+                                            <div className="flex items-center gap-4">
+                                                <div className="h-4 w-4 animate-spin border-2 border-current border-t-transparent" />
+                                                <span>Nachricht wird gesendet...</span>
+                                            </div>
+                                        ) : (
+                                            "Jetzt Kontakt aufnehmen"
+                                        )}
+                                    </Button>
 
                                     <div id="submit-status" className="sr-only" aria-live="polite">
                                         {isSubmitting ? "Formular wird übermittelt" : "Formular bereit zum Absenden"}
