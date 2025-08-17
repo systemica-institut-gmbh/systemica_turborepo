@@ -1,14 +1,12 @@
 "use client";
 
-import { AlertCircle, CheckCircle, Mail, MapPin, MessagesSquare, Phone, ChevronDown } from "lucide-react";
+import { AlertCircle, CheckCircle, Mail, MessagesSquare, Phone, ChevronDown } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@repo/ui-shadcn/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@repo/ui-shadcn/card";
-import { Checkbox } from "@repo/ui-shadcn/checkbox";
 import { Input } from "@repo/ui-shadcn/input";
 import { Label } from "@repo/ui-shadcn/label";
-import { Separator } from "@repo/ui-shadcn/separator";
 import { Textarea } from "@repo/ui-shadcn/text-area";
 
 interface ContactInfo {
@@ -43,25 +41,6 @@ const contactInfo: ContactInfo[] = [
         href: "#contact-form",
     },
 ];
-
-// Emergency Section Component
-const EmergencySection = () => {
-    return (
-        <Card className="border border-red-200 bg-red-50 p-4 dark:border-red-800 dark:bg-red-950">
-            <CardContent className="p-0">
-                <div className="flex items-start space-x-3">
-                    <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-600 dark:text-red-400" />
-                    <div>
-                        <h4 className="text-lg font-semibold text-red-800 dark:text-red-200">Notfall</h4>
-                        <p className="mt-1 text-sm text-red-700 md:text-base dark:text-red-300">
-                            Bei akuten Krisen wenden Sie sich an: Notfallnummer 112 oder Telefonseelsorge 0800 111 0 111
-                        </p>
-                    </div>
-                </div>
-            </CardContent>
-        </Card>
-    );
-};
 
 export default function KontaktPage() {
     const [formData, setFormData] = useState({
@@ -206,11 +185,30 @@ export default function KontaktPage() {
                                         </CardContent>
                                     </Card>
                                 ))}
-                            </div>
 
-                            {/* Emergency Section - positioned below contact info */}
-                            <div className="mt-6">
-                                <EmergencySection />
+                                {/* Emergency Section with same spacing */}
+                                <Card className="border-0 shadow-none">
+                                    <CardContent className="p-6">
+                                        <div className="flex items-start gap-4">
+                                            <div className="flex flex-shrink-0 items-start justify-start pt-1 text-red-600 dark:text-red-400">
+                                                <AlertCircle className="size-6" />
+                                            </div>
+                                            <div className="min-w-0 flex-1">
+                                                <div className="mb-2 flex items-center gap-2">
+                                                    <h3 className="text-lg font-semibold text-red-800 dark:text-red-200">
+                                                        Notfall
+                                                    </h3>
+                                                </div>
+                                                <p className="mb-2 text-sm text-red-700 md:text-base dark:text-red-300">
+                                                    Bei akuten Krisen wenden Sie sich an:
+                                                </p>
+                                                <span className="text-sm font-medium text-red-700 transition-colors md:text-base dark:text-red-300">
+                                                    Notfallnummer 112 oder Telefonseelsorge 0800 111 0 111
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </CardContent>
+                                </Card>
                             </div>
                         </div>
 
