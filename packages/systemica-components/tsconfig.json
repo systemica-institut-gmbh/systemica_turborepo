@@ -13,13 +13,8 @@
     "target": "es2020",
     "noUnusedLocals": false,
     "noUnusedParameters": false,
-    "jsx": "react-jsx",
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "allowJs": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "incremental": true
+    "jsx": "react",
+    "jsxFactory": "h"
   },
   "include": [
     "src"

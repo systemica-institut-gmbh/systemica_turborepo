@@ -2,10 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 
 import NavLink from "../custom/NavLink";
+import locationIcon from "@/public/images/icons/location.svg";
+import timeIcon from "@/public/images/icons/time.svg";
 import notebookCoffeeMiniImg from "@/public/images/photos/notebook-coffee-mini.png";
 import robotBuildingBlocksImg from "@/public/images/photos/robot-building-blocks.png";
+import eventsMegaMenu from "@/public/images/photos/systemica-veranstaltungen.png";
 import robotAidImg from "@/public/images/photos/robot-aid.png";
 import veranstaltungenImg from "@/public/images/photos/veranstaltungen.png";
+import SystemicaLogoVideo from "@/components/custom/LogoVideo";
 
 export const mobileMenuLinks = [
     {

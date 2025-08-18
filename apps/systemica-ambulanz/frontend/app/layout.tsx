@@ -4,8 +4,7 @@ import "./globals.css";
 
 import Script from "next/script";
 import { metroFont } from "@/utils/fonts";
-import { CustomLayout } from "systemica-components/react";
-import { menuLinks } from "@/components/header/menuLinks";
+import CustomLayout from "@/components/CustomLayout";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 
@@ -40,13 +39,7 @@ export default function RootLayout({
                 className={`min-h-screen bg-[#fff] text-[#6f7680] ${inter.className} ${inter.variable} ${metroFont.variable}`}
                 suppressHydrationWarning={true}
             >
-                <CustomLayout
-                    isInstitut={false}
-                    desktopLinks={{ desktopLinks: menuLinks }}
-                    logoSrc={"/images/logo/white-logo.png"}
-                >
-                    {children}
-                </CustomLayout>
+                <CustomLayout>{children}</CustomLayout>
             </body>
         </html>
     );
