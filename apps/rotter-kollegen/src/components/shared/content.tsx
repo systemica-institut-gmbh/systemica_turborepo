@@ -26,43 +26,195 @@ export default function Content({ title, content }: ContentProps) {
             <div className={"gap-20 md:columns-2"}>
                 {content.map((item, index) => {
                     if (item.type === "text") {
-                        return (
-                            <Text
-                                as="p"
-                                variant="paragraph"
-                                className={`text-secondary-text ${index < content.length - 1 && "mb-10"}`}
-                                key={index}
-                            >
-                                {item.text}
-                            </Text>
-                        );
+                        // Check if next item is a list to handle as special case
+                        const nextItem = content[index + 1];
+                        const isBeforeList = nextItem && nextItem.type === "list";
+
+                        if (isBeforeList) {
+                            // Break out of columns and create custom layout for text + list
+                            return (
+                                <div key={`text-list-${index}`} style={{ columnSpan: "all" }}>
+                                    <div className="grid grid-cols-1 gap-20 md:grid-cols-2">
+                                        <Text as="p" variant="paragraph" className="text-secondary-text mb-10">
+                                            {item.text}
+                                        </Text>
+                                        <div></div> {/* Empty right column */}
+                                    </div>
+
+                                    {/* Render the list immediately after */}
+                                    <div className="mt-6 grid grid-cols-1 gap-20 md:grid-cols-2">
+                                        <ul className={"list-disc space-y-2 pl-6"}>
+                                            {nextItem.listItems
+                                                .slice(0, Math.ceil(nextItem.listItems.length / 2))
+                                                .map((listItem, liIndex) => {
+                                                    const colonIndex = listItem.indexOf(":");
+                                                    if (colonIndex !== -1) {
+                                                        const boldPart = listItem.slice(0, colonIndex);
+                                                        const restPart = listItem.slice(colonIndex + 1);
+                                                        return (
+                                                            <li key={liIndex}>
+                                                                <Text
+                                                                    as="span"
+                                                                    variant="paragraph"
+                                                                    className="text-secondary-text"
+                                                                >
+                                                                    <span className={"font-semibold"}>{boldPart}:</span>
+                                                                    {restPart}
+                                                                </Text>
+                                                            </li>
+                                                        );
+                                                    } else {
+                                                        return (
+                                                            <li key={liIndex}>
+                                                                <Text
+                                                                    as="span"
+                                                                    variant="paragraph"
+                                                                    className="text-secondary-text"
+                                                                >
+                                                                    {listItem}
+                                                                </Text>
+                                                            </li>
+                                                        );
+                                                    }
+                                                })}
+                                        </ul>
+
+                                        <ul className={"list-disc space-y-2 pl-6"}>
+                                            {nextItem.listItems
+                                                .slice(Math.ceil(nextItem.listItems.length / 2))
+                                                .map((listItem, liIndex) => {
+                                                    const colonIndex = listItem.indexOf(":");
+                                                    if (colonIndex !== -1) {
+                                                        const boldPart = listItem.slice(0, colonIndex);
+                                                        const restPart = listItem.slice(colonIndex + 1);
+                                                        return (
+                                                            <li key={liIndex}>
+                                                                <Text
+                                                                    as="span"
+                                                                    variant="paragraph"
+                                                                    className="text-secondary-text"
+                                                                >
+                                                                    <span className={"font-semibold"}>{boldPart}:</span>
+                                                                    {restPart}
+                                                                </Text>
+                                                            </li>
+                                                        );
+                                                    } else {
+                                                        return (
+                                                            <li key={liIndex}>
+                                                                <Text
+                                                                    as="span"
+                                                                    variant="paragraph"
+                                                                    className="text-secondary-text"
+                                                                >
+                                                                    {listItem}
+                                                                </Text>
+                                                            </li>
+                                                        );
+                                                    }
+                                                })}
+                                        </ul>
+                                    </div>
+                                </div>
+                            );
+                        } else {
+                            return (
+                                <Text
+                                    as="p"
+                                    variant="paragraph"
+                                    className={`text-secondary-text ${index < content.length - 1 && "mb-10"}`}
+                                    key={index}
+                                >
+                                    {item.text}
+                                </Text>
+                            );
+                        }
                     } else if (item.type === "list" && item.listItems) {
+                        // Check if previous item was text (already handled above)
+                        const prevItem = content[index - 1];
+                        const wasPreviousText = prevItem && prevItem.type === "text";
+
+                        if (wasPreviousText) {
+                            // Skip this list as it was already rendered with the text
+                            return null;
+                        }
+
                         return (
-                            <ul key={index} className={"list-disc space-y-2 pl-6"}>
-                                {item.listItems.map((listItem, liIndex) => {
-                                    const colonIndex = listItem.indexOf(":");
-                                    if (colonIndex !== -1) {
-                                        const boldPart = listItem.slice(0, colonIndex);
-                                        const restPart = listItem.slice(colonIndex + 1);
-                                        return (
-                                            <li key={liIndex}>
-                                                <Text as="span" variant="paragraph" className="text-secondary-text">
-                                                    <span className={"font-semibold"}>{boldPart}:</span>
-                                                    {restPart}
-                                                </Text>
-                                            </li>
-                                        );
-                                    } else {
-                                        return (
-                                            <li key={liIndex}>
-                                                <Text as="span" variant="paragraph" className="text-secondary-text">
-                                                    {listItem}
-                                                </Text>
-                                            </li>
-                                        );
-                                    }
-                                })}
-                            </ul>
+                            <div key={index} className="break-inside-avoid" style={{ columnSpan: "all" }}>
+                                <div className="grid grid-cols-1 gap-20 md:grid-cols-2">
+                                    <ul className={"list-disc space-y-2 pl-6"}>
+                                        {item.listItems
+                                            .slice(0, Math.ceil(item.listItems.length / 2))
+                                            .map((listItem, liIndex) => {
+                                                const colonIndex = listItem.indexOf(":");
+                                                if (colonIndex !== -1) {
+                                                    const boldPart = listItem.slice(0, colonIndex);
+                                                    const restPart = listItem.slice(colonIndex + 1);
+                                                    return (
+                                                        <li key={liIndex}>
+                                                            <Text
+                                                                as="span"
+                                                                variant="paragraph"
+                                                                className="text-secondary-text"
+                                                            >
+                                                                <span className={"font-semibold"}>{boldPart}:</span>
+                                                                {restPart}
+                                                            </Text>
+                                                        </li>
+                                                    );
+                                                } else {
+                                                    return (
+                                                        <li key={liIndex}>
+                                                            <Text
+                                                                as="span"
+                                                                variant="paragraph"
+                                                                className="text-secondary-text"
+                                                            >
+                                                                {listItem}
+                                                            </Text>
+                                                        </li>
+                                                    );
+                                                }
+                                            })}
+                                    </ul>
+
+                                    <ul className={"list-disc space-y-2 pl-6"}>
+                                        {item.listItems
+                                            .slice(Math.ceil(item.listItems.length / 2))
+                                            .map((listItem, liIndex) => {
+                                                const colonIndex = listItem.indexOf(":");
+                                                if (colonIndex !== -1) {
+                                                    const boldPart = listItem.slice(0, colonIndex);
+                                                    const restPart = listItem.slice(colonIndex + 1);
+                                                    return (
+                                                        <li key={liIndex}>
+                                                            <Text
+                                                                as="span"
+                                                                variant="paragraph"
+                                                                className="text-secondary-text"
+                                                            >
+                                                                <span className={"font-semibold"}>{boldPart}:</span>
+                                                                {restPart}
+                                                            </Text>
+                                                        </li>
+                                                    );
+                                                } else {
+                                                    return (
+                                                        <li key={liIndex}>
+                                                            <Text
+                                                                as="span"
+                                                                variant="paragraph"
+                                                                className="text-secondary-text"
+                                                            >
+                                                                {listItem}
+                                                            </Text>
+                                                        </li>
+                                                    );
+                                                }
+                                            })}
+                                    </ul>
+                                </div>
+                            </div>
                         );
                     } else {
                         return null;
