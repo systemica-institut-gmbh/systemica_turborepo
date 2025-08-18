@@ -1,9 +1,9 @@
-import fs from 'fs';
-import path from 'path';
-import pdfGenerator from '../../utils/pdfGenerator';
-import sendEmail from '../../utils/sendEmail';
-import { mergePdfProcessor } from '@blueprint/shared/processors/pdf/mergePdfProcessor';
-import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
+import fs from "fs";
+import path from "path";
+import { pdfGenerator, ensureDirectoryExists } from "@repo/utils";
+import { sendEmail } from "@repo/utils";
+import { mergePdfProcessor } from "@blueprint/shared/processors/pdf/mergePdfProcessor";
+import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface FormData {
     salutation?: string;
@@ -21,25 +21,23 @@ interface FormData {
     filenames?: string[]; // Array of uploaded file names for merging
 }
 
-export const excessFreePoint = async (
-    data: FormData,
-): Promise<object> => {
+export const excessFreePoint = async (data: FormData): Promise<object> => {
     try {
         const date = new Date();
-        const day = date.getDate().toString().padStart(2, '0');
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, "0");
+        const month = (date.getMonth() + 1).toString().padStart(2, "0");
         const year = date.getFullYear();
 
         const templateVariables = {
             // Keep original variables for backward compatibility
-            title: data?.title || '',
-            firstName: data?.firstName || '',
-            lastName: data?.lastName || '',
-            streetAndHouseNumber: data?.streetAndHouseNumber || '',
-            postalCode: data?.postalCode || '',
-            city: data?.city || '',
-            country: data?.country || '',
-            details: data.details || '',
+            title: data?.title || "",
+            firstName: data?.firstName || "",
+            lastName: data?.lastName || "",
+            streetAndHouseNumber: data?.streetAndHouseNumber || "",
+            postalCode: data?.postalCode || "",
+            city: data?.city || "",
+            country: data?.country || "",
+            details: data.details || "",
             todayDate: `${day}.${month}.${year}`,
         };
 
@@ -57,18 +55,20 @@ export const excessFreePoint = async (
         // Ensure the pdfs directory exists
         const pdfDir = path.dirname(pdfFilePath);
         if (!fs.existsSync(pdfDir)) {
-            fs.mkdirSync(pdfDir, { recursive: true });
+            ensureDirectoryExists(pdfDir);
         }
 
         const pdfBuffer = await pdfGenerator({
-            templatePath, templateVariables, margin: {
+            templatePath,
+            templateVariables,
+            margin: {
                 top: "120px",
                 bottom: "0px",
-            }
+            },
         });
 
         if (!pdfBuffer) {
-            throw new Error('PDF generation failed - no buffer returned');
+            throw new Error("PDF generation failed - no buffer returned");
         }
 
         // Write the PDF buffer to file
@@ -79,7 +79,9 @@ export const excessFreePoint = async (
 
         // Handle PDF merging if additional files are provided
         if (data?.filenames && data.filenames.length > 0) {
-            const pdfPaths = data.filenames.map((filename) => path.join(__dirname, "../../public/pdfs/uploads/" + filename));
+            const pdfPaths = data.filenames.map((filename) =>
+                path.join(__dirname, "../../public/pdfs/uploads/" + filename)
+            );
             const mergedPdfPath = path.join(__dirname, `../../public/pdfs/merged_${date.getTime()}.pdf`);
             const mergedFiles = [pdfFilePath, ...pdfPaths];
 
@@ -87,7 +89,7 @@ export const excessFreePoint = async (
             // First file (main document) should have no annotation, only uploaded files get annotations
             const filenameAnnotations = [
                 "", // No annotation for the main expense reimbursement document
-                ...data.filenames.map(filename => {
+                ...data.filenames.map((filename) => {
                     // Apply exact docs-old logic: split by underscore, remove last element, join back
                     const splitFile = filename.split("_"); // Split the file name by underscore
 
@@ -98,7 +100,7 @@ export const excessFreePoint = async (
 
                     splitFile.pop(); // Remove the last element from the array
                     return splitFile.join("_") + ".pdf"; // Join back after removing the last part and add .pdf extension
-                })
+                }),
             ];
 
             try {
@@ -108,11 +110,11 @@ export const excessFreePoint = async (
                     outputType: "file",
                     originalFilenameAnnotations: filenameAnnotations,
                     annotationStyle: {
-                        x: 70,           // Left margin
-                        y: 820,          // Top position (near header)
-                        fontSize: 10,    // Small, readable font size
-                        color: { r: 1, g: 0, b: 0 } // Red color for visibility
-                    }
+                        x: 70, // Left margin
+                        y: 820, // Top position (near header)
+                        fontSize: 10, // Small, readable font size
+                        color: { r: 1, g: 0, b: 0 }, // Red color for visibility
+                    },
                 });
 
                 // Update final path to use merged PDF
@@ -125,8 +127,8 @@ export const excessFreePoint = async (
                     }
                 });
             } catch (error) {
-                console.error('Error merging PDFs:', error);
-                throw new Error(`PDF merge failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+                console.error("Error merging PDFs:", error);
+                throw new Error(`PDF merge failed: ${error instanceof Error ? error.message : "Unknown error"}`);
             }
         }
 
@@ -137,12 +139,12 @@ export const excessFreePoint = async (
         // Send email if email address is provided and not a test
         const email = data?.emailAddress;
         if (email && !data?.isTest) {
-            const recipientName = `${data.salutation || ''} ${data.firstName || ''} ${data.lastName || ''}`.trim();
+            const recipientName = `${data.salutation || ""} ${data.firstName || ""} ${data.lastName || ""}`.trim();
             const subject = `Deine Überschuss Freie Spitze`;
 
             // Prepare template data for predefined email processor
             const emailTemplate = {
-                contentFileName: 'documentDelivery',
+                contentFileName: "documentDelivery",
                 baseData: {
                     emailSubject: subject,
                 },
@@ -150,8 +152,8 @@ export const excessFreePoint = async (
                     recipientGreetingName: recipientName,
                 },
                 contentData: {
-                    documentType: 'Überschuss Freie Spitze',
-                }
+                    documentType: "Überschuss Freie Spitze",
+                },
             };
 
             // Read PDF file for attachment (use final path which could be merged)
@@ -161,9 +163,9 @@ export const excessFreePoint = async (
                 {
                     filename: path.basename(pdf_name),
                     content: pdfBuffer,
-                    contentType: 'application/pdf'
-                }
-            ]
+                    contentType: "application/pdf",
+                },
+            ];
 
             await sendEmail({
                 email,
@@ -183,7 +185,7 @@ export const excessFreePoint = async (
         return {
             encoded_file: base64Str,
             file_name: pdf_name,
-        }
+        };
     } catch (error) {
         throw error;
     }

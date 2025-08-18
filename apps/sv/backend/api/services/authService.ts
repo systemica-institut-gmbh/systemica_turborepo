@@ -3,7 +3,7 @@ import { SupervisorSchema } from "../models/supervisorModel";
 import { AuthCredentials, ApiResponse, ForgotPasswordData, ChangePasswordData, ChangeStatusData } from "../types/auth";
 import jwt from "jsonwebtoken";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
-import sendEmail from "../../utils/sendEmail";
+import { sendEmail } from "@repo/utils";
 import { ForgotPassword } from "../models/forgotPasswordModel";
 import { Supervisee } from "../models/superviseeModel";
 import { SupervisionAppointmentHistory } from "../models/supervisionAppointmentHistoryModel";
@@ -112,7 +112,7 @@ export const login = async (data: AuthCredentials): Promise<ApiResponse> => {
             const payload = {
                 user_id: user._id,
                 email,
-                exp: Math.floor(Date.now() / 1000) + (60 * 60), // 1 hour expiry
+                exp: Math.floor(Date.now() / 1000) + 60 * 60, // 1 hour expiry
             };
             const token = jwt.sign(payload, process.env.TOKEN_KEY || "secret");
             user.token = token;
@@ -170,11 +170,9 @@ export const forgotPassword = async (data: ForgotPasswordData): Promise<ApiRespo
             await forgotPasswordRecord.save();
         }
         // Generate a reset token (JWT)
-        const resetToken = jwt.sign(
-            { user_id: user._id, email: user.email },
-            process.env.TOKEN_KEY || "secret",
-            { expiresIn: "1h" }
-        );
+        const resetToken = jwt.sign({ user_id: user._id, email: user.email }, process.env.TOKEN_KEY || "secret", {
+            expiresIn: "1h",
+        });
         // Construct reset link
         const resetLink = `${process.env.FRONTEND_URL}reset-password?token=${resetToken}`;
         // Prepare email template
@@ -220,7 +218,7 @@ export const changePassword = async (data: ChangePasswordData): Promise<ApiRespo
                 message: "Ungültiger oder abgelaufener Token.",
             };
         }
-        if (typeof payload !== 'object' || !payload || !('user_id' in payload) || !('email' in payload)) {
+        if (typeof payload !== "object" || !payload || !("user_id" in payload) || !("email" in payload)) {
             return {
                 status_code: 400,
                 message: "Ungültiger Token-Inhalt.",
@@ -239,7 +237,11 @@ export const changePassword = async (data: ChangePasswordData): Promise<ApiRespo
                 message: "Der Link ist abgelaufen.",
             };
         }
-        const user = await SupervisorSchema.findOne({ _id: payload.user_id, email: payload.email, status: { $in: [0, 1, 2] } });
+        const user = await SupervisorSchema.findOne({
+            _id: payload.user_id,
+            email: payload.email,
+            status: { $in: [0, 1, 2] },
+        });
         if (!user) {
             return {
                 status_code: 404,
@@ -305,4 +307,4 @@ export const changeStatus = async (id: string, data: ChangeStatusData): Promise<
             data: error,
         };
     }
-}; 
+};

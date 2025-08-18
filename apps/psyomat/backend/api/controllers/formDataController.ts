@@ -2,9 +2,9 @@ import { Request, Response } from "express";
 import fs from "fs";
 import path from "path";
 import { FormDataSchema } from "../models/formDataModel";
-import pdfGenerator from "../../utils/pdfGenerator";
+import { pdfGenerator } from "@repo/utils";
 import { formScoreData } from "../../utils/resultCalculation";
-import sendEmail from "../../utils/sendEmail";
+import { sendEmail } from "@repo/utils";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
 
 /**
@@ -195,13 +195,59 @@ export const saveFormData = async (req: FormDataRequest, res: Response) => {
             Psyfobi: fs.existsSync(PSYFOBIIMG) ? fs.readFileSync(PSYFOBIIMG).toString("base64") : "",
         };
 
-        // Generate PDF using the generic PDF generator
+        // Generate PDF using the shared package
         const templatePath = path.resolve(process.cwd(), "templates", "pdf", "contents", "result.html");
-        const pdfResult = await pdfGenerator({
-            templatePath,
-            templateVariables,
-            fileName: pdfName,
+
+        // Read the HTML template file
+        let html = fs.readFileSync(templatePath, "utf8");
+
+        // Replace all template variables
+        Object.entries(templateVariables).forEach(([key, value]) => {
+            const placeholder = `{{${key}}}`;
+            if (typeof value === "object") {
+                // For arrays and objects, stringify them
+                html = html.replace(new RegExp(placeholder, "g"), JSON.stringify(value));
+            } else {
+                // For primitive values, convert to string
+                html = html.replace(new RegExp(placeholder, "g"), String(value));
+            }
         });
+
+        // Determine output path
+        const outputDir = path.resolve(process.cwd(), "temp");
+        if (!fs.existsSync(outputDir)) {
+            fs.mkdirSync(outputDir, { recursive: true });
+        }
+
+        const pdfFilePath = path.join(outputDir, pdfName);
+
+        // Generate PDF using shared package with customTemplate mode
+        const pdfBuffer = await pdfGenerator({
+            templatePath: "", // Not used in customTemplate mode
+            templateVariables: {}, // Not used in customTemplate mode
+            customTemplate: {
+                html,
+                outputPath: pdfFilePath,
+                cssPath: path.resolve(process.cwd(), "templates", "pdf", "components", "style.css"),
+                pageRanges: "1",
+                viewport: {
+                    width: 1150,
+                    height: 2500,
+                    deviceScaleFactor: 5,
+                },
+            },
+            margin: {
+                top: "50px",
+                bottom: "60px",
+            },
+        });
+
+        // Create the result object that matches the expected interface
+        const pdfResult = {
+            file: pdfBuffer.toString("base64"),
+            fileName: pdfName,
+            filePath: pdfFilePath,
+        };
 
         // Send email if provided
         if (email) {

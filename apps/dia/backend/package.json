@@ -11,6 +11,8 @@
         "check-types": "tsc --noEmit"
     },
     "dependencies": {
+        "@repo/utils": "workspace:*",
+        "@blueprint/shared": "workspace:*",
         "@asteasolutions/zod-to-openapi": "^7.3.0",
         "archiver": "^7.0.1",
         "bcryptjs": "^2.4.3",

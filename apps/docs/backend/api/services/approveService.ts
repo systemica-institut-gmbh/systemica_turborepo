@@ -1,7 +1,7 @@
-import { ApprovalSchema } from '../models/approvalModel';
-import fs from 'fs';
-import path from 'path';
-import sendEmail from '../../utils/sendEmail';
+import { ApprovalSchema } from "../models/approvalModel";
+import fs from "fs";
+import path from "path";
+import { sendEmail, ensureDirectoryExists } from "@repo/utils";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
 
 // Define interfaces for type safety
@@ -47,7 +47,7 @@ interface ApprovalResult {
 export const approveDocumentService = async (id: string, isTest: boolean = false): Promise<ApprovalResult> => {
     try {
         // Convert to async/await and add proper typing
-        const data = await ApprovalSchema.findOne({ _id: id, status: 0 }) as ApprovalDocument | null;
+        const data = (await ApprovalSchema.findOne({ _id: id, status: 0 })) as ApprovalDocument | null;
 
         if (!data) {
             return {
@@ -93,7 +93,7 @@ export const approveDocumentService = async (id: string, isTest: boolean = false
             titel: titel,
             firstName: firstName,
             lastName: lastName,
-            justification: ""
+            justification: "",
         };
 
         const replaceValues: ReplaceValues = {
@@ -119,7 +119,12 @@ export const approveDocumentService = async (id: string, isTest: boolean = false
         const multiFileNames = data.multi_file_name;
         const singleFileName = data.file_name;
 
-        const files: string[] = (Array.isArray(multiFileNames) && multiFileNames.length > 0) ? multiFileNames : singleFileName ? [singleFileName] : [];
+        const files: string[] =
+            Array.isArray(multiFileNames) && multiFileNames.length > 0
+                ? multiFileNames
+                : singleFileName
+                  ? [singleFileName]
+                  : [];
 
         const pdfFilePaths = files.map((file: string) => path.join(__dirname, "../../public/pdfs/", file));
         const file_names = pdfFilePaths
@@ -134,7 +139,7 @@ export const approveDocumentService = async (id: string, isTest: boolean = false
 
         // Ensure temp directory exists
         const tempDir = path.join(__dirname, "../../public/pdfs/temp");
-        fs.mkdirSync(tempDir, { recursive: true });
+        ensureDirectoryExists(tempDir);
 
         file_names.forEach((file_name: string) => {
             const splitFile = file_name.split("_");
@@ -151,7 +156,7 @@ export const approveDocumentService = async (id: string, isTest: boolean = false
                 attachments.push({
                     filename: path.basename(oldPdfName),
                     content: pdfBuffer,
-                    contentType: 'application/pdf'
+                    contentType: "application/pdf",
                 });
             }
         });
@@ -159,12 +164,13 @@ export const approveDocumentService = async (id: string, isTest: boolean = false
         const emailTemplate: SmtpTemplate = {
             contentFileName: "decisionNotification",
             baseData: {
-                emailSubject: subject
+                emailSubject: subject,
             },
             greetingsData: {
-                recipientGreetingName: `${jsonData?.titel || ""} ${jsonData?.firstName || ""} ${jsonData?.lastName || ""}`.trim()
+                recipientGreetingName:
+                    `${jsonData?.titel || ""} ${jsonData?.firstName || ""} ${jsonData?.lastName || ""}`.trim(),
             },
-            contentData: templateData
+            contentData: templateData,
         };
 
         // Send email with attachments (single or multiple PDFs)
@@ -190,7 +196,6 @@ export const approveDocumentService = async (id: string, isTest: boolean = false
             message: "Die Freigabe wurde erteilt",
             data: [],
         };
-
     } catch (error) {
         throw error;
     }

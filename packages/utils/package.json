@@ -1,7 +1,7 @@
 {
   "name": "@repo/utils",
   "version": "0.0.0",
-  "main": "./dist/index.ts",
+  "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "sideEffects": false,
@@ -32,6 +32,8 @@
     "vitest": "^1.6.0"
   },
   "dependencies": {
+    "@blueprint/shared": "workspace:*",
+    "puppeteer": "^24.12.0",
     "typograf": "^7.4.4"
   }
 }

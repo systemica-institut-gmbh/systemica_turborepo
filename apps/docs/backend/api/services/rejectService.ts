@@ -1,8 +1,7 @@
-
-import { ApprovalSchema } from '../models/approvalModel';
-import fs from 'fs';
-import path from 'path';
-import sendEmail from '../../utils/sendEmail';
+import { ApprovalSchema } from "../models/approvalModel";
+import fs from "fs";
+import path from "path";
+import { sendEmail } from "@repo/utils";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
 
 // Define interfaces for type safety
@@ -32,10 +31,15 @@ interface RejectResult {
 /**
  * Approve document by ID
  */
-export const rejectDocumentService = async (id: string, isTest: boolean = false, isJustification: boolean = false, justification: string = ""): Promise<RejectResult> => {
+export const rejectDocumentService = async (
+    id: string,
+    isTest: boolean = false,
+    isJustification: boolean = false,
+    justification: string = ""
+): Promise<RejectResult> => {
     try {
         // Convert to async/await and add proper typing
-        const data = await ApprovalSchema.findOne({ _id: id, status: 0 }) as RejectDocument | null;
+        const data = (await ApprovalSchema.findOne({ _id: id, status: 0 })) as RejectDocument | null;
 
         if (!data) {
             return {
@@ -50,7 +54,7 @@ export const rejectDocumentService = async (id: string, isTest: boolean = false,
 
         const jsonData: JsonData = JSON.parse(data?.allData);
 
-        const subject = "Die Anlage wurde nicht zur Weiterleitung freigegeben"
+        const subject = "Die Anlage wurde nicht zur Weiterleitung freigegeben";
 
         // Base template data that's always included
         const templateData: Record<string, any> = {
@@ -58,28 +62,32 @@ export const rejectDocumentService = async (id: string, isTest: boolean = false,
             firstName: jsonData?.firstName || "",
             lastName: jsonData?.lastName || "",
             bodytext: "Leider wurde die von dir angefragte Anlage nicht freigegeben.",
-            justification: isJustification ? "Begründung: " + justification : ""
+            justification: isJustification ? "Begründung: " + justification : "",
         };
 
         // Handle file names with proper type checking
         const multiFileNames = data.multi_file_name;
         const singleFileName = data.file_name;
 
-        const files: string[] = (Array.isArray(multiFileNames) && multiFileNames.length > 0)
-            ? multiFileNames
-            : singleFileName ? [singleFileName] : [];
+        const files: string[] =
+            Array.isArray(multiFileNames) && multiFileNames.length > 0
+                ? multiFileNames
+                : singleFileName
+                  ? [singleFileName]
+                  : [];
 
         const pdfFilePaths = files.map((file: string) => path.join(__dirname, "../../public/pdfs/", file));
 
         const emailTemplate: SmtpTemplate = {
             contentFileName: "decisionNotification",
             baseData: {
-                emailSubject: subject
+                emailSubject: subject,
             },
             greetingsData: {
-                recipientGreetingName: `${jsonData?.titel || ""} ${jsonData?.firstName || ""} ${jsonData?.lastName || ""}`.trim()
+                recipientGreetingName:
+                    `${jsonData?.titel || ""} ${jsonData?.firstName || ""} ${jsonData?.lastName || ""}`.trim(),
             },
-            contentData: templateData
+            contentData: templateData,
         };
 
         // Send email with attachments (single or multiple PDFs)
@@ -99,7 +107,6 @@ export const rejectDocumentService = async (id: string, isTest: boolean = false,
             message: "Die Freigabe wurde abgelehnt",
             data: [],
         };
-
     } catch (error) {
         throw error;
     }

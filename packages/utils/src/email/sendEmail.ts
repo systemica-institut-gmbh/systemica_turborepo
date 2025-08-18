@@ -20,30 +20,23 @@ interface SendEmailParams {
 }
 
 const sendEmail = async ({ email, subject, emailTemplate, attachments, bcc, cc, replyTo }: SendEmailParams) => {
-    try {
-        // Create transporter and render email template using predefined system
-        const transporter = createTransporter();
-        const emailHtml = await renderEmailTemplateProcessor(emailTemplate);
+    // Create transporter and render email template using predefined system
+    const transporter = createTransporter();
+    const emailHtml = await renderEmailTemplateProcessor(emailTemplate);
 
-        // Send email with attachments
-        await sendEmailProcessor(transporter, {
-            to: email,
-            subject: subject,
-            html: emailHtml,
-            attachments: attachments?.map(({ filename, content, contentType }) => ({
-                filename,
-                content,
-                contentType,
-            })),
-            bcc: bcc,
-            cc: cc,
-            replyTo: replyTo,
-        });
-    } catch (error) {
-        throw error;
-    }
+    // Send email with PDF attachment
+    await sendEmailProcessor(transporter, {
+        to: email,
+        subject: subject,
+        html: emailHtml,
+        attachments: attachments,
+        bcc: bcc,
+        cc: cc,
+        replyTo: replyTo,
+    });
 };
 
-export const teamEmail = "app@psyomat.de";
+export const teamEmail = "team@systemica-institut.de";
+export const bccEmail = "team@systemica-institut.de";
 
 export default sendEmail;

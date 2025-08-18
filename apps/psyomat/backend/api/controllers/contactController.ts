@@ -2,8 +2,11 @@ import { Request, Response } from "express";
 import path from "path";
 import fs from "fs";
 import { ContactSchema } from "../models/contactModel";
-import sendEmail, { teamEmail } from "../../utils/sendEmail";
+import { sendEmail } from "@repo/utils";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
+
+// Keep Psyomat-specific team email
+const teamEmail = "app@psyomat.de";
 
 export const createContact = async (req: Request, res: Response) => {
     try {
@@ -70,7 +73,7 @@ export const createContact = async (req: Request, res: Response) => {
 
         // Send email using the shared email utility
         await sendEmail({
-            email: teamEmail || "team@systemica-institut.de",
+            email: teamEmail,
             subject: "Neue Anfrage",
             emailTemplate,
             attachments,

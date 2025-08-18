@@ -27,6 +27,7 @@
         "mongoose-encryption": "^2.1.2",
         "multer": "^2.0.2",
         "nodemailer": "^6.10.0",
+        "@repo/utils": "workspace:*",
         "pdf-lib": "^1.17.1",
         "puppeteer": "^24.12.0",
         "swagger-jsdoc": "^6.2.8",

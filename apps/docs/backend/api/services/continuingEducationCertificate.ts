@@ -1,8 +1,8 @@
-import fs from 'fs';
-import path from 'path';
-import sendEmail from '../../utils/sendEmail';
-import pdfGenerator from '../../utils/pdfGenerator';
-import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
+import fs from "fs";
+import path from "path";
+import { sendEmail } from "@repo/utils";
+import { pdfGenerator, ensureDirectoryExists } from "@repo/utils";
+import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface FormData {
     salutation?: string;
@@ -22,29 +22,27 @@ interface FormData {
     step1?: number;
 }
 
-export const continuingEducationCertificate = async (
-    data: FormData,
-): Promise<object> => {
+export const continuingEducationCertificate = async (data: FormData): Promise<object> => {
     try {
         const date = new Date();
-        const day = date.getDate().toString().padStart(2, '0');
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, "0");
+        const month = (date.getMonth() + 1).toString().padStart(2, "0");
         const year = date.getFullYear();
 
         const templateVariables = {
             // Keep original variables for backward compatibility
-            salutation: data?.salutation || '',
-            title: data?.title || '',
-            firstName: data?.firstName || '',
-            lastName: data?.lastName || '',
-            streetAndHouseNumber: data?.streetAndHouseNumber || '',
-            postalCode: data?.postalCode || '',
-            city: data?.city || '',
-            country: data?.country || '',
-            address: data?.address || '',
-            startDate: data?.startDate || '',
-            endDate: data?.endDate || '',
-            specialistPsychotherapist: data?.specialistPsychotherapist || '',
+            salutation: data?.salutation || "",
+            title: data?.title || "",
+            firstName: data?.firstName || "",
+            lastName: data?.lastName || "",
+            streetAndHouseNumber: data?.streetAndHouseNumber || "",
+            postalCode: data?.postalCode || "",
+            city: data?.city || "",
+            country: data?.country || "",
+            address: data?.address || "",
+            startDate: data?.startDate || "",
+            endDate: data?.endDate || "",
+            specialistPsychotherapist: data?.specialistPsychotherapist || "",
             todayDate: `${day}.${month}.${year}`,
         };
 
@@ -58,7 +56,7 @@ export const continuingEducationCertificate = async (
 
         // Read footer template
         const footerPath = path.join(__dirname, "../../templates/pdf/components/footer.html");
-        let footer = '<div></div>'; // Default empty footer
+        let footer = "<div></div>"; // Default empty footer
         if (fs.existsSync(footerPath)) {
             footer = fs.readFileSync(footerPath, "utf8");
         }
@@ -69,12 +67,12 @@ export const continuingEducationCertificate = async (
         // Ensure the pdfs directory exists
         const pdfDir = path.dirname(pdfFilePath);
         if (!fs.existsSync(pdfDir)) {
-            fs.mkdirSync(pdfDir, { recursive: true });
+            ensureDirectoryExists(pdfDir);
         }
 
-        const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, footer })
+        const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, footer });
         if (!pdfBuffer) {
-            throw new Error('PDF generation failed - no buffer returned');
+            throw new Error("PDF generation failed - no buffer returned");
         }
 
         // Write the PDF buffer to file
@@ -87,12 +85,12 @@ export const continuingEducationCertificate = async (
         // Send email if email address is provided and not a test
         const email = data?.emailAddress;
         if (email && !data?.isTest) {
-            const recipientName = `${data.salutation || ''} ${data.firstName || ''} ${data.lastName || ''}`.trim();
-            const subject = 'Deine Weiterbildungsbescheinigung'
+            const recipientName = `${data.salutation || ""} ${data.firstName || ""} ${data.lastName || ""}`.trim();
+            const subject = "Deine Weiterbildungsbescheinigung";
 
             // Prepare template data for predefined email processor
             const emailTemplate = {
-                contentFileName: 'documentDelivery',
+                contentFileName: "documentDelivery",
                 baseData: {
                     emailSubject: subject,
                 },
@@ -100,8 +98,8 @@ export const continuingEducationCertificate = async (
                     recipientGreetingName: recipientName,
                 },
                 contentData: {
-                    documentType: 'Weiterbildungsbescheinigung',
-                }
+                    documentType: "Weiterbildungsbescheinigung",
+                },
             };
 
             // Read PDF file for attachment
@@ -111,24 +109,23 @@ export const continuingEducationCertificate = async (
                 {
                     filename: path.basename(pdfFilePath),
                     content: pdfBuffer,
-                    contentType: 'application/pdf'
-                }
-            ]
+                    contentType: "application/pdf",
+                },
+            ];
 
-            await sendEmail({ email, subject, emailTemplate, attachments })
+            await sendEmail({ email, subject, emailTemplate, attachments });
         }
 
         try {
             fs.unlinkSync(pdfFilePath);
         } catch (unlinkError) {
-            console.warn('Could not delete temporary PDF file:', unlinkError);
+            console.warn("Could not delete temporary PDF file:", unlinkError);
         }
 
         return {
             encoded_file: base64Str,
             file_name: pdf_name,
-        }
-
+        };
     } catch (error) {
         throw error;
     }

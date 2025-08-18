@@ -1,10 +1,10 @@
-import fs from 'fs';
-import path from 'path';
-import { CancellationFeeInvoiceSchema } from '../models/cancellationFeeModel';
-import pdfGenerator from '../../utils/pdfGenerator';
-import sendEmail, { bccEmail } from '../../utils/sendEmail';
-import createEpcQrCode from '../../utils/createEpcQrCode';
-import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
+import fs from "fs";
+import path from "path";
+import { CancellationFeeInvoiceSchema } from "../models/cancellationFeeModel";
+import { pdfGenerator, ensureDirectoryExists } from "@repo/utils";
+import { sendEmail, bccEmail } from "@repo/utils";
+import { createQrCode } from "../../utils/epcQr";
+import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface FormData {
     salutation?: string;
@@ -26,9 +26,7 @@ interface FormData {
     step1?: number;
 }
 
-export const cancellationFeeInvoice = async (
-    data: FormData,
-): Promise<object> => {
+export const cancellationFeeInvoice = async (data: FormData): Promise<object> => {
     try {
         const date = new Date();
         const startOfToday = new Date();
@@ -45,7 +43,9 @@ export const cancellationFeeInvoice = async (
         }).sort({ createdAt: -1 });
 
         // Calculate new last two digits or default to "01" if no invoice found
-        const newLastTwoDigits = checkInvoiceNum ? (parseInt(checkInvoiceNum.invoiceNumber.slice(-2), 10) + 1).toString().padStart(2, "0") : "01";
+        const newLastTwoDigits = checkInvoiceNum
+            ? (parseInt(checkInvoiceNum.invoiceNumber.slice(-2), 10) + 1).toString().padStart(2, "0")
+            : "01";
 
         // delete all invoices record
         await CancellationFeeInvoiceSchema.deleteMany({});
@@ -62,7 +62,7 @@ export const cancellationFeeInvoice = async (
         });
         await ausfallhonorarrechnungSchema.save();
 
-        let cancellationDate = new Date(data?.cancellationTreatmentDate || '');
+        let cancellationDate = new Date(data?.cancellationTreatmentDate || "");
 
         let cancellationTreatmentDate =
             cancellationDate.getDate().toString().padStart(2, "0") +
@@ -73,30 +73,36 @@ export const cancellationFeeInvoice = async (
 
         let lossOfCompensation =
             data?.type === "Probatorik"
-                ? parseFloat(process?.env?.PROBATORIK_AUSFALLHONORAR || '0').toFixed(2)
-                : parseFloat(process?.env?.THERAPIE_AUSFALLHONORAR || '0').toFixed(2);
-        let salesTax = parseFloat(((parseFloat(process?.env?.VAT || '0') * parseFloat(lossOfCompensation)) / 100).toString()).toFixed(2);
+                ? parseFloat(process?.env?.PROBATORIK_AUSFALLHONORAR || "0").toFixed(2)
+                : parseFloat(process?.env?.THERAPIE_AUSFALLHONORAR || "0").toFixed(2);
+        let salesTax = parseFloat(
+            ((parseFloat(process?.env?.VAT || "0") * parseFloat(lossOfCompensation)) / 100).toString()
+        ).toFixed(2);
         let total = (parseFloat(lossOfCompensation) + parseFloat(salesTax)).toFixed(2);
 
-        const day = date.getDate().toString().padStart(2, '0');
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, "0");
+        const month = (date.getMonth() + 1).toString().padStart(2, "0");
         const year = date.getFullYear();
 
-        let qrCode = await createEpcQrCode(total, invoiceNumber, "QNTODEB2XXX");
+        let qrCode = await createQrCode({
+            paymentAmount: total,
+            invoiceNumber,
+            BIC: "QNTODEB2XXX",
+        });
 
         const templateVariables = {
             // Keep original variables for backward compatibility
-            title: data?.title || '',
-            clientFirstName: data?.clientFirstName || '',
-            clientLastName: data?.clientLastName || '',
-            streetAndHouseNumber: data?.streetAndHouseNumber || '',
-            postalCode: data?.postalCode || '',
-            city: data?.city || '',
-            invoiceNumber: invoiceNumber || '',
-            cancellationTreatmentDate: cancellationTreatmentDate || '',
-            lossOfCompensation: lossOfCompensation || '',
-            salesTax: salesTax || '',
-            total: total || '',
+            title: data?.title || "",
+            clientFirstName: data?.clientFirstName || "",
+            clientLastName: data?.clientLastName || "",
+            streetAndHouseNumber: data?.streetAndHouseNumber || "",
+            postalCode: data?.postalCode || "",
+            city: data?.city || "",
+            invoiceNumber: invoiceNumber || "",
+            cancellationTreatmentDate: cancellationTreatmentDate || "",
+            lossOfCompensation: lossOfCompensation || "",
+            salesTax: salesTax || "",
+            total: total || "",
             qrCode: qrCode || "",
             todayDate: `${day}.${month}.${year}`,
         };
@@ -115,11 +121,14 @@ export const cancellationFeeInvoice = async (
         // Ensure the pdfs directory exists
         const pdfDir = path.dirname(pdfFilePath);
         if (!fs.existsSync(pdfDir)) {
-            fs.mkdirSync(pdfDir, { recursive: true });
+            ensureDirectoryExists(pdfDir);
         }
 
-        const headerPath = path.join(__dirname, "../../templates/pdf/components/header/cancellationFeeInvoiceHeader.html");
-        let header = '<div></div>'; // Default empty header
+        const headerPath = path.join(
+            __dirname,
+            "../../templates/pdf/components/header/cancellationFeeInvoiceHeader.html"
+        );
+        let header = "<div></div>"; // Default empty header
         if (fs.existsSync(headerPath)) {
             header = fs.readFileSync(headerPath, "utf8");
         }
@@ -127,7 +136,7 @@ export const cancellationFeeInvoice = async (
         const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, header });
 
         if (!pdfBuffer) {
-            throw new Error('PDF generation failed - no buffer returned');
+            throw new Error("PDF generation failed - no buffer returned");
         }
 
         // Write the PDF buffer to file
@@ -140,19 +149,19 @@ export const cancellationFeeInvoice = async (
         // Send email if email address is provided and not a test
         const email = data?.emailAddress;
         if (!data?.isTest) {
-            const recipientName = `${data.salutation || ''} ${data.firstName || ''} ${data.lastName || ''}`.trim();
+            const recipientName = `${data.salutation || ""} ${data.firstName || ""} ${data.lastName || ""}`.trim();
             const subject = `Ausfallhonorarrechnung ${invoiceNumber} vom ${cancellationTreatmentDate}`;
 
             // Prepare template data for predefined email processor
             const emailTemplate = {
-                contentFileName: 'cancellationFeeInvoice',
+                contentFileName: "cancellationFeeInvoice",
                 baseData: {
                     emailSubject: subject,
                 },
                 greetingsData: {
                     recipientGreetingName: recipientName,
                 },
-                contentData: {}
+                contentData: {},
             };
 
             // Read PDF file for attachment
@@ -162,9 +171,9 @@ export const cancellationFeeInvoice = async (
                 {
                     filename: path.basename(pdfFilePath),
                     content: pdfBuffer,
-                    contentType: 'application/pdf'
-                }
-            ]
+                    contentType: "application/pdf",
+                },
+            ];
 
             let bcc = [bccEmail];
             if (email) {
@@ -176,21 +185,20 @@ export const cancellationFeeInvoice = async (
                 subject,
                 emailTemplate,
                 attachments,
-                bcc: bcc
-            })
+                bcc: bcc,
+            });
         }
 
         try {
             fs.unlinkSync(pdfFilePath);
         } catch (unlinkError) {
-            console.warn('Could not delete temporary PDF file:', unlinkError);
+            console.warn("Could not delete temporary PDF file:", unlinkError);
         }
 
         return {
             encoded_file: base64Str,
             file_name: pdf_name,
-        }
-
+        };
     } catch (error) {
         throw error;
     }
