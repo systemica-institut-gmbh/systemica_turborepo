@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@repo/ui-shadcn/card";
 import { Input } from "@repo/ui-shadcn/input";
 import { Label } from "@repo/ui-shadcn/label";
 import { Textarea } from "@repo/ui-shadcn/text-area";
+import { Heading, Text } from "@/components/ui/typography";
 
 interface ContactInfo {
     icon: React.ReactNode;
@@ -142,11 +143,13 @@ export default function KontaktPage() {
                 <div className="space-y-10">
                     {/* Header */}
                     <div className="text-center">
-                        <h1 className="text-primary-text font-serif text-3xl font-semibold md:text-4xl">Kontakt</h1>
-                        <p className="text-secondary-text mx-auto mt-4 max-w-2xl text-sm text-gray-700 md:text-base">
+                        <Heading level="h1" className="mb-4">
+                            Kontakt
+                        </Heading>
+                        <Text variant="body" className="mx-auto max-w-2xl">
                             Sie suchen psychologischen Beistand? Wir freuen uns auf Ihre Mitteilung und nehmen für eine
                             Terminvereinbarung gerne mit Ihnen Kontakt auf.
-                        </p>
+                        </Text>
                     </div>
 
                     <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
@@ -162,18 +165,18 @@ export default function KontaktPage() {
                                                 </div>
                                                 <div className="min-w-0 flex-1">
                                                     <div className="mb-2 flex items-center gap-2">
-                                                        <h3 className="text-primary-text text-lg font-semibold">
+                                                        <Heading level="h4" weight="semibold">
                                                             {info.title}
-                                                        </h3>
+                                                        </Heading>
                                                         {info.badge && (
                                                             <span className="bg-primary/10 text-primary px-2 py-1 text-sm font-medium">
                                                                 {info.badge}
                                                             </span>
                                                         )}
                                                     </div>
-                                                    <p className="text-secondary-text mb-2 text-sm md:text-base">
+                                                    <Text variant="body" className="mb-2">
                                                         {info.description}
-                                                    </p>
+                                                    </Text>
                                                     <a
                                                         href={info.href}
                                                         className="text-primary text-sm font-medium transition-colors hover:opacity-80 md:text-base"
@@ -195,16 +198,24 @@ export default function KontaktPage() {
                                             </div>
                                             <div className="min-w-0 flex-1">
                                                 <div className="mb-2 flex items-center gap-2">
-                                                    <h3 className="text-lg font-semibold text-red-800 dark:text-red-200">
+                                                    <Heading
+                                                        level="h4"
+                                                        weight="semibold"
+                                                        className="text-red-800 dark:text-red-200"
+                                                    >
                                                         Notfall
-                                                    </h3>
+                                                    </Heading>
                                                 </div>
-                                                <p className="mb-2 text-sm text-red-700 md:text-base dark:text-red-300">
+                                                <Text variant="body" className="mb-2 text-red-700 dark:text-red-300">
                                                     Bei akuten Krisen wenden Sie sich an:
-                                                </p>
-                                                <span className="text-sm font-medium text-red-700 transition-colors md:text-base dark:text-red-300">
+                                                </Text>
+                                                <Text
+                                                    variant="body"
+                                                    weight="medium"
+                                                    className="text-red-700 dark:text-red-300"
+                                                >
                                                     Notfallnummer 112 oder Telefonseelsorge 0800 111 0 111
-                                                </span>
+                                                </Text>
                                             </div>
                                         </div>
                                     </CardContent>
@@ -216,21 +227,17 @@ export default function KontaktPage() {
                         <Card className="border-0 bg-transparent shadow-none" id="contact-form">
                             <CardContent className="p-0 text-left">
                                 <div className="mb-6">
-                                    <h2 className="text-primary-text mb-2 text-left text-xl font-semibold">
+                                    <Heading level="h3" weight="semibold" className="mb-2 text-left">
                                         Nachricht senden
-                                    </h2>
-                                    <p className="text-secondary-text text-left text-sm md:text-base">
+                                    </Heading>
+                                    <Text variant="body" className="text-left">
                                         Für die Kontaktaufnahme benötigen wir folgende Angaben von Ihnen. Wir melden uns
                                         zeitnah bei Ihnen zurück.
-                                    </p>
+                                    </Text>
                                 </div>
                                 <div className="space-y-6">
                                     {/* Personal Information Section */}
                                     <div className="space-y-4">
-                                        {/* <h3 className="text-primary-text text-sm font-medium">
-                                            Persönliche Informationen
-                                        </h3> */}
-
                                         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                                             <div className="space-y-2">
                                                 <Label
@@ -316,8 +323,6 @@ export default function KontaktPage() {
 
                                     {/* Contact Information Section */}
                                     <div className="space-y-4">
-                                        {/* <h3 className="text-primary-text text-sm font-medium">Kontaktinformationen</h3> */}
-
                                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                             <div className="space-y-2">
                                                 <Label
@@ -394,8 +399,6 @@ export default function KontaktPage() {
 
                                     {/* Service Request Section */}
                                     <div className="space-y-4">
-                                        {/* <h3 className="text-primary-text text-sm font-medium">Ihr Anliegen</h3> */}
-
                                         <div className="space-y-4">
                                             <div className="space-y-2">
                                                 <Label
@@ -424,9 +427,13 @@ export default function KontaktPage() {
                                                         {errors.leistung}
                                                     </p>
                                                 )}
-                                                <div id="leistung-help" className="text-secondary-text text-sm">
-                                                    <span className="font-medium">Verfügbare Leistungen:</span>{" "}
-                                                    Psychotherapie, Beratung, Coaching, ADHS Diagnostik, Sonstiges
+                                                <div id="leistung-help">
+                                                    <Text variant="caption" weight="medium">
+                                                        Verfügbare Leistungen:{" "}
+                                                    </Text>
+                                                    <Text variant="caption">
+                                                        Psychotherapie, Beratung, Coaching, ADHS Diagnostik, Sonstiges
+                                                    </Text>
                                                 </div>
                                             </div>
 
@@ -457,9 +464,13 @@ export default function KontaktPage() {
                                             aria-live="polite"
                                         >
                                             <CheckCircle className="size-6 text-green-600 dark:text-green-400" />
-                                            <span className="text-sm font-medium text-green-800 md:text-base dark:text-green-200">
+                                            <Text
+                                                variant="body"
+                                                weight="medium"
+                                                className="text-green-800 dark:text-green-200"
+                                            >
                                                 Nachricht erfolgreich gesendet! Wir melden uns bald bei Ihnen.
-                                            </span>
+                                            </Text>
                                         </div>
                                     )}
 
@@ -470,9 +481,13 @@ export default function KontaktPage() {
                                             aria-live="polite"
                                         >
                                             <AlertCircle className="size-6 text-red-600 dark:text-red-400" />
-                                            <span className="text-sm font-medium text-red-800 md:text-base dark:text-red-200">
+                                            <Text
+                                                variant="body"
+                                                weight="medium"
+                                                className="text-red-800 dark:text-red-200"
+                                            >
                                                 Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.
-                                            </span>
+                                            </Text>
                                         </div>
                                     )}
 
