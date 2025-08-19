@@ -2,6 +2,7 @@ import React from "react";
 
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
+import { Heading } from "@/components/ui/typography";
 
 import Content from "@/components/shared/content";
 
@@ -92,10 +93,17 @@ export default function PrivatePsychotherapie() {
         <div className="relative">
             {/* Main content with container */}
             <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
-                <div className={"space-y-10"}>
-                    {sections.slice(0, 3).map((section, idx) => (
-                        <Content key={idx} title={section.title} content={section.content} />
-                    ))}
+                <div className="space-y-6">
+                    <div className="text-left">
+                        <Heading level="h1" className="mb-4">
+                            Private Psychotherapie
+                        </Heading>
+                    </div>
+                    <div className={"space-y-10"}>
+                        {sections.slice(0, 3).map((section, idx) => (
+                            <Content key={idx} title={section.title} content={section.content} />
+                        ))}
+                    </div>
                 </div>
 
                 <Banner
