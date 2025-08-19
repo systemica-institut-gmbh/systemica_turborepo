@@ -121,11 +121,6 @@ export default function PrivatePsychotherapie() {
                 <FooterBanner
                     title="Sie haben Fragen? Nutzen Sie unser Kontaktformular oder rufen Sie uns an."
                     boosterKeywords={["Kontaktformular", "rufen"]}
-                    links={[
-                        { text: "Ambulanz", href: "/ambulanz" },
-                        { text: "Psychotherapie", href: "/psychotherapie" },
-                        { text: "Therapie-und Beratungsangebote", href: "/therapie-beratung" },
-                    ]}
                 />
             </div>
         </div>

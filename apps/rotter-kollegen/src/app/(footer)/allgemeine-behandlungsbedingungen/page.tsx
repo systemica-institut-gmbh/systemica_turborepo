@@ -9,9 +9,6 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                     <Heading level="h1" className="mb-4">
                         Allgemeine Behandlungsbedingungen
                     </Heading>
-                    {/* <Text variant="body" className="text-secondary-text">
-                        Stand: Mai 2023
-                    </Text> */}
                 </div>
 
                 <div className="space-y-8">
