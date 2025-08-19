@@ -3,7 +3,7 @@ import { Heading, Text } from "@/components/ui/typography";
 
 export default function AllgemeinBehandlungsbedingungenPage() {
     return (
-        <div className="grid w-full space-y-8 overflow-x-hidden md:space-y-12 md:px-24">
+        <div className="grid max-w-4xl space-y-8 overflow-x-hidden md:space-y-12 md:px-24">
             <div className="space-y-8">
                 <div className="mb-4">
                     <Heading level="h1" className="mb-4">

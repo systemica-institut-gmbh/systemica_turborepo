@@ -6,7 +6,7 @@ import NavLink from "@/components/ui/nav-link";
 
 export default function ImpressumPage() {
     return (
-        <div className="grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24">
+        <div className="grid max-w-4xl space-y-14 overflow-x-hidden md:space-y-24 md:px-24">
             <div className="space-y-8">
                 <div className="mb-8">
                     <Heading level="h1" className="mb-4">
