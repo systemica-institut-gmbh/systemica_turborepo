@@ -9,7 +9,7 @@ interface IconLinkProps {
 }
 
 const IconLink = ({ href, icon, text }: IconLinkProps) => (
-    <Link href={href} className="hover:text-primary flex items-center gap-2 text-[#6f7680] transition-colors">
+    <Link href={href} className="flex items-center gap-2 text-[#6f7680] transition-colors hover:opacity-70">
         <span className="h-4 w-4">{icon}</span>
         <span>{text}</span>
     </Link>
@@ -26,7 +26,7 @@ const NavLink = ({ href, target, text, inline }: NavLinkProps) => (
     <Link
         href={href}
         target={target}
-        className={`text-primary hover:text-primary/80 underline transition-colors ${inline ? "inline" : ""}`}
+        className={`text-secondary transition-colors hover:opacity-70 ${inline ? "inline" : ""}`}
     >
         {text}
     </Link>
@@ -338,14 +338,14 @@ const gridSectionsData = [
             <>
                 Der externe Auftragtragsdatenverarbeiter ist die Hetzner Online GmbH, Industriestr. 25, 91710
                 Gunzenhausen, E-Mail:{" "}
-                <Link href="mailto:info@hetzner.com" className="text-primary hover:text-primary/80 break-all underline">
+                <Link href="mailto:info@hetzner.com" className="text-secondary break-all hover:opacity-70">
                     info@hetzner.com
                 </Link>
                 , Website:{" "}
                 <Link
                     href={"https://www.hetzner.com"}
                     target="_blank"
-                    className="text-primary hover:text-primary/80 break-all underline"
+                    className="text-secondary break-all hover:opacity-70"
                 >
                     www.hetzner.com
                 </Link>{" "}
@@ -520,7 +520,7 @@ const gridSectionsData = [
                 dem folgenden Link verfügbare Browser-Plugin herunterladen und installieren:{" "}
                 <Link
                     href={"https://tools.google.com/dlpage/gaoptout?hl=de"}
-                    className="text-primary hover:text-primary/80 break-all underline"
+                    className="text-secondary break-all hover:opacity-70"
                 >
                     https://tools.google.com/dlpage/gaoptout?hl=de
                 </Link>
@@ -704,7 +704,7 @@ const gridSectionsData = [
                 Verfügbare Behörden in Europa finden Sie hier:{" "}
                 <Link
                     href={"https://edpb.europa.eu/about-edpb/board/members_en"}
-                    className="text-primary hover:text-primary/80 break-all underline"
+                    className="text-secondary break-all hover:opacity-70"
                 >
                     https://edpb.europa.eu/about-edpb/board/members_en
                 </Link>
@@ -777,7 +777,7 @@ export default function DatenschutzerklaerungPage() {
                             Bei Fragen zu dieser Datenschutzerklärung wenden Sie sich bitte an:{" "}
                             <Link
                                 href="mailto:datenschutz@systemica-ambulanz.de"
-                                className="text-primary hover:text-primary/80 break-all underline"
+                                className="text-secondary break-all hover:opacity-70"
                             >
                                 datenschutz@systemica-ambulanz.de
                             </Link>

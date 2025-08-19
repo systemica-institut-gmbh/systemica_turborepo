@@ -45,7 +45,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                             jedoch immer dann, wenn Sie die Allgemeinen Behandlungsbedingungen in unserem Portal unter{" "}
                             <Link
                                 href="/patientinnenportal"
-                                className="break-all font-medium text-blue-600 underline hover:text-blue-800"
+                                className="text-secondary break-all font-medium hover:opacity-70"
                             >
                                 https://www.systemica-ambulanz.de/patientinnenportal
                             </Link>{" "}
@@ -167,7 +167,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                 beispielsweise unter{" "}
                                 <Link
                                     href="/datenschutz"
-                                    className="break-all font-medium text-blue-600 underline hover:text-blue-800"
+                                    className="text-secondary break-all font-medium hover:opacity-70"
                                 >
                                     https://www.systemica-ambulanz.de/datenschutz
                                 </Link>{" "}
@@ -194,7 +194,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                         im Rahmen unseres Portals unter{" "}
                                         <Link
                                             href="/patientinnenportal"
-                                            className="break-all font-medium text-blue-600 underline hover:text-blue-800"
+                                            className="text-secondary break-all font-medium hover:opacity-70"
                                         >
                                             https://www.systemica-ambulanz.de/patientinnenportal
                                         </Link>
