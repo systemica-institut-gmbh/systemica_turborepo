@@ -39,7 +39,7 @@ export default function Content({ title, content }: ContentProps) {
                                     style={{ columnSpan: "all" }}
                                 >
                                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-20">
-                                        <Text as="p" variant="paragraph" className="text-secondary-text mb-4 md:mb-6">
+                                        <Text as="p" variant="body" className="text-secondary-text mb-4 md:mb-6">
                                             {item.text}
                                         </Text>
                                         <div></div> {/* Empty right column */}
@@ -59,7 +59,7 @@ export default function Content({ title, content }: ContentProps) {
                                                             <li key={`list-item-left-${index}-${liIndex}`}>
                                                                 <Text
                                                                     as="span"
-                                                                    variant="paragraph"
+                                                                    variant="body"
                                                                     className="text-secondary-text"
                                                                 >
                                                                     <span className={"font-semibold"}>{boldPart}:</span>
@@ -72,7 +72,7 @@ export default function Content({ title, content }: ContentProps) {
                                                             <li key={`list-item-left-${index}-${liIndex}`}>
                                                                 <Text
                                                                     as="span"
-                                                                    variant="paragraph"
+                                                                    variant="body"
                                                                     className="text-secondary-text"
                                                                 >
                                                                     {listItem}
@@ -95,7 +95,7 @@ export default function Content({ title, content }: ContentProps) {
                                                             <li key={`list-item-right-${index}-${liIndex}`}>
                                                                 <Text
                                                                     as="span"
-                                                                    variant="paragraph"
+                                                                    variant="body"
                                                                     className="text-secondary-text"
                                                                 >
                                                                     <span className={"font-semibold"}>{boldPart}:</span>
@@ -108,7 +108,7 @@ export default function Content({ title, content }: ContentProps) {
                                                             <li key={`list-item-right-${index}-${liIndex}`}>
                                                                 <Text
                                                                     as="span"
-                                                                    variant="paragraph"
+                                                                    variant="body"
                                                                     className="text-secondary-text"
                                                                 >
                                                                     {listItem}
@@ -127,7 +127,7 @@ export default function Content({ title, content }: ContentProps) {
                             acc.push(
                                 <Text
                                     as="p"
-                                    variant="paragraph"
+                                    variant="body"
                                     className={`text-secondary-text ${index < content.length - 1 && "mb-6 md:mb-10"}`}
                                     key={`text-${index}`}
                                 >
@@ -160,7 +160,7 @@ export default function Content({ title, content }: ContentProps) {
                                                             <li key={`standalone-list-left-${index}-${liIndex}`}>
                                                                 <Text
                                                                     as="span"
-                                                                    variant="paragraph"
+                                                                    variant="body"
                                                                     className="text-secondary-text"
                                                                 >
                                                                     <span className={"font-semibold"}>{boldPart}:</span>
@@ -173,7 +173,7 @@ export default function Content({ title, content }: ContentProps) {
                                                             <li key={`standalone-list-left-${index}-${liIndex}`}>
                                                                 <Text
                                                                     as="span"
-                                                                    variant="paragraph"
+                                                                    variant="body"
                                                                     className="text-secondary-text"
                                                                 >
                                                                     {listItem}
@@ -196,7 +196,7 @@ export default function Content({ title, content }: ContentProps) {
                                                             <li key={`standalone-list-right-${index}-${liIndex}`}>
                                                                 <Text
                                                                     as="span"
-                                                                    variant="paragraph"
+                                                                    variant="body"
                                                                     className="text-secondary-text"
                                                                 >
                                                                     <span className={"font-semibold"}>{boldPart}:</span>
@@ -209,7 +209,7 @@ export default function Content({ title, content }: ContentProps) {
                                                             <li key={`standalone-list-right-${index}-${liIndex}`}>
                                                                 <Text
                                                                     as="span"
-                                                                    variant="paragraph"
+                                                                    variant="body"
                                                                     className="text-secondary-text"
                                                                 >
                                                                     {listItem}

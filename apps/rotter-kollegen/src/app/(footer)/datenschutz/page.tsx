@@ -734,9 +734,6 @@ export default function DatenschutzerklaerungPage() {
                     <Heading level="h1" className="mb-4">
                         Datenschutzerklärung
                     </Heading>
-                    <Text variant="lead" className="text-muted-foreground">
-                        Informationen zum Datenschutz nach der DSGVO
-                    </Text>
                 </div>
 
                 <div className="space-y-8">

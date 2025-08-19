@@ -37,7 +37,7 @@ function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerP
                     className="mb-6 text-center font-medium text-gray-700 md:text-left"
                     dangerouslySetInnerHTML={{ __html: styleText(title) }}
                 />
-                <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-start">
+                {/* <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-start">
                     {links.map((link, index) => {
                         const linkText = typeof link === "string" ? link : link.text;
                         const linkHref = typeof link === "object" ? link.href : undefined;
@@ -54,7 +54,7 @@ function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerP
                             </Button>
                         );
                     })}
-                </div>
+                </div> */}
                 {/* Image positioned absolutely at bottom right, touching the bottom */}
                 <div className="absolute bottom-0 right-0 hidden h-[16rem] translate-y-11 md:block lg:h-[18rem]">
                     <img src="/Bottom-Picture.png" alt="Footer decoration" className="block h-full w-auto" />
