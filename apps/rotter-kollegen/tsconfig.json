@@ -10,7 +10,12 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@repo/ui-shadcn/*": ["../../packages/ui-shadcn/src/*"],
+      "@repo/ui-shadcnblocks/common": ["../../packages/ui-shadcnblocks/src/components/common"],
+      "@repo/ui-shadcnblocks/*": ["../../packages/ui-shadcnblocks/src/*"],
+      "@repo/utils": ["../../packages/utils/src"],
+      "@repo/utils/*": ["../../packages/utils/src/*"]
     }
   },
   "include": [

@@ -1,4 +1,15 @@
-export const locationsData = [
+// src/data/locations.ts
+export interface LocationData {
+    id: string;
+    name: string;
+    image: string;
+    address: string[];
+    navigationLink: string;
+    locationLink: string;
+}
+
+// Use your existing locationsData structure
+export const locationsData: LocationData[] = [
     {
         id: "ulm",
         name: "Ulm",
@@ -25,11 +36,20 @@ export const locationsData = [
     },
 ];
 
+// Convert array to object for easier lookup (maintains compatibility with your existing function)
+export const locations: Record<string, LocationData> = locationsData.reduce(
+    (acc, location) => {
+        acc[location.id] = location;
+        return acc;
+    },
+    {} as Record<string, LocationData>
+);
+
 /**
  * Get a team location by their ID
  * @param {string} id - The ID of the team location
- * @returns {object|null} - The team location object or null if not found
+ * @returns {LocationData|undefined} - The team location object or undefined if not found
  */
-export function getLocationById(id) {
-    return locationsData.find((location) => location.id == id);
+export function getLocationById(id: string): LocationData | undefined {
+    return locationsData.find((location) => location.id === id);
 }

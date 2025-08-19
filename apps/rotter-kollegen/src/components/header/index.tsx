@@ -80,7 +80,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                         <Link className={"bg-primary group hidden flex-shrink-0 p-5 pt-10 md:block"} href={"/"}>
                             {logo}
                         </Link>
-                        <div className={"flex p-4 pt-10"}>
+                        <div className={"flex overflow-hidden p-4 pt-10"}>
                             <NavigationMenu>
                                 <NavigationMenuList className={"text-primary-text gap-6"}>
                                     {menu?.map((item) => renderMenuItem(item, pathname))}
@@ -290,19 +290,41 @@ const UnderlineLink = ({
     href: string;
     underlined?: boolean;
     onClick?: () => void;
-}) => (
-    <span className={"group relative ml-4"}>
-        <Link href={href} className={cn("relative inline-block", underlined && "font-semibold")} onClick={onClick}>
-            {glowing && <GlowingDot variant={"secondary"} />}
-            {children}
-            <span
-                className={
-                    "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
+}) => {
+    const [mounted, setMounted] = React.useState(false);
+
+    React.useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    return (
+        <span className={"group relative ml-4"}>
+            <Link
+                href={href}
+                className="relative inline-block transition-all duration-200"
+                onClick={onClick}
+                style={
+                    mounted
+                        ? {
+                              // Use multiple text-shadows to simulate bold without any layout changes
+                              textShadow: underlined ? "0.5px 0 0 currentColor, -0.5px 0 0 currentColor" : "none",
+                              // Ensure no font-weight changes that could cause layout shift
+                              fontWeight: "inherit",
+                          }
+                        : {}
                 }
-            />
-        </Link>
-    </span>
-);
+            >
+                {glowing && <GlowingDot variant={"secondary"} />}
+                {children}
+                <span
+                    className={
+                        "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
+                    }
+                />
+            </Link>
+        </span>
+    );
+};
 
 const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void, currentPath: string) => {
     if (item.items) {
