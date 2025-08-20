@@ -29,7 +29,7 @@
     --primary: 181 100% 17%;       /* #005859 */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 213 16% 25%;      /* #363F4A */
+    --secondary: 181 66% 34%;      /* #1E9091 */
     --secondary-foreground: 0 0% 100%;
 
     --tertiary: 180 38% 92%;       /* #E2F2F2 */
@@ -97,10 +97,10 @@
     --secondary-text: 215 7% 47%;
     --secondary-text-foreground: 180 38% 92%;
 
-    --primary: 181 66% 34%;            /* #1E9091 */
-    --primary-foreground: 0 2% 8%;
+    --primary: 181 100% 17%;       /* #005859 */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 213 16% 25%;          /* #363F4A */
+    --secondary: 181 66% 34%;      /* #1E9091 */
     --secondary-foreground: 331 15% 92%;
 
     --tertiary: 0 2% 15%;
