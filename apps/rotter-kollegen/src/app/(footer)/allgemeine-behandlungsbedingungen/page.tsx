@@ -3,7 +3,7 @@ import { Heading, Text } from "@/components/ui/typography";
 
 export default function AllgemeinBehandlungsbedingungenPage() {
     return (
-        <div className="grid w-full space-y-8 overflow-x-hidden md:space-y-12 md:px-24">
+        <div className="grid max-w-4xl space-y-8 overflow-x-hidden md:space-y-12 md:px-24">
             <div className="space-y-8">
                 <div className="mb-4">
                     <Heading level="h1" className="mb-4">
@@ -45,7 +45,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                             jedoch immer dann, wenn Sie die Allgemeinen Behandlungsbedingungen in unserem Portal unter{" "}
                             <Link
                                 href="/patientinnenportal"
-                                className="break-all font-medium text-blue-600 underline hover:text-blue-800"
+                                className="text-secondary break-all font-medium hover:opacity-70"
                             >
                                 https://www.systemica-ambulanz.de/patientinnenportal
                             </Link>{" "}
@@ -167,7 +167,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                 beispielsweise unter{" "}
                                 <Link
                                     href="/datenschutz"
-                                    className="break-all font-medium text-blue-600 underline hover:text-blue-800"
+                                    className="text-secondary break-all font-medium hover:opacity-70"
                                 >
                                     https://www.systemica-ambulanz.de/datenschutz
                                 </Link>{" "}
@@ -194,7 +194,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                         im Rahmen unseres Portals unter{" "}
                                         <Link
                                             href="/patientinnenportal"
-                                            className="break-all font-medium text-blue-600 underline hover:text-blue-800"
+                                            className="text-secondary break-all font-medium hover:opacity-70"
                                         >
                                             https://www.systemica-ambulanz.de/patientinnenportal
                                         </Link>

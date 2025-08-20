@@ -13,7 +13,7 @@ function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerP
     }
 
     return (
-        <div className="relative left-1/2 w-screen -translate-x-1/2 bg-gray-100">
+        <div className="bg-tertiary relative left-1/2 w-screen -translate-x-1/2">
             {/* Create a standard content container that should align with your main content */}
             <div className="relative mx-auto max-w-screen-xl px-6 py-4 md:px-12 md:py-8 lg:px-16">
                 <h4

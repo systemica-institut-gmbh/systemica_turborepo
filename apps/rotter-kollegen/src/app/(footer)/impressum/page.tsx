@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Heading, Text } from "@/components/ui/typography";
-import { Mail, Phone, Printer } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import IconLink from "@/components/ui/icon-link";
 import NavLink from "@/components/ui/nav-link";
 
 export default function ImpressumPage() {
     return (
-        <div className="grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24">
+        <div className="grid max-w-4xl space-y-14 overflow-x-hidden md:space-y-24 md:px-24">
             <div className="space-y-8">
                 <div className="mb-8">
                     <Heading level="h1" className="mb-4">
@@ -49,7 +49,11 @@ export default function ImpressumPage() {
                                     />
                                 </div>
                                 <div className="mt-2">
-                                    <NavLink href="/kontakt" text="Kontaktformular" inline target="_self" />
+                                    <Text variant="body">
+                                        <Link href="/kontact" className="text-secondary font-semibold hover:opacity-70">
+                                            Kontaktformular
+                                        </Link>
+                                    </Text>
                                 </div>
                             </div>
 
@@ -135,12 +139,6 @@ export default function ImpressumPage() {
                                     color="text-secondary-text"
                                 />
                                 <IconLink
-                                    href="tel:+4971178753274"
-                                    icon={Printer}
-                                    text="+49 711 7875 3274"
-                                    color="text-secondary-text"
-                                />
-                                <IconLink
                                     href="mailto:info@lpk-bw.de"
                                     icon={Mail}
                                     text="info@lpk-bw.de"
@@ -175,12 +173,6 @@ export default function ImpressumPage() {
                                     color="text-secondary-text"
                                 />
                                 <IconLink
-                                    href="tel:+4971167447015"
-                                    icon={Printer}
-                                    text="+49 711 67 44 70 15"
-                                    color="text-secondary-text"
-                                />
-                                <IconLink
                                     href="mailto:info@lpk-bw.de"
                                     icon={Mail}
                                     text="info@lpk-bw.de"
@@ -200,42 +192,42 @@ export default function ImpressumPage() {
                                 href="https://www.lpk-bw.de/sites/default/files/kammer/satzungen/berufsordnung-lpk-bw.pdf"
                                 text="Berufsordnung der Landespsychotherapeutenkammer Baden-Württemberg"
                                 inline={true}
-                                color="text-[#1e9091]"
+                                color="text-secondary"
                             />
 
                             <NavLink
                                 href="https://www.landesrecht-bw.de/jportal/?quelle=jlink&query=HeilBKG+BW+%C2%A7+32&psml=bsbawueprod.psml&max=true"
                                 text="Heilberufe-Kammergesetz Baden-Württemberg"
                                 inline={true}
-                                color="text-[#1e9091]"
+                                color="text-secondary"
                             />
 
                             <NavLink
                                 href="https://www.gesetze-im-internet.de/psychthg_2020/BJNR160410019.html"
                                 text="Psychotherapeutengesetz (PsychThG)"
                                 inline={true}
-                                color="text-[#1e9091]"
+                                color="text-secondary"
                             />
 
                             <NavLink
                                 href="http://www.gesetze-im-internet.de/psychthappro/BJNR044800020.html"
                                 text="Approbationsordnung für Psychotherapeut*innen (PsychThApprO)"
                                 inline={true}
-                                color="text-[#1e9091]"
+                                color="text-secondary"
                             />
 
                             <NavLink
                                 href="https://www.brd.nrw.de/gesundheit_soziales/LPA-Psychotherapie/pdf-Psychotherapie/PsychTh-APrV.pdf"
                                 text="Ausbildungs- und Prüfungsverordnung für Psychologische Psychotherapeut*innen (PsychTh-APrV)"
                                 inline={true}
-                                color="text-[#1e9091]"
+                                color="text-secondary"
                             />
 
                             <NavLink
                                 href="https://www.brd.nrw.de/gesundheit_soziales/LPA-Psychotherapie/pdf-Psychotherapie/KJPsychTh-APrV.pdf"
                                 text="Ausbildungs- und Prüfungsverordnung für Kinder- und Jugendlichenpsychotherapeut*innen (KJPsychTh-APrV)"
                                 inline={true}
-                                color="text-[#1e9091]"
+                                color="text-secondary"
                             />
                         </div>
                     </section>
@@ -250,7 +242,7 @@ export default function ImpressumPage() {
                                 Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit:{" "}
                                 <Link
                                     href="https://ec.europa.eu/consumers/odr"
-                                    className="text-[#1e9091] hover:underline"
+                                    className="text-secondary hover:opacity-70"
                                 >
                                     https://ec.europa.eu/consumers/odr
                                 </Link>
