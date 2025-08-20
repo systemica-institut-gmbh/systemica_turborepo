@@ -49,11 +49,13 @@ export default function ImpressumPage() {
                                     />
                                 </div>
                                 <div className="mt-2">
-                                    <Text variant="body">
-                                        <Link href="/kontact" className="text-secondary font-semibold hover:opacity-70">
-                                            Kontaktformular
-                                        </Link>
-                                    </Text>
+                                    <NavLink
+                                        href="/kontact"
+                                        text="Kontaktformular"
+                                        inline={true}
+                                        color="text-secondary"
+                                        target="_self" // Use "_self" for internal links
+                                    />
                                 </div>
                             </div>
 
