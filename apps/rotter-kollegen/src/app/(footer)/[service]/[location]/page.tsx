@@ -113,9 +113,8 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
                     </div>
                 )}
             </div>
-
             {/* Footer banner - positioned to connect directly with footer */}
-            <div className="-mb-14 mt-14 md:-mb-24 md:mt-24">
+            <div className="-mb-14 mt-24 md:-mb-24 md:mt-48">
                 <FooterBanner
                     title="Sie haben Fragen? Nutzen Sie unser Kontaktformular oder rufen Sie uns an."
                     boosterKeywords={["Kontaktformular", "rufen"]}
