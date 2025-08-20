@@ -92,10 +92,10 @@ export default function PrivatePsychotherapie() {
     return (
         <div className="relative">
             {/* Main content with container */}
-            <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
-                <div className="space-y-6">
+            <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
+                <div className="space-y-12">
                     <div className="text-left">
-                        <Heading level="h1" className="mb-4">
+                        <Heading level="h1" className="mb-8">
                             Private Psychotherapie
                         </Heading>
                     </div>
@@ -125,7 +125,7 @@ export default function PrivatePsychotherapie() {
             </div>
 
             {/* Footer banner - positioned to connect directly with footer */}
-            <div className="-mb-14 mt-14 md:-mb-24 md:mt-24">
+            <div className="-mb-32 mt-32 md:-mb-40 md:mt-56">
                 <FooterBanner
                     title="Sie haben Fragen? Nutzen Sie unser Kontaktformular oder rufen Sie uns an."
                     boosterKeywords={["Kontaktformular", "rufen"]}

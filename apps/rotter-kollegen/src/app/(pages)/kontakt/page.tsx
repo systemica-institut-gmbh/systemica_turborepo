@@ -165,7 +165,7 @@ export default function KontaktPage() {
                                                     value={formData.vorname}
                                                     onChange={(e) => handleInputChange("vorname", e.target.value)}
                                                     placeholder="Ihr Vorname"
-                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph ${errors.vorname ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                    className={`!focus:border-transparent !focus:border-b-2 !focus:ring-0 !focus:bg-transparent !focus:outline-none !focus:shadow-none !focus:ring-offset-0 !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph !rounded-none !border-0 !border-b-2 bg-transparent !px-0 ${errors.vorname ? "!focus:border-b-red-500 !border-b-red-500" : "!border-b-border !focus:border-b-primary"}`}
                                                     required
                                                     aria-describedby={errors.vorname ? "vorname-error" : undefined}
                                                 />
@@ -183,7 +183,7 @@ export default function KontaktPage() {
                                                     value={formData.nachname}
                                                     onChange={(e) => handleInputChange("nachname", e.target.value)}
                                                     placeholder="Ihr Nachname"
-                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph ${errors.nachname ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                    className={`!focus:border-transparent !focus:border-b-2 !focus:ring-0 !focus:bg-transparent !focus:outline-none !focus:shadow-none !focus:ring-offset-0 !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph !rounded-none !border-0 !border-b-2 bg-transparent !px-0 ${errors.nachname ? "!focus:border-b-red-500 !border-b-red-500" : "!border-b-border !focus:border-b-primary"}`}
                                                     required
                                                     aria-describedby={errors.nachname ? "nachname-error" : undefined}
                                                 />
@@ -211,7 +211,7 @@ export default function KontaktPage() {
                                                     value={formData.telefon}
                                                     onChange={handlePhoneInput}
                                                     placeholder="Ihre Telefonnummer"
-                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph ${errors.telefon ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                    className={`!focus:border-transparent !focus:border-b-2 !focus:ring-0 !focus:bg-transparent !focus:outline-none !focus:shadow-none !focus:ring-offset-0 !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph !rounded-none !border-0 !border-b-2 bg-transparent !px-0 ${errors.telefon ? "!focus:border-b-red-500 !border-b-red-500" : "!border-b-border !focus:border-b-primary"}`}
                                                     required
                                                     aria-describedby={errors.telefon ? "telefon-error" : undefined}
                                                 />
@@ -230,7 +230,7 @@ export default function KontaktPage() {
                                                     value={formData.email}
                                                     onChange={(e) => handleInputChange("email", e.target.value)}
                                                     placeholder="Ihre E-Mail-Adresse"
-                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                    className={`!focus:border-transparent !focus:border-b-2 !focus:ring-0 !focus:bg-transparent !focus:outline-none !focus:shadow-none !focus:ring-offset-0 !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph !rounded-none !border-0 !border-b-2 bg-transparent !px-0 ${errors.email ? "!focus:border-b-red-500 !border-b-red-500" : "!border-b-border !focus:border-b-primary"}`}
                                                     required
                                                     aria-describedby={errors.email ? "email-error" : undefined}
                                                 />
@@ -249,7 +249,7 @@ export default function KontaktPage() {
                                                 value={formData.standort}
                                                 onChange={(e) => handleInputChange("standort", e.target.value)}
                                                 placeholder="Ulm, Stuttgart oder Karlsruhe"
-                                                className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph ${errors.standort ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                className={`!focus:border-transparent !focus:border-b-2 !focus:ring-0 !focus:bg-transparent !focus:outline-none !focus:shadow-none !focus:ring-offset-0 !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph !rounded-none !border-0 !border-b-2 bg-transparent !px-0 ${errors.standort ? "!focus:border-b-red-500 !border-b-red-500" : "!border-b-border !focus:border-b-primary"}`}
                                                 required
                                                 aria-describedby={errors.standort ? "standort-error" : undefined}
                                             />
@@ -271,7 +271,7 @@ export default function KontaktPage() {
                                                     value={formData.leistung}
                                                     onChange={(e) => handleInputChange("leistung", e.target.value)}
                                                     placeholder="Gewünschte Leistung eingeben"
-                                                    className={`border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph ${errors.leistung ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+                                                    className={`!focus:border-transparent !focus:border-b-2 !focus:ring-0 !focus:bg-transparent !focus:outline-none !focus:shadow-none !focus:ring-offset-0 !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph !rounded-none !border-0 !border-b-2 bg-transparent !px-0 ${errors.leistung ? "!focus:border-b-red-500 !border-b-red-500" : "!border-b-border !focus:border-b-primary"}`}
                                                     required
                                                     aria-describedby={errors.leistung ? "leistung-error" : undefined}
                                                 />
@@ -294,7 +294,7 @@ export default function KontaktPage() {
                                                     onChange={(e) => handleInputChange("nachricht", e.target.value)}
                                                     placeholder="Teilen Sie uns weitere Details zu Ihrem Anliegen mit..."
                                                     rows={4}
-                                                    className="border-border bg-gray-50/bg-gray-900 focus:border-primary focus:ring-primary !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph resize-none"
+                                                    className="!border-b-border !focus:border-transparent !focus:border-b-2 !focus:border-b-primary !focus:ring-0 !focus:bg-transparent !focus:outline-none !focus:shadow-none !focus:ring-offset-0 !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph resize-none !rounded-none !border-0 !border-b-2 bg-transparent !px-0"
                                                 />
                                             </div>
                                         </div>

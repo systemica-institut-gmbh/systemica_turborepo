@@ -8,7 +8,7 @@ import HeroSection from "@/components/home/hero-section";
 
 export default function Home() {
     return (
-        <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
+        <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
             <HeroSection animatedText={"Privatpraxis für Psychotherapie, Beratung & Coaching."} />
 
             <Banner
