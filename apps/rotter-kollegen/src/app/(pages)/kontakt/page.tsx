@@ -376,7 +376,7 @@ export default function KontaktPage() {
                                                 </a>
                                                 <div className="min-w-0 flex-1">
                                                     <div className="mb-2 flex items-center gap-2">
-                                                        <Text variant="body" weight="medium">
+                                                        <Text variant="body" weight="bold">
                                                             {info.title}
                                                         </Text>
                                                         {info.badge && (
