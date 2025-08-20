@@ -14,15 +14,17 @@ function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerP
         kontaktformular: "/kontakt",
         Kontakt: "/kontakt",
         kontakt: "/kontakt",
-        rufen: "tel:+4915222449765", // Replace with actual phone number
+        rufen: "tel:+4915222449765",
         anrufen: "tel:+4915222449765",
     };
 
     function styleText(text: string): React.ReactNode {
-        let result: React.ReactNode[] = [text];
+        // Use a more specific type that flatMap can work with
+        let result: (string | React.ReactElement)[] = [text];
 
         boosterKeywords.forEach((keyword, index) => {
             result = result.flatMap((segment, segIndex) => {
+                // Type guard: only process strings
                 if (typeof segment !== "string") return [segment];
 
                 const regex = new RegExp(`(${keyword})`, "gi");
@@ -49,8 +51,9 @@ function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerP
                             </span>
                         );
                     }
+                    // Return the part as a string (this is the key fix)
                     return part;
-                });
+                }) as (string | React.ReactElement)[]; // Type assertion to ensure compatibility
             });
         });
 
