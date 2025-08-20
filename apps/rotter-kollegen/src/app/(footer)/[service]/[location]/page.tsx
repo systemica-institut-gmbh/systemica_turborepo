@@ -66,6 +66,7 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
 
     // Process content with location-specific variables
     const processedData = processServiceData(serviceData, locationData);
+    const firstSection = processedData.sections[0];
 
     // Calculate sections for banner placement
     const midpoint = Math.ceil(processedData.sections.length / 2);
@@ -77,17 +78,15 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
             {/* Main content with container */}
             <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
                 <div className="space-y-12">
-                    {/* Page Title */}
-                    <div className="text-left">
-                        <Heading level="h1" className="mb-8">
-                            {processedData.title}
-                        </Heading>
-                    </div>
-
                     {/* First half of content */}
                     <div className={"space-y-10"}>
                         {firstHalf.map((section, idx) => (
-                            <Content key={idx} title={section.title} content={section.content} />
+                            <Content
+                                key={idx}
+                                title={section.title}
+                                content={section.content}
+                                isFirstSection={idx === 0}
+                            />
                         ))}
                     </div>
                 </div>
