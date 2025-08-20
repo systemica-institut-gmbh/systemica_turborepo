@@ -1,3 +1,6 @@
+import React from "react";
+import Link from "next/link";
+
 interface FooterBannerProps {
     title: string;
     boosterKeywords?: string[];
@@ -5,24 +8,70 @@ interface FooterBannerProps {
 }
 
 function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerProps) {
-    function styleText(text: string): string {
-        return boosterKeywords.reduce((styledText, keyword) => {
-            const regex = new RegExp(`(${keyword})`, "gi");
-            return styledText.replace(regex, `<span class="font-bold">$1</span>`);
-        }, text);
+    // Define specific hrefs for certain keywords
+    const keywordLinks: Record<string, string> = {
+        Kontaktformular: "/kontakt",
+        kontaktformular: "/kontakt",
+        Kontakt: "/kontakt",
+        kontakt: "/kontakt",
+        rufen: "tel:+4915222449765", // Replace with actual phone number
+        anrufen: "tel:+4915222449765",
+    };
+
+    function styleText(text: string): React.ReactNode {
+        let result: React.ReactNode[] = [text];
+
+        boosterKeywords.forEach((keyword, index) => {
+            result = result.flatMap((segment, segIndex) => {
+                if (typeof segment !== "string") return [segment];
+
+                const regex = new RegExp(`(${keyword})`, "gi");
+                const parts = segment.split(regex);
+
+                return parts.map((part, partIndex) => {
+                    const isKeyword = regex.test(part);
+                    const lowerPart = part.toLowerCase();
+
+                    if (isKeyword && keywordLinks[lowerPart]) {
+                        return (
+                            <Link
+                                key={`${segIndex}-${partIndex}-${index}`}
+                                href={keywordLinks[lowerPart]}
+                                className="text-secondary font-bold underline-offset-4 transition-all duration-300"
+                            >
+                                {part}
+                            </Link>
+                        );
+                    } else if (isKeyword) {
+                        return (
+                            <span key={`${segIndex}-${partIndex}-${index}`} className="font-bold">
+                                {part}
+                            </span>
+                        );
+                    }
+                    return part;
+                });
+            });
+        });
+
+        return result;
     }
 
     return (
-        <div className="bg-tertiary relative left-1/2 w-screen -translate-x-1/2">
-            {/* Create a standard content container that should align with your main content */}
-            <div className="relative mx-auto max-w-screen-xl px-6 py-4 md:px-12 md:py-8 lg:px-16">
-                <h4
-                    className="text-primary-text mb-6 text-left font-serif text-base leading-tight tracking-tight md:text-lg"
-                    dangerouslySetInnerHTML={{ __html: styleText(title) }}
-                />
-                {/* Image positioned absolutely at bottom right */}
-                <div className="absolute bottom-0 right-6 hidden h-[16rem] translate-y-11 md:right-12 md:block lg:right-16 lg:h-[18rem]">
-                    <img src="/Bottom-Picture.png" alt="Footer decoration" className="block h-full w-auto" />
+        <div className="bg-tertiary relative left-1/2 -mt-14 w-screen -translate-x-1/2">
+            {/* Content container that follows the same grid pattern as main content */}
+            <div className="container relative py-4 md:py-6">
+                <div className="grid w-full md:px-24">
+                    <div className="max-w-2xl">
+                        <h4 className="text-primary-text font-serif text-base leading-tight tracking-tight md:text-lg">
+                            {styleText(title)}
+                        </h4>
+                    </div>
+
+                    {/* Image positioned absolutely at bottom right - sits on footer */}
+                    <div className="absolute bottom-0 right-6 hidden h-[16rem] translate-y-11 md:right-12 lg:right-16 lg:h-[18rem] xl:right-24 xl:block">
+                        <img src="/Bottom-Picture.png" alt="Footer decoration" className="block h-full w-auto" />
+                    </div>
                 </div>
             </div>
         </div>

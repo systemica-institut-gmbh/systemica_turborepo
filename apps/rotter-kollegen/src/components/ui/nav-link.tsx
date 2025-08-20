@@ -22,11 +22,11 @@ const NavLink = ({
         <Link
             href={href}
             target={target}
-            className={cn("flex items-center gap-2 font-medium transition-colors hover:opacity-70", className)}
+            className={cn("inline-flex items-center gap-2 font-medium transition-colors hover:opacity-70", className)}
         >
-            <Text variant="body" weight="medium" className={cn("flex items-center", color)}>
+            <Text variant="body" weight="medium" className={cn("inline items-center", color)}>
                 {text}
-                {inline && <ExternalLink className="ml-1 h-3 w-3 flex-shrink-0" />}
+                {inline && <ExternalLink className="ml-1 inline h-3 w-3 flex-shrink-0" />}
             </Text>
             {!inline && <ExternalLink className="h-4 w-4 flex-shrink-0" />}
         </Link>

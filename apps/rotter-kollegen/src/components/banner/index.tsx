@@ -39,8 +39,8 @@ const Banner = ({ title, subtitle, description, buttonText, buttonUrl, isGermany
                 </Heading>
                 {subtitle && (
                     <Heading
-                        level="h3"
-                        className="text-secondary-text font-medium leading-tight md:text-base"
+                        level="h4"
+                        className="text-secondary-text font-medium leading-tight"
                         style={{ lineHeight: "0.9" }}
                     >
                         {renderText(subtitle, isGermany)}

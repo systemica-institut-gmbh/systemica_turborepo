@@ -11,13 +11,14 @@ interface ContentItem {
 interface ContentProps {
     title?: string;
     content: ContentItem[];
+    isFirstSection?: boolean;
 }
 
-export default function Content({ title, content }: ContentProps) {
+export default function Content({ title, content, isFirstSection = false }: ContentProps) {
     return (
         <div className="flex flex-col gap-6 md:gap-10">
             {title && (
-                <Heading level="h2" className="max-w-2xl">
+                <Heading level={isFirstSection ? "h1" : "h2"} className="max-w-2xl">
                     {title}
                 </Heading>
             )}
