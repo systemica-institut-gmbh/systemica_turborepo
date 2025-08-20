@@ -1,36 +1,8 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { Heading, Text } from "@/components/ui/typography";
-
-interface IconLinkProps {
-    href: string;
-    icon: React.ReactNode;
-    text: string;
-}
-
-const IconLink = ({ href, icon, text }: IconLinkProps) => (
-    <Link href={href} className="flex items-center gap-2 text-[#6f7680] transition-colors hover:opacity-70">
-        <span className="h-4 w-4">{icon}</span>
-        <span>{text}</span>
-    </Link>
-);
-
-interface NavLinkProps {
-    href: string;
-    target?: string;
-    text: string;
-    inline?: boolean;
-}
-
-const NavLink = ({ href, target, text, inline }: NavLinkProps) => (
-    <Link
-        href={href}
-        target={target}
-        className={`text-secondary transition-colors hover:opacity-70 ${inline ? "inline" : ""}`}
-    >
-        {text}
-    </Link>
-);
+import NavLink from "@/components/ui/nav-link";
+import IconLink from "@/components/ui/icon-link";
 
 const gridSectionsData = [
     {
@@ -55,19 +27,21 @@ const gridSectionsData = [
             <>
                 <div className="mb-4 grid gap-2 md:mb-5">
                     <div className="grid gap-1 [&_a]:text-[#6f7680]">
-                        <IconLink
-                            href="tel:+4973171886242"
-                            icon={<Phone className="h-4 w-4" />}
-                            text="+49 731 718 862 42"
-                        />
+                        <IconLink href="tel:+4973171886242" icon={Phone} text="+49 731 718 862 42" />
                         <IconLink
                             href="mailto:datenschutz@systemica-ambulanz.de"
-                            icon={<Mail className="h-4 w-4" />}
+                            icon={Mail}
                             text="datenschutz@systemica-ambulanz.de"
                         />
                     </div>
                     <span>
-                        <NavLink href="/kontakt" target="_" text="Kontaktformular" inline />
+                        <NavLink
+                            href="/kontact"
+                            text="Kontaktformular"
+                            inline={true}
+                            color="text-secondary"
+                            target="_self" // Use "_self" for internal links
+                        />
                     </span>
                 </div>
             </>,
