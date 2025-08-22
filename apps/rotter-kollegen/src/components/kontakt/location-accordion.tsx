@@ -41,10 +41,10 @@ function LocationAccordion() {
                                 <div className={"flex flex-col justify-between"}>
                                     <div className={"flex flex-col"}>
                                         <a
-                                            href={"mailto:kontakt@psydot.de"}
+                                            href={"mailto:kontakt@rotter-kollegen.de"}
                                             className={"text-secondary-text hover:opacity-80"}
                                         >
-                                            kontakt@psydot.de
+                                            kontakt@rotter-kollegen.de
                                         </a>
                                         <a href={"tel:073171886250"} className={"text-secondary-text hover:opacity-80"}>
                                             0731 718 862 50
