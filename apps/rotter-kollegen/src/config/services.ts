@@ -149,7 +149,7 @@ export const services: Record<string, ServiceData> = {
                 content: [
                     {
                         type: "text",
-                        text: "Wenn Sie auf der Suche nach professioneller psychologischer Begleitung in {locationName} sind, heißen wir Sie in unserer Praxis für Psychologe {locationName} herzlich willkommen. Unser Angebot richtet sich an privat versicherte Personen sowie Selbstzahler:innen. In der Regel übernehmen private Krankenversicherungen und die Beihilfe von Bund und Ländern die Kosten für eine psychotherapeutische Behandlung bei Psydot® vollständig. Bitte beachten Sie jedoch, dass die Erstattungsmodalitäten je nach individuellem Versicherungstarif variieren können. Wir empfehlen daher, sich vorab bei Ihrer Versicherung über die genauen Konditionen zu informieren. Unser Leistungsspektrum umfasst Einzel- und Gruppentherapien sowie Beratungs- und Therapieangebote für Familien und Paare. Unser Team besteht aus approbierten Psychotherapeut:innen mit langjähriger Erfahrung in sowohl stationären als auch ambulanten Settings. Für die Inanspruchnahme unserer Leistungen ist keine ärztliche Überweisung erforderlich.",
+                        text: "Wenn Sie auf der Suche nach professioneller psychologischer Begleitung in {locationName} sind, heißen wir Sie in unserer Praxis für Psychologe {locationName} herzlich willkommen. Unser Angebot richtet sich an privat versicherte Personen sowie Selbstzahler:innen. In der Regel übernehmen private Krankenversicherungen und die Beihilfe von Bund und Ländern die Kosten für eine psychotherapeutische Behandlung bei Rotter & Kolleg:innen vollständig. Bitte beachten Sie jedoch, dass die Erstattungsmodalitäten je nach individuellem Versicherungstarif variieren können. Wir empfehlen daher, sich vorab bei Ihrer Versicherung über die genauen Konditionen zu informieren. Unser Leistungsspektrum umfasst Einzel- und Gruppentherapien sowie Beratungs- und Therapieangebote für Familien und Paare. Unser Team besteht aus approbierten Psychotherapeut:innen mit langjähriger Erfahrung in sowohl stationären als auch ambulanten Settings. Für die Inanspruchnahme unserer Leistungen ist keine ärztliche Überweisung erforderlich.",
                     },
                 ],
             },
@@ -222,7 +222,7 @@ export const services: Record<string, ServiceData> = {
             },
         ],
         banner: {
-            title: "Psydot® - Psychotherapeutische Privatpraxis in Ulm, Stuttgart und Karlsruhe",
+            title: "Rotter & Kolleg:innen - Psychotherapeutische Privatpraxis in Ulm, Stuttgart & Karlsruhe",
             subtitle: "Psychotherapie, Beratung und Coaching gemeinsam gestalten",
             description:
                 "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler:innen schnelle Hilfe bei psychischen Problemen und Schwierigkeiten.",
@@ -276,7 +276,7 @@ export const services: Record<string, ServiceData> = {
                 content: [
                     {
                         type: "text",
-                        text: "Ein Coaching durch unseren Coach {locationName} bei Psydot® beginnt mit einem ersten Kennenlerngespräch, in dem Anlass, Anliegen, Auftrag und Ziele besprochen werden. Das Erstgespräch dient dazu, Vertrauen aufzubauen und zu prüfen, ob eine wechselseitige Zusammenarbeit möglich und gewünscht ist. Anschließend vereinbaren wir individuelle Coaching-Sitzungen, die in der Regel etwa 50 Minuten dauern und meist in mehrwöchigem Abstand stattfinden. Die Terminvereinbarung erfolgt unkompliziert per E-Mail oder Telefon. Unsere psychologischen Coaches verfügen über fundierte Ausbildungen als Psychologische Psychotherapeut:innen, was eine wissenschaftliche und exzellente Begleitung gewährleistet. So unterstützen wir Sie effektiv bei Ihrer persönlichen oder beruflichen Weiterentwicklung.",
+                        text: "Ein Coaching durch unseren Coach {locationName} bei Rotter & Kolleg:innen beginnt mit einem ersten Kennenlerngespräch, in dem Anlass, Anliegen, Auftrag und Ziele besprochen werden. Das Erstgespräch dient dazu, Vertrauen aufzubauen und zu prüfen, ob eine wechselseitige Zusammenarbeit möglich und gewünscht ist. Anschließend vereinbaren wir individuelle Coaching-Sitzungen, die in der Regel etwa 50 Minuten dauern und meist in mehrwöchigem Abstand stattfinden. Die Terminvereinbarung erfolgt unkompliziert per E-Mail oder Telefon. Unsere psychologischen Coaches verfügen über fundierte Ausbildungen als Psychologische Psychotherapeut:innen, was eine wissenschaftliche und exzellente Begleitung gewährleistet. So unterstützen wir Sie effektiv bei Ihrer persönlichen oder beruflichen Weiterentwicklung.",
                     },
                     {
                         type: "text",
@@ -286,7 +286,7 @@ export const services: Record<string, ServiceData> = {
             },
         ],
         banner: {
-            title: "Psydot® - Coaching in Ulm, Stuttgart und Karlsruhe",
+            title: "Rotter & Kolleg:innen - Coaching in Ulm, Stuttgart & Karlsruhe",
             subtitle: "Coaching gemeinsam gestalten",
             description:
                 "Unser Team aus Psycholog:innen und Psychotherapeut:innen bietet passgenaue und individuell auf Sie zugeschnittene Coachings.",
@@ -304,7 +304,7 @@ export const services: Record<string, ServiceData> = {
                 content: [
                     {
                         type: "text",
-                        text: "Sie interessieren sich für eine private Psychotherapie in {locationName}? Unsere Praxis Psydot® für Psychotherapie {locationName} Privat bietet Ihnen als privat versicherte:r Patient:in oder Selbstzahler:in ein umfassendes therapeutisches Angebot. In der Regel übernehmen private Krankenversicherungen sowie die Beihilfe von Bund und Ländern die Kosten einer psychotherapeutischen Behandlung vollständig und problemlos. Bitte beachten Sie jedoch, dass die Kostenübernahme je nach individuellem Versicherungstarif variieren kann. Unser Leistungsspektrum umfasst Einzel- und Gruppenpsychotherapie sowie beratende und therapeutische Angebote für Familien und Paare. Unser Team besteht aus approbierten Psychotherapeut:innen mit langjähriger Erfahrung in ambulanten und stationären Setting. Für die Inanspruchnahme unserer Leistungen ist keine ärztliche Überweisung erforderlich. Gerne stehen wir Ihnen für weitere Informationen oder zur Terminvereinbarung zur Verfügung.",
+                        text: "Sie interessieren sich für eine private Psychotherapie in {locationName}? Unsere Praxis Rotter & Kolleg:innen für Psychotherapie {locationName} Privat bietet Ihnen als privat versicherte:r Patient:in oder Selbstzahler:in ein umfassendes therapeutisches Angebot. In der Regel übernehmen private Krankenversicherungen sowie die Beihilfe von Bund und Ländern die Kosten einer psychotherapeutischen Behandlung vollständig und problemlos. Bitte beachten Sie jedoch, dass die Kostenübernahme je nach individuellem Versicherungstarif variieren kann. Unser Leistungsspektrum umfasst Einzel- und Gruppenpsychotherapie sowie beratende und therapeutische Angebote für Familien und Paare. Unser Team besteht aus approbierten Psychotherapeut:innen mit langjähriger Erfahrung in ambulanten und stationären Setting. Für die Inanspruchnahme unserer Leistungen ist keine ärztliche Überweisung erforderlich. Gerne stehen wir Ihnen für weitere Informationen oder zur Terminvereinbarung zur Verfügung.",
                     },
                 ],
             },
@@ -373,7 +373,7 @@ export const services: Record<string, ServiceData> = {
             },
         ],
         banner: {
-            title: "Psydot® - Psychotherapeutische Privatpraxis in Ulm, Stuttgart und Karlsruhe",
+            title: "Rotter & Kolleg:innen - Psychotherapeutische Privatpraxis in Ulm, Stuttgart & Karlsruhe",
             subtitle: "Psychotherapie, Beratung und Coaching gemeinsam gestalten",
             description:
                 "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler:innen schnelle Hilfe bei psychischen Problemen und Schwierigkeiten.",
