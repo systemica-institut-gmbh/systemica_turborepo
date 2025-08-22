@@ -29,8 +29,8 @@ function ContactSection() {
                             <h2 className={"text-primary-text text-paragraph"}>E-Mail</h2>
                             <p className={"text-secondary-text"}>
                                 Schreiben Sie uns jederzeit an:{" "}
-                                <a href={"mailto:kontakt@psydot.de"} className={"font-bold"}>
-                                    kontakt@psydot.de
+                                <a href={"mailto:kontakt@rotter-kollegen.de"} className={"font-bold"}>
+                                    kontakt@rotter-kollegen.de
                                 </a>
                             </p>
                         </div>
