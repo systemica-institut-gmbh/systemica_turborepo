@@ -6,9 +6,9 @@ import { cn } from "@repo/utils";
 const headingVariants = cva("text-primary-text font-serif font-bold leading-tight tracking-tight", {
     variants: {
         level: {
-            h1: "text-3xl md:text-4xl lg:text-6xl",
-            h2: "text-xl md:text-2xl lg:text-3xl",
-            h3: "text-lg md:text-xl lg:text-2xl",
+            h1: "text-2xl md:text-3xl lg:text-4xl",
+            h2: "text-lg md:text-xl lg:text-2xl",
+            h3: "text-md md:text-lg lg:text-xl",
             h4: "text-base md:text-lg",
             h5: "text-sm md:text-base",
             h6: "text-sm",
