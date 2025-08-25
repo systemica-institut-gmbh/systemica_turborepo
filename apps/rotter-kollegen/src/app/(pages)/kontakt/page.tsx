@@ -27,7 +27,7 @@ const contactInfo: ContactInfo[] = [
     {
         icon: <Phone className="size-6" />,
         title: "Telefon",
-        combinedText: "Mo – Mi, 13:00 – 14:00 Uhr unter +49 1522 244 9765",
+        combinedText: "Mo – Mi, 13:00 – 14:00 Uhr unter +49 731 718 862 250",
         href: "tel:+4915222449765",
     },
     {
@@ -128,17 +128,40 @@ export default function KontaktPage() {
             setErrors({});
         }
     };
+    const renderContactText = (info: ContactInfo) => {
+        if (info.title === "Email") {
+            return (
+                <Text variant="body">
+                    Schreiben Sie uns jederzeit an{" "}
+                    <Text as="span" weight="semibold">
+                        kontakt@rotter-kollegen.de
+                    </Text>
+                </Text>
+            );
+        } else if (info.title === "Telefon") {
+            return (
+                <Text variant="body">
+                    Mo – Mi, 13:00 – 14:00 Uhr unter{" "}
+                    <Text as="span" weight="semibold">
+                        +49 731 718 862 250
+                    </Text>
+                </Text>
+            );
+        } else {
+            return <Text variant="body">{info.combinedText}</Text>;
+        }
+    };
 
     return (
         <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
-            <div className="space-y-6">
+            <div className="space-y-12">
                 <div className="space-y-10">
                     {/* Header */}
-                    <div className="text-left">
+                    <div className="space-y-12 text-left">
                         <Heading level="h1" className="mb-4">
                             Kontakt
                         </Heading>
-                        <Text variant="body" className="max-w-2xl">
+                        <Text variant="body" className="max-w-2xl space-y-10">
                             Sie suchen psychologischen Beistand? Wir freuen uns auf Ihre Mitteilung und nehmen für eine
                             Terminvereinbarung gerne mit Ihnen Kontakt auf.
                         </Text>
@@ -269,7 +292,7 @@ export default function KontaktPage() {
                                     {/* Service Request Section */}
                                     <div className="space-y-8">
                                         <div className="space-y-8">
-                                            <div className="space-y-2">
+                                            {/* <div className="space-y-2">
                                                 <Text variant="body">Gewünschte Leistung *</Text>
                                                 <Input
                                                     id="leistung"
@@ -290,7 +313,7 @@ export default function KontaktPage() {
                                                         {errors.leistung}
                                                     </p>
                                                 )}
-                                            </div>
+                                            </div> */}
 
                                             <div className="space-y-2">
                                                 <Text variant="body">Ihre Nachricht an uns</Text>
@@ -383,7 +406,7 @@ export default function KontaktPage() {
                                                 </a>
                                                 <div className="min-w-0 flex-1">
                                                     <div className="mb-2 flex items-center gap-2">
-                                                        <Text variant="body" weight="bold">
+                                                        <Text weight="bold" className="text-primary-text">
                                                             {info.title}
                                                         </Text>
                                                         {info.badge && (
@@ -393,7 +416,7 @@ export default function KontaktPage() {
                                                         )}
                                                     </div>
                                                     <a href={info.href} className="transition-colors hover:opacity-80">
-                                                        <Text variant="body">{info.combinedText}</Text>
+                                                        {renderContactText(info)}
                                                     </a>
                                                 </div>
                                             </div>

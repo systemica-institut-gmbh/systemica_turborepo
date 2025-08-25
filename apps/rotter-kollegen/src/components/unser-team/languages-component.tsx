@@ -1,4 +1,5 @@
 import ReactCountryFlag from "react-country-flag";
+import { Heading, Text } from "@/components/ui/typography";
 
 const languageToCountryCode = {
     Deutsch: "DE",
@@ -16,7 +17,9 @@ interface MemberLanguagesProps {
 function MemberLanguages({ languages }: MemberLanguagesProps) {
     return (
         <div className={"flex flex-col gap-5"}>
-            <h2 className={"md:text-paragraph text-primary-text font-medium"}>Sprachen</h2>
+            <Text variant="lead" weight="bold" className={"text-primary-text font-serif"}>
+                Sprachen
+            </Text>
             <div>
                 {languages.map((language, index) => {
                     const countryCode = languageToCountryCode[language];

@@ -341,11 +341,15 @@ const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void, currentPat
             </AccordionItem>
         );
     }
+    const teamUrl =
+        item.title.toLowerCase().includes("team") || item.url?.includes("/unser-team")
+            ? item.url?.replace("/unser-team", "/unser-team") // You'll need to get the first team member ID
+            : item.url;
 
     return (
         <div className={"text-paragraph uppercase"} key={item.title}>
             <UnderlineLink
-                href={item.url}
+                href={teamUrl || item.url}
                 glowing={item.title == "Kontakt"}
                 underlined={isItemActive(item.url, currentPath)}
                 onClick={onNavigate}

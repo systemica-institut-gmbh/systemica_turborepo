@@ -15,7 +15,7 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                     as="h1"
                     level="h1"
                     className={cn(
-                        "h-[254px] w-full py-3 text-left sm:h-[184px] md:h-auto md:pb-10 lg:mt-16 lg:max-w-[50%]"
+                        "h-[254px] w-full py-3 text-left text-3xl sm:h-[184px] md:h-auto md:pb-10 md:text-4xl lg:mt-16 lg:max-w-[50%] lg:text-6xl"
                     )}
                 >
                     {animatedText && <TypewriterText text={animatedText} />}
