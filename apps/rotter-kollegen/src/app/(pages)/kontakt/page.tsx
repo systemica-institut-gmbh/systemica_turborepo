@@ -269,7 +269,7 @@ export default function KontaktPage() {
                                     {/* Service Request Section */}
                                     <div className="space-y-8">
                                         <div className="space-y-8">
-                                            <div className="space-y-2">
+                                            {/* <div className="space-y-2">
                                                 <Text variant="body">Gewünschte Leistung *</Text>
                                                 <Input
                                                     id="leistung"
@@ -290,7 +290,7 @@ export default function KontaktPage() {
                                                         {errors.leistung}
                                                     </p>
                                                 )}
-                                            </div>
+                                            </div> */}
 
                                             <div className="space-y-2">
                                                 <Text variant="body">Ihre Nachricht an uns</Text>
