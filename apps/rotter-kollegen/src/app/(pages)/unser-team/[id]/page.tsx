@@ -86,9 +86,9 @@ async function page({ params }: Props) {
                         </div>
                         <div className={"grid gap-10 sm:grid-cols-2 sm:gap-0"}>
                             <div className={"flex flex-col"}>
-                                <Heading level="h4" weight="medium">
+                                <Text variant="lead" weight="bold" className={"text-primary-text font-serif"}>
                                     Standort
-                                </Heading>
+                                </Text>
                                 <div className={"mt-5"}>
                                     {member.locations.map((location, index) => (
                                         <Text
@@ -114,9 +114,9 @@ async function page({ params }: Props) {
                             </div>
 
                             <div className={"md:text-paragraph flex flex-col gap-5"}>
-                                <Heading level="h4" weight="medium">
+                                <Text variant="lead" weight="bold" className={"text-primary-text font-serif"}>
                                     Telefon
-                                </Heading>
+                                </Text>
                                 <Link
                                     href={`tel:${member.telephone}`}
                                     className={"text-secondary flex items-center gap-2 hover:opacity-75"}
@@ -129,9 +129,9 @@ async function page({ params }: Props) {
                         <div className={"grid gap-10 sm:grid-cols-2 sm:gap-0"}>
                             <MemberLanguages languages={member.languages} />
                             <div className={"md:text-paragraph flex flex-col gap-5"}>
-                                <Heading level="h4" weight="medium">
+                                <Text variant="lead" weight="bold" className={"text-primary-text font-serif"}>
                                     E-Mail
-                                </Heading>
+                                </Text>
                                 <Link
                                     href={`mailto:${member.mail}`}
                                     className={"text-secondary flex items-center gap-2 hover:opacity-75"}
@@ -159,7 +159,7 @@ async function page({ params }: Props) {
                             </div>
                             <div className={"space-y-5"}>
                                 <Heading level="h2">Qualifikationen</Heading>
-                                <ul className={"[&>li::marker]:text-primary list-disc space-y-2 sm:pl-5"}>
+                                <ul className={"[&>li::marker]:text-primary list-disc space-y-2 pl-4 sm:pl-5"}>
                                     {member.qualifications.map((qualification, index) => (
                                         <li key={index} className={"marker:text-primary"}>
                                             <Text variant="body" className={"flex items-start gap-2"}>
@@ -171,7 +171,7 @@ async function page({ params }: Props) {
                             </div>
                             <div className={"space-y-5"}>
                                 <Heading level="h2">Schwerpunkte</Heading>
-                                <ul className={"list-disc space-y-2 sm:pl-5"}>
+                                <ul className={"list-disc space-y-2 pl-4 sm:pl-5"}>
                                     {member.focusAreas.map((area, index) => (
                                         <li key={index} className={"marker:text-primary"}>
                                             <Text variant="body" className={"flex items-start gap-2"}>
@@ -183,7 +183,7 @@ async function page({ params }: Props) {
                             </div>
                             <div className={"space-y-5"}>
                                 <Heading level="h2">Ausbildung</Heading>
-                                <ul className={"list-disc space-y-2 sm:pl-5"}>
+                                <ul className={"list-disc space-y-2 pl-4 sm:pl-5"}>
                                     {member.education.map((item, index) => (
                                         <li key={index} className={"marker:text-primary"}>
                                             <Text variant="body" className={"flex items-start gap-2"}>
@@ -195,7 +195,7 @@ async function page({ params }: Props) {
                             </div>
                             <div className={"space-y-5"}>
                                 <Heading level="h2">Mitgliedschaften</Heading>
-                                <ul className={"list-disc space-y-2 sm:pl-5"}>
+                                <ul className={"list-disc space-y-2 pl-4 sm:pl-5"}>
                                     {member.memberships.map((membership, index) => (
                                         <li key={index} className={"marker:text-primary"}>
                                             <Text variant="body" className={"flex items-start gap-2"}>
