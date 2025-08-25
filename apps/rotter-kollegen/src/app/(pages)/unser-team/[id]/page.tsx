@@ -44,10 +44,7 @@ async function page({ params }: Props) {
     return (
         <div className={"mt-4 md:mt-6 md:px-24"}>
             <div className={"flex w-full justify-between"}>
-                <Link
-                    href={"/unser-team"}
-                    className={"md:text-paragraph text-primary flex w-fit items-center font-medium"}
-                >
+                <Link href={"/"} className={"md:text-paragraph text-primary flex w-fit items-center font-medium"}>
                     <ChevronLeft />
                     Zurück
                 </Link>
