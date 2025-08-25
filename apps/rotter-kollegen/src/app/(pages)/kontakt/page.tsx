@@ -131,7 +131,7 @@ export default function KontaktPage() {
 
     return (
         <div className={"grid w-full space-y-14 overflow-x-hidden md:space-y-24 md:px-24"}>
-            <div className="space-y-6">
+            <div className="space-y-12">
                 <div className="space-y-10">
                     {/* Header */}
                     <div className="text-left">
