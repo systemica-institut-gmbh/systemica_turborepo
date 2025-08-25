@@ -54,6 +54,7 @@ export function TeamMemberSidebar({ members, currentMemberId }: TeamMemberSideba
                                 >
                                     {member.namen}
                                 </h3>
+                                <p className={"text-secondary-text/70 text-md truncate"}>{member.location}</p>
                             </div>
                         </div>
                     </Link>
