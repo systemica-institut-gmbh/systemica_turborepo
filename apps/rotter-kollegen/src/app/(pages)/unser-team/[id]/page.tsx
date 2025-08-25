@@ -89,7 +89,7 @@ async function page({ params }: Props) {
                         </div>
                         <div className={"grid gap-10 sm:grid-cols-2 sm:gap-0"}>
                             <div className={"flex flex-col"}>
-                                <Heading level="h4" weight="medium" className="md:text-paragraph">
+                                <Heading level="h4" weight="medium">
                                     Standort
                                 </Heading>
                                 <div className={"mt-5"}>
