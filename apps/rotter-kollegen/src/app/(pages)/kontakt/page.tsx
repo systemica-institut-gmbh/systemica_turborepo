@@ -21,8 +21,8 @@ const contactInfo: ContactInfo[] = [
     {
         icon: <Mail className="size-6" />,
         title: "Email",
-        combinedText: "Schreiben Sie uns jederzeit an kontakt@psydot.de",
-        href: "mailto:kontakt@psydot.de",
+        combinedText: "Schreiben Sie uns jederzeit an kontakt@rotter-kollegen.de",
+        href: "mailto:kontakt@rotter-kollegen.de",
     },
     {
         icon: <Phone className="size-6" />,

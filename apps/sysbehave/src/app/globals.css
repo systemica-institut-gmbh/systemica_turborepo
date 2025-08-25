@@ -1,0 +1,50 @@
+
+@import "tailwindcss";
+
+/* Prevent horizontal scroll */
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-heading-text: var(--heading-text);
+  --color-body-text: var(--body-text);
+  --color-image-bg: var(--image-bg);
+  --color-background: var(--background);
+  --color-border: var(--border);
+  --color-table-body: var(--table-body);
+  --color-image-bg-dark: var(--image-bg-dark);
+  --color-table-border-primary: var(--table-border-primary);
+}
+
+:root {
+  /* Light theme colors */
+  --primary: #255FDD;
+  --heading-text: #1A202C;
+  --body-text: #2D3748;
+  --image-bg: #f2f2f2;
+  --background: #ffffff;
+  --border: #d6d8dc;
+  --table-body: #6f7680;
+  --image-bg-dark: #f2f2f2;
+  --table-border-primary: #207aff;
+}
+
+/* Dark theme colors - matching image 1 (true black background) */
+.dark {
+  --primary: #3296ff;
+  --heading-text: #FFFFFF;
+  --body-text: #FFFFFF;
+  --image-bg: #f2f2f2;
+  --background: #000000;
+  --border: #ffffff;
+  --table-body: #CCCCCC;
+  --image-bg-dark: #373636;
+  --table-border-primary: #ffffff;
+}

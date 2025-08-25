@@ -188,6 +188,19 @@ services:
         environment:
             - NODE_ENV=production
 
+    sysbehave:
+        build:
+            context: .
+            dockerfile: apps/sysbehave/Dockerfile
+            cache_from:
+                - sysbehave:latest
+        container_name: sysbehave
+        restart: unless-stopped
+        ports:
+            - "3007:3000"
+        environment:
+            - NODE_ENV=production
+
 volumes:
     dia_mongodb_data:
         driver: local

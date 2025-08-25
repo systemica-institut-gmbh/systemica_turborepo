@@ -30,7 +30,7 @@ const sections = [
         content: [
             {
                 type: "text",
-                text: "Eine private Psychotherapie kann bei allen psychischen Beschwerden und Störungen mit Krankheitswert helfen. Bei Psydot® decken wir die folgenden Behandlungsfelder und -schwerpunkte ab und bieten wir zielgerichtete und effektive Unterstützung bei einer Vielzahl psychischer Symptome:",
+                text: "Eine private Psychotherapie kann bei allen psychischen Beschwerden und Störungen mit Krankheitswert helfen. Bei Rotter & Kolleg:innen decken wir die folgenden Behandlungsfelder und -schwerpunkte ab und bieten wir zielgerichtete und effektive Unterstützung bei einer Vielzahl psychischer Symptome:",
             },
             {
                 type: "list",
@@ -73,7 +73,7 @@ const sections = [
         content: [
             {
                 type: "text",
-                text: "Die private Psychotherapie nutzt alle wissenschaftlichen Verfahren. Im Rahmen der Behandlung bei der Psydot® nutzen wir einen integrativen Ansatz, der mitunter die Verhaltenstherapie beinhaltet und sich an Ihren psychischen Symptomen und Problembereichen orientiert. Gemeinsam entwickeln wir  störungsbezogenes Problemverständnis und ein hypothetisches Modell zur Erklärung Ihrer Schwierigkeiten. Kognitive Ansätze umfassen das Herausarbeiten problemunterhaltender Grundannahmen und Lebensmottos sowie das Angebot von Alternativen. Weitere Methoden umfassen unteranderempositive Ansätze, insbesondere bei Angsterkrankungen, sowie Rollenspiele zur Erprobung von alternativen Verhalten. Im Zuge einer systemischen Behandlung legen wir einen Schwerpunkt auf den sozialen Kontext ihrer Symptomatik. So werden wir uns gemeinsam die Funktionalität Ihrer Beschwerden näher anschauen. So kann depressives Erleben beispielweise als Signal für eine Pause und eine Überlastung dienen. Hierzu werten wir Ihre Symptome konsequent als Lösungsversuch einer für Sie schwierigen Problematik. Techniken umfassen dabei beispielsweise die Externalisierung und Visualisierung von Gefühlen und schwierigen Anteilen, als auch die Arbeit mit dem Systembrett. Je nach Fallkonstellation werden wir, für Sie wichtige Bezugspersonen in die private Psychotherapie mit einbeziehen.",
+                text: "Die private Psychotherapie nutzt alle wissenschaftlichen Verfahren. Im Rahmen der Behandlung bei Rotter & Kolleg:innen nutzen wir einen integrativen Ansatz, der mitunter die Verhaltenstherapie beinhaltet und sich an Ihren psychischen Symptomen und Problembereichen orientiert. Gemeinsam entwickeln wir  störungsbezogenes Problemverständnis und ein hypothetisches Modell zur Erklärung Ihrer Schwierigkeiten. Kognitive Ansätze umfassen das Herausarbeiten problemunterhaltender Grundannahmen und Lebensmottos sowie das Angebot von Alternativen. Weitere Methoden umfassen unteranderempositive Ansätze, insbesondere bei Angsterkrankungen, sowie Rollenspiele zur Erprobung von alternativen Verhalten. Im Zuge einer systemischen Behandlung legen wir einen Schwerpunkt auf den sozialen Kontext ihrer Symptomatik. So werden wir uns gemeinsam die Funktionalität Ihrer Beschwerden näher anschauen. So kann depressives Erleben beispielweise als Signal für eine Pause und eine Überlastung dienen. Hierzu werten wir Ihre Symptome konsequent als Lösungsversuch einer für Sie schwierigen Problematik. Techniken umfassen dabei beispielsweise die Externalisierung und Visualisierung von Gefühlen und schwierigen Anteilen, als auch die Arbeit mit dem Systembrett. Je nach Fallkonstellation werden wir, für Sie wichtige Bezugspersonen in die private Psychotherapie mit einbeziehen.",
             },
         ],
     },
@@ -82,7 +82,7 @@ const sections = [
         content: [
             {
                 type: "text",
-                text: "Wenn Sie eine private Psychotherapie bei Psydot® aufnehmen möchten, können Sie sich als Neupatient:in sowohl online als auch telefonisch anmelden. Sobald wir freie Kapazitäten haben, werden wir Ihnen einen Termin vermitteln. Falls dies nicht möglich ist, werden wir Sie auf unsere Warteliste setzen. Sie werden dann zu einem späteren Zeitpunkt von einer Psychotherapeut:in kontaktiert, die die ambulante Psychotherapie mit Ihnen durchführen wird.",
+                text: "Wenn Sie eine private Psychotherapie bei Rotter & Kolleg:innnen aufnehmen möchten, können Sie sich als Neupatient:in sowohl online als auch telefonisch anmelden. Sobald wir freie Kapazitäten haben, werden wir Ihnen einen Termin vermitteln. Falls dies nicht möglich ist, werden wir Sie auf unsere Warteliste setzen. Sie werden dann zu einem späteren Zeitpunkt von einer Psychotherapeut:in kontaktiert, die die ambulante Psychotherapie mit Ihnen durchführen wird.",
             },
         ],
     },
@@ -107,7 +107,7 @@ export default function PrivatePsychotherapie() {
                 </div>
 
                 <Banner
-                    title={"Psydot® - Psychotherapeutische Privatpraxis in Ulm, Stuttgart und Karlsruhe"}
+                    title={"Rotter & Kolleg:innen - Psychotherapeutische Privatpraxis in Ulm, Stuttgart & Karlsruhe"}
                     description={
                         "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler:innen schnelle Hilfe bei psychischen Problemen und Schwierigkeiten."
                     }

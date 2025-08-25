@@ -17,7 +17,7 @@ const Contact4 = () => {
                         <h2 className={"text-primary-text text-paragraph"}>E-Mail</h2>
                         <div>
                             <p className={"text-secondary-text text-paragraph"}>Schreiben Sie uns jederzeit an:</p>
-                            <p className={"text-secondary-text text-paragraph"}>kontakt@psydot.de</p>
+                            <p className={"text-secondary-text text-paragraph"}>kontakt@rotter-kollegen.de</p>
                         </div>
                     </div>
                 </div>

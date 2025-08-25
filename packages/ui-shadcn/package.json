@@ -241,6 +241,26 @@
       "types": "./src/use-toast.tsx",
       "import": "./dist/use-toast.mjs",
       "require": "./dist/use-toast.js"
+    },
+    "./heading": {
+      "types": "./src/heading.tsx",
+      "import": "./dist/heading.mjs",
+      "require": "./dist/heading.js"
+    },
+    "./strong-text": {
+      "types": "./src/strong-text.tsx",
+      "import": "./dist/strong-text.mjs",
+      "require": "./dist/strong-text.js"
+    },
+    "./paragraph": {
+      "types": "./src/paragraph.tsx",
+      "import": "./dist/paragraph.mjs",
+      "require": "./dist/paragraph.js"
+    },
+    "./styled-link": {
+      "types": "./src/styled-link.tsx",
+      "import": "./dist/styled-link.mjs",
+      "require": "./dist/styled-link.js"
     }
   },
   "sideEffects": false,
