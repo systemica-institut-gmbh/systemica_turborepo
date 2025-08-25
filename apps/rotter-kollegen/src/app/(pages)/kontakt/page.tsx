@@ -134,11 +134,11 @@ export default function KontaktPage() {
             <div className="space-y-12">
                 <div className="space-y-10">
                     {/* Header */}
-                    <div className="text-left">
+                    <div className="space-y-12 text-left">
                         <Heading level="h1" className="mb-4">
                             Kontakt
                         </Heading>
-                        <Text variant="body" className="max-w-2xl">
+                        <Text variant="body" className="max-w-2xl space-y-10">
                             Sie suchen psychologischen Beistand? Wir freuen uns auf Ihre Mitteilung und nehmen für eine
                             Terminvereinbarung gerne mit Ihnen Kontakt auf.
                         </Text>
