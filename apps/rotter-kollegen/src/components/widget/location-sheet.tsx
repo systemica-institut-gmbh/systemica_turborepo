@@ -144,14 +144,14 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack, 
                                     className={"text-primary mt-4 flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Phone className={"h-5 w-5"} />
-                                    <span className={"md:text-paragraph text-primary"}>+49 731718862250</span>
+                                    <span className={"md:text-paragraph text-secondary"}>+49 731718862250</span>
                                 </Link>
                                 <Link
                                     href={"tel:+4900000000"}
                                     className={"text-primary mt-[6px] flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Calendar className={"h-5 w-5"} />
-                                    <span className={"md:text-paragraph text-primary"}>Termin anfragen</span>
+                                    <span className={"md:text-paragraph text-secondary"}>Termin anfragen</span>
                                 </Link>
                             </div>
                         </div>
