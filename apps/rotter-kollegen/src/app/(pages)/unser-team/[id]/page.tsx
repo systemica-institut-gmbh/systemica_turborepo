@@ -9,7 +9,6 @@ import { getTeamMemberById } from "@/config/team-members-detailed";
 import { MemberLanguages } from "@/components/unser-team/languages-component";
 import { TeamMemberSidebar } from "@/components/unser-team/team-member-sidebar";
 import { teamMembers } from "@/config/team-members";
-import { HamburgerSidebar } from "@/components/unser-team/hamburger-sidebar";
 import { Heading, Text } from "@/components/ui/typography";
 
 interface Props {
@@ -44,13 +43,22 @@ async function page({ params }: Props) {
     return (
         <div className={"mt-4 md:mt-6 md:px-24"}>
             <div className={"flex w-full justify-between"}>
-                <Link href={"/"} className={"md:text-paragraph text-primary flex w-fit items-center font-medium"}>
+                {/* Mobile - goes to /unser-team */}
+                <Link
+                    href={"/unser-team"}
+                    className={"md:text-paragraph text-primary flex w-fit items-center font-medium md:hidden"}
+                >
                     <ChevronLeft />
                     Zurück
                 </Link>
-                <div className={"lg:hidden"}>
-                    <HamburgerSidebar members={teamMembers} currentMemberId={id} />
-                </div>
+                {/* Desktop - goes to home */}
+                <Link
+                    href={"/"}
+                    className={"md:text-paragraph text-primary hidden w-fit items-center font-medium md:flex"}
+                >
+                    <ChevronLeft />
+                    Zurück
+                </Link>
             </div>
 
             <div className={"mt-10 grid gap-6 lg:grid-cols-9 2xl:gap-8"}>
