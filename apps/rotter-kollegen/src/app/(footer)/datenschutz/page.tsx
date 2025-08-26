@@ -702,10 +702,10 @@ const gridSectionsData = [
 
 export default function DatenschutzerklaerungPage() {
     return (
-        <div className="grid max-w-4xl space-y-14 overflow-x-hidden md:space-y-24 md:px-24">
+        <div className="grid w-full max-w-4xl space-y-14 overflow-x-hidden md:space-y-24 md:px-24">
             <div className="space-y-8">
                 <div className="mb-8">
-                    <Heading level="h1" className="mb-4">
+                    <Heading level="h1" className="mb-4 hyphens-auto break-all">
                         Datenschutzerklärung
                     </Heading>
                 </div>
@@ -717,7 +717,7 @@ export default function DatenschutzerklaerungPage() {
                                 <section key={index} className="space-y-4">
                                     <Heading
                                         level="h2"
-                                        className={`mb-4 break-words ${section.size || ""} ${
+                                        className={`mb-4 hyphens-auto break-all ${section.size || ""} ${
                                             section.title === "IP Anonymisierung" ||
                                             section.title === "Browser Plugin" ||
                                             section.title === "Demografische Merkmale bei Google Analytics"
@@ -732,7 +732,7 @@ export default function DatenschutzerklaerungPage() {
                                             <Text
                                                 key={pIndex}
                                                 variant="body"
-                                                className="break-words leading-relaxed"
+                                                className="hyphens-auto break-words leading-relaxed"
                                                 as="div"
                                             >
                                                 {paragraph}
@@ -746,8 +746,8 @@ export default function DatenschutzerklaerungPage() {
                     })}
 
                     {/* Contact link at bottom */}
-                    <section className="border-t pt-8">
-                        <Text variant="body" className="text-muted-foreground break-words" as="div">
+                    {/* <section className="border-t pt-8">
+                        <Text variant="body" className="text-muted-foreground hyphens-auto break-words" as="div">
                             Bei Fragen zu dieser Datenschutzerklärung wenden Sie sich bitte an:{" "}
                             <Link
                                 href="mailto:datenschutz@systemica-ambulanz.de"
@@ -756,7 +756,7 @@ export default function DatenschutzerklaerungPage() {
                                 datenschutz@systemica-ambulanz.de
                             </Link>
                         </Text>
-                    </section>
+                    </section> */}
                 </div>
             </div>
         </div>
