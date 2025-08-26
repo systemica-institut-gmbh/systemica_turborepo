@@ -12,19 +12,19 @@ export const contentSections = [
         links: [
             {
                 name: "Psychotherapie Ulm Privat",
-                href: "/psychotherapie-ulm-privat", // Back to original format
+                href: "/psychotherapie-ulm-privat",
             },
             {
                 name: "Psychologe Ulm",
-                href: "/psychologe-ulm", // Back to original format
+                href: "/psychologe-ulm",
             },
             {
                 name: "Coach Ulm",
-                href: "/coach-ulm", // Back to original format
+                href: "/coach-ulm",
             },
             {
                 name: "Beratung Ulm",
-                href: "/beratung-ulm", // Back to original format
+                href: "/beratung-ulm",
             },
         ],
     },
@@ -33,19 +33,19 @@ export const contentSections = [
         links: [
             {
                 name: "Psychotherapie Stuttgart Privat",
-                href: "/psychotherapie-stuttgart-privat", // Back to original format
+                href: "/psychotherapie-stuttgart-privat",
             },
             {
                 name: "Psychologe Stuttgart",
-                href: "/psychologe-stuttgart", // Back to original format
+                href: "/psychologe-stuttgart",
             },
             {
                 name: "Coach Stuttgart",
-                href: "/coach-stuttgart", // Back to original format
+                href: "/coach-stuttgart",
             },
             {
                 name: "Beratung Stuttgart",
-                href: "/beratung-stuttgart", // Back to original format
+                href: "/beratung-stuttgart",
             },
         ],
     },
@@ -54,19 +54,19 @@ export const contentSections = [
         links: [
             {
                 name: "Psychotherapie Karlsruhe Privat",
-                href: "/psychotherapie-karlsruhe-privat", // Back to original format
+                href: "/psychotherapie-karlsruhe-privat",
             },
             {
                 name: "Psychologe Karlsruhe",
-                href: "/psychologe-karlsruhe", // Back to original format
+                href: "/psychologe-karlsruhe",
             },
             {
                 name: "Coach Karlsruhe",
-                href: "/coach-karlsruhe", // Back to original format
+                href: "/coach-karlsruhe",
             },
             {
                 name: "Beratung Karlsruhe",
-                href: "/beratung-karlsruhe", // Back to original format
+                href: "/beratung-karlsruhe",
             },
         ],
     },
@@ -82,7 +82,7 @@ export const administrativeSection = {
 };
 
 export const navigationLinks = [
-    { title: "Unser Team", url: "/unser-team/dominik-rotter" },
+    { title: "Unser Team", url: "/unser-team" },
     { title: "Private Psychotherapie", url: "/private-psychotherapie" },
     { title: "Kontakt", url: "/kontakt" },
     { title: "Kosten", url: "/kosten" },
