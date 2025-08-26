@@ -138,24 +138,20 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack, 
 
                             <div className={"mt-6 grid 2xl:mt-8"}>
                                 <h3 className={"md:text-paragraph text-primary-text font-medium"}>Kontaktaufnahme</h3>
-                                <p className={"md:text-paragraph text-secondary-text"}>
-                                    Bitte kontaktieren Sie uns telefonisch oder mittels unseres Kontaktformulars.
-                                </p>
+                                <p>Bitte kontaktieren Sie uns telefonisch oder mittels unseres Kontaktformulars.</p>
                                 <Link
                                     href={"tel:+4900000000"}
-                                    className={"text-primary-foreground mt-4 flex items-center gap-2 hover:opacity-75"}
+                                    className={"text-primary mt-4 flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Phone className={"h-5 w-5"} />
-                                    <span className={"md:text-paragraph text-primary-foreground"}>+49 0000 0000</span>
+                                    <span className={"md:text-paragraph text-primary"}>+49 731718862250</span>
                                 </Link>
                                 <Link
                                     href={"tel:+4900000000"}
-                                    className={
-                                        "text-primary-foreground mt-[6px] flex items-center gap-2 hover:opacity-75"
-                                    }
+                                    className={"text-primary mt-[6px] flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Calendar className={"h-5 w-5"} />
-                                    <span className={"md:text-paragraph text-primary-foreground"}>Termin anfragen</span>
+                                    <span className={"md:text-paragraph text-primary"}>Termin anfragen</span>
                                 </Link>
                             </div>
                         </div>
