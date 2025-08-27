@@ -10,12 +10,45 @@ import { Heading } from "@/components/ui/typography";
 import { services } from "@/config/services";
 import { locationsData, getLocationById } from "@/config/location";
 import { processServiceData } from "@/lib/content-processor";
+import { contentSections } from "@/config/nav";
 
 interface ServiceLocationPageProps {
     params: Promise<{
         service: string;
         location: string;
     }>;
+}
+
+// Helper function to get H1 title from nav links
+function getPageTitle(service: string, location: string): string {
+    const serviceMap: Record<string, string> = {
+        beratung: "Beratung",
+        psychologe: "Psychologe",
+        coach: "Coach",
+        "psychotherapie-privat": "Psychotherapie",
+    };
+
+    const locationMap: Record<string, string> = {
+        ulm: "Ulm",
+        stuttgart: "Stuttgart",
+        karlsruhe: "Karlsruhe",
+    };
+
+    const serviceName = serviceMap[service] || service;
+    const locationName = locationMap[location] || location;
+
+    // Search through all content sections to find matching link
+    for (const section of contentSections) {
+        const matchingLink = section.links.find(
+            (link) => link.name.includes(serviceName) && link.name.includes(locationName)
+        );
+        if (matchingLink) {
+            return matchingLink.name;
+        }
+    }
+
+    // Fallback
+    return `${serviceName} ${locationName}`;
 }
 
 // Generate static params for all valid service/location combinations
@@ -44,11 +77,11 @@ export async function generateMetadata({ params }: ServiceLocationPageProps): Pr
         };
     }
 
-    const processedData = processServiceData(serviceData, locationData);
+    const pageTitle = getPageTitle(service, location);
 
     return {
-        title: `${processedData.title} ${locationData.name} | Rotter Kollegen`,
-        description: processedData.description,
+        title: `${pageTitle} | Rotter Kollegen`,
+        description: serviceData.description.replace("{locationName}", locationData.name),
     };
 }
 
@@ -66,7 +99,9 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
 
     // Process content with location-specific variables
     const processedData = processServiceData(serviceData, locationData);
-    const firstSection = processedData.sections[0];
+
+    // Get H1 title from nav links
+    const pageTitle = getPageTitle(service, location);
 
     // Calculate sections for banner placement
     const midpoint = Math.ceil(processedData.sections.length / 2);
@@ -78,9 +113,9 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
             {/* Main content with container */}
             <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
                 <div className="space-y-12">
-                    {/* Main H1 Title */}
+                    {/* Main H1 Title - Now using nav link name */}
                     <Heading level="h1" className="mb-4 text-left">
-                        {processedData.title}
+                        {pageTitle}
                     </Heading>
 
                     {/* First half of content */}
