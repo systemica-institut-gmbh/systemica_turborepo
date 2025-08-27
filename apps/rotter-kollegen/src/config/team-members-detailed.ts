@@ -7,7 +7,7 @@ const teamMembers = [
         locations: ["Rotter & Kollegen", "Münsterplatz 40", "89077 Ulm"],
         locationId: "ulm",
         locationNavigation: "https://www.google.com/maps/place/M%C3%BCnsterplatz+40%2C+89077+Ulm",
-        image: "/dominik-rotter.jpg",
+        image: "/providers/dominik-rotter.jpg",
         telephone: "+49 731 718 862 50",
         mail: "kontakt@rotter-kollegen.de",
         description:
@@ -54,7 +54,7 @@ const teamMembers = [
         locations: ["Rotter & Kollegen", "Martin-Luther-Straße 22", "70372 Stuttgart"],
         locationId: "stuttgart",
         locationNavigation: "https://www.google.com/maps/place/Martin-Luther-Stra%C3%9Fe+22%2C+70372+Stuttgart",
-        image: "/franziska-potocnik.jpg",
+        image: "/providers/franziska-potocnik.jpg",
         telephone: "+49 731 718 862 50",
         mail: "kontakt@rotter-kollegen.de",
         description:
@@ -101,7 +101,7 @@ const teamMembers = [
         locations: ["Rotter & Kollegen", "Ettlinger Str. 59", "76137 Karlsruhe"],
         locationId: "karlsruhe",
         locationNavigation: "https://www.google.com/maps/place/Ettlinger+Str.+59%2C+76137+Karlsruhe",
-        image: "/klara-stremlow.jpg",
+        image: "/providers/klara-stremlow.jpg",
         telephone: "+49 731 718 862 50",
         mail: "kontakt@rotter-kollegen.de",
         description:
