@@ -54,7 +54,7 @@ const TeamWithFour = ({
                         {teamMembers.map((member, index) => (
                             <CarouselItem key={index} className={"ml-2 basis-[312px] lg:ml-0"}>
                                 <div className={"group flex flex-col"}>
-                                    <Link href={`unser-team/${member.id}`}>
+                                    <Link href={`psychotherapeutinnen/${member.id}`}>
                                         <div className={"relative h-[320px] w-[312px]"}>
                                             <Image
                                                 src={member.image}
@@ -68,7 +68,7 @@ const TeamWithFour = ({
                                         </div>
                                     </Link>
                                     <div className={"mt-2 flex flex-col gap-1"}>
-                                        <Link href={`unser-team/${member.id}`}>
+                                        <Link href={`psychotherapeutinnen/${member.id}`}>
                                             <Text as="h3" variant="medium" weight="bold" className="uppercase">
                                                 {renderText(member.name, isGermany)}
                                             </Text>
