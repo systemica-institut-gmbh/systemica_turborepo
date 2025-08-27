@@ -12,7 +12,6 @@
     },
     "dependencies": {
         "@asteasolutions/zod-to-openapi": "^7.3.0",
-        "@repo/utils": "workspace:*",
         "body-parser": "^2.2.0",
         "cors": "^2.8.5",
         "dotenv": "^16.5.0",
@@ -33,7 +32,10 @@
         "@types/nodemailer": "^6.4.17",
         "svelte": "^4.2.19",
         "fontkit": "^2.0.4",
-        "qrcode": "^1.5.3"
+        "qrcode": "^1.5.3",
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^2.3.0",
+        "react": "^18.3.1"
     },
     "devDependencies": {
         "@repo/eslint-config": "workspace:*",

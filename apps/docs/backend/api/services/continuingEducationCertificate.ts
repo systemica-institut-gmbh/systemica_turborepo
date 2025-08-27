@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { sendEmail } from "@repo/utils";
-import { pdfGenerator, ensureDirectoryExists } from "@repo/utils";
+import { sendEmail, pdfGenerator, ensureDirectoryExists } from "@package/utils";
 import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface FormData {

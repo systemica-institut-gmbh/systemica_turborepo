@@ -1,5 +1,5 @@
 import multer from "multer";
-import { ensureDirectoryExists } from "@repo/utils";
+import { ensureDirectoryExists } from "@package/utils";
 import path from "path";
 import fs from "fs";
 

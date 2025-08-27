@@ -1,8 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { ExpenseReimbursementInvoiceSchema } from "../models/expenseReimbursementModel";
-import { pdfGenerator, ensureDirectoryExists } from "@repo/utils";
-import { sendEmail, teamEmail } from "@repo/utils";
+import { sendEmail, teamEmail, pdfGenerator, ensureDirectoryExists } from "@package/utils";
 import { createQrCode } from "../../utils/epcQr";
 import { mergePdfProcessor } from "@blueprint/shared/processors/pdf/mergePdfProcessor";
 import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";

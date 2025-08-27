@@ -52,10 +52,12 @@
   ],
   "dependencies": {
     "@changesets/cli": "^2.27.7",
+    "css-tree": "^2.3.1",
     "embla-carousel-auto-scroll": "^8.6.0",
     "embla-carousel-autoplay": "^8.6.0",
     "esbuild": "0.21.5",
     "jodit-react": "^5.2.19",
+    "mdn-data": "^2.0.30",
     "next-themes": "^0.4.6"
   }
 }

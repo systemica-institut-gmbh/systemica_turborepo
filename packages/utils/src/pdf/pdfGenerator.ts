@@ -194,6 +194,10 @@ const pdfGenerator = async ({
         margin: margin || undefined,
     });
 
+    if (!pdfBuffer) {
+        throw new Error("Failed to generate PDF buffer");
+    }
+
     return pdfBuffer;
 };
 

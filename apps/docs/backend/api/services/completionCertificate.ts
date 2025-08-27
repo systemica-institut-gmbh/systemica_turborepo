@@ -1,8 +1,7 @@
 import fs from "fs";
 import path from "path";
-import { pdfGenerator, ensureDirectoryExists } from "@repo/utils";
 import { ApprovalSchema } from "../models/approvalModel";
-import { sendEmail, teamEmail } from "@repo/utils";
+import { sendEmail, teamEmail, pdfGenerator, ensureDirectoryExists } from "@package/utils";
 import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface PracticalActivityData {
