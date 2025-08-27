@@ -14,8 +14,8 @@ function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerP
         kontaktformular: "/kontakt",
         Kontakt: "/kontakt",
         kontakt: "/kontakt",
-        rufen: "tel:+4915222449765",
-        anrufen: "tel:+4915222449765",
+        rufen: "tel:+4973171886250",
+        anrufen: "tel:4973171886250",
     };
 
     function styleText(text: string): React.ReactNode {
