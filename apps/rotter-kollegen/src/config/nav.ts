@@ -1,9 +1,9 @@
 export const bannerDetails = {
-    title: "Wenn Sie mit uns in Kontakt treten möchten.",
+    title: "Terminvereinbarung",
     description:
-        "Sie suchen psychologischen Beistand? Wir freuen uns auf Ihre Mitteilung und nehmen für eine Terminvereinbarung gerne mit Ihnen Kontakt auf.",
-    buttonText: "Jetzt Kontakt aufnehmen",
-    buttonUrl: "/kontakt",
+        "Sie suchen psychologische Unterstützung? Wir freuen uns auf Ihre Mitteilung und nehmen für eine Terminvereinbarung mit Ihnen Kontakt auf.",
+    buttonText: "Termin vereinbaren",
+    buttonUrl: "/terminvereinbarung",
 };
 
 export const contentSections = [
