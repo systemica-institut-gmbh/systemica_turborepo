@@ -109,7 +109,7 @@ export default function PrivatePsychotherapie() {
                 <Banner
                     title={"Rotter & Kolleg:innen - Psychotherapeutische Privatpraxis in Ulm, Stuttgart & Karlsruhe"}
                     description={
-                        "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler:innen schnelle Hilfe bei psychischen Problemen und Schwierigkeiten."
+                        "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler: innen schnelle Hilfe und Unterstützung."
                     }
                     subtitle={"Psychotherapie, Beratung und Coaching gemeinsam gestalten"}
                     buttonText={"Zur Terminvereinbarung"}
