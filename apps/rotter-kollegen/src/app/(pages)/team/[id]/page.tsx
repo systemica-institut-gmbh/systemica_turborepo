@@ -142,10 +142,10 @@ async function page({ params }: Props) {
                                 </Text>
                                 <Link
                                     href={`mailto:${member.mail}`}
-                                    className={"text-secondary flex items-baseline gap-2 hover:opacity-75"}
+                                    className={"text-secondary flex items-center gap-2 hover:opacity-75"}
                                 >
-                                    <Mail className={"text-primary relative top-0.5 h-5 w-5"} />
-                                    {member.mail}
+                                    <Mail width={18} className="text-primary" />
+                                    Email schreiben
                                 </Link>
                             </div>
                         </div>
