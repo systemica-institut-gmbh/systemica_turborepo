@@ -21,8 +21,7 @@ export default function ImpressumPage() {
                             Sitz der Gesellschaft
                         </Heading>
                         <div className="flex flex-col gap-1">
-                            <Text variant="body">Rotter & Kollegen</Text>
-                            <Text variant="body">c/o Systemica Institut GmbH</Text>
+                            <Text variant="body">Systemica Institut GmbH</Text>
                             <Text variant="body">Einsteinstraße 35</Text>
                             <Text variant="body">89077 Ulm</Text>
                         </div>
