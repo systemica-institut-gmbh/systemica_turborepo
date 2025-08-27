@@ -129,7 +129,7 @@ async function page({ params }: Props) {
                                     href={`tel:${member.telephone}`}
                                     className={"text-secondary flex items-center gap-2 hover:opacity-75"}
                                 >
-                                    <Phone width={18} />
+                                    <Phone width={18} className="text-primary" />
                                     {member.telephone}
                                 </Link>
                             </div>
@@ -142,10 +142,10 @@ async function page({ params }: Props) {
                                 </Text>
                                 <Link
                                     href={`mailto:${member.mail}`}
-                                    className={"text-secondary flex items-center gap-2 hover:opacity-75"}
+                                    className={"text-secondary flex items-baseline gap-2 hover:opacity-75"}
                                 >
-                                    <Mail className={"h-5 w-5"} />
-                                    <span className={"md:text-paragraph text-secondary"}>{member.mail}</span>
+                                    <Mail className={"text-primary relative top-0.5 h-5 w-5"} />
+                                    {member.mail}
                                 </Link>
                             </div>
                         </div>

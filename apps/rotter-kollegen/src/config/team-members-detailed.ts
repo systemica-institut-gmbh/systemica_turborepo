@@ -8,7 +8,7 @@ const teamMembers = [
         locationId: "ulm",
         locationNavigation: "https://www.google.com/maps/place/M%C3%BCnsterplatz+40%2C+89077+Ulm",
         image: "/dominik-rotter.jpg",
-        telephone: "+49 1522 244 9765",
+        telephone: "+49 731 718 862 50",
         mail: "kontakt@rotter-kollegen.de",
         description:
             "Psychotherapie bedeutet für mich Anderen dabei zu helfen, heilsame Erfahrungen zu machen und individuelle Freiheiten und eigene Ressourcen zu gewinnen und (wieder-) zu entdecken.",
@@ -55,7 +55,7 @@ const teamMembers = [
         locationId: "stuttgart",
         locationNavigation: "https://www.google.com/maps/place/Martin-Luther-Stra%C3%9Fe+22%2C+70372+Stuttgart",
         image: "/franziska-potocnik.jpg",
-        telephone: "+49 1522 244 9765",
+        telephone: "+49 731 718 862 50",
         mail: "kontakt@rotter-kollegen.de",
         description:
             "Psychotherapie bedeutet für mich Anderen dabei zu helfen, heilsame Erfahrungen zu machen und individuelle Freiheiten und eigene Ressourcen zu gewinnen und (wieder-) zu entdecken.",
@@ -102,7 +102,7 @@ const teamMembers = [
         locationId: "karlsruhe",
         locationNavigation: "https://www.google.com/maps/place/Ettlinger+Str.+59%2C+76137+Karlsruhe",
         image: "/klara-stremlow.jpg",
-        telephone: "+49 1522 244 9765",
+        telephone: "+49 731 718 862 50",
         mail: "kontakt@rotter-kollegen.de",
         description:
             "Psychotherapie bedeutet für mich Anderen dabei zu helfen, heilsame Erfahrungen zu machen und individuelle Freiheiten und eigene Ressourcen zu gewinnen und (wieder-) zu entdecken.",

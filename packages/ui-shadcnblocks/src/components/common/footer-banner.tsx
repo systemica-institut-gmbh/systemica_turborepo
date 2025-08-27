@@ -10,8 +10,8 @@ interface FooterBannerProps {
 function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerProps) {
     // Define specific hrefs for certain keywords
     const keywordLinks: Record<string, string> = {
-        Kontaktformular: "/terminvereinbarung",
-        kontaktformular: "/terminvereinbarung",
+        Terminvereinbarung: "/terminvereinbarung",
+        terminvereinbarung: "/terminvereinbarung",
         Kontakt: "/terminvereinbarung",
         kontakt: "/terminvereinbarung",
         rufen: "tel:+4973171886250",
