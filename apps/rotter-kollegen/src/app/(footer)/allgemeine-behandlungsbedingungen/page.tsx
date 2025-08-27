@@ -7,7 +7,8 @@ export default function AllgemeinBehandlungsbedingungenPage() {
             <div className="space-y-8">
                 <div className="mb-4">
                     <Heading level="h1" className="mb-4 hyphens-auto break-all">
-                        Allgemeine<br> Behandlungsbedingungen
+                        Allgemeine
+                        <br /> Behandlungsbedingungen
                     </Heading>
                 </div>
 
@@ -20,11 +21,10 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                         <div className="space-y-4">
                             <Text variant="body" className="hyphens-auto break-words">
                                 Diese Allgemeinen Behandlungsbedingungen („ABB") gelten für die gesamte Dauer einer
-                                ambulanten Therapie/ Beratung („Behandlung") zwischen Rotter & Kollegen, ein Angebot
-                                der Systemica Institut GmbH ("Rotter & Kollegen", „Systemica", „wir", „uns") 
-                                und unseren Patient:innen/ Klient:innen („Sie", „Ihnen").
-                                Sie gelten für bestehende, als auch für künftige Behandlungen gleichermaßen, stets
-                                vorrangig vor abweichenden Bestimmungen.
+                                ambulanten Therapie/ Beratung („Behandlung") zwischen Rotter & Kollegen, ein Angebot der
+                                Systemica Institut GmbH ("Rotter & Kollegen", „Systemica", „wir", „uns") und unseren
+                                Patient:innen/ Klient:innen („Sie", „Ihnen"). Sie gelten für bestehende, als auch für
+                                künftige Behandlungen gleichermaßen, stets vorrangig vor abweichenden Bestimmungen.
                             </Text>
                             <Text variant="body" className="hyphens-auto break-words">
                                 Soweit möglich verwenden wir eine geschlechterneutrale Sprache. Falls dies nicht möglich
@@ -42,7 +42,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                         </Heading>
                         <Text variant="body" className="hyphens-auto break-words">
                             Ein Vertrag zwischen Ihnen und uns kommt konkludent, beispielsweise durch eine
-                            Terminvereinbarung zu Stande. In jedem Fall jedoch immer dann, wenn Sie den 
+                            Terminvereinbarung zu Stande. In jedem Fall jedoch immer dann, wenn Sie den
                             Behandlungsvertrag unterzeichnen.
                         </Text>
                     </section>
@@ -62,12 +62,13 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                         (1)
                                     </Text>
                                     <Text variant="body" className="hyphens-auto break-words">
-                                        Für Privatkrankenversicherte erfolgt die Rechnungsstellung direkt an Sie. 
-                                        In diesem Fall rechnen Sie mit Ihrer Versicherung ab. Die Kosten der Psychotherapie
-                                        durch Rotter & Kollegen werden gemäß der Gebührenordnung für Psychotherapeuten (GOP)
-                                        sowie etwaiger konsentierter Abrechnungsempfehlungen zwischen der 
-                                        Bundespsychotherapeutenkammer (BPTK), der Bundesärztekammer (BÄK), dem Verband der 
-                                        Privaten Krankenversicherung und den Beihilfestellen von Bund und Ländern abgerechnet.
+                                        Für Privatkrankenversicherte erfolgt die Rechnungsstellung direkt an Sie. In
+                                        diesem Fall rechnen Sie mit Ihrer Versicherung ab. Die Kosten der Psychotherapie
+                                        durch Rotter & Kollegen werden gemäß der Gebührenordnung für Psychotherapeuten
+                                        (GOP) sowie etwaiger konsentierter Abrechnungsempfehlungen zwischen der
+                                        Bundespsychotherapeutenkammer (BPTK), der Bundesärztekammer (BÄK), dem Verband
+                                        der Privaten Krankenversicherung und den Beihilfestellen von Bund und Ländern
+                                        abgerechnet.
                                     </Text>
                                 </div>
                                 <div className="flex gap-3">
@@ -75,13 +76,14 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                         (2)
                                     </Text>
                                     <Text variant="body" className="hyphens-auto break-words">
-                                        Für sonstige Versicherungsverhältnisse (beispielsweise im Rahmen einer Heilfürsorge)
-                                        erfolgt die Abrechnung über die separaten Kostenträger. Dabei kann es zu einer Zuzahlung
-                                        durch Sie kommen. Wir werden Sie im Voraus darüber informieren und ggfs. eine individuelle
-                                        Honorarvereinbarung treffen. Sollte die Heilfürsorge einer Abrechnung widersprechen, 
-                                        werden Ihnen die Behandlungskosten privat in vollem Umfang in Rechnung gestellt. 
-                                        Ihnen bleibt explizit die Möglichkeit eine neue truppenärztliche Verordnung einzureichen
-                                        oder auf die Heilfürsorge einzuwirken, damit die Kostendeckung sichergestellt ist.
+                                        Für sonstige Versicherungsverhältnisse (beispielsweise im Rahmen einer
+                                        Heilfürsorge) erfolgt die Abrechnung über die separaten Kostenträger. Dabei kann
+                                        es zu einer Zuzahlung durch Sie kommen. Wir werden Sie im Voraus darüber
+                                        informieren und ggfs. eine individuelle Honorarvereinbarung treffen. Sollte die
+                                        Heilfürsorge einer Abrechnung widersprechen, werden Ihnen die Behandlungskosten
+                                        privat in vollem Umfang in Rechnung gestellt. Ihnen bleibt explizit die
+                                        Möglichkeit eine neue truppenärztliche Verordnung einzureichen oder auf die
+                                        Heilfürsorge einzuwirken, damit die Kostendeckung sichergestellt ist.
                                     </Text>
                                 </div>
                                 <div className="flex gap-3">
@@ -90,8 +92,9 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                     </Text>
                                     <Text variant="body" className="hyphens-auto break-words">
                                         Für die Kosten von Beratungs- und Therapieleistungen auf Selbstzahlerbasis
-                                        (beispielsweise Paar- und Familientherapie) erfolgt die Rechnungsstellung direkt an Sie. 
-                                        Die Kosten werden entsprechend unserer individuell getroffenen Honorarvereinbarung abgerechnet.
+                                        (beispielsweise Paar- und Familientherapie) erfolgt die Rechnungsstellung direkt
+                                        an Sie. Die Kosten werden entsprechend unserer individuell getroffenen
+                                        Honorarvereinbarung abgerechnet.
                                     </Text>
                                 </div>
                             </div>
@@ -116,12 +119,12 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                             Ausfallhonorar
                         </Heading>
                         <Text variant="body" className="hyphens-auto break-words">
-                            Für Terminversäumnisse und kurzfristige Absagen weniger als 48 Stunden vor dem vereinbarten Termin
-                            stellen wir ein Ausfallhonorar in Höhe von mindestens 120,00 € für Behandlungssitzungen, 
-                            ggfs. zzgl. MwSt. (maximal jedoch 80% des entgangenen Honorars zzgl. MwSt.) in Rechnung. 
-                            Das Ausfallhonorar wird nicht durch Ihre Versicherung oder einen anderen Kostenträger erstattet
-                            und muss durch Sie getragen werden. Ihnen steht das Recht zu einen Nachweis zu erbringen, 
-                            dass uns kein Schaden entstanden ist.
+                            Für Terminversäumnisse und kurzfristige Absagen weniger als 48 Stunden vor dem vereinbarten
+                            Termin stellen wir ein Ausfallhonorar in Höhe von mindestens 120,00 € für
+                            Behandlungssitzungen, ggfs. zzgl. MwSt. (maximal jedoch 80% des entgangenen Honorars zzgl.
+                            MwSt.) in Rechnung. Das Ausfallhonorar wird nicht durch Ihre Versicherung oder einen anderen
+                            Kostenträger erstattet und muss durch Sie getragen werden. Ihnen steht das Recht zu einen
+                            Nachweis zu erbringen, dass uns kein Schaden entstanden ist.
                         </Text>
                     </section>
 
@@ -226,8 +229,8 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                             </Text>
                             <Text variant="body" className="hyphens-auto break-words">
                                 Ihre Einwilligung zur Datenverarbeitung im Rahmen der Fragebogentestung/ Psyscreen® und
-                                Diagnostischen Daten, im Rahmen des Ausfallhonorars sind Voraussetzung für Ihre Behandlung.
-                                Alle Informationen dazu finden Sie in unserer Datenschutzinformation.
+                                Diagnostischen Daten, im Rahmen des Ausfallhonorars sind Voraussetzung für Ihre
+                                Behandlung. Alle Informationen dazu finden Sie in unserer Datenschutzinformation.
                             </Text>
                             <Text variant="body" className="hyphens-auto break-words">
                                 Die Datenschutzinformation sowie Ihre jeweiligen Einwilligungen zur Datenverarbeitung
@@ -279,10 +282,10 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                             Vertragsbestandteile und Schriftformerfordernis
                         </Heading>
                         <Text variant="body" className="hyphens-auto break-words">
-                            Die Anlagen Allgemeine Informationen zur Behandlung und die
-                            Vergütungsvereinbarung sind fester Vertragsbestandteil dieser Allgemeinen
-                            Behandlungsbedingungen. Nebenabreden und Änderungen eines Vertrags bedürfen zu ihrer
-                            Wirksamkeit der Schriftform nach § 126 BGB. Auf dieses Erfordernis kann nur schriftlich verzichtet werden.
+                            Die Anlagen Allgemeine Informationen zur Behandlung und die Vergütungsvereinbarung sind
+                            fester Vertragsbestandteil dieser Allgemeinen Behandlungsbedingungen. Nebenabreden und
+                            Änderungen eines Vertrags bedürfen zu ihrer Wirksamkeit der Schriftform nach § 126 BGB. Auf
+                            dieses Erfordernis kann nur schriftlich verzichtet werden.
                         </Text>
                     </section>
 

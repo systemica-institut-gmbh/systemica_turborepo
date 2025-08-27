@@ -77,9 +77,12 @@ export default function HaufigeFragen() {
     return (
         <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
             <div className="space-y-12">
+                <Heading level="h1" className="mb-4 text-left">
+                    Häufige Fragen
+                </Heading>
                 <div className={"space-y-10"}>
                     {sections.map((section, idx) => (
-                        <Content key={idx} title={section.title} content={section.content} isFirstSection={idx === 0} />
+                        <Content key={idx} title={section.title} content={section.content} />
                     ))}
                 </div>
             </div>

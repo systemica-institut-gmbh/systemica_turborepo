@@ -78,15 +78,15 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
             {/* Main content with container */}
             <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
                 <div className="space-y-12">
+                    {/* Main H1 Title */}
+                    <Heading level="h1" className="mb-4 text-left">
+                        {processedData.title}
+                    </Heading>
+
                     {/* First half of content */}
                     <div className={"space-y-10"}>
                         {firstHalf.map((section, idx) => (
-                            <Content
-                                key={idx}
-                                title={section.title}
-                                content={section.content}
-                                isFirstSection={idx === 0}
-                            />
+                            <Content key={idx} title={section.title} content={section.content} />
                         ))}
                     </div>
                 </div>
