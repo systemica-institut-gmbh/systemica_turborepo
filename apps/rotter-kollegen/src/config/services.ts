@@ -136,7 +136,7 @@ export const services: Record<string, ServiceData> = {
             description:
                 "Unser Team aus Psycholog:innen und Psychotherapeut:innen bietet passgenaue und individuell auf Sie zugeschnittene psychologische Beratung.",
             buttonText: "Zur Terminvereinbarung",
-            buttonUrl: "/kontakt",
+            buttonUrl: "/terminvereinbarung",
         },
     },
 
@@ -227,7 +227,7 @@ export const services: Record<string, ServiceData> = {
             description:
                 "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler: innen schnelle Hilfe und Unterstützung.",
             buttonText: "Zur Terminvereinbarung",
-            buttonUrl: "/kontakt",
+            buttonUrl: "/terminvereinbarung",
         },
     },
 
@@ -291,7 +291,7 @@ export const services: Record<string, ServiceData> = {
             description:
                 "Unser Team aus Psycholog:innen und Psychotherapeut:innen bietet passgenaue und individuell auf Sie zugeschnittene Coachings.",
             buttonText: "Zur Terminvereinbarung",
-            buttonUrl: "/kontakt",
+            buttonUrl: "/terminvereinbarung",
         },
     },
 
@@ -378,7 +378,7 @@ export const services: Record<string, ServiceData> = {
             description:
                 "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler: innen schnelle Hilfe und Unterstützung.",
             buttonText: "Zur Terminvereinbarung",
-            buttonUrl: "/kontakt",
+            buttonUrl: "/terminvereinbarung",
         },
     },
 };
