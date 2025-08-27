@@ -27,11 +27,17 @@ const gridSectionsData = [
             <>
                 <div className="mb-4 grid gap-2 md:mb-5">
                     <div className="grid gap-1 [&_a]:text-[#6f7680]">
-                        <IconLink href="tel:+4973171886250" icon={Phone} text="+49 731 718 862 50" />
+                        <IconLink
+                            href="tel:+4973171886250"
+                            icon={Phone}
+                            text="+49 731 718 862 50"
+                            color="text-secondary"
+                        />
                         <IconLink
                             href="mailto:kontakt@rotter-kollegen.de"
                             icon={Mail}
                             text="kontakt@rotter-kollegen.de"
+                            color="text-secondary"
                         />
                     </div>
                     <span>
@@ -68,13 +74,14 @@ const gridSectionsData = [
         size: "md:text-lg",
         paragraphs: [
             <>
-                Diese Datenschutzerklärung gilt für das gesamte Webangebot von Rotter & Kollegen, ein Angebot der Systemica Institut
-                GmbH ("Rotter & Kollegen", „Systemica", „wir", „uns"). Im Rahmen unseres Leistungsangebots erheben und verarbeiten wir
-                personenbezogene Daten, beispielsweise bei dem Besuch unserer Website ab dem ersten Kontakt mit Ihnen
-                als Besucher, für die Dauer Ihres Besuchs und mitunter auch darüber hinaus, beispielsweise bei einer
-                Kontaktaufnahme. Falls für von uns angebotene Leistungen weitere Datenschutzerklärungen oder
-                -informationen bestehen, beispielsweise für die Nutzung des Patient:innenportals oder im Rahmen einer
-                Behandlung in unseren Ambulanzen werden Sie auf diese separat hingewiesen.
+                Diese Datenschutzerklärung gilt für das gesamte Webangebot von Rotter & Kollegen, ein Angebot der
+                Systemica Institut GmbH ("Rotter & Kollegen", „Systemica", „wir", „uns"). Im Rahmen unseres
+                Leistungsangebots erheben und verarbeiten wir personenbezogene Daten, beispielsweise bei dem Besuch
+                unserer Website ab dem ersten Kontakt mit Ihnen als Besucher, für die Dauer Ihres Besuchs und mitunter
+                auch darüber hinaus, beispielsweise bei einer Kontaktaufnahme. Falls für von uns angebotene Leistungen
+                weitere Datenschutzerklärungen oder -informationen bestehen, beispielsweise für die Nutzung des
+                Patient:innenportals oder im Rahmen einer Behandlung in unseren Ambulanzen werden Sie auf diese separat
+                hingewiesen.
             </>,
             <>
                 Um unseren vertraglichen und administrativen Pflichten nachzukommen, verarbeiten wir Ihre
@@ -341,9 +348,9 @@ const gridSectionsData = [
         size: "md:text-lg",
         paragraphs: [
             <>
-                Wenn Sie in unseren Ambulanzen behandelt werden, steht Ihnen in der Regel die Nutzung unserer
-                Plattform (Dia) zur Erstellung systemisch-konstruktivistischer Psychodiagnostiken zur Verfügung. Die
-                Nutzung dieser Plattform ist für Sie immer freiwillig.
+                Wenn Sie in unseren Ambulanzen behandelt werden, steht Ihnen in der Regel die Nutzung unserer Plattform
+                (Dia) zur Erstellung systemisch-konstruktivistischer Psychodiagnostiken zur Verfügung. Die Nutzung
+                dieser Plattform ist für Sie immer freiwillig.
             </>,
             <>
                 Empfänger Ihrer Daten sind in der Regel Ihre Therapeut:in sowie alle Internen Stellen, die mit der
@@ -744,19 +751,6 @@ export default function DatenschutzerklaerungPage() {
                         }
                         return null;
                     })}
-
-                    {/* Contact link at bottom */}
-                    {/* <section className="border-t pt-8">
-                        <Text variant="body" className="text-muted-foreground hyphens-auto break-words" as="div">
-                            Bei Fragen zu dieser Datenschutzerklärung wenden Sie sich bitte an:{" "}
-                            <Link
-                                href="mailto:datenschutz@systemica-ambulanz.de"
-                                className="text-secondary break-all hover:opacity-70"
-                            >
-                                datenschutz@systemica-ambulanz.de
-                            </Link>
-                        </Text>
-                    </section> */}
                 </div>
             </div>
         </div>
