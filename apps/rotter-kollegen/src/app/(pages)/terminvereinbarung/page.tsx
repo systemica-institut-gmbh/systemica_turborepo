@@ -22,7 +22,7 @@ const contactInfo: ContactInfo[] = [
         icon: <MessagesSquare className="size-6" />,
         title: "Terminanfrage",
         combinedText: "Nutzen Sie unser Kontaktformular zum Ausfüllen.",
-        href: "/kontakt",
+        href: "/terminvereinbarung",
     },
     {
         icon: <Mail className="size-6" />,
@@ -159,11 +159,11 @@ export default function KontaktPage() {
                     {/* Header */}
                     <div className="space-y-12 text-left">
                         <Heading level="h1" className="mb-4">
-                            Kontakt
+                            Terminvereinbarung
                         </Heading>
                         <Text variant="body" className="max-w-2xl space-y-10">
-                            Sie suchen psychologische Unterstützung? Wir freuen uns auf Ihre Mitteilung
-                            und nehmen für eine Terminvereinbarung mit Ihnen Kontakt auf.
+                            Sie suchen psychologische Unterstützung? Wir freuen uns auf Ihre Mitteilung und nehmen für
+                            eine Terminvereinbarung mit Ihnen Kontakt auf.
                         </Text>
                     </div>
 

@@ -15,6 +15,6 @@ export const contactUs = [
         type: "appointment",
         icon: "Calendar",
         text: "Termin anfragen",
-        href: "/kontakt",
+        href: "/terminvereinbarung",
     },
 ];

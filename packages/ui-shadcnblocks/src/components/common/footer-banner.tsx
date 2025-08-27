@@ -10,10 +10,10 @@ interface FooterBannerProps {
 function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerProps) {
     // Define specific hrefs for certain keywords
     const keywordLinks: Record<string, string> = {
-        Kontaktformular: "/kontakt",
-        kontaktformular: "/kontakt",
-        Kontakt: "/kontakt",
-        kontakt: "/kontakt",
+        Kontaktformular: "/terminvereinbarung",
+        kontaktformular: "/terminvereinbarung",
+        Kontakt: "/terminvereinbarung",
+        kontakt: "/terminvereinbarung",
         rufen: "tel:+4973171886250",
         anrufen: "tel:4973171886250",
     };
@@ -66,7 +66,7 @@ function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerP
             <div className="container relative py-4 md:py-6">
                 <div className="grid w-full md:px-24">
                     <div className="max-w-2xl">
-                        <h4 className="text-md md:text-paragraph text-secondary-text font-semibold leading-tight tracking-tight md:text-lg">
+                        <h4 className="text-md md:text-paragraph text-secondary-text font-semibold leading-tight tracking-tight">
                             {styleText(title)}
                         </h4>
                     </div>
