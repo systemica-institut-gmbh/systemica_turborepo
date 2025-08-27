@@ -36,21 +36,21 @@ export default function ImpressumPage() {
                             <div className="grid gap-2">
                                 <div className="grid gap-1">
                                     <IconLink
-                                        href="tel:+4973171886242"
+                                        href="tel:+4973171886250"
                                         icon={Phone}
-                                        text="+49 731 718 862 42"
+                                        text="+49 731 718 862 50"
                                         color="text-secondary-text"
                                     />
                                     <IconLink
-                                        href="mailto:kontakt@systemica-ambulanz.de"
+                                        href="mailto:kontakt@rotter-kollegen.de"
                                         icon={Mail}
-                                        text="kontakt@systemica-ambulanz.de"
+                                        text="kontakt@rotter-kollegen.de"
                                         color="text-secondary-text"
                                     />
                                 </div>
                                 <div className="mt-2">
                                     <NavLink
-                                        href="/kontact"
+                                        href="/terminvereinbarung"
                                         text="Kontaktformular"
                                         inline={true}
                                         color="text-secondary"
@@ -60,9 +60,8 @@ export default function ImpressumPage() {
                             </div>
 
                             <Text variant="body">
-                                Die Systemica Ambulanzen sind Teil unserer staatlich anerkannten Ausbildungsstätte nach
-                                § 6 des Psychotherapeutengesetzes (PsychThG) und durch die Kassenärztliche Vereinigung
-                                Baden-Württemberg zur Abrechnung mit Krankenversicherten ermächtigt.
+                                Rotter & Kollegen, eine Marke der Systemica Institut GmbH, 
+                                steht als Privatambulanz für Psychotherapie, Beratung und Coaching zur Verfügung.
                             </Text>
 
                             <Text variant="body">
@@ -81,9 +80,8 @@ export default function ImpressumPage() {
                             Berufsbezeichnung
                         </Heading>
                         <Text variant="body">
-                            In unseren Institutsambulanzen arbeiten Psycholog*innen (Diplom/Master) unter Supervision
-                            von approbierten Psychologischen und Ärztlichen Psychotherapeut*innen. Titel anerkannt oder
-                            verliehen in der Bundesrepublik Deutschland.
+                            In unseren Institutsambulanzen arbeiten approbierte Psychologische Psychotherapeut:innen oder
+                            Fachpsychotherapeut:innen. Titel anerkannt oder verliehen in der Bundesrepublik Deutschland.
                         </Text>
                     </section>
 
@@ -96,57 +94,6 @@ export default function ImpressumPage() {
                             <Text variant="body">Systemica Institut GmbH</Text>
                             <Text variant="body">IBAN DE36 1001 0123 6698 6915 65</Text>
                             <Text variant="body">BIC/SWIFT QNTODEB2XXX</Text>
-                        </div>
-                    </section>
-
-                    {/* Aufsichtsbehörden */}
-                    <section>
-                        <Heading level="h2" className="mb-4">
-                            Aufsichtsbehörden
-                        </Heading>
-                        <div className="space-y-2">
-                            <div className="flex flex-col gap-1">
-                                <Text variant="body">Staatlich anerkannt durch das</Text>
-                                <Text variant="body">Regierungspräsidium Stuttgart</Text>
-                                <Text variant="body">Landesprüfungsamt für Medizin und Pharmazie</Text>
-                                <Text variant="body">Referat 95</Text>
-                            </div>
-                            <div className="flex flex-col gap-1">
-                                <Text variant="body">Ruppmannstr. 21</Text>
-                                <Text variant="body">70565 Stuttgart</Text>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* Kassenärztliche Vereinigung */}
-                    <section>
-                        <Heading level="h2" className="mb-4">
-                            Kassenärztliche Vereinigung
-                        </Heading>
-                        <div className="space-y-4">
-                            <Text variant="body">
-                                Kassenärztliche Vereinigung Baden-Württemberg Körperschaft des öffentlichen Rechts
-                            </Text>
-
-                            <div className="flex flex-col gap-1">
-                                <Text variant="body">Albstadtweg 11</Text>
-                                <Text variant="body">70565 Stuttgart</Text>
-                            </div>
-
-                            <div className="grid gap-1">
-                                <IconLink
-                                    href="tel:+4971178750"
-                                    icon={Phone}
-                                    text="+49 711 7875 0"
-                                    color="text-secondary-text"
-                                />
-                                <IconLink
-                                    href="mailto:info@lpk-bw.de"
-                                    icon={Mail}
-                                    text="info@lpk-bw.de"
-                                    color="text-secondary-text"
-                                />
-                            </div>
                         </div>
                     </section>
 
@@ -211,26 +158,6 @@ export default function ImpressumPage() {
                                 color="text-secondary"
                             />
 
-                            <NavLink
-                                href="http://www.gesetze-im-internet.de/psychthappro/BJNR044800020.html"
-                                text="Approbationsordnung für Psychotherapeut*innen (PsychThApprO)"
-                                inline={true}
-                                color="text-secondary"
-                            />
-
-                            <NavLink
-                                href="https://www.brd.nrw.de/gesundheit_soziales/LPA-Psychotherapie/pdf-Psychotherapie/PsychTh-APrV.pdf"
-                                text="Ausbildungs- und Prüfungsverordnung für Psychologische Psychotherapeut*innen (PsychTh-APrV)"
-                                inline={true}
-                                color="text-secondary"
-                            />
-
-                            <NavLink
-                                href="https://www.brd.nrw.de/gesundheit_soziales/LPA-Psychotherapie/pdf-Psychotherapie/KJPsychTh-APrV.pdf"
-                                text="Ausbildungs- und Prüfungsverordnung für Kinder- und Jugendlichenpsychotherapeut*innen (KJPsychTh-APrV)"
-                                inline={true}
-                                color="text-secondary"
-                            />
                         </div>
                     </section>
 

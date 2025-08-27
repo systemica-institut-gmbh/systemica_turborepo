@@ -26,7 +26,7 @@ export function TeamMemberSidebar({ members, currentMemberId }: TeamMemberSideba
                 {members.map((member) => (
                     <Link
                         key={member.id}
-                        href={`/unser-team/${member.id}`}
+                        href={`/psychotherapeutinnen/${member.id}`}
                         className={cn(
                             "block rounded-lg border p-2 transition-all duration-200 hover:shadow-md",
                             currentMemberId === member.id

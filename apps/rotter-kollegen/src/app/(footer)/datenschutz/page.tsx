@@ -27,16 +27,16 @@ const gridSectionsData = [
             <>
                 <div className="mb-4 grid gap-2 md:mb-5">
                     <div className="grid gap-1 [&_a]:text-[#6f7680]">
-                        <IconLink href="tel:+4973171886242" icon={Phone} text="+49 731 718 862 42" />
+                        <IconLink href="tel:+4973171886250" icon={Phone} text="+49 731 718 862 50" />
                         <IconLink
-                            href="mailto:datenschutz@systemica-ambulanz.de"
+                            href="mailto:kontakt@rotter-kollegen.de"
                             icon={Mail}
-                            text="datenschutz@systemica-ambulanz.de"
+                            text="kontakt@rotter-kollegen.de"
                         />
                     </div>
                     <span>
                         <NavLink
-                            href="/kontact"
+                            href="/terminvereinbarung"
                             text="Kontaktformular"
                             inline={true}
                             color="text-secondary"
@@ -68,8 +68,8 @@ const gridSectionsData = [
         size: "md:text-lg",
         paragraphs: [
             <>
-                Diese Datenschutzerklärung gilt für die gesamte Ambulanz-Website der Systemica Institut GmbH
-                („Systemica", „wir", „uns"). Im Rahmen unseres Leistungsangebots erheben und verarbeiten wir
+                Diese Datenschutzerklärung gilt für das gesamte Webangebot von Rotter & Kollegen, ein Angebot der Systemica Institut
+                GmbH ("Rotter & Kollegen", „Systemica", „wir", „uns"). Im Rahmen unseres Leistungsangebots erheben und verarbeiten wir
                 personenbezogene Daten, beispielsweise bei dem Besuch unserer Website ab dem ersten Kontakt mit Ihnen
                 als Besucher, für die Dauer Ihres Besuchs und mitunter auch darüber hinaus, beispielsweise bei einer
                 Kontaktaufnahme. Falls für von uns angebotene Leistungen weitere Datenschutzerklärungen oder
@@ -341,7 +341,7 @@ const gridSectionsData = [
         size: "md:text-lg",
         paragraphs: [
             <>
-                Wenn Sie in unseren Institutsambulanzen behandelt werden, steht Ihnen in der Regel die Nutzung unserer
+                Wenn Sie in unseren Ambulanzen behandelt werden, steht Ihnen in der Regel die Nutzung unserer
                 Plattform (Dia) zur Erstellung systemisch-konstruktivistischer Psychodiagnostiken zur Verfügung. Die
                 Nutzung dieser Plattform ist für Sie immer freiwillig.
             </>,

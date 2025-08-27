@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-import { Card } from "@/components/unser-team/card";
+import { Card } from "@/components/psychotherapeutinnen/card";
 import { teamMembers } from "@/config/team-members";
 
 function page() {
@@ -21,7 +21,7 @@ function page() {
                 {teamMembers.map((member, index) => (
                     <Link
                         key={index}
-                        href={`/unser-team/${member.id}`}
+                        href={`/psychotherapeutinnen/${member.id}`}
                         className={
                             "border-border bg-background hover:border-primary/50 block rounded-lg border p-3 transition-all duration-200 hover:shadow-md"
                         }

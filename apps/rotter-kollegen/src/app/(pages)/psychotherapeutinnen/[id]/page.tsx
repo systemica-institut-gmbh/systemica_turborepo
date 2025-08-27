@@ -6,8 +6,8 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 
 import { getTeamMemberById } from "@/config/team-members-detailed";
-import { MemberLanguages } from "@/components/unser-team/languages-component";
-import { TeamMemberSidebar } from "@/components/unser-team/team-member-sidebar";
+import { MemberLanguages } from "@/components/psychotherapeutinnen/languages-component";
+import { TeamMemberSidebar } from "@/components/psychotherapeutinnen/team-member-sidebar";
 import { teamMembers } from "@/config/team-members";
 import { Heading, Text } from "@/components/ui/typography";
 
@@ -43,9 +43,9 @@ async function page({ params }: Props) {
     return (
         <div className={"mt-4 md:mt-6 md:px-24"}>
             <div className={"flex w-full justify-between"}>
-                {/* Mobile - goes to /unser-team */}
+                {/* Mobile - goes to /psychotherapeutinnen */}
                 <Link
-                    href={"/unser-team"}
+                    href={"/psychotherapeutinnen"}
                     className={"md:text-paragraph text-primary flex w-fit items-center font-medium md:hidden"}
                 >
                     <ChevronLeft />
@@ -129,7 +129,7 @@ async function page({ params }: Props) {
                                     href={`tel:${member.telephone}`}
                                     className={"text-secondary flex items-center gap-2 hover:opacity-75"}
                                 >
-                                    <Phone width={18} />
+                                    <Phone width={18} className="text-primary" />
                                     {member.telephone}
                                 </Link>
                             </div>
@@ -142,10 +142,10 @@ async function page({ params }: Props) {
                                 </Text>
                                 <Link
                                     href={`mailto:${member.mail}`}
-                                    className={"text-secondary flex items-center gap-2 hover:opacity-75"}
+                                    className={"text-secondary flex items-baseline gap-2 hover:opacity-75"}
                                 >
-                                    <Mail className={"h-5 w-5"} />
-                                    <span className={"md:text-paragraph text-secondary"}>{member.mail}</span>
+                                    <Mail className={"text-primary relative top-0.5 h-5 w-5"} />
+                                    {member.mail}
                                 </Link>
                             </div>
                         </div>

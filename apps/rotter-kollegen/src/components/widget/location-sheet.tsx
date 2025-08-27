@@ -8,7 +8,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@rep
 import { Button } from "@repo/ui-shadcn/button";
 import { Card } from "@repo/ui-shadcn/card";
 import { Separator } from "@repo/ui-shadcn/separator";
-import { Calendar, ChevronLeft, ChevronRight, Phone } from "lucide-react";
+import { Calendar, ChevronLeft, ChevronRight, Phone, Mail } from "lucide-react";
 import { cn } from "@repo/utils";
 
 import { locationsData } from "@/config/location";
@@ -137,21 +137,39 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack, 
                             <Separator className={"mt-6 2xl:mt-8"} />
 
                             <div className={"mt-6 grid 2xl:mt-8"}>
-                                <h3 className={"md:text-paragraph text-primary-text font-medium"}>Kontaktaufnahme</h3>
-                                <p>Bitte kontaktieren Sie uns telefonisch oder mittels unseres Kontaktformulars.</p>
                                 <Link
-                                    href={"tel:+4900000000"}
+                                    href={"/terminvereinbarung"}
+                                    className={
+                                        "md:text-paragraph text-primary flex w-fit items-center font-medium hover:opacity-70"
+                                    }
+                                >
+                                    Kontaktaufnahme
+                                    <ChevronRight width={20} height={20} />
+                                </Link>
+                                <p>
+                                    Bitte kontaktieren Sie uns mittels der digitalen Terminvereinbarung oder rufen Sie
+                                    uns an.
+                                </p>
+                                <Link
+                                    href={"/terminvereinbarung"}
                                     className={"text-primary mt-4 flex items-center gap-2 hover:opacity-75"}
                                 >
-                                    <Phone className={"h-5 w-5"} />
-                                    <span className={"md:text-paragraph text-secondary"}>+49 731718862250</span>
+                                    <Calendar className={"h-5 w-5"} />
+                                    <span className={"text-secondary md:text-md"}>Termin anfragen</span>
                                 </Link>
                                 <Link
-                                    href={"tel:+4900000000"}
+                                    href={"mailto:kontakt@rotter-kollegen.de"}
                                     className={"text-primary mt-[6px] flex items-center gap-2 hover:opacity-75"}
                                 >
-                                    <Calendar className={"h-5 w-5"} />
-                                    <span className={"md:text-paragraph text-secondary"}>Termin anfragen</span>
+                                    <Mail className={"h-5 w-5"} />
+                                    <span className={"md:text-md text-secondary"}>kontakt@rotter-kollegen.de</span>
+                                </Link>
+                                <Link
+                                    href={"tel:+49 73171886250"}
+                                    className={"text-primary mt-[6px] flex items-center gap-2 hover:opacity-75"}
+                                >
+                                    <Phone className={"h-5 w-5"} />
+                                    <span className={"md:text-md text-secondary"}>+49 73171886250</span>
                                 </Link>
                             </div>
                         </div>

@@ -19,22 +19,22 @@ interface ContactInfo {
 
 const contactInfo: ContactInfo[] = [
     {
+        icon: <MessagesSquare className="size-6" />,
+        title: "Terminanfrage",
+        combinedText: "Nutzen Sie unser Kontaktformular zum Ausfüllen.",
+        href: "/terminvereinbarung",
+    },
+    {
         icon: <Mail className="size-6" />,
         title: "Email",
-        combinedText: "Schreiben Sie uns jederzeit an kontakt@rotter-kollegen.de",
+        combinedText: "Schreiben Sie uns jederzeit an kontakt@rotter-kollegen.de.",
         href: "mailto:kontakt@rotter-kollegen.de",
     },
     {
         icon: <Phone className="size-6" />,
         title: "Telefon",
-        combinedText: "Mo – Mi, 13:00 – 14:00 Uhr unter +49 731 718 862 250",
-        href: "tel:+4915222449765",
-    },
-    {
-        icon: <MessagesSquare className="size-6" />,
-        title: "Terminanfrage",
-        combinedText: "Nutzen Sie unser Kontaktformular zum Ausfüllen",
-        href: "/kontakt",
+        combinedText: "Sie erreichen uns von Mo – Mi von 13:00 – 14:00 Uhr unter der +49 731 718 862 50.",
+        href: "tel:+4973171886250",
     },
 ];
 
@@ -143,7 +143,7 @@ export default function KontaktPage() {
                 <Text variant="body">
                     Mo – Mi, 13:00 – 14:00 Uhr unter{" "}
                     <Text as="span" weight="semibold">
-                        +49 731 718 862 250
+                        +49 731 718 862 50
                     </Text>
                 </Text>
             );
@@ -159,11 +159,11 @@ export default function KontaktPage() {
                     {/* Header */}
                     <div className="space-y-12 text-left">
                         <Heading level="h1" className="mb-4">
-                            Kontakt
+                            Terminvereinbarung
                         </Heading>
                         <Text variant="body" className="max-w-2xl space-y-10">
-                            Sie suchen psychologischen Beistand? Wir freuen uns auf Ihre Mitteilung und nehmen für eine
-                            Terminvereinbarung gerne mit Ihnen Kontakt auf.
+                            Sie suchen psychologische Unterstützung? Wir freuen uns auf Ihre Mitteilung und nehmen für
+                            eine Terminvereinbarung mit Ihnen Kontakt auf.
                         </Text>
                     </div>
 

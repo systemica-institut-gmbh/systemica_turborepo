@@ -11,7 +11,7 @@ interface ITeamMember {
 
 const Card = (iTeamMember: ITeamMember) => (
     <div className={"group flex flex-col"}>
-        <Link href={`unser-team/${iTeamMember.id}`}>
+        <Link href={`psychotherapeutinnen/${iTeamMember.id}`}>
             <div className={"relative h-[264px] w-[264px]"}>
                 <Image
                     src={iTeamMember.image}
@@ -25,7 +25,7 @@ const Card = (iTeamMember: ITeamMember) => (
             </div>
         </Link>
         <div className={"mt-2 flex flex-col gap-1"}>
-            <Link href={`unser-team/${iTeamMember.id}`}>
+            <Link href={`psychotherapeutinnen/${iTeamMember.id}`}>
                 <h3 className={"text-md text-primary-text font-bold uppercase"}>{iTeamMember.name}</h3>
                 <p className={"text-secondary-text text-base leading-5"}>{iTeamMember.title}</p>
             </Link>

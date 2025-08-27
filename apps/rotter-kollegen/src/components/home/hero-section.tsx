@@ -59,7 +59,7 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                         viel Wert darauf Ihnen und Ihren Schwierigkeiten angemessen Zeit zu geben.
                         <br />
                         <br />
-                        Kontaktieren Sie uns gerne für ein unverbindliches Erstgespräch.
+                        Kontaktieren Sie uns für ein Erstgespräch.
                     </Text>
                 </div>
             </div>
@@ -86,7 +86,7 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                     Vordergrund steht dabei für uns eine vertrauensvolle therapeutische Beziehung. Wir legen sehr viel
                     Wert darauf Ihnen und Ihren Schwierigkeiten angemessen Zeit zu geben.
                 </Text>
-                <Text variant="body">Kontaktieren Sie uns gerne für ein unverbindliches Erstgespräch.</Text>
+                <Text variant="body">Kontaktieren Sie uns für ein Erstgespräch.</Text>
             </div>
         </section>
     );

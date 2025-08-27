@@ -94,14 +94,14 @@ export default function PrivatePsychotherapie() {
             {/* Main content with container */}
             <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
                 <div className="space-y-12">
+                    {/* Main H1 Title */}
+                    <Heading level="h1" className="mb-4 text-left">
+                        Private Psychotherapie
+                    </Heading>
+
                     <div className={"space-y-10"}>
                         {sections.slice(0, 3).map((section, idx) => (
-                            <Content
-                                key={idx}
-                                title={section.title}
-                                content={section.content}
-                                isFirstSection={idx === 0}
-                            />
+                            <Content key={idx} title={section.title} content={section.content} />
                         ))}
                     </div>
                 </div>
@@ -109,11 +109,11 @@ export default function PrivatePsychotherapie() {
                 <Banner
                     title={"Rotter & Kolleg:innen - Psychotherapeutische Privatpraxis in Ulm, Stuttgart & Karlsruhe"}
                     description={
-                        "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler:innen schnelle Hilfe bei psychischen Problemen und Schwierigkeiten."
+                        "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler: innen schnelle Hilfe und Unterstützung."
                     }
                     subtitle={"Psychotherapie, Beratung und Coaching gemeinsam gestalten"}
                     buttonText={"Zur Terminvereinbarung"}
-                    buttonUrl={"/kontakt"}
+                    buttonUrl={"/terminvereinbarung"}
                     isGermany={true}
                 />
 
@@ -127,8 +127,8 @@ export default function PrivatePsychotherapie() {
             {/* Footer banner - positioned to connect directly with footer */}
             <div className="-mb-32 mt-32 md:-mb-40 md:mt-56">
                 <FooterBanner
-                    title="Sie haben Fragen? Nutzen Sie unser Kontaktformular oder rufen Sie uns an."
-                    boosterKeywords={["Kontaktformular", "rufen"]}
+                    title="Für einen Termin nutzen Sie unsere digitale Terminvereinbarung oder rufen Sie uns an."
+                    boosterKeywords={["Terminvereinbarung", "rufen"]}
                 />
             </div>
         </div>
