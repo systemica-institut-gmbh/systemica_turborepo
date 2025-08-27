@@ -82,9 +82,9 @@ export const administrativeSection = {
 };
 
 export const navigationLinks = [
-    { title: "Unser Team", url: "/unser-team" },
+    { title: "Psychotherapeut:innen", url: "/psychotherapeutinnen" },
     { title: "Private Psychotherapie", url: "/private-psychotherapie" },
-    { title: "Kontakt", url: "/kontakt" },
+    { title: "Terminvereinbarung", url: "/terminvereinbarung" },
     { title: "Kosten", url: "/kosten" },
     { title: "Häufige Fragen", url: "/haufige-fragen" },
 ];
