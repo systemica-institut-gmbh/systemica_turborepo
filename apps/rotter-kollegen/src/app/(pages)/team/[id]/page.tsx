@@ -6,8 +6,8 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 
 import { getTeamMemberById } from "@/config/team-members-detailed";
-import { MemberLanguages } from "@/components/psychotherapeutinnen/languages-component";
-import { TeamMemberSidebar } from "@/components/psychotherapeutinnen/team-member-sidebar";
+import { MemberLanguages } from "@/components/team/languages-component";
+import { TeamMemberSidebar } from "@/components/team/team-member-sidebar";
 import { teamMembers } from "@/config/team-members";
 import { Heading, Text } from "@/components/ui/typography";
 
@@ -43,9 +43,9 @@ async function page({ params }: Props) {
     return (
         <div className={"mt-4 md:mt-6 md:px-24"}>
             <div className={"flex w-full justify-between"}>
-                {/* Mobile - goes to /psychotherapeutinnen */}
+                {/* Mobile - goes to /team */}
                 <Link
-                    href={"/psychotherapeutinnen"}
+                    href={"/team"}
                     className={"md:text-paragraph text-primary flex w-fit items-center font-medium md:hidden"}
                 >
                     <ChevronLeft />

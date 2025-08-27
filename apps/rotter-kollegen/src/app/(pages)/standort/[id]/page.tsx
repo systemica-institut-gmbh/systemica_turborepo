@@ -48,7 +48,7 @@ async function page({ params, searchParams }: Props) {
         ? teamMembers.find((member) => member.id === memberId)
         : teamMembers.find((member) => member.location === location.name);
 
-    const backHref = teamMember ? `/psychotherapeutinnen/${teamMember.id}` : "/psychotherapeutinnen";
+    const backHref = teamMember ? `/team/${teamMember.id}` : "/team";
 
     const LucideIcons = {
         Phone: Phone,

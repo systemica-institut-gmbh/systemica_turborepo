@@ -169,7 +169,7 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack, 
                                     className={"text-primary mt-[6px] flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Phone className={"h-5 w-5"} />
-                                    <span className={"md:text-md text-secondary"}>+49 73171886250</span>
+                                    <span className={"md:text-paragraph text-secondary"}>+49 731 718 862 50</span>
                                 </Link>
                             </div>
                         </div>

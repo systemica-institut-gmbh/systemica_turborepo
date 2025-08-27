@@ -281,10 +281,7 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
     }
 
     // Special handling for "Unser Team" link
-    const linkUrl =
-        item.title === "Unser Team" && !isMobile && firstTeamMemberId
-            ? `/psychotherapeutinnen/${firstTeamMemberId}`
-            : item.url;
+    const linkUrl = item.title === "Team" && !isMobile && firstTeamMemberId ? `/team/${firstTeamMemberId}` : item.url;
 
     return (
         <NavigationMenuItem key={item.title}>
@@ -406,7 +403,7 @@ const SubMenuLink = ({ item, onClick }: { item: MenuItem; onClick?: () => void }
 function isItemActive(itemUrl, currentPath) {
     if (currentPath === itemUrl) return true;
 
-    if (itemUrl === "/psychotherapeutinnen" && currentPath.startsWith("/psychotherapeutinnen/")) {
+    if (itemUrl === "/team" && currentPath.startsWith("/team/")) {
         return true;
     }
 

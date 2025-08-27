@@ -53,7 +53,7 @@ function HamburgerSidebar({ members, currentMemberId }: TeamMemberSidebarProps) 
                     {members.map((member) => (
                         <Link
                             key={member.id}
-                            href={`/psychotherapeutinnen/${member.id}`}
+                            href={`/team/${member.id}`}
                             className={cn(
                                 "block rounded-lg border p-3 transition-all duration-200 hover:shadow-md",
                                 currentMemberId === member.id
