@@ -225,7 +225,7 @@ export const services: Record<string, ServiceData> = {
             title: "Rotter & Kolleg:innen - Psychotherapeutische Privatpraxis in Ulm, Stuttgart & Karlsruhe",
             subtitle: "Psychotherapie, Beratung und Coaching gemeinsam gestalten",
             description:
-                "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler:innen schnelle Hilfe bei psychischen Problemen und Schwierigkeiten.",
+                "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler: innen schnelle Hilfe und Unterstützung.",
             buttonText: "Zur Terminvereinbarung",
             buttonUrl: "/kontakt",
         },
