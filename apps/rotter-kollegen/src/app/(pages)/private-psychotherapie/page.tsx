@@ -113,7 +113,7 @@ export default function PrivatePsychotherapie() {
                     }
                     subtitle={"Psychotherapie, Beratung und Coaching gemeinsam gestalten"}
                     buttonText={"Zur Terminvereinbarung"}
-                    buttonUrl={"/kontakt"}
+                    buttonUrl={"/terminvereinbarung"}
                     isGermany={true}
                 />
 
