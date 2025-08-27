@@ -73,7 +73,7 @@ async function generateCustomPdf({
     // Launch Puppeteer
     const browser = await puppeteer.launch({
         headless: true,
-        executablePath: process.env.CHROMIUM_PATH ? "/usr/bin/chromium-browser" : undefined,
+        executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
         args: ["--no-sandbox", "--font-render-hinting=none"],
     });
     try {
