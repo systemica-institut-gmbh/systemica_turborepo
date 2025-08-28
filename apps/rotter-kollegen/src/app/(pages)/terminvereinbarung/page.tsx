@@ -157,7 +157,7 @@ export default function KontaktPage() {
             <div className="space-y-12">
                 <div className="space-y-10">
                     {/* Header */}
-                    <div className="space-y-12 text-left">
+                    <div className="space-y-8 text-left">
                         <Heading level="h1" className="mb-4">
                             Terminvereinbarung
                         </Heading>

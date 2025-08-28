@@ -1,7 +1,7 @@
 import React from "react";
-
 import Content from "@/components/shared/content";
 import { Heading } from "@/components/ui/typography";
+import PageImage from "@/components/ui/page-image";
 
 interface ContentItem {
     type: "text";
@@ -82,16 +82,19 @@ const sections: Section[] = [
 export default function Kosten() {
     return (
         <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
-            <div className="space-y-12">
-                <div className="text-left">
-                    <Heading level="h1" className="mb-4">
+            <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
+                <div className="space-y-8 lg:col-span-2 lg:pr-8">
+                    <Heading level="h1" className="mb-4 text-left">
                         Kosten
                     </Heading>
+                    <div className={"space-y-10"}>
+                        {sections.map((section, idx) => (
+                            <Content key={idx} title={section.title} content={section.content} />
+                        ))}
+                    </div>
                 </div>
-                <div className={"space-y-10"}>
-                    {sections.map((section, idx) => (
-                        <Content key={idx} title={section.title} content={section.content} />
-                    ))}
+                <div className="lg:col-span-1">
+                    <PageImage imageName="kosten-page" />
                 </div>
             </div>
         </div>

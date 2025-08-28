@@ -3,6 +3,7 @@ import React from "react";
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import { Heading } from "@/components/ui/typography";
+import PageImage from "@/components/ui/page-image";
 
 import Content from "@/components/shared/content";
 
@@ -93,16 +94,21 @@ export default function PrivatePsychotherapie() {
         <div className="relative">
             {/* Main content with container */}
             <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
-                <div className="space-y-12">
-                    {/* Main H1 Title */}
-                    <Heading level="h1" className="mb-4 text-left">
-                        Private Psychotherapie
-                    </Heading>
+                <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
+                    <div className="space-y-8 lg:col-span-2 lg:pr-8">
+                        {/* Main H1 Title */}
+                        <Heading level="h1" className="mb-4 text-left">
+                            Private Psychotherapie
+                        </Heading>
 
-                    <div className={"space-y-10"}>
-                        {sections.slice(0, 3).map((section, idx) => (
-                            <Content key={idx} title={section.title} content={section.content} />
-                        ))}
+                        <div className={"space-y-10"}>
+                            {sections.slice(0, 3).map((section, idx) => (
+                                <Content key={idx} title={section.title} content={section.content} />
+                            ))}
+                        </div>
+                    </div>
+                    <div className="lg:col-span-1 lg:mt-0">
+                        <PageImage imageName="private-psychotherapie" />
                     </div>
                 </div>
 

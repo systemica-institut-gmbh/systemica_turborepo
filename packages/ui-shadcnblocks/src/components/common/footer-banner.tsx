@@ -73,7 +73,11 @@ function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerP
 
                     {/* Image positioned absolutely at bottom right - sits on footer */}
                     <div className="absolute bottom-0 right-6 hidden h-[16rem] translate-y-11 md:right-12 lg:right-16 lg:h-[18rem] xl:right-24 xl:block">
-                        <img src="/footer/Bottom-Picture.png" alt="Footer decoration" className="block h-full w-auto" />
+                        <img
+                            src="/footerbanner/Bottom-Picture.png"
+                            alt="Footer decoration"
+                            className="block h-full w-auto"
+                        />
                     </div>
                 </div>
             </div>
