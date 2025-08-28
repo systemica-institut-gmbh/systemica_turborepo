@@ -6,7 +6,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
         <div className="grid w-full max-w-4xl space-y-8 overflow-x-hidden md:space-y-12 md:px-24">
             <div className="space-y-8">
                 <div className="mb-4">
-                    <Heading level="h1" className="mb-4 hyphens-auto break-all">
+                    <Heading level="h1" className="mb-4 hyphens-auto break-words">
                         Allgemeine
                         <br /> Behandlungsbedingungen
                     </Heading>
@@ -15,7 +15,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                 <div className="space-y-8">
                     {/* Section 1: Allgemeine Behandlungsbedingungen */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Gegenstand
                         </Heading>
                         <div className="space-y-4">
@@ -37,7 +37,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 2: Zustandekommen eines Behandlungsvertrags */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Zustandekommen eines Behandlungsvertrags
                         </Heading>
                         <Text variant="body" className="hyphens-auto break-words">
@@ -49,7 +49,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 3: Behandlungskosten */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Behandlungskosten
                         </Heading>
                         <div className="space-y-4">
@@ -103,7 +103,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 4: Kündigung des Behandlungsvertrags */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Kündigung des Behandlungsvertrags
                         </Heading>
                         <Text variant="body" className="hyphens-auto break-words">
@@ -115,7 +115,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 5: Ausfallhonorar */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Ausfallhonorar
                         </Heading>
                         <Text variant="body" className="hyphens-auto break-words">
@@ -130,7 +130,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 6: Schweigepflicht */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Schweigepflicht der Behandler:in/ Verschwiegenheit von Patient:in/Klient:in und Angehörigen
                         </Heading>
                         <div className="space-y-3">
@@ -159,7 +159,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 7: Datenschutz */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Datenschutz und elektronische Datenverarbeitung
                         </Heading>
                         <div className="space-y-4">
@@ -169,7 +169,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                 beispielsweise unter{" "}
                                 <Link
                                     href="/datenschutz"
-                                    className="text-secondary break-all font-medium hover:opacity-70"
+                                    className="text-secondary break-words font-medium hover:opacity-70"
                                 >
                                     https://www.rotter-kollegen.de/datenschutz
                                 </Link>{" "}
@@ -196,7 +196,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                         im Rahmen unseres Portals unter{" "}
                                         <Link
                                             href="/patientinnenportal"
-                                            className="text-secondary break-all font-medium hover:opacity-70"
+                                            className="text-secondary break-words font-medium hover:opacity-70"
                                         >
                                             https://www.systemica-ambulanz.de/patientinnenportal
                                         </Link>
@@ -241,7 +241,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 8: Forschungsklausel */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Forschungsklausel
                         </Heading>
                         <div className="space-y-4">
@@ -264,7 +264,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 9: Sonderregelungen */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Sonderregelungen bei der Behandlung von Kindern und Jugendlichen
                         </Heading>
                         <Text variant="body" className="hyphens-auto break-words">
@@ -278,7 +278,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 10: Vertragsbestandteile */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Vertragsbestandteile und Schriftformerfordernis
                         </Heading>
                         <Text variant="body" className="hyphens-auto break-words">
@@ -291,7 +291,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 11: Salvatorische Klausel */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Salvatorische Klausel
                         </Heading>
                         <Text variant="body" className="hyphens-auto break-words">
@@ -306,7 +306,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
 
                     {/* Section 12: Geltung */}
                     <section>
-                        <Heading level="h2" className="mb-4 hyphens-auto break-all">
+                        <Heading level="h2" className="mb-4 hyphens-auto break-words">
                             Geltung dieser Allgemeinen Behandlungsbedingungen
                         </Heading>
                         <div className="space-y-4">

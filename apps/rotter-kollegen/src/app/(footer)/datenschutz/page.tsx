@@ -319,14 +319,14 @@ const gridSectionsData = [
             <>
                 Der externe Auftragtragsdatenverarbeiter ist die Hetzner Online GmbH, Industriestr. 25, 91710
                 Gunzenhausen, E-Mail:{" "}
-                <Link href="mailto:info@hetzner.com" className="text-secondary break-all hover:opacity-70">
+                <Link href="mailto:info@hetzner.com" className="text-secondary break-words hover:opacity-70">
                     info@hetzner.com
                 </Link>
                 , Website:{" "}
                 <Link
                     href={"https://www.hetzner.com"}
                     target="_blank"
-                    className="text-secondary break-all hover:opacity-70"
+                    className="text-secondary break-words hover:opacity-70"
                 >
                     www.hetzner.com
                 </Link>{" "}
@@ -501,7 +501,7 @@ const gridSectionsData = [
                 dem folgenden Link verfügbare Browser-Plugin herunterladen und installieren:{" "}
                 <Link
                     href={"https://tools.google.com/dlpage/gaoptout?hl=de"}
-                    className="text-secondary break-all hover:opacity-70"
+                    className="text-secondary break-words hover:opacity-70"
                 >
                     https://tools.google.com/dlpage/gaoptout?hl=de
                 </Link>
@@ -685,7 +685,7 @@ const gridSectionsData = [
                 Verfügbare Behörden in Europa finden Sie hier:{" "}
                 <Link
                     href={"https://edpb.europa.eu/about-edpb/board/members_en"}
-                    className="text-secondary break-all hover:opacity-70"
+                    className="text-secondary break-words hover:opacity-70"
                 >
                     https://edpb.europa.eu/about-edpb/board/members_en
                 </Link>
@@ -712,7 +712,7 @@ export default function DatenschutzerklaerungPage() {
         <div className="grid w-full max-w-4xl space-y-14 overflow-x-hidden md:space-y-24 md:px-24">
             <div className="space-y-8">
                 <div className="mb-8">
-                    <Heading level="h1" className="mb-4 hyphens-auto break-all">
+                    <Heading level="h1" className="mb-4 hyphens-auto break-words">
                         Datenschutzerklärung
                     </Heading>
                 </div>
@@ -724,7 +724,7 @@ export default function DatenschutzerklaerungPage() {
                                 <section key={index} className="space-y-4">
                                     <Heading
                                         level="h2"
-                                        className={`mb-4 hyphens-auto break-all ${section.size || ""} ${
+                                        className={`mb-4 hyphens-auto break-words ${section.size || ""} ${
                                             section.title === "IP Anonymisierung" ||
                                             section.title === "Browser Plugin" ||
                                             section.title === "Demografische Merkmale bei Google Analytics"

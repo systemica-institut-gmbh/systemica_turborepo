@@ -82,7 +82,7 @@ export const administrativeSection = {
 };
 
 export const navigationLinks = [
-    { title: "Team", url: "/team" },
+    { title: "Team", url: "/team/dominik-rotter" },
     { title: "Private Psychotherapie", url: "/private-psychotherapie" },
     { title: "Terminvereinbarung", url: "/terminvereinbarung" },
     { title: "Kosten", url: "/kosten" },

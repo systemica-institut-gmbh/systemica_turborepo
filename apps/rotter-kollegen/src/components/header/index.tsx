@@ -281,7 +281,7 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
     }
 
     // Special handling for "Unser Team" link
-    const linkUrl = item.title === "Team" && !isMobile && firstTeamMemberId ? `/team/${firstTeamMemberId}` : item.url;
+    const linkUrl = item.title === "Team" && firstTeamMemberId ? `/team/${firstTeamMemberId}` : item.url;
 
     return (
         <NavigationMenuItem key={item.title}>
