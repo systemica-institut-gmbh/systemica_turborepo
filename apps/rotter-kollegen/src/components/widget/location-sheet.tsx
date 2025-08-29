@@ -137,39 +137,33 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack, 
                             <Separator className={"mt-6 2xl:mt-8"} />
 
                             <div className={"mt-6 grid 2xl:mt-8"}>
-                                <Link
-                                    href={"/terminvereinbarung"}
-                                    className={
-                                        "md:text-paragraph text-primary flex w-fit items-center font-medium hover:opacity-70"
-                                    }
-                                >
-                                    Kontaktaufnahme
-                                    <ChevronRight width={20} height={20} />
-                                </Link>
-                                <p>
+                                <h3 className={"md:text-paragraph text-primary-text font-medium"}>Kontaktaufnahme</h3>
+                                <p className="md:text-paragraph text-secondary-text">
                                     Bitte kontaktieren Sie uns mittels der digitalen Terminvereinbarung oder rufen Sie
                                     uns an.
                                 </p>
                                 <Link
                                     href={"/terminvereinbarung"}
-                                    className={"text-primary mt-4 flex items-center gap-2 hover:opacity-75"}
+                                    className={"text-secondary mt-4 flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Calendar className={"h-5 w-5"} />
-                                    <span className={"text-secondary md:text-md"}>Termin anfragen</span>
+                                    <span className={"text-secondary md:text-paragraph"}>Termin anfragen</span>
                                 </Link>
                                 <Link
                                     href={"mailto:kontakt@rotter-kollegen.de"}
-                                    className={"text-primary mt-[6px] flex items-center gap-2 hover:opacity-75"}
+                                    className={"text-secondary mt-[6px] flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Mail className={"h-5 w-5"} />
-                                    <span className={"md:text-md text-secondary"}>kontakt@rotter-kollegen.de</span>
+                                    <span className={"md:text-paragraph text-secondary"}>
+                                        kontakt@rotter-kollegen.de
+                                    </span>
                                 </Link>
                                 <Link
                                     href={"tel:+49 73171886250"}
-                                    className={"text-primary mt-[6px] flex items-center gap-2 hover:opacity-75"}
+                                    className={"text-secondary mt-[6px] flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Phone className={"h-5 w-5"} />
-                                    <span className={"md:text-md text-secondary"}>+49 73171886250</span>
+                                    <span className={"md:text-paragraph text-secondary"}>+49 731 718 862 50</span>
                                 </Link>
                             </div>
                         </div>

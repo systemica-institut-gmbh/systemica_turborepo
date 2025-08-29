@@ -16,7 +16,7 @@ interface ContentProps {
 
 export default function Content({ title, content, isFirstSection = false }: ContentProps) {
     return (
-        <div className="flex flex-col gap-6 md:gap-10">
+        <div className="flex flex-col gap-6 md:gap-8">
             {title && (
                 <Heading level={isFirstSection ? "h1" : "h2"} className="max-w-2xl">
                     {title}
@@ -31,7 +31,7 @@ export default function Content({ title, content, isFirstSection = false }: Cont
                             <Text
                                 as="p"
                                 variant="body"
-                                className={`text-secondary-text ${index < content.length - 1 ? "mb-6 md:mb-8" : ""}`}
+                                className={`text-secondary-text ${index < content.length - 1 ? "mb-5 md:mb-6" : ""}`}
                                 key={`text-${index}`}
                             >
                                 {item.text}
@@ -41,7 +41,7 @@ export default function Content({ title, content, isFirstSection = false }: Cont
                         return (
                             <div
                                 key={`list-${index}`}
-                                className={`${index < content.length - 1 ? "mb-6 md:mb-8" : ""}`}
+                                className={`${index < content.length - 1 ? "mb-5 md:mb-6" : ""}`}
                             >
                                 <ul className="list-disc space-y-2 pl-6">
                                     {item.listItems.map((listItem, liIndex) => {

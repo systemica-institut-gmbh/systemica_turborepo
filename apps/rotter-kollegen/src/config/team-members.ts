@@ -5,7 +5,7 @@ export const teamMembers = [
         namen: "Dominik Rotter",
         title: "Psychologischer Psychotherapeut",
         location: "Ulm",
-        image: "/dominik-rotter.webp",
+        image: "/providers/dominik-rotter.jpg",
     },
     {
         id: "tonino-jahn",
@@ -13,7 +13,7 @@ export const teamMembers = [
         namen: "Tonino Jahn",
         title: "Psychologische Psychotherapeutin",
         location: "Stuttgart",
-        image: "/tonino-jahn.webp",
+        image: "/providers/franziska-potocnik.jpg",
     },
     {
         id: "fabian-neuchel",
@@ -21,6 +21,6 @@ export const teamMembers = [
         namen: "Fabian Neuchel",
         title: "Psychologische Psychotherapeutin",
         location: "Karlsruhe",
-        image: "/fabian-neuchel.webp",
+        image: "/providers/klara-stremlow.jpg",
     },
 ];

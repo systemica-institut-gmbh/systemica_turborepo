@@ -27,11 +27,17 @@ const gridSectionsData = [
             <>
                 <div className="mb-4 grid gap-2 md:mb-5">
                     <div className="grid gap-1 [&_a]:text-[#6f7680]">
-                        <IconLink href="tel:+4973171886250" icon={Phone} text="+49 731 718 862 50" />
+                        <IconLink
+                            href="tel:+4973171886250"
+                            icon={Phone}
+                            text="+49 731 718 862 50"
+                            color="text-secondary"
+                        />
                         <IconLink
                             href="mailto:kontakt@rotter-kollegen.de"
                             icon={Mail}
                             text="kontakt@rotter-kollegen.de"
+                            color="text-secondary"
                         />
                     </div>
                     <span>
@@ -68,13 +74,14 @@ const gridSectionsData = [
         size: "md:text-lg",
         paragraphs: [
             <>
-                Diese Datenschutzerklärung gilt für das gesamte Webangebot von Rotter & Kollegen, ein Angebot der Systemica Institut
-                GmbH ("Rotter & Kollegen", „Systemica", „wir", „uns"). Im Rahmen unseres Leistungsangebots erheben und verarbeiten wir
-                personenbezogene Daten, beispielsweise bei dem Besuch unserer Website ab dem ersten Kontakt mit Ihnen
-                als Besucher, für die Dauer Ihres Besuchs und mitunter auch darüber hinaus, beispielsweise bei einer
-                Kontaktaufnahme. Falls für von uns angebotene Leistungen weitere Datenschutzerklärungen oder
-                -informationen bestehen, beispielsweise für die Nutzung des Patient:innenportals oder im Rahmen einer
-                Behandlung in unseren Ambulanzen werden Sie auf diese separat hingewiesen.
+                Diese Datenschutzerklärung gilt für das gesamte Webangebot von Rotter & Kollegen, ein Angebot der
+                Systemica Institut GmbH ("Rotter & Kollegen", „Systemica", „wir", „uns"). Im Rahmen unseres
+                Leistungsangebots erheben und verarbeiten wir personenbezogene Daten, beispielsweise bei dem Besuch
+                unserer Website ab dem ersten Kontakt mit Ihnen als Besucher, für die Dauer Ihres Besuchs und mitunter
+                auch darüber hinaus, beispielsweise bei einer Kontaktaufnahme. Falls für von uns angebotene Leistungen
+                weitere Datenschutzerklärungen oder -informationen bestehen, beispielsweise für die Nutzung des
+                Patient:innenportals oder im Rahmen einer Behandlung in unseren Ambulanzen werden Sie auf diese separat
+                hingewiesen.
             </>,
             <>
                 Um unseren vertraglichen und administrativen Pflichten nachzukommen, verarbeiten wir Ihre
@@ -312,14 +319,14 @@ const gridSectionsData = [
             <>
                 Der externe Auftragtragsdatenverarbeiter ist die Hetzner Online GmbH, Industriestr. 25, 91710
                 Gunzenhausen, E-Mail:{" "}
-                <Link href="mailto:info@hetzner.com" className="text-secondary break-all hover:opacity-70">
+                <Link href="mailto:info@hetzner.com" className="text-secondary break-words hover:opacity-70">
                     info@hetzner.com
                 </Link>
                 , Website:{" "}
                 <Link
                     href={"https://www.hetzner.com"}
                     target="_blank"
-                    className="text-secondary break-all hover:opacity-70"
+                    className="text-secondary break-words hover:opacity-70"
                 >
                     www.hetzner.com
                 </Link>{" "}
@@ -341,9 +348,9 @@ const gridSectionsData = [
         size: "md:text-lg",
         paragraphs: [
             <>
-                Wenn Sie in unseren Ambulanzen behandelt werden, steht Ihnen in der Regel die Nutzung unserer
-                Plattform (Dia) zur Erstellung systemisch-konstruktivistischer Psychodiagnostiken zur Verfügung. Die
-                Nutzung dieser Plattform ist für Sie immer freiwillig.
+                Wenn Sie in unseren Ambulanzen behandelt werden, steht Ihnen in der Regel die Nutzung unserer Plattform
+                (Dia) zur Erstellung systemisch-konstruktivistischer Psychodiagnostiken zur Verfügung. Die Nutzung
+                dieser Plattform ist für Sie immer freiwillig.
             </>,
             <>
                 Empfänger Ihrer Daten sind in der Regel Ihre Therapeut:in sowie alle Internen Stellen, die mit der
@@ -494,7 +501,7 @@ const gridSectionsData = [
                 dem folgenden Link verfügbare Browser-Plugin herunterladen und installieren:{" "}
                 <Link
                     href={"https://tools.google.com/dlpage/gaoptout?hl=de"}
-                    className="text-secondary break-all hover:opacity-70"
+                    className="text-secondary break-words hover:opacity-70"
                 >
                     https://tools.google.com/dlpage/gaoptout?hl=de
                 </Link>
@@ -678,7 +685,7 @@ const gridSectionsData = [
                 Verfügbare Behörden in Europa finden Sie hier:{" "}
                 <Link
                     href={"https://edpb.europa.eu/about-edpb/board/members_en"}
-                    className="text-secondary break-all hover:opacity-70"
+                    className="text-secondary break-words hover:opacity-70"
                 >
                     https://edpb.europa.eu/about-edpb/board/members_en
                 </Link>
@@ -705,7 +712,7 @@ export default function DatenschutzerklaerungPage() {
         <div className="grid w-full max-w-4xl space-y-14 overflow-x-hidden md:space-y-24 md:px-24">
             <div className="space-y-8">
                 <div className="mb-8">
-                    <Heading level="h1" className="mb-4 hyphens-auto break-all">
+                    <Heading level="h1" className="mb-4 hyphens-auto break-words">
                         Datenschutzerklärung
                     </Heading>
                 </div>
@@ -717,7 +724,7 @@ export default function DatenschutzerklaerungPage() {
                                 <section key={index} className="space-y-4">
                                     <Heading
                                         level="h2"
-                                        className={`mb-4 hyphens-auto break-all ${section.size || ""} ${
+                                        className={`mb-4 hyphens-auto break-words ${section.size || ""} ${
                                             section.title === "IP Anonymisierung" ||
                                             section.title === "Browser Plugin" ||
                                             section.title === "Demografische Merkmale bei Google Analytics"
@@ -744,19 +751,6 @@ export default function DatenschutzerklaerungPage() {
                         }
                         return null;
                     })}
-
-                    {/* Contact link at bottom */}
-                    {/* <section className="border-t pt-8">
-                        <Text variant="body" className="text-muted-foreground hyphens-auto break-words" as="div">
-                            Bei Fragen zu dieser Datenschutzerklärung wenden Sie sich bitte an:{" "}
-                            <Link
-                                href="mailto:datenschutz@systemica-ambulanz.de"
-                                className="text-secondary break-all hover:opacity-70"
-                            >
-                                datenschutz@systemica-ambulanz.de
-                            </Link>
-                        </Text>
-                    </section> */}
                 </div>
             </div>
         </div>

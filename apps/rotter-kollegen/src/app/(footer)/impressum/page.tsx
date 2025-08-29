@@ -39,13 +39,13 @@ export default function ImpressumPage() {
                                         href="tel:+4973171886250"
                                         icon={Phone}
                                         text="+49 731 718 862 50"
-                                        color="text-secondary-text"
+                                        color="text-secondary"
                                     />
                                     <IconLink
                                         href="mailto:kontakt@rotter-kollegen.de"
                                         icon={Mail}
                                         text="kontakt@rotter-kollegen.de"
-                                        color="text-secondary-text"
+                                        color="text-secondary"
                                     />
                                 </div>
                                 <div className="mt-2">
@@ -60,8 +60,8 @@ export default function ImpressumPage() {
                             </div>
 
                             <Text variant="body">
-                                Rotter & Kollegen, eine Marke der Systemica Institut GmbH, 
-                                steht als Privatambulanz für Psychotherapie, Beratung und Coaching zur Verfügung.
+                                Rotter & Kollegen, eine Marke der Systemica Institut GmbH, steht als Privatambulanz für
+                                Psychotherapie, Beratung und Coaching zur Verfügung.
                             </Text>
 
                             <Text variant="body">
@@ -80,8 +80,9 @@ export default function ImpressumPage() {
                             Berufsbezeichnung
                         </Heading>
                         <Text variant="body">
-                            In unseren Institutsambulanzen arbeiten approbierte Psychologische Psychotherapeut:innen oder
-                            Fachpsychotherapeut:innen. Titel anerkannt oder verliehen in der Bundesrepublik Deutschland.
+                            In unseren Institutsambulanzen arbeiten approbierte Psychologische Psychotherapeut:innen
+                            oder Fachpsychotherapeut:innen. Titel anerkannt oder verliehen in der Bundesrepublik
+                            Deutschland.
                         </Text>
                     </section>
 
@@ -157,7 +158,6 @@ export default function ImpressumPage() {
                                 inline={true}
                                 color="text-secondary"
                             />
-
                         </div>
                     </section>
 

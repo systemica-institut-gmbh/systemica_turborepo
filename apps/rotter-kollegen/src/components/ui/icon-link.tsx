@@ -18,8 +18,8 @@ const IconLink = ({
 }) => {
     return (
         <Link href={href} className={cn("flex items-center gap-2 transition-colors hover:opacity-75", className)}>
-            <Icon className="text-primary h-4 w-4 flex-shrink-0" />
-            <Text variant="body" className={cn("leading-normal", color)}>
+            <Icon className="text-secondary h-4 w-4 flex-shrink-0" />
+            <Text variant="body" className={cn("text-secondary leading-normal", color)}>
                 {text}
             </Text>
         </Link>
