@@ -109,7 +109,7 @@ const teamMembers = [
             "Psychotherapie bedeutet für mich Menschen zu begleiten, alternative Möglichkeitsräume und Lösungsansätze zu explorieren, in welchem Sie neue und heilsame Fühl-, Denk-, und Verhaltensmuster erfahren dürfen. Als Hilfe zur Selbsthilfe, die so kurz wie möglich und so lange wie nötig, ganz im Sinne ihres Anliegens und Auftrages, andauern wird.",
         languages: ["Deutsch", "Englisch"],
         qualifications: [
-            "Master of Arts in Psychologie"
+            "Master of Arts in Psychologie",
             "designierte Fachkunde in Systemischer Therapie (2026)",
             "Leitung Karlsruhe",
             "Zusatzqualifikationen in Hypnose, PMR und AT sowie Gruppenpsychotherapie",
