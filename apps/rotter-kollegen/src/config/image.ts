@@ -101,4 +101,6 @@ export const imageConfig: Record<string, ImageConfig> = {
     },
 } as const;
 
+// Patrick you can edit the alt text here
+
 export type ImageName = keyof typeof imageConfig;
