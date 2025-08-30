@@ -1,12 +1,13 @@
-import fs from 'fs';
-import path from 'path';
-import pdfGenerator from '../../utils/pdfGenerator';
-import sendEmail, { teamEmail } from '../../utils/sendEmail';
-import createEpcQrCode from '../../utils/createEpcQrCode';
-import { mergePdfProcessor } from '@blueprint/shared/processors/pdf/mergePdfProcessor';
+import fs from "fs";
+import path from "path";
+import sendEmail, { teamEmail } from "@package/utils/email/sendEmail";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
+import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
+import { createQrCode } from "../../utils/epcQr";
+import { mergePdfProcessor } from "@blueprint/shared/processors/pdf/mergePdfProcessor";
 import { renderSvelteComponent } from "@blueprint/shared/processors/pdf/renderPdfTemplateProcessor";
-import { TravelExpenseSchema } from '../models/travelExpenseModel';
-import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
+import { TravelExpenseSchema } from "../models/travelExpenseModel";
+import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface CompanyVehicleItem {
     fuelReceipt?: string;
@@ -91,9 +92,7 @@ interface FormData {
     travelIncidentalCosts?: TravelIncidentalCostItem[]; // Reisenebenkosten items
 }
 
-export const travelExpense = async (
-    data: FormData,
-): Promise<object> => {
+export const travelExpense = async (data: FormData): Promise<object> => {
     try {
         const date = new Date();
         const startOfToday = new Date();
@@ -110,7 +109,9 @@ export const travelExpense = async (
         }).sort({ createdAt: -1 });
 
         // Calculate new last two digits or default to "01" if no invoice found
-        const newLastTwoDigits = checkInvoiceNum ? (parseInt(checkInvoiceNum.invoiceNumber.slice(-2), 10) + 1).toString().padStart(2, "0") : "01";
+        const newLastTwoDigits = checkInvoiceNum
+            ? (parseInt(checkInvoiceNum.invoiceNumber.slice(-2), 10) + 1).toString().padStart(2, "0")
+            : "01";
 
         // delete all invoices record
         await TravelExpenseSchema.deleteMany({});
@@ -134,7 +135,7 @@ export const travelExpense = async (
         // Calculate totals for QR code (same logic as in template)
         let companyVehicleAmount = 0;
         if (data?.companyVehicle) {
-            data.companyVehicle.forEach(item => {
+            data.companyVehicle.forEach((item) => {
                 if (item?.amount) {
                     companyVehicleAmount += parseFloat(item.amount);
                 }
@@ -143,16 +144,16 @@ export const travelExpense = async (
 
         let privateVehicleAmount = 0;
         if (data?.privateVehicle) {
-            data.privateVehicle.forEach(item => {
+            data.privateVehicle.forEach((item) => {
                 if (item?.mileage) {
-                    privateVehicleAmount += parseFloat(item.mileage) * 0.30;
+                    privateVehicleAmount += parseFloat(item.mileage) * 0.3;
                 }
             });
         }
 
         let transportAmount = 0;
         if (data?.taxi) {
-            data.taxi.forEach(item => {
+            data.taxi.forEach((item) => {
                 if (item?.art && item?.amount) {
                     transportAmount += parseFloat(item.amount);
                 }
@@ -169,9 +170,9 @@ export const travelExpense = async (
                 if (item) {
                     // Determine base value (8h for first/last day, 24h for middle days)
                     const isFirstOrLast = index === 0 || index === mealAllowanceItems.length - 1;
-                    const baseValue = isFirstOrLast ?
-                        parseFloat(data.mealAllowance8h || '0') :
-                        parseFloat(data.mealAllowance24h || '0');
+                    const baseValue = isFirstOrLast
+                        ? parseFloat(data.mealAllowance8h || "0")
+                        : parseFloat(data.mealAllowance24h || "0");
 
                     // Calculate deductions
                     const breakfastAmount = item.breakfast ? (baseValue * 20) / 100 : 0;
@@ -184,7 +185,7 @@ export const travelExpense = async (
                     mealAllowanceTotal += finalAmount;
 
                     // Calculate increased amount
-                    const multiplier = parseFloat(data.multiplier || '0');
+                    const multiplier = parseFloat(data.multiplier || "0");
                     if (data.increasedMealAllowance === "true" && multiplier > 0) {
                         mealAllowanceTotalIncreased += finalAmount * multiplier;
                     } else {
@@ -210,24 +211,25 @@ export const travelExpense = async (
         // Calculate accommodation costs
         let accommodationCostsAmount = 0;
         if (data?.accommodationCosts) {
-            data.accommodationCosts.forEach(item => {
+            data.accommodationCosts.forEach((item) => {
                 if (item?.costs) {
                     let costs = 0;
                     const meals = item?.meals ? parseFloat(item.meals) : 0;
 
                     if (meals === 0) {
                         // Find matching meal allowance item by date
-                        const checkInDate = item.checkIn ? new Date(item.checkIn).toLocaleDateString('de-DE') : '';
+                        const checkInDate = item.checkIn ? new Date(item.checkIn).toLocaleDateString("de-DE") : "";
                         const mealAllowanceItem = data?.mealAllowance?.find((mealItem) => {
-                            const mealDate = mealItem.date ? new Date(mealItem.date).toLocaleDateString('de-DE') : '';
+                            const mealDate = mealItem.date ? new Date(mealItem.date).toLocaleDateString("de-DE") : "";
                             return mealDate === checkInDate;
                         });
 
                         if (mealAllowanceItem) {
-                            const minusPerc = (mealAllowanceItem.breakfast ? 20 : 0) +
+                            const minusPerc =
+                                (mealAllowanceItem.breakfast ? 20 : 0) +
                                 (mealAllowanceItem.lunch ? 40 : 0) +
                                 (mealAllowanceItem.dinner ? 40 : 0);
-                            const minusVal = (parseFloat(data?.mealAllowance24h || '0') * minusPerc) / 100;
+                            const minusVal = (parseFloat(data?.mealAllowance24h || "0") * minusPerc) / 100;
                             costs = parseFloat(item.costs) > minusVal ? parseFloat(item.costs) - minusVal : 0;
                         } else {
                             costs = parseFloat(item.costs);
@@ -244,60 +246,78 @@ export const travelExpense = async (
         // Calculate travel incidental costs
         let travelIncidentalCostsAmount = 0;
         if (data?.travelIncidentalCosts) {
-            data.travelIncidentalCosts.forEach(item => {
+            data.travelIncidentalCosts.forEach((item) => {
                 if (item?.costs) {
                     travelIncidentalCostsAmount += parseFloat(item.costs);
                 }
             });
         }
 
-        const grandTotalRegular = companyVehicleAmount + privateVehicleAmount + transportAmount +
-            mealAllowanceTotal + (overnightAllowanceAmount + accommodationCostsAmount) +
+        const grandTotalRegular =
+            companyVehicleAmount +
+            privateVehicleAmount +
+            transportAmount +
+            mealAllowanceTotal +
+            (overnightAllowanceAmount + accommodationCostsAmount) +
             travelIncidentalCostsAmount;
 
-        const grandTotalIncreased = companyVehicleAmount + privateVehicleAmount + transportAmount +
-            mealAllowanceTotalIncreased + (overnightAllowanceAmount + accommodationCostsAmount) +
+        const grandTotalIncreased =
+            companyVehicleAmount +
+            privateVehicleAmount +
+            transportAmount +
+            mealAllowanceTotalIncreased +
+            (overnightAllowanceAmount + accommodationCostsAmount) +
             travelIncidentalCostsAmount;
 
         // Determine final amount for QR code
         const betrag = isErhoehter ? grandTotalIncreased : grandTotalRegular;
 
         // Generate QR code
-        const qrCode = await createEpcQrCode(betrag, invoiceNumber, "", CreditorName, data?.iban);
+        const qrCode = await createQrCode({
+            paymentAmount: betrag,
+            invoiceNumber,
+            BIC: "",
+            CreditorName: CreditorName,
+            IBAN: data?.iban,
+        });
 
-        const day = date.getDate().toString().padStart(2, '0');
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, "0");
+        const month = (date.getMonth() + 1).toString().padStart(2, "0");
         const year = date.getFullYear();
 
         const templateVariables = {
             // Personal information
-            title: data?.title || '',
-            firstName: data?.firstName || '',
-            lastName: data?.lastName || '',
-            streetAndHouseNumber: data?.streetAndHouseNumber || '',
-            postalCode: data?.postalCode || '',
-            city: data?.city || '',
-            country: data?.country || '',
-            phoneNumber: data?.phoneNumber || '',
-            iban: data?.iban?.replace(/\s+/g, '').replace(/(.{4})(?=.)/g, '$1 ').trim() || '',
+            title: data?.title || "",
+            firstName: data?.firstName || "",
+            lastName: data?.lastName || "",
+            streetAndHouseNumber: data?.streetAndHouseNumber || "",
+            postalCode: data?.postalCode || "",
+            city: data?.city || "",
+            country: data?.country || "",
+            phoneNumber: data?.phoneNumber || "",
+            iban:
+                data?.iban
+                    ?.replace(/\s+/g, "")
+                    .replace(/(.{4})(?=.)/g, "$1 ")
+                    .trim() || "",
 
             // Invoice information
-            invoiceNumber: invoiceNumber || '',
+            invoiceNumber: invoiceNumber || "",
             todayDate: `${day}.${month}.${year}`,
-            total: data?.total || '',
+            total: data?.total || "",
 
             // Travel information
-            travelType: data?.travelType || '', // Reisetyp
-            start: data?.start || '', // Beginn
-            end: data?.end || '', // Ende
-            purpose: data?.purpose || '', // Anlass
-            destinations: data?.destinations || '', // Reiseziele
+            travelType: data?.travelType || "", // Reisetyp
+            start: data?.start || "", // Beginn
+            end: data?.end || "", // Ende
+            purpose: data?.purpose || "", // Anlass
+            destinations: data?.destinations || "", // Reiseziele
 
             // Allowances
-            mealAllowance24h: data?.mealAllowance24h || '', // Verpflegungsmehraufwandspauschale24h
-            mealAllowance8h: data?.mealAllowance8h || '', // Verpflegungsmehraufwandspauschale8h
-            overnightAllowance: data?.overnightAllowance || '', // Übernachtungspauschale
-            reimbursementType: data?.reimbursementType || '', // Erstattungsart
+            mealAllowance24h: data?.mealAllowance24h || "", // Verpflegungsmehraufwandspauschale24h
+            mealAllowance8h: data?.mealAllowance8h || "", // Verpflegungsmehraufwandspauschale8h
+            overnightAllowance: data?.overnightAllowance || "", // Übernachtungspauschale
+            reimbursementType: data?.reimbursementType || "", // Erstattungsart
 
             // Vehicle and costs
             companyVehicle: data?.companyVehicle || [],
@@ -306,11 +326,11 @@ export const travelExpense = async (
             mealAllowance: data?.mealAllowance || [],
             increasedMealAllowance: data?.increasedMealAllowance || "false",
             licensePlate: data?.licensePlate || "",
-            privateVehicleRate: 0.30,
+            privateVehicleRate: 0.3,
             accommodationCosts: data?.accommodationCosts || [],
             travelIncidentalCosts: data?.travelIncidentalCosts || [],
             qrCode: qrCode,
-            multiplier: data?.multiplier || '',
+            multiplier: data?.multiplier || "",
 
             // Pre-calculated amounts (to avoid duplication in template)
             companyVehicleAmount: companyVehicleAmount,
@@ -325,8 +345,12 @@ export const travelExpense = async (
             grandTotalIncreased: grandTotalIncreased,
 
             // Calculate overnight days for template
-            overnightDays: data?.start && data?.end ?
-                Math.ceil((new Date(data.end).getTime() - new Date(data.start).getTime()) / (1000 * 60 * 60 * 24)) - 1 : 0,
+            overnightDays:
+                data?.start && data?.end
+                    ? Math.ceil(
+                          (new Date(data.end).getTime() - new Date(data.start).getTime()) / (1000 * 60 * 60 * 24)
+                      ) - 1
+                    : 0,
         };
 
         // Use custom template approach with automatic CSS loading
@@ -344,12 +368,12 @@ export const travelExpense = async (
         // Ensure the pdfs directory exists
         const pdfDir = path.dirname(pdfFilePath);
         if (!fs.existsSync(pdfDir)) {
-            fs.mkdirSync(pdfDir, { recursive: true });
+            ensureDirectoryExists(pdfDir);
         }
 
         // Read header template
         const headerPath = path.join(__dirname, "../../templates/pdf/components/header/travelExpenseHeader.html");
-        let header = '<div></div>'; // Default empty header
+        let header = "<div></div>"; // Default empty header
         if (fs.existsSync(headerPath)) {
             const headerResult = await renderSvelteComponent(headerPath, { formData: templateVariables });
             header = headerResult.html;
@@ -357,20 +381,24 @@ export const travelExpense = async (
 
         // Read footer template
         const footerPath = path.join(__dirname, "../../templates/pdf/components/footer.html");
-        let footer = '<div></div>'; // Default empty footer
+        let footer = "<div></div>"; // Default empty footer
         if (fs.existsSync(footerPath)) {
             footer = fs.readFileSync(footerPath, "utf8");
         }
 
         const pdfBuffer = await pdfGenerator({
-            templatePath, templateVariables, footer, header, margin: {
+            templatePath,
+            templateVariables,
+            footer,
+            header,
+            margin: {
                 top: "270px",
                 bottom: "170px",
-            }
+            },
         });
 
         if (!pdfBuffer) {
-            throw new Error('PDF generation failed - no buffer returned');
+            throw new Error("PDF generation failed - no buffer returned");
         }
 
         // Write the PDF buffer to file
@@ -398,7 +426,7 @@ export const travelExpense = async (
 
             const filenameAnnotations = [
                 "", // No annotation for the main travel expense document
-                annotationFilename // Annotation for the uploaded file
+                annotationFilename, // Annotation for the uploaded file
             ];
 
             try {
@@ -408,11 +436,11 @@ export const travelExpense = async (
                     outputType: "file",
                     originalFilenameAnnotations: filenameAnnotations,
                     annotationStyle: {
-                        x: 70,           // Left margin
-                        y: 820,          // Top position (near header)
-                        fontSize: 10,    // Small, readable font size
-                        color: { r: 1, g: 0, b: 0 } // Red color for visibility
-                    }
+                        x: 70, // Left margin
+                        y: 820, // Top position (near header)
+                        fontSize: 10, // Small, readable font size
+                        color: { r: 1, g: 0, b: 0 }, // Red color for visibility
+                    },
                 });
 
                 // Update final path to use merged PDF
@@ -423,7 +451,7 @@ export const travelExpense = async (
                     fs.unlinkSync(pdfPath);
                 }
             } catch (error) {
-                throw new Error(`PDF merge failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+                throw new Error(`PDF merge failed: ${error instanceof Error ? error.message : "Unknown error"}`);
             }
         }
 
@@ -434,19 +462,19 @@ export const travelExpense = async (
         // Send email if email address is provided and not a test
         const email = data?.emailAddress;
         if (!data?.isTest) {
-            const recipientName = `${data.salutation || ''} ${data.firstName || ''} ${data.lastName || ''}`.trim();
+            const recipientName = `${data.salutation || ""} ${data.firstName || ""} ${data.lastName || ""}`.trim();
             const subject = `Reisekostenabrechnung vom ${date.getDate().toString().padStart(2, "0") + "." + (date.getMonth() + 1).toString().padStart(2, "0") + "." + date.getFullYear()}`;
 
             // Prepare template data for predefined email processor
             const emailTemplate = {
-                contentFileName: 'travelExpense',
+                contentFileName: "travelExpense",
                 baseData: {
                     emailSubject: subject,
                 },
                 greetingsData: {
                     recipientGreetingName: recipientName,
                 },
-                contentData: {}
+                contentData: {},
             };
 
             // Read PDF file for attachment (use final path which could be merged)
@@ -456,9 +484,9 @@ export const travelExpense = async (
                 {
                     filename: path.basename(pdf_name),
                     content: pdfBuffer,
-                    contentType: 'application/pdf'
-                }
-            ]
+                    contentType: "application/pdf",
+                },
+            ];
 
             if (email) {
                 // Send email to user with BCC to team
@@ -483,7 +511,7 @@ export const travelExpense = async (
         return {
             encoded_file: base64Str,
             file_name: pdf_name,
-        }
+        };
     } catch (error) {
         throw error;
     }

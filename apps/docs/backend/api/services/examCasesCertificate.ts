@@ -1,9 +1,10 @@
-import fs from 'fs';
+import fs from "fs";
 import path from "path";
-import pdfGenerator from '../../utils/pdfGenerator';
-import { ApprovalSchema } from '../models/approvalModel';
-import sendEmail, { teamEmail } from '../../utils/sendEmail';
-import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
+import { ApprovalSchema } from "../models/approvalModel";
+import sendEmail, { teamEmail } from "@package/utils/email/sendEmail";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
+import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
+import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface FormData {
     // Personal information
@@ -24,28 +25,26 @@ interface FormData {
     isTest?: boolean;
 }
 
-export const examCasesCertificate = async (
-    data: FormData,
-): Promise<object> => {
+export const examCasesCertificate = async (data: FormData): Promise<object> => {
     try {
         const date = new Date();
-        const day = date.getDate().toString().padStart(2, '0');
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, "0");
+        const month = (date.getMonth() + 1).toString().padStart(2, "0");
         const year = date.getFullYear();
 
         const templateVariables = {
             // Keep original variables for backward compatibility
-            salutation: data?.salutation || '',
-            title: data?.title || '',
-            firstName: data?.firstName || '',
-            lastName: data?.lastName || '',
-            streetAndHouseNumber: data?.streetAndHouseNumber || '',
-            postalCode: data?.postalCode || '',
-            city: data?.city || '',
-            country: data?.country || '',
-            birthDate: data?.birthDate || '',
-            birthPlace: data?.birthPlace || '',
-            submissionDate: data?.submissionDate || '',
+            salutation: data?.salutation || "",
+            title: data?.title || "",
+            firstName: data?.firstName || "",
+            lastName: data?.lastName || "",
+            streetAndHouseNumber: data?.streetAndHouseNumber || "",
+            postalCode: data?.postalCode || "",
+            city: data?.city || "",
+            country: data?.country || "",
+            birthDate: data?.birthDate || "",
+            birthPlace: data?.birthPlace || "",
+            submissionDate: data?.submissionDate || "",
             todayDate: `${day}.${month}.${year}`,
         };
 
@@ -58,7 +57,7 @@ export const examCasesCertificate = async (
 
         // Read footer template
         const footerPath = path.join(__dirname, "../../templates/pdf/components/footer.html");
-        let footer = '<div></div>'; // Default empty footer
+        let footer = "<div></div>"; // Default empty footer
         if (fs.existsSync(footerPath)) {
             footer = fs.readFileSync(footerPath, "utf8");
         }
@@ -74,12 +73,12 @@ export const examCasesCertificate = async (
         // Ensure the pdfs directory exists
         const pdfDir = path.dirname(pdfFilePath);
         if (!fs.existsSync(pdfDir)) {
-            fs.mkdirSync(pdfDir, { recursive: true });
+            ensureDirectoryExists(pdfDir);
         }
 
-        const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, footer })
+        const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, footer });
         if (!pdfBuffer) {
-            throw new Error('PDF generation failed - no buffer returned');
+            throw new Error("PDF generation failed - no buffer returned");
         }
 
         // Write the PDF buffer to file
@@ -90,13 +89,11 @@ export const examCasesCertificate = async (
             allData: JSON.stringify(data),
         });
 
-        const resData = await dataToSave.save()
+        const resData = await dataToSave.save();
 
         let newPath = __dirname + "/../public/pdfs/temp/" + oldPdfName;
 
-        fs.mkdirSync(path.join(__dirname, "../public/pdfs/temp"), {
-            recursive: true,
-        });
+        ensureDirectoryExists(path.join(__dirname, "../public/pdfs/temp"));
 
         if (fs.existsSync(pdfFilePath)) {
             fs.copyFileSync(pdfFilePath, newPath);
@@ -107,7 +104,7 @@ export const examCasesCertificate = async (
             const subject = "Bitte Anlage prüfen";
 
             const emailTemplate = {
-                contentFileName: 'approvalRequest',
+                contentFileName: "approvalRequest",
                 baseData: {
                     emailSubject: subject,
                 },
@@ -115,12 +112,12 @@ export const examCasesCertificate = async (
                     recipientGreetingName: "Systemica",
                 },
                 contentData: {
-                    firstName: data.firstName || '',
-                    lastName: data.lastName || '',
+                    firstName: data.firstName || "",
+                    lastName: data.lastName || "",
                     approveLink: `${process.env.FRONTEND_URL}${`form/approve/`}${resData._id}`,
                     disApproveLink: `${process.env.FRONTEND_URL}${`form/reject/`}${resData._id}`,
                     disApproveLinkJustification: `${process.env.FRONTEND_URL}${`form/reject-justification/`}${resData._id}`,
-                }
+                },
             };
 
             // Read PDF file for attachment
@@ -129,10 +126,10 @@ export const examCasesCertificate = async (
                 {
                     filename: path.basename(oldPdfName),
                     content: pdfBuffer,
-                    contentType: 'application/pdf'
-                }
-            ]
-            await sendEmail({ email: teamEmail, subject, emailTemplate, attachments })
+                    contentType: "application/pdf",
+                },
+            ];
+            await sendEmail({ email: teamEmail, subject, emailTemplate, attachments });
         }
 
         if (fs.existsSync(newPath)) {
@@ -143,4 +140,4 @@ export const examCasesCertificate = async (
     } catch (error) {
         throw error;
     }
-}
+};

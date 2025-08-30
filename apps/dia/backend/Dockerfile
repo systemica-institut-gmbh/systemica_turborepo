@@ -1,120 +1,118 @@
 # syntax=docker/dockerfile:1.4
+
 # ===== Base Stage =====
-FROM node:20.8.1-alpine AS base
+FROM node:20.8.1-slim AS base
 
-# Install system dependencies for Puppeteer and other tools
-RUN apk add --no-cache \
-    ttf-freefont \
-    chromium \
-    nss \
-    freetype \
-    harfbuzz \
-    ca-certificates \
-    libstdc++ \
-    libc6-compat \
-    git
-
-# Set Puppeteer environment variables
-ENV CHROMIUM_PATH=/usr/bin/chromium-browser
+# Set environment variables first (for better caching)
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+ENV CHROMIUM_PATH=/usr/bin/chromium
+ENV PNPM_DISABLE_UPDATE_CHECK=true
+ENV PNPM_HOME=/app/.local/share/pnpm
 
-# Install pnpm globally
-RUN npm install -g pnpm
+# Install system dependencies and pnpm
+RUN apt-get update && apt-get install -y \
+    fonts-liberation \
+    libnss3 \
+    libxss1 \
+    libxtst6 \
+    libxrandr2 \
+    libasound2 \
+    libatk-bridge2.0-0 \
+    libdrm2 \
+    libgtk-3-0 \
+    ca-certificates \
+    libgbm1 \
+    chromium \
+    && npm install -g pnpm@9.0.0 \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 # ===== Dependencies Stage =====
 FROM base AS deps
 
-# Copy only dependency files first (better caching)
+# Install git for submodule operations (only needed in deps stage)
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
+# Copy workspace configuration
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 COPY .npmrc ./
 
-# Copy git files for submodules
+# Initialize git submodules
 COPY .gitmodules ./
 COPY .git ./.git/
-
-# Initialize submodules (cached if no changes)
 RUN git submodule init && git submodule update --depth 1
 
-# Copy only necessary workspace packages
+# Copy workspace packages
 COPY blueprint/shared ./blueprint/shared/
 COPY packages/utils ./packages/utils/
 COPY packages/typescript-config ./packages/typescript-config/
 COPY packages/eslint-config ./packages/eslint-config/
 
-# Copy backend package.json first
+# Copy backend configuration
 COPY apps/dia/backend/package.json ./apps/dia/backend/
 
-# Install dependencies (cached if package.json unchanged)
+# Install all dependencies
 RUN pnpm install
+
+# Copy shared packages (no build needed - using tsconfig paths)
 
 # ===== Builder Stage =====
 FROM deps AS builder
 
-# Copy entire backend folder (excluding files via .dockerignore)
+# Copy backend source code
 COPY apps/dia/backend/ ./apps/dia/backend/
 
 # Build the application
 WORKDIR /app/apps/dia/backend
 RUN pnpm run build
 
-# Copy templates to the correct locations in dist
-RUN mkdir -p dist/apps/dia/backend && cp -r templates dist/apps/dia/backend/ || true
-RUN mkdir -p dist/blueprint/shared && cp -r ../../../blueprint/shared/templates dist/blueprint/shared/ || true
+# Copy templates to dist
+RUN mkdir -p dist/apps/dia/backend && \
+    cp -r templates dist/apps/dia/backend/ || true && \
+    mkdir -p dist/blueprint/shared && \
+    cp -r ../../../blueprint/shared/templates dist/blueprint/shared/ || true
 
-# ===== Production Runner =====
-FROM node:20.8.1-alpine AS runner
+# ===== Production Stage =====
+FROM base AS runner
 
-# Install minimal runtime dependencies
-RUN apk add --no-cache \
-    ttf-freefont \
-    chromium \
-    nss \
-    freetype \
-    harfbuzz \
-    ca-certificates \
-    libstdc++ \
-    libc6-compat \
-    git && \
-    npm install -g pnpm
-
-# Set Puppeteer environment variables
-ENV CHROMIUM_PATH=/usr/bin/chromium-browser
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
-
+# Set working directory
 WORKDIR /app
 
-# Copy only necessary files for production
+# Copy workspace configuration and dependencies
 COPY --from=deps /app/package.json /app/pnpm-workspace.yaml ./
 COPY --from=deps /app/blueprint/shared ./blueprint/shared/
-COPY --from=deps /app/packages/utils ./packages/utils/
-COPY --from=deps /app/packages/typescript-config ./packages/typescript-config/
-COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/
+COPY --from=deps /app/packages/ ./packages/
 COPY --from=deps /app/apps/dia/backend/package.json ./apps/dia/backend/
 
-# Install only production dependencies
-RUN pnpm install --production --ignore-scripts
+# Install production dependencies
+RUN pnpm install --production --ignore-scripts && \
+    cd packages/utils && pnpm install --production --ignore-scripts
 
 # Copy built application
 COPY --from=builder /app/apps/dia/backend/dist ./apps/dia/backend/dist/
 
-# Set working directory to the built application
+# Set working directory to built application
 WORKDIR /app/apps/dia/backend/dist/apps/dia/backend
 
-# Copy package.json to final location for pnpm start
+# Copy runtime configuration
 COPY --from=builder /app/apps/dia/backend/package.json ./
-
-# Copy environment file to the runtime directory and make production ready
 COPY apps/dia/backend/.env.production ./.env.production
-RUN sed -i 's/NODE_ENV=development/NODE_ENV=production/g' ./.env.production
+
+# Set up path aliases and production environment
+RUN mkdir -p /app/node_modules/@blueprint && \
+    ln -sf /app/blueprint/shared /app/node_modules/@blueprint/shared && \
+    mkdir -p /app/node_modules/@package && \
+    ln -sf /app/packages /app/node_modules/@package && \
+    sed -i 's/NODE_ENV=development/NODE_ENV=production/g' ./.env.production
+
+# Install Playwright browsers (as root)
+RUN npx playwright install chromium
 
 # Create non-root user for security
 RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 backend
-
-# Set ownership
-RUN chown -R backend:nodejs /app
+    adduser --system --uid 1001 --home /app backend && \
+    chown -R backend:nodejs /app
 
 # Switch to non-root user
 USER backend

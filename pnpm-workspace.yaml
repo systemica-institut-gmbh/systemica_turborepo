@@ -4,5 +4,3 @@ packages:
   - "apps/*/backend"
   - "packages/*"
   - "blueprint/*"
-  - "!apps/psyomat-old"
-  - "!apps/psyomat-old/**"

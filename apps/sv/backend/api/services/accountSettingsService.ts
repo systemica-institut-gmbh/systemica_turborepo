@@ -1,5 +1,5 @@
 import { SupervisorSchema } from "../models/supervisorModel";
-import sendEmail, { teamEmail } from "../../utils/sendEmail";
+import sendEmail, { teamEmail } from "@package/utils/email/sendEmail";
 import * as bcrypt from "bcryptjs";
 
 export async function saveAccountSettings(userId: string, requestBody: any) {
@@ -56,4 +56,4 @@ export async function getAllSupervisors() {
         status: { $ne: 3 },
         isFirst: { $ne: 1 },
     }).select("-__v -token -password");
-} 
+}

@@ -5,8 +5,8 @@ import { PDFDocument } from "pdf-lib";
 import path from "path";
 import { DocumentSchema, type IDocument } from "../models/documentModel";
 import { DownloadSchema, type IDownload } from "../models/downloadModel";
-import sendEmail from "../../utils/sendEmail";
-import { generatePdfWithPuppeteer } from "../../utils/pdfGenerator";
+import sendEmail from "@package/utils/email/sendEmail";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
 import { GraphDataItem, RequestBody } from "../../types/steps";
 import { Step3DataItem, ExtractedValue } from "../../types/steps";
 import { getInitials, processRing } from "../../helpers/documentHelper";
@@ -24,21 +24,22 @@ export const generatePdf = async (
         const patientCode = userData?.patientCode;
 
         if (!patientCode) {
-            throw new Error('Patient code is required');
+            throw new Error("Patient code is required");
         }
 
         if (!stepData?.stepName) {
-            throw new Error('Step name is required');
+            throw new Error("Step name is required");
         }
 
         const requestBody = { ...stepData, ...userData };
         const date = new Date();
         const month = date.getMonth() + 1;
-        let html = '';
+        let html = "";
 
         // Format the date
-        const formattedDate = `${date.getDate() < 10 ? "0" : ""}${date.getDate()}.${month < 9 ? "0" : ""
-            }${month}.${date.getFullYear()}`;
+        const formattedDate = `${date.getDate() < 10 ? "0" : ""}${date.getDate()}.${
+            month < 9 ? "0" : ""
+        }${month}.${date.getFullYear()}`;
 
         const stepName = stepData.stepName.replaceAll(" ", "_");
         const pdf_name = `${patientCode}_${stepName}_${formattedDate}.pdf`;
@@ -58,7 +59,10 @@ export const generatePdf = async (
             .replace("{{stepName}}", stepData.stepName)
             .replace("{{patientCode}}", patientCode)
             .replace("{{Date}}", formattedDate)
-            .replace("{{CustomPadding}}", requestBody?.step === 1 || requestBody?.step === 2 ? `style="padding: 0 20mm;"` : "");
+            .replace(
+                "{{CustomPadding}}",
+                requestBody?.step === 1 || requestBody?.step === 2 ? `style="padding: 0 20mm;"` : ""
+            );
         // For step 3, step3Header uses no custom padding
         let step3Header = header;
         if (requestBody?.step === 3) {
@@ -75,7 +79,7 @@ export const generatePdf = async (
                 "utf8"
             );
 
-            let step1Data = JSON.parse(requestBody.step1?.data || '{}');
+            let step1Data = JSON.parse(requestBody.step1?.data || "{}");
             let loopHtml =
                 '<div class="row-main-content"><div class="row-column" style="align-items: flex-start;"><div class="row-title">Ressourcen</div>';
 
@@ -93,9 +97,7 @@ export const generatePdf = async (
             Array.from({ length: 12 }, (_, i) => {
                 let val = i === 11 ? "R" : i;
                 loopHtml +=
-                    '<div class="row-main-content"><div class="row-column"><div class="row-title">' +
-                    val +
-                    "</div>";
+                    '<div class="row-main-content"><div class="row-column"><div class="row-title">' + val + "</div>";
 
                 // Add values for each resource at this index
                 let stepsData = "";
@@ -115,14 +117,13 @@ export const generatePdf = async (
                 path.join(__dirname, "../../templates/pdf/contents/social_network_diagnostics.html"),
                 "utf8"
             );
-            console.log('requestBody.step2', requestBody.step2)
-            const graphData = JSON.parse(requestBody.step2?.data || '{}')?.mergedData as GraphDataItem[];
-            console.log('graphData', graphData)
+            console.log("requestBody.step2", requestBody.step2);
+            const graphData = JSON.parse(requestBody.step2?.data || "{}")?.mergedData as GraphDataItem[];
+            console.log("graphData", graphData);
             if (graphData?.length > 0) {
                 const firstRing = graphData?.filter(
                     (item: GraphDataItem) =>
-                        item?.relationshipQuality === "sehr gut" ||
-                        item?.relationshipQuality === "sehr belastend"
+                        item?.relationshipQuality === "sehr gut" || item?.relationshipQuality === "sehr belastend"
                 );
 
                 const secRing = graphData?.filter(
@@ -132,8 +133,7 @@ export const generatePdf = async (
 
                 const thirdRing = graphData?.filter(
                     (item: GraphDataItem) =>
-                        item?.relationshipQuality === "eher belastend" ||
-                        item?.relationshipQuality === "eher gut"
+                        item?.relationshipQuality === "eher belastend" || item?.relationshipQuality === "eher gut"
                 );
 
                 if (firstRing?.length > 0) {
@@ -152,12 +152,7 @@ export const generatePdf = async (
             <div class="clock-number transformX" style="top: 10px; left: 50%;">12</div>
         `;
 
-                    html = processRing(
-                        firstRing,
-                        firstRingHTMLTemplate,
-                        "{{firstRingData}}",
-                        html
-                    );
+                    html = processRing(firstRing, firstRingHTMLTemplate, "{{firstRingData}}", html);
                 } else {
                     html = html.replace("{{firstRingData}}", "");
                 }
@@ -177,12 +172,7 @@ export const generatePdf = async (
             <div class="clock-number transformX" style="top: 20px; right: 63%;">11</div>
             <div class="clock-number transformX" style="top: 10px; left: 50%;">12</div>
           `;
-                    html = processRing(
-                        secRing,
-                        secRingHTMLTemplate,
-                        "{{secRingData}}",
-                        html
-                    );
+                    html = processRing(secRing, secRingHTMLTemplate, "{{secRingData}}", html);
                 } else {
                     html = html.replace("{{secRingData}}", "");
                 }
@@ -203,12 +193,7 @@ export const generatePdf = async (
             <div class="clock-number transformX" style="top: 10px; left: 50%;">12</div>
           `;
 
-                    html = processRing(
-                        thirdRing,
-                        thirdRingHTMLTemplate,
-                        "{{thirdRingData}}",
-                        html
-                    );
+                    html = processRing(thirdRing, thirdRingHTMLTemplate, "{{thirdRingData}}", html);
                 } else {
                     html = html.replace("{{thirdRingData}}", "");
                 }
@@ -219,46 +204,41 @@ export const generatePdf = async (
                         (item: GraphDataItem) => `
               <tr class="tableRow">
                   <td class="vTopLeft">
-                      <p class="clock-number ${item?.positive
-                                ? "clock-number-bg-green"
-                                : "clock-number-bg-red"
-                            }" style="line-height: 18px;">${getInitials(
-                                item?.name
-                            )}</p>
+                      <p class="clock-number ${
+                          item?.positive ? "clock-number-bg-green" : "clock-number-bg-red"
+                      }" style="line-height: 18px;">${getInitials(item?.name)}</p>
                   </td>
                   <td class="vTopLeft">
-                      <p class="detailsTD mbMinus12" style="color: #363F4A;">${item?.name
-                            }</p>
-                      <p class="detailsTD mbMinus12" style="color: #6F7680;">${item?.gender
-                            } ${item?.age} J.</p>
-                      <p class="detailsTD mbMinus12" style="color: #6F7680;">Kontakt: ${item?.contactFrequency
-                            }</p>
-                      ${item?.relationshipType &&
-                            `<p
+                      <p class="detailsTD mbMinus12" style="color: #363F4A;">${item?.name}</p>
+                      <p class="detailsTD mbMinus12" style="color: #6F7680;">${item?.gender} ${item?.age} J.</p>
+                      <p class="detailsTD mbMinus12" style="color: #6F7680;">Kontakt: ${item?.contactFrequency}</p>
+                      ${
+                          item?.relationshipType &&
+                          `<p
                             class='detailsTD mbMinus12'
                             style='color: #6F7680;'
                           >
                             Beziehungsverhältnis: ${item?.relationshipType}
                           </p>`
-                            }
-                      <p class="detailsTD mbMinus12" style="color: #6F7680;">Beziehungsdauer: ${item?.relationshipDuration
-                            }</p>
-                      <p class="detailsTD" style="color: #6F7680;">${item?.positive ? "Belastung" : "Unterstützung "
-                            }: ${item?.relationshipQuality}</p>
+                      }
+                      <p class="detailsTD mbMinus12" style="color: #6F7680;">Beziehungsdauer: ${
+                          item?.relationshipDuration
+                      }</p>
+                      <p class="detailsTD" style="color: #6F7680;">${
+                          item?.positive ? "Belastung" : "Unterstützung "
+                      }: ${item?.relationshipQuality}</p>
                   </td>
                   <td class="vTopLeft">
-                      <p class="detailsTD mbMinus12" style="color: #363F4A;">Was macht ${item?.name
-                            }? Wie wirkt es
+                      <p class="detailsTD mbMinus12" style="color: #363F4A;">Was macht ${item?.name}? Wie wirkt es
                           auf Sie? Wie fühlen Sie sich dadurch? Was bewirkt es?</p>
-                      <p class="detailsTD" style="color: #6F7680;">${item?.question1
-                            }</p>
-                      <p class="detailsTD mbMinus12" style="color: #363F4A;">Wie gut sind Sie im Kontakt mit ${item?.name
-                            }?
+                      <p class="detailsTD" style="color: #6F7680;">${item?.question1}</p>
+                      <p class="detailsTD mbMinus12" style="color: #363F4A;">Wie gut sind Sie im Kontakt mit ${
+                          item?.name
+                      }?
                           Wie gut können Sie den Kontakt und die Nähe selbst bestimmen? Können Sie auch schwierige
                           Situationen gemeinsam überstehen?
                       </p>
-                      <p class="detailsTD" style="color: #6F7680;">${item?.question2
-                            }</p>
+                      <p class="detailsTD" style="color: #6F7680;">${item?.question2}</p>
                   </td>
               </tr>`
                     )
@@ -272,7 +252,7 @@ export const generatePdf = async (
                 "utf8"
             );
 
-            const step3Data = JSON.parse(requestBody.step3?.data || '[]') as Step3DataItem[];
+            const step3Data = JSON.parse(requestBody.step3?.data || "[]") as Step3DataItem[];
 
             const tableRows = step3Data
                 ?.map(
@@ -314,13 +294,12 @@ export const generatePdf = async (
                 // Create the object and push it to the array
                 const extractedObject: ExtractedValue = {
                     index: index + 1,
-                    intensity:
-                        item.valence === "positiv" ? intensity : -intensity,
+                    intensity: item.valence === "positiv" ? intensity : -intensity,
                     lifespan: lifeYear,
                 };
                 extractedValues.push(extractedObject);
             });
-            console.log('tableRows', tableRows)
+            console.log("tableRows", tableRows);
             html = html
                 .replace("{{tableRows}}", tableRows)
                 .replace("{{yAxisVal}}", String(maxLifeYear))
@@ -331,7 +310,7 @@ export const generatePdf = async (
                 "utf8"
             );
 
-            const step4Data = JSON.parse(requestBody.step4?.data || '[]');
+            const step4Data = JSON.parse(requestBody.step4?.data || "[]");
 
             for (const key in step4Data) {
                 html = html.replace(`{{${key}}}`, step4Data[key]);
@@ -342,7 +321,7 @@ export const generatePdf = async (
                 "utf8"
             );
 
-            const step5Data = JSON.parse(requestBody.step5?.data || '[]');
+            const step5Data = JSON.parse(requestBody.step5?.data || "[]");
 
             for (const key in step5Data) {
                 html = html.replace(`{{${key}}}`, step5Data[key]);
@@ -353,27 +332,45 @@ export const generatePdf = async (
         const cssPath = path.join(__dirname, "../../templates/pdf/components/style.css");
         if (requestBody?.step === 3) {
             // First page: landscape
-            const firstPdfBytes = await generatePdfWithPuppeteer({
-                html,
-                outputPath: pdfFilePath,
-                headerTemplate: step3Header,
-                footerTemplate: "<div></div>",
+            const firstPdfBytes = await pdfGenerator({
+                templatePath: "", // Not used for customTemplate
+                templateVariables: {}, // Not used for customTemplate
+                customTemplate: {
+                    html,
+                    headerTemplate: step3Header,
+                    footerTemplate: "<div></div>",
+                    cssPath,
+                    pageRanges: "1",
+                    outputPath: pdfFilePath,
+                    viewport: {
+                        width: 980,
+                        height: 1000,
+                        deviceScaleFactor: 5,
+                    },
+                },
                 margin: { top: "130px", bottom: "65px" },
                 landscape: true,
-                cssPath,
-                pageRanges: "1",
             });
             await fs.promises.writeFile(pdfFilePath, firstPdfBytes);
             // Rest of the pages: portrait
-            const restOfThePagesBytes = await generatePdfWithPuppeteer({
-                html,
-                outputPath: pdfFilePath,
-                headerTemplate: headerWithValues,
-                footerTemplate: "<div></div>",
+            const restOfThePagesBytes = await pdfGenerator({
+                templatePath: "", // Not used for customTemplate
+                templateVariables: {}, // Not used for customTemplate
+                customTemplate: {
+                    html,
+                    headerTemplate: headerWithValues,
+                    footerTemplate: "<div></div>",
+                    cssPath,
+                    pageRanges: "2-",
+                    outputPath: pdfFilePath,
+                    viewport: {
+                        width: 980,
+                        height: 1000,
+                        deviceScaleFactor: 5,
+                    },
+                },
                 margin: { top: "135px", bottom: "65px" },
                 landscape: false,
-                cssPath,
-                pageRanges: "2-",
             });
             await fs.promises.writeFile(pdfFilePath, restOfThePagesBytes);
             // Combine PDFs as before
@@ -382,22 +379,28 @@ export const generatePdf = async (
             const restOfThePagesDoc = await PDFDocument.load(restOfThePagesBytes);
             const [firstPage] = await combinedDoc.copyPages(firstPageDoc, [0]);
             combinedDoc.addPage(firstPage);
-            const restPages = await combinedDoc.copyPages(
-                restOfThePagesDoc,
-                restOfThePagesDoc.getPageIndices()
-            );
+            const restPages = await combinedDoc.copyPages(restOfThePagesDoc, restOfThePagesDoc.getPageIndices());
             restPages.forEach((page) => combinedDoc.addPage(page));
             const combinedBytes = await combinedDoc.save();
             await fs.promises.writeFile(pdfFilePath, combinedBytes);
         } else {
-            const pdfBytes = await generatePdfWithPuppeteer({
-                html,
-                outputPath: pdfFilePath,
-                headerTemplate: headerWithValues,
-                footerTemplate: "<div></div>",
+            const pdfBytes = await pdfGenerator({
+                templatePath: "", // Not used for customTemplate
+                templateVariables: {}, // Not used for customTemplate
+                customTemplate: {
+                    html,
+                    headerTemplate: headerWithValues,
+                    footerTemplate: "<div></div>",
+                    cssPath,
+                    outputPath: pdfFilePath,
+                    viewport: {
+                        width: 980,
+                        height: 1000,
+                        deviceScaleFactor: 5,
+                    },
+                },
                 margin: { top: "135px", bottom: "65px" },
                 landscape: requestBody?.step === 4 || requestBody?.step === 5 ? true : false,
-                cssPath,
             });
             await fs.promises.writeFile(pdfFilePath, pdfBytes);
         }
@@ -417,9 +420,9 @@ export const generatePdf = async (
         const downloadToSave: IDownload = {
             fileName: pdf_name,
             base64File: base64Pdf,
-            email: email || '',
+            email: email || "",
             patientCode: patientCode,
-            password: password || '',
+            password: password || "",
         };
 
         const savedDocument = await DownloadSchema.create(downloadToSave);
@@ -429,16 +432,16 @@ export const generatePdf = async (
         const emailTemplate = {
             contentFileName: "email",
             baseData: {
-                emailSubject: subject
+                emailSubject: subject,
             },
             greetingsData: {
-                recipientGreetingName: ''
+                recipientGreetingName: "",
             },
             contentData: {
-                stepName: requestBody?.stepName || '',
-                patientCode: requestBody?.patientCode || '',
-                downloadLink: (process.env.FRONTEND_URL || '') + "download/" + documentId
-            }
+                stepName: requestBody?.stepName || "",
+                patientCode: requestBody?.patientCode || "",
+                downloadLink: (process.env.FRONTEND_URL || "") + "download/" + documentId,
+            },
         };
         if (email) {
             await sendEmail({ email, subject, emailTemplate });
@@ -456,7 +459,7 @@ export const generatePdf = async (
         };
         res.status(200).send(response);
     } catch (error) {
-        console.log('error', error)
+        console.log("error", error);
         const response = {
             status: 500,
             message: "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.",

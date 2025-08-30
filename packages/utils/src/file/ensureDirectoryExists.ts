@@ -1,4 +1,4 @@
-import fs from 'fs';
+import fs from "fs";
 
 export const ensureDirectoryExists = (dirPath: string) => {
     if (!fs.existsSync(dirPath)) {

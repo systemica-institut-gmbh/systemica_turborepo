@@ -1,20 +1,19 @@
 import { Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import { Types } from "mongoose";
+import path from "path";
+import fs from "fs";
+import archiver from "archiver";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
+import sendEmail from "@package/utils/email/sendEmail";
+import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
+import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
+import { formatDateToDDMMYYYY } from "@blueprint/shared/utils/datetime/formatDateToDDMMYYYY";
+import { formatDateToDDMMYY } from "@blueprint/shared/utils/datetime/formatDateToDDMMYY";
+import { SupervisionAppointmentSummary } from "../models/supervisionAppointmentSummaryModel";
+import { SupervisionAppointmentHistory } from "../models/supervisionAppointmentHistoryModel";
 import { SupervisionAppointment } from "../models/supervisionAppointmentModel";
 import { Supervisee } from "../models/superviseeModel";
 import { SupervisorSchema } from "../models/supervisorModel";
-import pdfGenerator from "../../utils/pdfGenerator";
-import sendEmail, { teamEmail } from "../../utils/sendEmail";
-import { SupervisionAppointmentSummary } from "../models/supervisionAppointmentSummaryModel";
-import { SupervisionAppointmentHistory } from "../models/supervisionAppointmentHistoryModel";
-import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
-import { formatDateToDDMMYYYY } from '@blueprint/shared/utils/datetime/formatDateToDDMMYYYY';
-import { formatDateToDDMMYY } from '@blueprint/shared/utils/datetime/formatDateToDDMMYY';
-import path from "path";
-import fs from 'fs';
-import archiver from 'archiver';
-import { ensureDirectoryExists } from "../../utils/ensureDirectoryExists";
 
 const generateInvoice = async (
     supervisor: any,
@@ -67,7 +66,13 @@ const generateInvoice = async (
     const pdfBufferRaw = await pdfGenerator({
         templatePath: templatePath,
         templateVariables: pdfVariables,
-        footer
+        footer,
+        margin: {
+            top: "70px",
+            bottom: "70px",
+            left: "70px",
+            right: "70px",
+        },
     });
     const pdfBuffer: Buffer = Buffer.isBuffer(pdfBufferRaw) ? pdfBufferRaw : Buffer.from(pdfBufferRaw || "");
 
@@ -76,7 +81,7 @@ const generateInvoice = async (
         total,
         singleSessionCount,
         groupSessionCount,
-        appointmentsForTemplate
+        appointmentsForTemplate,
     };
 };
 
@@ -91,7 +96,9 @@ const createSummary = async (
     const totalAmount = superviseeDetail.reduce((sum, detail) => sum + detail.amount, 0);
 
     // Generate table rows for each supervisee detail
-    const tableRows = superviseeDetail.map(detail => `
+    const tableRows = superviseeDetail
+        .map(
+            (detail) => `
         <tr>
             <td class="tabletrtd border-right-hidden">${detail.supervisee}</td>
             <td class="tabletrtd border-right-hidden">${detail.group}</td>
@@ -99,7 +106,9 @@ const createSummary = async (
             <td class="tabletrtd border-right-hidden" style="text-align: right;">${detail.invoiceNumber}</td>
             <td class="tabletrtd" style="text-align: right; padding-right: 12px">${detail.amount}</td>
         </tr>
-    `).join('');
+    `
+        )
+        .join("");
 
     // Prepare variables for the summary PDF template
     const summaryVariables = {
@@ -108,7 +117,7 @@ const createSummary = async (
         invoiceCount: invoiceCount,
         singleCount: singleCount,
         groupCount: groupCount,
-        tableRows: tableRows
+        tableRows: tableRows,
     };
 
     // Use custom template approach with automatic CSS loading
@@ -118,38 +127,44 @@ const createSummary = async (
     // Generate PDF
     const pdfBufferRaw = await pdfGenerator({
         templatePath: templatePath,
-        templateVariables: summaryVariables
+        templateVariables: summaryVariables,
+        margin: {
+            top: "70px",
+            bottom: "70px",
+            left: "70px",
+            right: "70px",
+        },
     });
     const pdfBuffer: Buffer = Buffer.isBuffer(pdfBufferRaw) ? pdfBufferRaw : Buffer.from(pdfBufferRaw || "");
 
     return {
         pdfBuffer,
         totalAmount,
-        name
+        name,
     };
 };
 
 const createZip = (fileNames: string[]): Promise<string> => {
     return new Promise((resolve, reject) => {
-        const pdfDir = path.join(__dirname, "../public/pdfs");
+        const pdfDir = path.join(__dirname, "../../public/pdfs");
         ensureDirectoryExists(pdfDir);
         const outputFilePath = path.join(pdfDir, `${Date.now()}.zip`);
         const output = fs.createWriteStream(outputFilePath);
-        const archive = archiver('zip', {
-            zlib: { level: 9 }
+        const archive = archiver("zip", {
+            zlib: { level: 9 },
         });
 
-        output.on('close', () => {
+        output.on("close", () => {
             resolve(outputFilePath);
         });
 
-        archive.on('error', (err) => {
+        archive.on("error", (err) => {
             reject(err);
         });
 
         archive.pipe(output);
 
-        fileNames.forEach(fileName => {
+        fileNames.forEach((fileName) => {
             const filePath = path.join(pdfDir, fileName);
             if (fs.existsSync(filePath)) {
                 archive.file(filePath, { name: fileName });
@@ -162,14 +177,13 @@ const createZip = (fileNames: string[]): Promise<string> => {
 
 export const createInvoice = async (req: Request, res: Response): Promise<Response> => {
     try {
-        const pdfDir = path.join(__dirname, "../public/pdfs");
+        const pdfDir = path.join(__dirname, "../../public/pdfs");
         ensureDirectoryExists(pdfDir);
 
         const { name } = req.body;
         const token = req.headers["x-access-token"] as string;
         const decodedToken = jwt.verify(token, process.env.TOKEN_KEY || "secret");
         const supervisorId = (decodedToken as any)?.user_id;
-        // const supervisorId = "686529b80ad8b5f805e3d282"
 
         // Fetch all non-invoiced appointments for this supervisor
         const appointments = await SupervisionAppointment.find({
@@ -243,19 +257,8 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
             const pdfName = `Rechnung_${invoiceNumber}-Supervision_${supervisee.firstName}_${supervisee.lastName}.pdf`;
 
             // Generate invoice PDF and get details
-            const {
-                pdfBuffer,
-                total,
-                singleSessionCount,
-                groupSessionCount,
-                appointmentsForTemplate
-            } = await generateInvoice(
-                supervisor,
-                supervisee,
-                superviseeAppointments,
-                invoiceNumber,
-                invoiceDateString
-            );
+            const { pdfBuffer, total, singleSessionCount, groupSessionCount, appointmentsForTemplate } =
+                await generateInvoice(supervisor, supervisee, superviseeAppointments, invoiceNumber, invoiceDateString);
 
             // Update counts
             singleCount += singleSessionCount;
@@ -291,26 +294,26 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
                     email: supervisee.email,
                     subject,
                     emailTemplate: {
-                        contentFileName: 'invoice',
+                        contentFileName: "invoice",
                         baseData: {
-                            emailSubject: subject
+                            emailSubject: subject,
                         },
                         greetingsData: {
-                            recipientGreetingName: `${supervisee.firstName} ${supervisee.lastName}`
+                            recipientGreetingName: `${supervisee.firstName} ${supervisee.lastName}`,
                         },
                         contentData: {
                             invoiceNumber: invoiceNumber ?? "",
                             title: supervisor.title ?? "",
                             firstName: supervisor.firstName ?? "",
                             lastName: supervisor.lastName ?? "",
-                        }
+                        },
                     },
                     attachments: [
                         {
                             filename: pdfName,
                             content: pdfBuffer,
-                            contentType: 'application/pdf'
-                        }
+                            contentType: "application/pdf",
+                        },
                     ],
                     bcc: invoiceEmail,
                     replyTo: supervisor?.email ?? "",
@@ -321,9 +324,9 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
         }
 
         // Calculate time period string
-        const dateValues = appointments.map(appointment => new Date(appointment.date));
-        const minDateString = formatDateToDDMMYY(new Date(Math.min(...dateValues.map(d => d.getTime()))));
-        const maxDateString = formatDateToDDMMYY(new Date(Math.max(...dateValues.map(d => d.getTime()))));
+        const dateValues = appointments.map((appointment) => new Date(appointment.date));
+        const minDateString = formatDateToDDMMYY(new Date(Math.min(...dateValues.map((d) => d.getTime()))));
+        const maxDateString = formatDateToDDMMYY(new Date(Math.max(...dateValues.map((d) => d.getTime()))));
         const periodString = `${minDateString} - ${maxDateString}`;
 
         // Generate summary PDF
@@ -343,22 +346,22 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
                 email: supervisor.email,
                 subject,
                 emailTemplate: {
-                    contentFileName: 'invoice_supervisor',
+                    contentFileName: "invoice_supervisor",
                     baseData: {
-                        emailSubject: subject
+                        emailSubject: subject,
                     },
                     greetingsData: {
-                        recipientGreetingName: `${supervisor.firstName} ${supervisor.lastName}`
+                        recipientGreetingName: `${supervisor.firstName} ${supervisor.lastName}`,
                     },
-                    contentData: {}
+                    contentData: {},
                 },
                 attachments: [
                     {
                         filename: summaryFileName,
                         content: pdfBuffer,
-                        contentType: 'application/pdf'
-                    }
-                ]
+                        contentType: "application/pdf",
+                    },
+                ],
             });
         }
 
@@ -372,20 +375,19 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
             status_code: 200,
             message: "Daten gespeichert",
         });
-
     } catch (error) {
         console.error("Error in createInvoice:", error);
         return res.status(500).json({
             status_code: 500,
             message: "Etwas ist schief gelaufen.",
-            error: error instanceof Error ? error.message : String(error)
+            error: error instanceof Error ? error.message : String(error),
         });
     }
 };
 
 export const downloadZip = async (req: Request, res: Response): Promise<Response> => {
     try {
-        const pdfDir = path.join(__dirname, "../public/pdfs");
+        const pdfDir = path.join(__dirname, "../../public/pdfs");
         ensureDirectoryExists(pdfDir);
 
         const { id } = req.params;
@@ -398,19 +400,19 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
         if (!summary) {
             return res.status(404).json({
                 status_code: 404,
-                message: "Zusammenfassung nicht gefunden"
+                message: "Zusammenfassung nicht gefunden",
             });
         }
 
         // Get all appointments for this summary
         const appointments = await SupervisionAppointment.find({
-            _id: { $in: summary.supervisionAppointmentIds }
+            _id: { $in: summary.supervisionAppointmentIds },
         });
 
         if (!appointments.length) {
             return res.status(200).json({
                 status_code: 200,
-                message: "Keine Rechnungen gefunden"
+                message: "Keine Rechnungen gefunden",
             });
         }
 
@@ -418,14 +420,14 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
         if (!supervisor) {
             return res.status(404).json({
                 status_code: 404,
-                message: "Supervisor nicht gefunden"
+                message: "Supervisor nicht gefunden",
             });
         }
 
         // Get invoice history records for this summary
         const invoiceHistories = await SupervisionAppointmentHistory.find({
             supervisionAppointmentSummaryId: id,
-            supervisorId: supervisorId
+            supervisorId: supervisorId,
         });
 
         const fileNames: string[] = [];
@@ -443,7 +445,7 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
 
                 // Filter appointments for this supervisee
                 const superviseeAppointments = appointments.filter(
-                    appointment => appointment.superviseeId.toString() === history.superviseeId.toString()
+                    (appointment) => appointment.superviseeId.toString() === history.superviseeId.toString()
                 );
 
                 if (superviseeAppointments.length > 0) {
@@ -451,12 +453,7 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
                     const pdfName = `Rechnung_${history.invoiceNumber}-Supervision_${supervisee.firstName}_${supervisee.lastName}.pdf`;
 
                     // Generate invoice PDF
-                    const {
-                        pdfBuffer,
-                        total,
-                        singleSessionCount,
-                        groupSessionCount
-                    } = await generateInvoice(
+                    const { pdfBuffer, total, singleSessionCount, groupSessionCount } = await generateInvoice(
                         supervisorData,
                         supervisee,
                         superviseeAppointments,
@@ -465,7 +462,7 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
                     );
 
                     // Save PDF to public/pdfs folder
-                    const pdfPath = path.join(__dirname, "../public/pdfs", pdfName);
+                    const pdfPath = path.join(__dirname, "../../public/pdfs", pdfName);
                     fs.writeFileSync(pdfPath, pdfBuffer);
                     fileNames.push(pdfName);
 
@@ -483,15 +480,15 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
                         group: groupSessionCount,
                         single: singleSessionCount,
                         invoiceNumber: history.invoiceNumber,
-                        amount: total
+                        amount: total,
                     });
                 }
             }
 
             // Calculate time period for summary
-            const dateValues = appointments.map(appointment => new Date(appointment.date));
-            const minDateString = formatDateToDDMMYY(new Date(Math.min(...dateValues.map(d => d.getTime()))));
-            const maxDateString = formatDateToDDMMYY(new Date(Math.max(...dateValues.map(d => d.getTime()))));
+            const dateValues = appointments.map((appointment) => new Date(appointment.date));
+            const minDateString = formatDateToDDMMYY(new Date(Math.min(...dateValues.map((d) => d.getTime()))));
+            const maxDateString = formatDateToDDMMYY(new Date(Math.max(...dateValues.map((d) => d.getTime()))));
             const periodString = `${minDateString} - ${maxDateString}`;
 
             // Generate summary PDF
@@ -505,7 +502,7 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
 
             // Save summary PDF
             const summaryFileName = `Auswertung_${formatDateToDDMMYYYY(summary.createdAt)}.pdf`;
-            const summaryPath = path.join(__dirname, "../public/pdfs", summaryFileName);
+            const summaryPath = path.join(__dirname, "../../public/pdfs", summaryFileName);
             fs.writeFileSync(summaryPath, pdfBuffer);
             fileNames.push(summaryFileName);
 
@@ -519,20 +516,20 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
                 message: "Daten gespeichert",
                 data: {
                     fileName: `${new Date().getTime()}.zip`,
-                    base64Pdf: base64Zip
-                }
+                    base64Pdf: base64Zip,
+                },
             });
         } catch (error) {
             console.error("Error in downloadZip:", error);
             return res.status(500).json({
                 status_code: 500,
                 message: "Etwas ist schief gelaufen.",
-                data: error
+                data: error,
             });
         } finally {
             // Clean up temporary files
-            fileNames.forEach(fileName => {
-                const filePath = path.join(__dirname, "../public/pdfs", fileName);
+            fileNames.forEach((fileName) => {
+                const filePath = path.join(__dirname, "../../public/pdfs", fileName);
                 if (fs.existsSync(filePath)) {
                     fs.unlinkSync(filePath);
                 }
@@ -546,7 +543,7 @@ export const downloadZip = async (req: Request, res: Response): Promise<Response
         return res.status(500).json({
             status_code: 500,
             message: "Etwas ist schief gelaufen.",
-            error: error instanceof Error ? error.message : String(error)
+            error: error instanceof Error ? error.message : String(error),
         });
     }
 };
@@ -559,14 +556,14 @@ export const getSummary = async (req: Request, res: Response): Promise<Response>
 
         // Get all summaries for this supervisor, sorted by creation date (newest first)
         const list = await SupervisionAppointmentSummary.find({
-            supervisorId: supervisorId
+            supervisorId: supervisorId,
         })
             .select("-__v -supervisorId")
             .sort({ createdAt: -1 });
 
         // Get all supervision appointments for this supervisor
         const supervisionAppointments = await SupervisionAppointment.find({
-            supervisorId: supervisorId
+            supervisorId: supervisorId,
         });
 
         return res.status(200).json({
@@ -574,16 +571,15 @@ export const getSummary = async (req: Request, res: Response): Promise<Response>
             message: "Daten gespeichert",
             data: {
                 list,
-                supervisionAppointments
-            }
+                supervisionAppointments,
+            },
         });
-
     } catch (error) {
         console.error("Error in getSummary:", error);
         return res.status(500).json({
             status_code: 500,
             message: "Etwas ist schief gelaufen.",
-            error: error instanceof Error ? error.message : String(error)
+            error: error instanceof Error ? error.message : String(error),
         });
     }
 };
@@ -593,7 +589,7 @@ export const updateInvoiceName = async (req: Request, res: Response): Promise<Re
         const { summaryId, name } = req.body;
 
         const supervisionAppointmentSummary = await SupervisionAppointmentSummary.findOne({
-            _id: summaryId
+            _id: summaryId,
         });
 
         if (supervisionAppointmentSummary) {
@@ -603,22 +599,21 @@ export const updateInvoiceName = async (req: Request, res: Response): Promise<Re
 
         return res.status(200).json({
             status_code: 200,
-            message: "Daten gespeichert"
+            message: "Daten gespeichert",
         });
-
     } catch (error) {
         console.error("Error in updateInvoiceName:", error);
         return res.status(500).json({
             status_code: 500,
             message: "Etwas ist schief gelaufen.",
-            error: error instanceof Error ? error.message : String(error)
+            error: error instanceof Error ? error.message : String(error),
         });
     }
 };
 
 export const testRunInvoices = async (req: Request, res: Response): Promise<Response> => {
     try {
-        const pdfDir = path.join(__dirname, "../public/pdfs");
+        const pdfDir = path.join(__dirname, "../../public/pdfs");
         ensureDirectoryExists(pdfDir);
 
         const token = req.headers["x-access-token"] as string;
@@ -627,7 +622,7 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
 
         const invoices = await SupervisionAppointment.find({
             invoiceCreated: 0,
-            supervisorId: SupervisorId
+            supervisorId: SupervisorId,
         })
             .select(" -__v")
             .sort({ date: 1 });
@@ -636,11 +631,11 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
             const SupervisionstermineIds = invoices.map((invoice) => invoice._id);
 
             const supervisandAll = await Supervisee.find({
-                supervisorId: SupervisorId
+                supervisorId: SupervisorId,
             }).select(" -__v");
 
             const supervisarData = await SupervisorSchema.findOne({
-                _id: SupervisorId
+                _id: SupervisorId,
             });
 
             if (supervisandAll?.length > 0 && supervisarData) {
@@ -650,7 +645,7 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                 const day = date.getDate().toString().padStart(2, "0");
 
                 // Ensure PDF directory exists
-                const pdfDir = path.join(__dirname, "../public/pdfs");
+                const pdfDir = path.join(__dirname, "../../public/pdfs");
                 ensureDirectoryExists(pdfDir);
 
                 const invoiceDate = `${day}.${month}.${year}`;
@@ -686,33 +681,29 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                 const invoiceResults = await Promise.all(
                     supervisandAll.map(async (supervisand) => {
                         const specificSupervisandId = supervisand?._id;
-                        const specificSupervisandInvoices = invoices?.filter(
-                            (invoice) => invoice.superviseeId.equals(specificSupervisandId)
+                        const specificSupervisandInvoices = invoices?.filter((invoice) =>
+                            invoice.superviseeId.equals(specificSupervisandId)
                         );
 
                         if (specificSupervisandInvoices?.length > 0) {
                             maxInvoiceNumber = maxInvoiceNumber ? parseInt(String(maxInvoiceNumber)) : 0;
                             maxInvoiceNumber++;
-                            const formattedMaxInvoiceNumber = maxInvoiceNumber < 10 ? `0${maxInvoiceNumber}` : maxInvoiceNumber;
+                            const formattedMaxInvoiceNumber =
+                                maxInvoiceNumber < 10 ? `0${maxInvoiceNumber}` : maxInvoiceNumber;
 
                             invoiceCount = invoiceCount + 1;
                             const invoiceNumber = `${numenricName}${formattedMaxInvoiceNumber}`;
                             let pdfName = `Rechnung_${invoiceNumber}-Supervision_${supervisand?.firstName}_${supervisand?.lastName}.pdf`;
                             const pdfFilePath = path.join(pdfDir, pdfName);
 
-                            const {
-                                pdfBuffer,
-                                total,
-                                singleSessionCount,
-                                groupSessionCount,
-                                appointmentsForTemplate
-                            } = await generateInvoice(
-                                supervisarData,
-                                supervisand,
-                                specificSupervisandInvoices,
-                                invoiceNumber,
-                                invoiceDate
-                            );
+                            const { pdfBuffer, total, singleSessionCount, groupSessionCount, appointmentsForTemplate } =
+                                await generateInvoice(
+                                    supervisarData,
+                                    supervisand,
+                                    specificSupervisandInvoices,
+                                    invoiceNumber,
+                                    invoiceDate
+                                );
 
                             // Save PDF
                             fs.writeFileSync(pdfFilePath, pdfBuffer);
@@ -728,7 +719,7 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                                 group: groupSessionCount,
                                 single: singleSessionCount,
                                 invoiceNumber: invoiceNumber,
-                                amount: total
+                                amount: total,
                             });
 
                             return {
@@ -736,7 +727,7 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                                 total,
                                 singleSessionCount,
                                 groupSessionCount,
-                                appointmentsForTemplate
+                                appointmentsForTemplate,
                             };
                         }
                         return null;
@@ -745,13 +736,11 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
 
                 // Calculate time period for summary
                 const getsuperVisionstermine = await SupervisionAppointment.find({
-                    _id: { $in: SupervisionstermineIds }
+                    _id: { $in: SupervisionstermineIds },
                 });
-                const datumValues = getsuperVisionstermine?.map(
-                    (item) => new Date(item.date)
-                );
-                const minDateString = formatDateToDDMMYY(new Date(Math.min(...datumValues.map(d => d.getTime()))));
-                const maxDateString = formatDateToDDMMYY(new Date(Math.max(...datumValues.map(d => d.getTime()))));
+                const datumValues = getsuperVisionstermine?.map((item) => new Date(item.date));
+                const minDateString = formatDateToDDMMYY(new Date(Math.min(...datumValues.map((d) => d.getTime()))));
+                const maxDateString = formatDateToDDMMYY(new Date(Math.max(...datumValues.map((d) => d.getTime()))));
                 const periodString = `${minDateString} - ${maxDateString}`;
 
                 // Generate summary PDF after all invoices are created
@@ -794,28 +783,28 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
                         message: "Daten gespeichert",
                         data: {
                             fileName: new Date().getTime() + ".zip",
-                            base64Pdf
-                        }
+                            base64Pdf,
+                        },
                     });
                 } catch (error) {
                     return res.status(500).json({
                         status_code: 500,
                         message: "Etwas ist schief gelaufen beim Lesen der Datei.",
-                        data: error
+                        data: error,
                     });
                 }
             } else {
                 return res.status(404).json({
                     status_code: 404,
                     message: "Keine Supervisanden oder Supervisor gefunden",
-                    data: null
+                    data: null,
                 });
             }
         } else {
             return res.status(200).json({
                 status_code: 200,
                 message: "Keine Rechnungen gefunden",
-                data: null
+                data: null,
             });
         }
     } catch (error) {
@@ -823,7 +812,7 @@ export const testRunInvoices = async (req: Request, res: Response): Promise<Resp
         return res.status(500).json({
             status_code: 500,
             message: "Etwas ist schief gelaufen.",
-            data: error
+            data: error,
         });
     }
 };

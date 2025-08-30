@@ -74,3 +74,4 @@ node_modules/
 
 public/pdfs/*
 public/pdfs/temp/*
+temp/*
