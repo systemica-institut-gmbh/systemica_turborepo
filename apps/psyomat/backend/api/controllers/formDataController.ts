@@ -2,7 +2,8 @@ import { Request, Response } from "express";
 import fs from "fs";
 import path from "path";
 import { FormDataSchema } from "../models/formDataModel";
-import { sendEmail,pdfGenerator } from "@package/utils";
+import sendEmail from "@package/utils/email/sendEmail";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
 import { formScoreData } from "../../utils/resultCalculation";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
 

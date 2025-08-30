@@ -1,19 +1,19 @@
 import { Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import { SupervisionAppointment } from "../models/supervisionAppointmentModel";
-import { Supervisee } from "../models/superviseeModel";
-import { SupervisorSchema } from "../models/supervisorModel";
-import { pdfGenerator } from "@package/utils";
-import { sendEmail } from "@package/utils";
-import { SupervisionAppointmentSummary } from "../models/supervisionAppointmentSummaryModel";
-import { SupervisionAppointmentHistory } from "../models/supervisionAppointmentHistoryModel";
-import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
-import { formatDateToDDMMYYYY } from "@blueprint/shared/utils/datetime/formatDateToDDMMYYYY";
-import { formatDateToDDMMYY } from "@blueprint/shared/utils/datetime/formatDateToDDMMYY";
 import path from "path";
 import fs from "fs";
 import archiver from "archiver";
-import { ensureDirectoryExists } from "@package/utils";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
+import sendEmail from "@package/utils/email/sendEmail";
+import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
+import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
+import { formatDateToDDMMYYYY } from "@blueprint/shared/utils/datetime/formatDateToDDMMYYYY";
+import { formatDateToDDMMYY } from "@blueprint/shared/utils/datetime/formatDateToDDMMYY";
+import { SupervisionAppointmentSummary } from "../models/supervisionAppointmentSummaryModel";
+import { SupervisionAppointmentHistory } from "../models/supervisionAppointmentHistoryModel";
+import { SupervisionAppointment } from "../models/supervisionAppointmentModel";
+import { Supervisee } from "../models/superviseeModel";
+import { SupervisorSchema } from "../models/supervisorModel";
 
 const generateInvoice = async (
     supervisor: any,

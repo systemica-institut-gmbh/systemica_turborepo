@@ -10,6 +10,7 @@ export { ensureDirectoryExists } from "./file/ensureDirectoryExists";
 
 // Text utilities
 export { cn } from "./text/cn";
+export { GermanText } from "./text/german-text";
 
 // QR code utilities
 export { default as createEpcQrCode } from "./qrcode/createEpcQrCode";

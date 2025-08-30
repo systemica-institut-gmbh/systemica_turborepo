@@ -17,7 +17,7 @@
     "baseUrl": "../../../",
     "paths": {
       "@blueprint/*": ["blueprint/*"],
-      "@package/utils": ["packages/utils/src"],
+      "@package/utils/*": ["packages/utils/src/*"]
     }
   },
   "include": [

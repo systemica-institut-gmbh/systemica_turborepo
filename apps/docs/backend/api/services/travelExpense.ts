@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
-import { sendEmail, teamEmail, pdfGenerator, ensureDirectoryExists } from "@package/utils";
+import sendEmail, { teamEmail } from "@package/utils/email/sendEmail";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
+import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
 import { createQrCode } from "../../utils/epcQr";
 import { mergePdfProcessor } from "@blueprint/shared/processors/pdf/mergePdfProcessor";
 import { renderSvelteComponent } from "@blueprint/shared/processors/pdf/renderPdfTemplateProcessor";

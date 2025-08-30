@@ -1,7 +1,7 @@
 import { ApprovalSchema } from "../models/approvalModel";
 import fs from "fs";
 import path from "path";
-import { sendEmail } from "@package/utils";
+import sendEmail from "@package/utils/email/sendEmail";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
 
 // Define interfaces for type safety

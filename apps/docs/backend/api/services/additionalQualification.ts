@@ -1,7 +1,9 @@
 import fs from "fs";
 import path from "path";
 import { ApprovalSchema } from "../models/approvalModel";
-import { sendEmail, teamEmail, pdfGenerator, ensureDirectoryExists } from "@package/utils";
+import sendEmail, { teamEmail } from "@package/utils/email/sendEmail";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
+import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
 import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface AdditionalQualificationOption {

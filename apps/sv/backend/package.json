@@ -12,7 +12,6 @@
     },
     "dependencies": {
         "@asteasolutions/zod-to-openapi": "^7.3.0",
-        "@blueprint/shared": "workspace:*",
         "archiver": "^7.0.1",
         "bcryptjs": "^2.4.3",
         "body-parser": "^2.2.0",
@@ -35,11 +34,7 @@
         "nodemailer": "^6.10.0",
         "@types/nodemailer": "^6.4.17",
         "svelte": "^4.2.19",
-        "fontkit": "^2.0.4",
-        "qrcode": "^1.5.3",
-        "clsx": "^2.1.1",
-        "tailwind-merge": "^2.3.0",
-        "react": "^18.3.1"
+        "fontkit": "^2.0.4"
     },
     "devDependencies": {
         "@repo/eslint-config": "workspace:*",

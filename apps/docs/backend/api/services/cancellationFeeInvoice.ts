@@ -1,7 +1,9 @@
 import fs from "fs";
 import path from "path";
 import { CancellationFeeInvoiceSchema } from "../models/cancellationFeeModel";
-import { sendEmail, bccEmail, pdfGenerator, ensureDirectoryExists } from "@package/utils";
+import sendEmail, { bccEmail } from "@package/utils/email/sendEmail";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
+import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
 import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 import { createQrCode } from "../../utils/epcQr";
 
