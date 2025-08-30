@@ -16,14 +16,14 @@ import { Logo3 } from "@/components/logo3";
 const inter = Inter({
     subsets: ["latin"],
     variable: "--font-inter",
-    weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
+    weight: ["300", "400", "500", "600", "700"],
     display: "swap",
 });
 
 const sourceserif = Source_Serif_4({
     subsets: ["latin"],
     variable: "--font-source-serif",
-    weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
+    weight: ["300", "400", "500", "600", "700"],
     display: "swap",
 });
 
@@ -48,8 +48,14 @@ export default function RootLayout({
                 )}
             >
                 <Header menu={navigationLinks} logo={<Logo />} logo2={<Logo2 />} logo3={<Logo3 />} />
-                <div className={"container mt-12 md:mt-[111.67px]"}>{children}</div>
-                <div className={"mt-14 md:mt-24"}>
+                {/* 
+                Updated spacing to account for fixed header:
+                - Mobile: pt-24 (96px) - accounts for mobile header height
+                - Desktop: lg:pt-32 (128px) - accounts for desktop header height
+                Using padding-top instead of margin-top for more reliable spacing
+                */}
+                <div className={"container pt-32 lg:pt-40"}>{children}</div>
+                <div className={"mt-32 md:mt-40"}>
                     <Footer contentSections={contentSections} administrativeSection={administrativeSection} />
                     <LocationSheet />
                 </div>

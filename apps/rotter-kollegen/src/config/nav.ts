@@ -1,9 +1,9 @@
 export const bannerDetails = {
-    title: "Wenn Sie mit uns in Kontakt treten möchten.",
+    title: "Terminvereinbarung",
     description:
-        "Sie suchen psychologischen Beistand? Wir freuen uns auf Ihre Mitteilung und nehmen für eine Terminvereinbarung gerne mit Ihnen Kontakt auf.",
-    buttonText: "Jetzt Kontakt aufnehmen",
-    buttonUrl: "/kontakt",
+        "Sie suchen psychologische Unterstützung? Wir freuen uns auf Ihre Mitteilung und nehmen für eine Terminvereinbarung mit Ihnen Kontakt auf.",
+    buttonText: "Termin vereinbaren",
+    buttonUrl: "/terminvereinbarung",
 };
 
 export const contentSections = [
@@ -14,9 +14,18 @@ export const contentSections = [
                 name: "Psychotherapie Ulm Privat",
                 href: "/psychotherapie-ulm-privat",
             },
-            { name: "Psychologe Ulm", href: "/psychologe-ulm" },
-            { name: "Coach Ulm", href: "/coach-ulm" },
-            { name: "Beratung Ulm", href: "/beratung-ulm" },
+            {
+                name: "Psychologe Ulm",
+                href: "/psychologe-ulm",
+            },
+            {
+                name: "Coach Ulm",
+                href: "/coach-ulm",
+            },
+            {
+                name: "Beratung Ulm",
+                href: "/beratung-ulm",
+            },
         ],
     },
     {
@@ -26,9 +35,18 @@ export const contentSections = [
                 name: "Psychotherapie Stuttgart Privat",
                 href: "/psychotherapie-stuttgart-privat",
             },
-            { name: "Psychologe Stuttgart", href: "/psychologe-stuttgart" },
-            { name: "Coach Stuttgart", href: "/coach-stuttgart" },
-            { name: "Beratung Stuttgart", href: "/beratung-stuttgart" },
+            {
+                name: "Psychologe Stuttgart",
+                href: "/psychologe-stuttgart",
+            },
+            {
+                name: "Coach Stuttgart",
+                href: "/coach-stuttgart",
+            },
+            {
+                name: "Beratung Stuttgart",
+                href: "/beratung-stuttgart",
+            },
         ],
     },
     {
@@ -38,9 +56,18 @@ export const contentSections = [
                 name: "Psychotherapie Karlsruhe Privat",
                 href: "/psychotherapie-karlsruhe-privat",
             },
-            { name: "Psychologe Karlsruhe", href: "/psychologe-karlsruhe" },
-            { name: "Coach Karlsruhe", href: "/coach-karlsruhe" },
-            { name: "Beratung Karlsruhe", href: "/beratung-karlsruhe" },
+            {
+                name: "Psychologe Karlsruhe",
+                href: "/psychologe-karlsruhe",
+            },
+            {
+                name: "Coach Karlsruhe",
+                href: "/coach-karlsruhe",
+            },
+            {
+                name: "Beratung Karlsruhe",
+                href: "/beratung-karlsruhe",
+            },
         ],
     },
 ];
@@ -55,9 +82,9 @@ export const administrativeSection = {
 };
 
 export const navigationLinks = [
-    { title: "Unser Team", url: "/unser-team/dominik-rotter" },
+    { title: "Team", url: "/team/dominik-rotter" },
     { title: "Private Psychotherapie", url: "/private-psychotherapie" },
-    { title: "Kontakt", url: "/kontakt" },
+    { title: "Terminvereinbarung", url: "/terminvereinbarung" },
     { title: "Kosten", url: "/kosten" },
     { title: "Häufige Fragen", url: "/haufige-fragen" },
 ];

@@ -1,39 +1,87 @@
+import React from "react";
+import Link from "next/link";
+
 interface FooterBannerProps {
     title: string;
-    boosterKeywords: string[];
-    links: string[];
-    img?: string;
+    boosterKeywords?: string[];
+    links?: string[] | Array<{ text: string; href?: string }>;
 }
 
-function FooterBanner({ title, boosterKeywords, links }: FooterBannerProps) {
-    function styleText(text: string) {
-        boosterKeywords.forEach((keyword) => {
-            text = text.replace(keyword, `<strong class="text-[--primary]">${keyword}</strong>`);
-        });
-        return text;
-    }
-    return (
-        <>
-            <div className={"bg-[--accent] pb-2"}>
-                <div className={"bg-[--chart-4]"}>
-                    <p
-                        className={"container mx-auto px-8 py-6 sm:px-14 md:px-16 lg:px-[6.5rem]"}
-                        dangerouslySetInnerHTML={{ __html: styleText(title) }}
-                    ></p>
-                </div>
-                <div
-                    className={
-                        "container mx-auto h-24 items-end justify-between px-8 sm:px-14 md:flex md:px-16 lg:px-[6.5rem]"
+function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerProps) {
+    // Define specific hrefs for certain keywords
+    const keywordLinks: Record<string, string> = {
+        Terminvereinbarung: "/terminvereinbarung",
+        terminvereinbarung: "/terminvereinbarung",
+        Kontakt: "/terminvereinbarung",
+        kontakt: "/terminvereinbarung",
+        rufen: "tel:+4973171886250",
+        anrufen: "tel:4973171886250",
+    };
+
+    function styleText(text: string): React.ReactNode {
+        // Use a more specific type that flatMap can work with
+        let result: (string | React.ReactElement)[] = [text];
+
+        boosterKeywords.forEach((keyword, index) => {
+            result = result.flatMap((segment, segIndex) => {
+                // Type guard: only process strings
+                if (typeof segment !== "string") return [segment];
+
+                const regex = new RegExp(`(${keyword})`, "gi");
+                const parts = segment.split(regex);
+
+                return parts.map((part, partIndex) => {
+                    const isKeyword = regex.test(part);
+                    const lowerPart = part.toLowerCase();
+
+                    if (isKeyword && keywordLinks[lowerPart]) {
+                        return (
+                            <Link
+                                key={`${segIndex}-${partIndex}-${index}`}
+                                href={keywordLinks[lowerPart]}
+                                className="text-secondary font-bold underline-offset-4 transition-all duration-300"
+                            >
+                                {part}
+                            </Link>
+                        );
+                    } else if (isKeyword) {
+                        return (
+                            <span key={`${segIndex}-${partIndex}-${index}`} className="font-bold">
+                                {part}
+                            </span>
+                        );
                     }
-                >
-                    {links.map((link) => (
-                        <p className={"text-sm"} key={link}>
-                            {link}
-                        </p>
-                    ))}
+                    // Return the part as a string (this is the key fix)
+                    return part;
+                }) as (string | React.ReactElement)[]; // Type assertion to ensure compatibility
+            });
+        });
+
+        return result;
+    }
+
+    return (
+        <div className="bg-tertiary relative left-1/2 -mt-14 w-screen -translate-x-1/2">
+            {/* Content container that follows the same grid pattern as main content */}
+            <div className="container relative py-4 md:py-6">
+                <div className="grid w-full md:px-24">
+                    <div className="max-w-2xl">
+                        <h4 className="text-md md:text-paragraph text-secondary-text font-semibold leading-tight tracking-tight">
+                            {styleText(title)}
+                        </h4>
+                    </div>
+
+                    {/* Image positioned absolutely at bottom right - sits on footer */}
+                    <div className="absolute bottom-0 right-6 hidden h-[16rem] translate-y-11 md:right-12 lg:right-16 lg:h-[18rem] xl:right-24 xl:block">
+                        <img
+                            src="/footerbanner/Bottom-Picture.png"
+                            alt="Footer decoration"
+                            className="block h-full w-auto"
+                        />
+                    </div>
                 </div>
             </div>
-        </>
+        </div>
     );
 }
 

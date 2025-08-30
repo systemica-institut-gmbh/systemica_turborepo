@@ -1,4 +1,5 @@
 import React from "react";
+import { Heading, Text } from "@/components/ui/typography";
 
 interface ContentItem {
     type: string;
@@ -10,46 +11,67 @@ interface ContentItem {
 interface ContentProps {
     title?: string;
     content: ContentItem[];
+    isFirstSection?: boolean;
 }
 
-export default function Content({ title, content }: ContentProps) {
+export default function Content({ title, content, isFirstSection = false }: ContentProps) {
     return (
-        <div className={"flex flex-col gap-10"}>
-            {title && <h1 className={"text-2xl font-semibold md:w-1/2"}>{title}</h1>}
-            <div className={"gap-20 md:columns-2"}>
+        <div className="flex flex-col gap-6 md:gap-8">
+            {title && (
+                <Heading level={isFirstSection ? "h1" : "h2"} className="max-w-2xl">
+                    {title}
+                </Heading>
+            )}
+
+            {/* Single column layout with narrower width */}
+            <div className="max-w-2xl">
                 {content.map((item, index) => {
                     if (item.type === "text") {
                         return (
-                            <p
-                                className={`text-sm text-gray-700 md:text-base ${index < content.length - 1 && "mb-10"}`}
-                                key={index}
+                            <Text
+                                as="p"
+                                variant="body"
+                                className={`text-secondary-text ${index < content.length - 1 ? "mb-5 md:mb-6" : ""}`}
+                                key={`text-${index}`}
                             >
                                 {item.text}
-                            </p>
+                            </Text>
                         );
                     } else if (item.type === "list" && item.listItems) {
                         return (
-                            <ul key={index} className={"list-disc pl-6 text-sm text-gray-700 md:text-base"}>
-                                {item.listItems.map((listItem, liIndex) => {
-                                    const colonIndex = listItem.indexOf(":");
-                                    if (colonIndex !== -1) {
-                                        const boldPart = listItem.slice(0, colonIndex);
-                                        const restPart = listItem.slice(colonIndex + 1);
-                                        return (
-                                            <li key={liIndex}>
-                                                <span className={"font-semibold"}>{boldPart}:</span>
-                                                {restPart}
-                                            </li>
-                                        );
-                                    } else {
-                                        return <li key={liIndex}>{listItem}</li>;
-                                    }
-                                })}
-                            </ul>
+                            <div
+                                key={`list-${index}`}
+                                className={`${index < content.length - 1 ? "mb-5 md:mb-6" : ""}`}
+                            >
+                                <ul className="list-disc space-y-2 pl-6">
+                                    {item.listItems.map((listItem, liIndex) => {
+                                        const colonIndex = listItem.indexOf(":");
+                                        if (colonIndex !== -1) {
+                                            const boldPart = listItem.slice(0, colonIndex);
+                                            const restPart = listItem.slice(colonIndex + 1);
+                                            return (
+                                                <li key={`list-item-${index}-${liIndex}`}>
+                                                    <Text as="span" variant="body" className="text-secondary-text">
+                                                        <span className="font-semibold">{boldPart}:</span>
+                                                        {restPart}
+                                                    </Text>
+                                                </li>
+                                            );
+                                        } else {
+                                            return (
+                                                <li key={`list-item-${index}-${liIndex}`}>
+                                                    <Text as="span" variant="body" className="text-secondary-text">
+                                                        {listItem}
+                                                    </Text>
+                                                </li>
+                                            );
+                                        }
+                                    })}
+                                </ul>
+                            </div>
                         );
-                    } else {
-                        return null;
                     }
+                    return null;
                 })}
             </div>
         </div>

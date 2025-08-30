@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { Text } from "./typography";
 
 export default function TeamMemberCard({
     image,
@@ -18,9 +19,11 @@ export default function TeamMemberCard({
                 <Image src={image} alt={name} className={"h-full w-full object-cover"} />
             </div>
             <div className={"mt-3"}>
-                <p className={"text-sm font-bold uppercase leading-tight"}>{name}</p>
-                <p className={"text-sm text-gray-700"}>{role}</p>
-                <p className={"text-sm text-gray-700"}>{location}</p>
+                <Text variant="caption" weight="bold" className="uppercase leading-tight">
+                    {name}
+                </Text>
+                <Text variant="caption">{role}</Text>
+                <Text variant="caption">{location}</Text>
             </div>
         </div>
     );

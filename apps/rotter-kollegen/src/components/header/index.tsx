@@ -19,6 +19,7 @@ import { cn } from "@repo/utils";
 
 import { GlowingDot } from "../glowing-dot";
 import HamburgerIcon from "../hamburger-menu";
+import { teamMembers } from "@/config/team-members";
 
 interface MenuItem {
     title: string;
@@ -65,6 +66,9 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
         setIsSheetOpen(false);
     };
 
+    // Get first team member ID for desktop navigation
+    const firstTeamMemberId = teamMembers?.[0]?.id;
+
     return (
         <header>
             {/* Desktop Menu */}
@@ -80,10 +84,10 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                         <Link className={"bg-primary group hidden flex-shrink-0 p-5 pt-10 md:block"} href={"/"}>
                             {logo}
                         </Link>
-                        <div className={"flex p-4 pt-10"}>
+                        <div className={"flex overflow-hidden p-4 pt-10"}>
                             <NavigationMenu>
                                 <NavigationMenuList className={"text-primary-text gap-6"}>
-                                    {menu?.map((item) => renderMenuItem(item, pathname))}
+                                    {menu?.map((item) => renderMenuItem(item, pathname, firstTeamMemberId, false))}
                                 </NavigationMenuList>
                             </NavigationMenu>
                         </div>
@@ -116,7 +120,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                         <div className={"flex px-4"}>
                             <NavigationMenu>
                                 <NavigationMenuList className={"hover:bg-primary gap-6"}>
-                                    {menu?.map((item) => renderMenuItem(item, pathname))}
+                                    {menu?.map((item) => renderMenuItem(item, pathname, firstTeamMemberId, false))}
                                 </NavigationMenuList>
                             </NavigationMenu>
                         </div>
@@ -157,7 +161,13 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                         <SheetContent
                             className={"bg-primary border-primary text-primary-foreground w-full overflow-y-auto"}
                         >
-                            <MobileSheetContent logo={logo} menu={menu} auth={auth} onNavigate={closeSheet} />
+                            <MobileSheetContent
+                                logo={logo}
+                                menu={menu}
+                                auth={auth}
+                                onNavigate={closeSheet}
+                                firstTeamMemberId={firstTeamMemberId}
+                            />
                         </SheetContent>
                     </Sheet>
                 </div>
@@ -182,7 +192,13 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                         <SheetContent
                             className={"bg-primary border-primary text-primary-foreground w-full overflow-y-auto"}
                         >
-                            <MobileSheetContent logo={logo} menu={menu} auth={auth} onNavigate={closeSheet} />
+                            <MobileSheetContent
+                                logo={logo}
+                                menu={menu}
+                                auth={auth}
+                                onNavigate={closeSheet}
+                                firstTeamMemberId={firstTeamMemberId}
+                            />
                         </SheetContent>
                     </Sheet>
                 </div>
@@ -193,9 +209,10 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
 
 interface MobileSheetContentProps extends HeaderProps {
     onNavigate: () => void;
+    firstTeamMemberId?: string;
 }
 
-const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContentProps) => {
+const MobileSheetContent = ({ logo, menu, auth, onNavigate, firstTeamMemberId }: MobileSheetContentProps) => {
     const currentPath = usePathname();
 
     return (
@@ -211,7 +228,7 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContent
             </SheetHeader>
             <div className={"my-12 flex flex-col gap-6"}>
                 <Accordion type={"single"} collapsible className={"flex w-full flex-col gap-4"}>
-                    {menu?.map((item) => renderMobileMenuItem(item, onNavigate, currentPath))}
+                    {menu?.map((item) => renderMobileMenuItem(item, onNavigate, currentPath, firstTeamMemberId))}
                 </Accordion>
                 {auth && (
                     <div className={"flex flex-col gap-3"}>
@@ -232,7 +249,7 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContent
     );
 };
 
-const renderMenuItem = (item: MenuItem, currentPath: string) => {
+const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?: string, isMobile: boolean = false) => {
     if (item.items) {
         const isActive = item.items.some((subItem) => subItem.url === currentPath);
         return (
@@ -263,13 +280,16 @@ const renderMenuItem = (item: MenuItem, currentPath: string) => {
         );
     }
 
+    // Special handling for "Unser Team" link
+    const linkUrl = item.title === "Team" && firstTeamMemberId ? `/team/${firstTeamMemberId}` : item.url;
+
     return (
         <NavigationMenuItem key={item.title}>
             <NavigationMenuLink asChild>
                 <UnderlineLink
-                    href={item.url}
+                    href={linkUrl}
                     glowing={item.title == "Kontakt"}
-                    underlined={isItemActive(item.url, currentPath)}
+                    underlined={isItemActive(linkUrl, currentPath)}
                 >
                     <span className={"uppercase"}>{item.title}</span>
                 </UnderlineLink>
@@ -290,21 +310,48 @@ const UnderlineLink = ({
     href: string;
     underlined?: boolean;
     onClick?: () => void;
-}) => (
-    <span className={"group relative ml-4"}>
-        <Link href={href} className={cn("relative inline-block", underlined && "font-semibold")} onClick={onClick}>
-            {glowing && <GlowingDot variant={"secondary"} />}
-            {children}
-            <span
-                className={
-                    "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
-                }
-            />
-        </Link>
-    </span>
-);
+}) => {
+    const [mounted, setMounted] = React.useState(false);
 
-const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void, currentPath: string) => {
+    React.useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    return (
+        <span className={"group relative ml-4"}>
+            <Link
+                href={href}
+                className="relative inline-block transition-all duration-200"
+                onClick={onClick}
+                style={
+                    mounted
+                        ? {
+                              // Use multiple text-shadows to simulate bold without any layout changes
+                              textShadow: underlined ? "0.5px 0 0 currentColor, -0.5px 0 0 currentColor" : "none",
+                              // Ensure no font-weight changes that could cause layout shift
+                              fontWeight: "inherit",
+                          }
+                        : {}
+                }
+            >
+                {glowing && <GlowingDot variant={"secondary"} />}
+                {children}
+                <span
+                    className={
+                        "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
+                    }
+                />
+            </Link>
+        </span>
+    );
+};
+
+const renderMobileMenuItem = (
+    item: MenuItem,
+    onNavigate: () => void,
+    currentPath: string,
+    firstTeamMemberId?: string
+) => {
     if (item.items) {
         return (
             <AccordionItem key={item.title} value={item.title} className={"border-b-0"}>
@@ -320,6 +367,7 @@ const renderMobileMenuItem = (item: MenuItem, onNavigate: () => void, currentPat
         );
     }
 
+    // For mobile, always use the original URL (no special handling for team)
     return (
         <div className={"text-paragraph uppercase"} key={item.title}>
             <UnderlineLink
@@ -355,7 +403,7 @@ const SubMenuLink = ({ item, onClick }: { item: MenuItem; onClick?: () => void }
 function isItemActive(itemUrl, currentPath) {
     if (currentPath === itemUrl) return true;
 
-    if (itemUrl === "/unser-team" && currentPath.startsWith("/unser-team/")) {
+    if (itemUrl === "/team" && currentPath.startsWith("/team/")) {
         return true;
     }
 
