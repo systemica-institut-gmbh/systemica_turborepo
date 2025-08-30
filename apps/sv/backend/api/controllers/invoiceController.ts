@@ -3,8 +3,8 @@ import jwt from "jsonwebtoken";
 import { SupervisionAppointment } from "../models/supervisionAppointmentModel";
 import { Supervisee } from "../models/superviseeModel";
 import { SupervisorSchema } from "../models/supervisorModel";
-import { pdfGenerator } from "@repo/utils";
-import { sendEmail } from "@repo/utils";
+import { pdfGenerator } from "@package/utils";
+import { sendEmail } from "@package/utils";
 import { SupervisionAppointmentSummary } from "../models/supervisionAppointmentSummaryModel";
 import { SupervisionAppointmentHistory } from "../models/supervisionAppointmentHistoryModel";
 import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
@@ -13,7 +13,7 @@ import { formatDateToDDMMYY } from "@blueprint/shared/utils/datetime/formatDateT
 import path from "path";
 import fs from "fs";
 import archiver from "archiver";
-import { ensureDirectoryExists } from "@repo/utils";
+import { ensureDirectoryExists } from "@package/utils";
 
 const generateInvoice = async (
     supervisor: any,
@@ -366,10 +366,10 @@ export const createInvoice = async (req: Request, res: Response): Promise<Respon
         }
 
         // Update appointment status
-        // await SupervisionAppointment.updateMany(
-        //     { _id: { $in: supervisionAppointmentIds } },
-        //     { $set: { invoiceCreated: 1 } }
-        // );
+        await SupervisionAppointment.updateMany(
+            { _id: { $in: supervisionAppointmentIds } },
+            { $set: { invoiceCreated: 1 } }
+        );
 
         return res.status(200).json({
             status_code: 200,

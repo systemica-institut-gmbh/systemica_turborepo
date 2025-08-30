@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import path from "path";
 import fs from "fs";
 import { ContactSchema } from "../models/contactModel";
-import { sendEmail } from "@repo/utils";
+import { sendEmail } from "@package/utils";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
 
 // Keep Psyomat-specific team email

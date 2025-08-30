@@ -1,5 +1,5 @@
 import { SupervisorSchema } from "../models/supervisorModel";
-import { sendEmail, teamEmail } from "@repo/utils";
+import { sendEmail, teamEmail } from "@package/utils";
 import * as bcrypt from "bcryptjs";
 
 export async function saveAccountSettings(userId: string, requestBody: any) {

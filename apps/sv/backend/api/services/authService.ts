@@ -3,7 +3,7 @@ import { SupervisorSchema } from "../models/supervisorModel";
 import { AuthCredentials, ApiResponse, ForgotPasswordData, ChangePasswordData, ChangeStatusData } from "../types/auth";
 import jwt from "jsonwebtoken";
 import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
-import { sendEmail } from "@repo/utils";
+import { sendEmail } from "@package/utils";
 import { ForgotPassword } from "../models/forgotPasswordModel";
 import { Supervisee } from "../models/superviseeModel";
 import { SupervisionAppointmentHistory } from "../models/supervisionAppointmentHistoryModel";
