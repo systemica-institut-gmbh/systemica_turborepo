@@ -45,6 +45,7 @@ const teamMembers = [
             "Eintrag in das Arztregister der Kassenärztlichen Vereinigung Baden-Württemberg (KVBW)",
             "Deutsche Psychotherapeutenvereinigung (DPtV)",
             "Arbeitsgemeinschaft für Verhaltensmodifikation (AVM)",
+            "Zentrale Prüfstelle für Prävention (ZPP)",
         ],
     },
     {
