@@ -50,7 +50,7 @@ const teamMembers = [
     {
         id: "tonino-jahn",
         name: "Tonino Jahn",
-        academicDegree: "M.Sc.",
+        academicDegree: "M. A.",
         title: "Psychologischer Psychotherapeut",
         locations: ["Rotter & Kollegen", "Martin-Luther-Straße 22", "70372 Stuttgart"],
         locationId: "stuttgart",
