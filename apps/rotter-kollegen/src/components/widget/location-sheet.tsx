@@ -144,6 +144,7 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack, 
                                 </p>
                                 <Link
                                     href={"/terminvereinbarung"}
+                                    onClick={() => setIsOpen(false)}
                                     className={"text-secondary mt-4 flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Calendar className={"h-5 w-5"} />
