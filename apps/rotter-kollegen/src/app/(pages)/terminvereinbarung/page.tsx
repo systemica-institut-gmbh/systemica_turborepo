@@ -44,6 +44,7 @@ export default function KontaktPage() {
         nachname: "",
         telefon: "",
         email: "",
+        kostentraeger: "",
         standort: "",
         leistung: "",
         nachricht: "",
@@ -62,6 +63,7 @@ export default function KontaktPage() {
                 return !value ? "Telefonnummer ist erforderlich" : value.length < 10 ? "Telefonnummer zu kurz" : "";
             case "vorname":
             case "nachname":
+            case "kostentraeger":
             case "standort":
             case "leistung":
                 return !value ? "Dieses Feld ist erforderlich" : "";
@@ -72,7 +74,7 @@ export default function KontaktPage() {
 
     const validateForm = () => {
         const newErrors: Record<string, string> = {};
-        const requiredFields = ["vorname", "nachname", "telefon", "email", "standort", "leistung"];
+        const requiredFields = ["vorname", "nachname", "telefon", "email", "kostentraeger", "standort", "leistung"];
 
         requiredFields.forEach((field) => {
             const error = validateField(field, formData[field as keyof typeof formData]);
@@ -121,6 +123,7 @@ export default function KontaktPage() {
                 nachname: "",
                 telefon: "",
                 email: "",
+                kostentraeger: "",
                 standort: "",
                 leistung: "",
                 nachricht: "",
@@ -171,12 +174,6 @@ export default function KontaktPage() {
                         {/* Contact Form - NOW ON LEFT SIDE */}
                         <Card className="border-0 bg-transparent shadow-none" id="contact-form">
                             <CardContent className="p-0 text-left">
-                                {/* <div className="mb-6">
-                                    <Text variant="body" className="text-left">
-                                        Für die Kontaktaufnahme benötigen wir folgende Angaben von Ihnen. Wir melden uns
-                                        zeitnah bei Ihnen zurück.
-                                    </Text>
-                                </div> */}
                                 <div className="space-y-10">
                                     {/* Personal Information Section */}
                                     <div className="space-y-8">
@@ -270,17 +267,72 @@ export default function KontaktPage() {
                                         </div>
 
                                         <div className="space-y-2">
+                                            <Text variant="body">Ihr Kostenträger *</Text>
+                                            <div className="relative">
+                                                <select
+                                                    id="kostentraeger"
+                                                    value={formData.kostentraeger}
+                                                    onChange={(e) => handleInputChange("kostentraeger", e.target.value)}
+                                                    className={`!text-md !md:text-paragraph w-full appearance-none !rounded-none !border-0 !border-b-2 bg-transparent !px-0 !py-2 !shadow-none !outline-none !ring-0 !ring-offset-0 focus:!border-0 focus:!border-b-2 focus:!bg-transparent focus:!shadow-none focus:!outline-none focus:!ring-0 focus:!ring-offset-0 focus-visible:!shadow-none focus-visible:!outline-none focus-visible:!ring-0 ${!formData.kostentraeger ? "text-gray-500" : "text-black"} ${errors.kostentraeger ? "!border-b-red-500 focus:!border-b-red-500" : "!border-b-border focus:!border-b-primary"}`}
+                                                    style={{ boxShadow: "none !important", outline: "none !important" }}
+                                                    required
+                                                    aria-describedby={
+                                                        errors.kostentraeger ? "kostentraeger-error" : undefined
+                                                    }
+                                                >
+                                                    <option value="" disabled hidden>
+                                                        Bitte auswählen
+                                                    </option>
+                                                    <option value="Selbstzahler:in" className="text-black">
+                                                        Selbstzahler:in
+                                                    </option>
+                                                    <option value="Privatversichert" className="text-black">
+                                                        Privatversichert
+                                                    </option>
+                                                    <option value="Heilfürsorge" className="text-black">
+                                                        Heilfürsorge
+                                                    </option>
+                                                </select>
+                                                <ChevronDown className="pointer-events-none absolute right-0 top-1/2 size-4 -translate-y-1/2 transform text-gray-500" />
+                                            </div>
+                                            {errors.kostentraeger && (
+                                                <p
+                                                    id="kostentraeger-error"
+                                                    className="text-sm text-red-600"
+                                                    role="alert"
+                                                >
+                                                    {errors.kostentraeger}
+                                                </p>
+                                            )}
+                                        </div>
+
+                                        <div className="space-y-2">
                                             <Text variant="body">Gewünschter Standort *</Text>
-                                            <Input
-                                                id="standort"
-                                                value={formData.standort}
-                                                onChange={(e) => handleInputChange("standort", e.target.value)}
-                                                placeholder="Ulm, Stuttgart oder Karlsruhe"
-                                                className={`!text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph !rounded-none !border-0 !border-b-2 bg-transparent !px-0 !shadow-none !outline-none !ring-0 !ring-offset-0 focus:!border-0 focus:!border-b-2 focus:!bg-transparent focus:!shadow-none focus:!outline-none focus:!ring-0 focus:!ring-offset-0 focus-visible:!shadow-none focus-visible:!outline-none focus-visible:!ring-0 ${errors.standort ? "!border-b-red-500 focus:!border-b-red-500" : "!border-b-border focus:!border-b-primary"}`}
-                                                style={{ boxShadow: "none !important", outline: "none !important" }}
-                                                required
-                                                aria-describedby={errors.standort ? "standort-error" : undefined}
-                                            />
+                                            <div className="relative">
+                                                <select
+                                                    id="standort"
+                                                    value={formData.standort}
+                                                    onChange={(e) => handleInputChange("standort", e.target.value)}
+                                                    className={`!text-md !md:text-paragraph w-full appearance-none !rounded-none !border-0 !border-b-2 bg-transparent !px-0 !py-2 !shadow-none !outline-none !ring-0 !ring-offset-0 focus:!border-0 focus:!border-b-2 focus:!bg-transparent focus:!shadow-none focus:!outline-none focus:!ring-0 focus:!ring-offset-0 focus-visible:!shadow-none focus-visible:!outline-none focus-visible:!ring-0 ${!formData.standort ? "text-gray-500" : "text-black"} ${errors.standort ? "!border-b-red-500 focus:!border-b-red-500" : "!border-b-border focus:!border-b-primary"}`}
+                                                    style={{ boxShadow: "none !important", outline: "none !important" }}
+                                                    required
+                                                    aria-describedby={errors.standort ? "standort-error" : undefined}
+                                                >
+                                                    <option value="" disabled hidden>
+                                                        Bitte auswählen
+                                                    </option>
+                                                    <option value="Ulm" className="text-black">
+                                                        Ulm
+                                                    </option>
+                                                    <option value="Stuttgart" className="text-black">
+                                                        Stuttgart
+                                                    </option>
+                                                    <option value="Karlsruhe" className="text-black">
+                                                        Karlsruhe
+                                                    </option>
+                                                </select>
+                                                <ChevronDown className="pointer-events-none absolute right-0 top-1/2 size-4 -translate-y-1/2 transform text-gray-500" />
+                                            </div>
                                             {errors.standort && (
                                                 <p id="standort-error" className="text-sm text-red-600" role="alert">
                                                     {errors.standort}
@@ -292,29 +344,6 @@ export default function KontaktPage() {
                                     {/* Service Request Section */}
                                     <div className="space-y-8">
                                         <div className="space-y-8">
-                                            {/* <div className="space-y-2">
-                                                <Text variant="body">Gewünschte Leistung *</Text>
-                                                <Input
-                                                    id="leistung"
-                                                    value={formData.leistung}
-                                                    onChange={(e) => handleInputChange("leistung", e.target.value)}
-                                                    placeholder="Gewünschte Leistung eingeben"
-                                                    className={`!text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph !rounded-none !border-0 !border-b-2 bg-transparent !px-0 !shadow-none !outline-none !ring-0 !ring-offset-0 focus:!border-0 focus:!border-b-2 focus:!bg-transparent focus:!shadow-none focus:!outline-none focus:!ring-0 focus:!ring-offset-0 focus-visible:!shadow-none focus-visible:!outline-none focus-visible:!ring-0 ${errors.leistung ? "!border-b-red-500 focus:!border-b-red-500" : "!border-b-border focus:!border-b-primary"}`}
-                                                    style={{ boxShadow: "none !important", outline: "none !important" }}
-                                                    required
-                                                    aria-describedby={errors.leistung ? "leistung-error" : undefined}
-                                                />
-                                                {errors.leistung && (
-                                                    <p
-                                                        id="leistung-error"
-                                                        className="text-sm text-red-600"
-                                                        role="alert"
-                                                    >
-                                                        {errors.leistung}
-                                                    </p>
-                                                )}
-                                            </div> */}
-
                                             <div className="space-y-2">
                                                 <Text variant="body">Ihre Nachricht an uns</Text>
                                                 <Textarea
@@ -441,9 +470,6 @@ export default function KontaktPage() {
                                                     In akuten psychischen Notfällen oder Krisen wenden Sie sich bitte an
                                                     die bundesweite Notfallnummer 112.
                                                 </Text>
-                                                {/* <Text variant="body" weight="medium" className="text-[#EF3A57]">
-                                                    Notfallnummer 112 oder Telefonseelsorge 0800 111 0 111
-                                                </Text> */}
                                             </div>
                                         </div>
                                     </CardContent>
