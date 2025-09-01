@@ -174,34 +174,32 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
                                 <Content key={idx} title={section.title} content={section.content} />
                             ))}
                         </div>
-
-                        {/* Banner section (if exists) */}
-                        {processedData.banner && (
-                            <div className="space-y-8">
-                                <Banner
-                                    title={processedData.banner.title}
-                                    subtitle={processedData.banner.subtitle}
-                                    description={processedData.banner.description}
-                                    buttonText={processedData.banner.buttonText}
-                                    buttonUrl={processedData.banner.buttonUrl}
-                                    isGermany={true}
-                                />
-                            </div>
-                        )}
-
-                        {/* Second half of content */}
-                        {secondHalf.length > 0 && (
-                            <div className={"space-y-10"}>
-                                {secondHalf.map((section, idx) => (
-                                    <Content key={idx} title={section.title} content={section.content} />
-                                ))}
-                            </div>
-                        )}
                     </div>
                     <div className="lg:col-span-1 lg:mt-0">
                         <PageImage imageName={imageName} />
                     </div>
                 </div>
+
+                {/* Banner section (if exists) */}
+                {processedData.banner && (
+                    <Banner
+                        title={processedData.banner.title}
+                        subtitle={processedData.banner.subtitle}
+                        description={processedData.banner.description}
+                        buttonText={processedData.banner.buttonText}
+                        buttonUrl={processedData.banner.buttonUrl}
+                        isGermany={true}
+                    />
+                )}
+
+                {/* Second half of content */}
+                {secondHalf.length > 0 && (
+                    <div className={"space-y-10"}>
+                        {secondHalf.map((section, idx) => (
+                            <Content key={idx + firstHalf.length} title={section.title} content={section.content} />
+                        ))}
+                    </div>
+                )}
             </div>
 
             {/* Footer banner - positioned to connect directly with footer */}
