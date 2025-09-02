@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { cn } from "@repo/utils";
 import { Heading, Text } from "../ui/typography";
 import TypewriterText from "./TypewriterText";
@@ -21,14 +22,23 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                     {animatedText && <TypewriterText text={animatedText} />}
                 </Heading>
 
-                <div className={"w-full place-content-end lg:max-w-[50%]"}>
-                    <video
-                        src={"https://www.bratschi.ch/assets/content/images/stage-videos/bratschi_luchs.webm"}
-                        autoPlay
-                        muted
-                        loop
-                        className={"aspect-[3/2.5] w-full object-cover object-top md:object-left-top"}
-                    ></video>
+                <div className={"relative w-full place-content-end lg:max-w-[50%]"}>
+                    <picture className="block h-[20rem] w-full overflow-hidden rounded-lg md:h-[24rem] lg:h-[32rem]">
+                        {/* AVIF format for modern browsers */}
+                        <source srcSet="/home/rotter-kollegen-home.avif" type="image/avif" />
+
+                        {/* WebP format as fallback */}
+                        <source srcSet="/home/rotter-kollegen-home.webp" type="image/webp" />
+
+                        {/* Next.js Image component for optimization */}
+                        <Image
+                            src="/home/rotter-kollegen-home.webp"
+                            alt="Ausstattung der privaten Praxis für Psychotherapie, Beratung und Coaching."
+                            fill
+                            className={"h-full w-full object-cover object-top md:object-left-top"}
+                            priority
+                        />
+                    </picture>
                 </div>
             </div>
             <div className={"text-secondary-text hidden lg:block"}>

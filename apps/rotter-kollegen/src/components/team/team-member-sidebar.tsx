@@ -20,6 +20,24 @@ interface TeamMemberSidebarProps {
 }
 
 export function TeamMemberSidebar({ members, currentMemberId }: TeamMemberSidebarProps) {
+    const getOptimizedImageSrc = (memberId: string) => {
+        return `/providers/${memberId}`;
+    };
+    // Helper function to create proper alt text for team member images
+    const getMemberImageAltText = (member: TeamMember) => {
+        // Map member IDs to their locations
+        const memberLocations: Record<string, string> = {
+            "dominik-rotter": "Ulm",
+            "tonino-jahn": "Stuttgart",
+            "fabian-neuchel": "Karlsruhe",
+        };
+
+        const location = memberLocations[member.id] || member.location || "";
+        const cleanName = member.namen || member.name.split(",")[0].trim();
+
+        return `${member.title} ${cleanName} ${location}`;
+    };
+
     return (
         <div className={"flex h-full flex-col"}>
             <div className={"space-y-2"}>
@@ -35,14 +53,21 @@ export function TeamMemberSidebar({ members, currentMemberId }: TeamMemberSideba
                         )}
                     >
                         <div className={"flex items-center gap-3"}>
-                            <div className={"relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full"}>
-                                <Image
-                                    src={member.image || "/placeholder.svg"}
-                                    alt={member.name}
-                                    fill
-                                    className={"object-cover"}
-                                    sizes={"48px"}
-                                />
+                            <div
+                                className={"relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full"}
+                                style={{ position: "relative" }}
+                            >
+                                <picture>
+                                    <source srcSet={`${getOptimizedImageSrc(member.id)}.avif`} type="image/avif" />
+                                    <source srcSet={`${getOptimizedImageSrc(member.id)}.webp`} type="image/webp" />
+                                    <Image
+                                        src={`${getOptimizedImageSrc(member.id)}.webp`}
+                                        alt={getMemberImageAltText(member)}
+                                        fill
+                                        className={"object-cover"}
+                                        sizes={"48px"}
+                                    />
+                                </picture>
                             </div>
 
                             <div className={"min-w-0 flex-1"}>

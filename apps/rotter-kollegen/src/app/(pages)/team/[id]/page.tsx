@@ -48,6 +48,25 @@ export default function TeamIdPage({ params }: Props) {
         setShowMemberDetail(false);
     };
 
+    const getOptimizedImageSrc = (memberId: string) => {
+        return `/providers/${memberId}`;
+    };
+
+    // Helper function to create proper alt text for team member images
+    const getMemberImageAltText = (member: any) => {
+        // Map member IDs to their locations
+        const memberLocations: Record<string, string> = {
+            "dominik-rotter": "Ulm",
+            "tonino-jahn": "Stuttgart",
+            "fabian-neuchel": "Karlsruhe",
+        };
+
+        const location = memberLocations[member.id] || member.locations?.[0] || "";
+        const cleanName = member.namen || member.name.split(",")[0].trim();
+
+        return `${member.title} ${cleanName} ${location}`;
+    };
+
     return (
         <div className="mt-4 md:mt-6 md:px-24">
             <div className="mt-4 grid gap-6 lg:grid-cols-9 2xl:gap-8">
@@ -140,16 +159,23 @@ export default function TeamIdPage({ params }: Props) {
                                 </Link>
                             </div>
                         </div>
-                        <div className="relative hidden h-[437.5px] w-[332px] md:block xl:hidden">
-                            <Image
-                                src={member.image}
-                                alt={member.title}
-                                fill
-                                className="object-cover"
-                                sizes="437.5px"
-                                quality={85}
-                                loading="lazy"
-                            />
+                        <div
+                            className="relative hidden h-[437.5px] w-[332px] md:block xl:hidden"
+                            style={{ position: "relative" }}
+                        >
+                            <picture>
+                                <source srcSet={`${getOptimizedImageSrc(member.id)}.avif`} type="image/avif" />
+                                <source srcSet={`${getOptimizedImageSrc(member.id)}.webp`} type="image/webp" />
+                                <Image
+                                    src={`${getOptimizedImageSrc(member.id)}.webp`}
+                                    alt={getMemberImageAltText(member)}
+                                    fill
+                                    className="object-cover"
+                                    sizes="437.5px"
+                                    quality={85}
+                                    priority
+                                />
+                            </picture>
                         </div>
                         <div className="space-y-10">
                             <div className="space-y-5">
@@ -208,16 +234,20 @@ export default function TeamIdPage({ params }: Props) {
                     </div>
                 </div>
                 <div className="ml-auto hidden px-4 xl:col-span-3 xl:block">
-                    <div className="relative h-[437.5px] w-[332px]">
-                        <Image
-                            src={member.image}
-                            alt={member.title}
-                            fill
-                            className="object-cover"
-                            sizes="437.5px"
-                            quality={85}
-                            loading="lazy"
-                        />
+                    <div className="relative h-[437.5px] w-[332px]" style={{ position: "relative" }}>
+                        <picture>
+                            <source srcSet={`${getOptimizedImageSrc(member.id)}.avif`} type="image/avif" />
+                            <source srcSet={`${getOptimizedImageSrc(member.id)}.webp`} type="image/webp" />
+                            <Image
+                                src={`${getOptimizedImageSrc(member.id)}.webp`}
+                                alt={getMemberImageAltText(member)}
+                                fill
+                                className="object-cover"
+                                sizes="437.5px"
+                                quality={85}
+                                priority
+                            />
+                        </picture>
                     </div>
                 </div>
             </div>

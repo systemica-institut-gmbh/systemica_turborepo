@@ -6,9 +6,11 @@ export interface ImageConfig {
     };
     positioning: string;
 }
-const height = "h-[1800px]";
-const width = "w-[900px]";
-const positioning = "lg:-ml-72 -mr-12";
+
+// Updated dimensions for bigger image with better aspect ratio - inspired by FooterBanner approach
+const height = "h-[28rem] md:h-[32rem] lg:h-[36rem] xl:h-[40rem]";
+const width = "w-auto"; // Let width scale with aspect ratio like FooterBanner
+const positioning = "lg:-ml-96 -mr-16"; // Removed padding, extended further left
 
 export const imageConfig: Record<string, ImageConfig> = {
     "beratung-stuttgart": {
@@ -91,8 +93,8 @@ export const imageConfig: Record<string, ImageConfig> = {
         },
         positioning: positioning,
     },
-    "psychotherapie-stuttgart-privat": {
-        alt: "Private Psychotherapie in Stuttgart",
+    "coach-ulm": {
+        alt: "Coaching-Angebote in Ulm",
         dimensions: {
             height: height,
             width: width,

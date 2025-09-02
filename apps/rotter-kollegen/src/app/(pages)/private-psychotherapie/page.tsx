@@ -3,7 +3,6 @@ import React from "react";
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import { Heading } from "@/components/ui/typography";
-import PageImage from "@/components/ui/page-image";
 import { services } from "@/config/services";
 
 import Content from "@/components/shared/content";
@@ -33,7 +32,18 @@ export default function PrivatePsychotherapie() {
                         </div>
                     </div>
                     <div className="lg:col-span-1 lg:mt-0">
-                        <PageImage imageName="private-psychotherapie" />
+                        <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
+                            <picture>
+                                <source srcSet={`/pages/private-psychotherapie.avif`} type="image/avif" />
+                                <source srcSet={`/pages/private-psychotherapie.webp`} type="image/webp" />
+                                <img
+                                    src={`/pages/private-psychotherapie.webp`}
+                                    alt="Ausstattung einer privaten Psychotherapie Praxis."
+                                    className="h-full w-full object-cover"
+                                    loading="lazy"
+                                />
+                            </picture>
+                        </div>
                     </div>
                 </div>
 
