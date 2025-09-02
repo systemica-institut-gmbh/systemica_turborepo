@@ -52,6 +52,22 @@ function getPageTitle(service: string, location: string): string {
     return `${serviceName} ${locationName}`;
 }
 
+// Helper function to generate service location alt text
+function getServiceLocationAltText(service: string, locationName: string): string {
+    switch (service) {
+        case "psychotherapie-privat":
+            return `Psychotherapie ${locationName} Privat: Ausstattung der Praxis für Psychotherapie ${locationName} Privat.`;
+        case "psychologe":
+            return `Psychologe ${locationName}: Ausstattung der psychologischen Praxis ${locationName}.`;
+        case "coach":
+            return `Coach ${locationName}: Ausstattung der Praxis für Coaching ${locationName}.`;
+        case "beratung":
+            return `Beratung ${locationName}: Ausstattung der Praxis für psychologische Beratung ${locationName}.`;
+        default:
+            return `${service} ${locationName}: Ausstattung der Praxis für ${service} ${locationName}.`;
+    }
+}
+
 // Helper function to get image name based on service and location with fallback
 function getImageName(service: string, location: string): string {
     // Define all available image combinations
@@ -61,12 +77,12 @@ function getImageName(service: string, location: string): string {
         "coach-stuttgart",
         "haufige-fragen",
         "kosten-page",
+        "coach-ulm",
         "private-psychotherapie",
         "psychologe-karlsruhe",
         "psychologe-stuttgart",
         "psychologe-ulm",
         "psychotherapie-karlsruhe-privat",
-        "psychotherapie-stuttgart-privat",
     ];
 
     // Map service names to image naming convention
@@ -174,34 +190,43 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
                                 <Content key={idx} title={section.title} content={section.content} />
                             ))}
                         </div>
-
-                        {/* Banner section (if exists) */}
-                        {processedData.banner && (
-                            <div className="space-y-8">
-                                <Banner
-                                    title={processedData.banner.title}
-                                    subtitle={processedData.banner.subtitle}
-                                    description={processedData.banner.description}
-                                    buttonText={processedData.banner.buttonText}
-                                    buttonUrl={processedData.banner.buttonUrl}
-                                    isGermany={true}
-                                />
-                            </div>
-                        )}
-
-                        {/* Second half of content */}
-                        {secondHalf.length > 0 && (
-                            <div className={"space-y-10"}>
-                                {secondHalf.map((section, idx) => (
-                                    <Content key={idx} title={section.title} content={section.content} />
-                                ))}
-                            </div>
-                        )}
                     </div>
                     <div className="lg:col-span-1 lg:mt-0">
-                        <PageImage imageName={imageName} />
+                        <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
+                            <picture>
+                                <source srcSet={`/pages/${imageName}.avif`} type="image/avif" />
+                                <source srcSet={`/pages/${imageName}.webp`} type="image/webp" />
+                                <img
+                                    src={`/pages/${imageName}.webp`}
+                                    alt={getServiceLocationAltText(service, locationData.name)}
+                                    className="h-full w-full object-cover"
+                                    loading="lazy"
+                                />
+                            </picture>
+                        </div>
                     </div>
                 </div>
+
+                {/* Banner section (if exists) */}
+                {processedData.banner && (
+                    <Banner
+                        title={processedData.banner.title}
+                        subtitle={processedData.banner.subtitle}
+                        description={processedData.banner.description}
+                        buttonText={processedData.banner.buttonText}
+                        buttonUrl={processedData.banner.buttonUrl}
+                        isGermany={true}
+                    />
+                )}
+
+                {/* Second half of content */}
+                {secondHalf.length > 0 && (
+                    <div className={"space-y-10"}>
+                        {secondHalf.map((section, idx) => (
+                            <Content key={idx + firstHalf.length} title={section.title} content={section.content} />
+                        ))}
+                    </div>
+                )}
             </div>
 
             {/* Footer banner - positioned to connect directly with footer */}

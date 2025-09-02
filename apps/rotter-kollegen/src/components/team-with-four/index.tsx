@@ -36,6 +36,24 @@ const TeamWithFour = ({
         })
     );
 
+    const getOptimizedImageSrc = (memberId: string) => {
+        return `/providers/${memberId}`;
+    };
+    // Helper function to create proper alt text for team member images
+    const getMemberImageAltText = (member: ITeamMember) => {
+        // Map member IDs to their locations
+        const memberLocations: Record<string, string> = {
+            "dominik-rotter": "Ulm",
+            "tonino-jahn": "Stuttgart",
+            "fabian-neuchel": "Karlsruhe",
+        };
+
+        const location = memberLocations[member.id] || member.location || "";
+        const cleanName = member.name.includes(",") ? member.name.split(",")[0].trim() : member.name;
+
+        return `${member.title} ${cleanName} ${location}`;
+    };
+
     return (
         <section className={"overflow-hidden"}>
             <div className={"flex flex-col gap-6"}>
@@ -56,15 +74,25 @@ const TeamWithFour = ({
                                 <div className={"group flex flex-col"}>
                                     <Link href={`team/${member.id}`}>
                                         <div className={"relative h-[320px] w-[312px]"}>
-                                            <Image
-                                                src={member.image}
-                                                alt={member.title}
-                                                fill
-                                                className={"object-cover"}
-                                                sizes={"312px"}
-                                                quality={85}
-                                                loading={"lazy"}
-                                            />
+                                            <picture>
+                                                <source
+                                                    srcSet={`${getOptimizedImageSrc(member.id)}.avif`}
+                                                    type="image/avif"
+                                                />
+                                                <source
+                                                    srcSet={`${getOptimizedImageSrc(member.id)}.webp`}
+                                                    type="image/webp"
+                                                />
+                                                <Image
+                                                    src={`${getOptimizedImageSrc(member.id)}.webp`}
+                                                    alt={getMemberImageAltText(member)}
+                                                    fill
+                                                    className={"object-cover"}
+                                                    sizes={"312px"}
+                                                    quality={85}
+                                                    priority
+                                                />
+                                            </picture>
                                         </div>
                                     </Link>
                                     <div className={"mt-2 flex flex-col gap-1"}>

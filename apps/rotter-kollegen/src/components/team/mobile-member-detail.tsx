@@ -9,7 +9,34 @@ import { Logo3 } from "@/components/logo3";
 import { MemberLanguages } from "@/components/team/languages-component";
 import { Heading, Text } from "@/components/ui/typography";
 
+interface TeamMember {
+    id: string;
+    name: string;
+    namen: string;
+    title: string;
+    image: string;
+    location: string;
+}
+
 function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => void }) {
+    const getOptimizedImageSrc = (memberId: string) => {
+        return `/providers/${memberId}`;
+    };
+    // Helper function to create proper alt text for team member images
+    const getMemberImageAltText = (member: TeamMember) => {
+        // Map member IDs to their locations
+        const memberLocations: Record<string, string> = {
+            "dominik-rotter": "Ulm",
+            "tonino-jahn": "Stuttgart",
+            "fabian-neuchel": "Karlsruhe",
+        };
+
+        const location = memberLocations[member.id] || member.location || "";
+        const cleanName = member.namen || member.name.split(",")[0].trim();
+
+        return `${member.title} ${cleanName} ${location}`;
+    };
+
     return (
         <div className="space-y-6">
             <button onClick={onBack} className="text-primary flex items-center font-medium">
@@ -17,16 +44,20 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
                 Zurück
             </button>
 
-            <div className="relative aspect-[3/2.5] w-full">
-                <Image
-                    src={member.image}
-                    alt={member.title}
-                    fill
-                    className="rounded-lg object-cover"
-                    sizes="(max-width: 768px) 100vw, 437.5px"
-                    quality={85}
-                    loading="lazy"
-                />
+            <div className="relative aspect-[3/2.5] w-full" style={{ position: "relative" }}>
+                <picture>
+                    <source srcSet={`${getOptimizedImageSrc(member.id)}.avif`} type="image/avif" />
+                    <source srcSet={`${getOptimizedImageSrc(member.id)}.webp`} type="image/webp" />
+                    <Image
+                        src={`${getOptimizedImageSrc(member.id)}.webp`}
+                        alt={getMemberImageAltText(member)}
+                        fill
+                        className="rounded-lg object-cover"
+                        sizes="(max-width: 768px) 100vw, 437.5px"
+                        quality={85}
+                        priority
+                    />
+                </picture>
             </div>
 
             <div className="space-y-6">

@@ -7,16 +7,42 @@ export default function TeamMemberCard({
     name,
     role,
     location,
+    memberId,
 }: {
     image: string;
     name: string;
     role: string;
     location: string;
+    memberId?: string;
 }) {
+    const getOptimizedImageSrc = (id: string) => {
+        return `/providers/${id}`;
+    };
+
     return (
         <div className={"mb-8 w-full px-2 sm:w-1/2 md:w-1/3 lg:w-1/4"}>
-            <div className={"aspect-[3/4] overflow-hidden bg-black"}>
-                <Image src={image} alt={name} className={"h-full w-full object-cover"} />
+            <div className={"relative aspect-[3/4] overflow-hidden bg-black"}>
+                {memberId ? (
+                    <picture>
+                        <source srcSet={`${getOptimizedImageSrc(memberId)}.avif`} type="image/avif" />
+                        <source srcSet={`${getOptimizedImageSrc(memberId)}.webp`} type="image/webp" />
+                        <Image
+                            src={`${getOptimizedImageSrc(memberId)}.webp`}
+                            alt={name}
+                            fill
+                            className={"object-cover"}
+                            sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                        />
+                    </picture>
+                ) : (
+                    <Image
+                        src={image}
+                        alt={name}
+                        fill
+                        className={"object-cover"}
+                        sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                    />
+                )}
             </div>
             <div className={"mt-3"}>
                 <Text variant="caption" weight="bold" className="uppercase leading-tight">
