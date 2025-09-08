@@ -583,7 +583,7 @@ export const services: Record<string, ServiceData> = {
                 content: [
                     {
                         type: "text",
-                        text: "Da jeder Mensch und jedes Problem individuell ist, ist es nicht leicht den Umfang beraterischer oder psychotherapeutischer Leistungen einzuschätzen. Standardmäßig absolvieren Klient:innen und Patient:innen bei uns jedoch zwischen 12 bis 18 Sitzungen. Je nach Problemstellung bedürfen einzelne Klient:innen und Patient:innen jedoch nur wenige Sitzungen oder bis zu maximal 80 Sitzungen.",
+                        text: "Da jeder Mensch und jedes Problem individuell ist, ist es nicht leicht den Umfang beraterischer oder psychotherapeutischer Leistungen einzuschätzen. Standardmäßig absolvieren Klient:innen und Patient:innen bei uns jedoch zwischen 12 bis 18 Sitzungen. Je nach Problemstellung bedürfen einzelne Klient:innen und Patient:innen jedoch nur wenige Sitzungen oder bis zu maximal 48 beziehungsweise 80 Sitzungen.",
                     },
                 ],
             },
