@@ -60,7 +60,7 @@ const teamMembers = [
         telephone: "+49 731 718 862 50",
         mail: "kontakt@rotter-kollegen.de",
         description:
-            "Psychotherapie bedeutet für mich, Menschen wertschätzend zu begegnen, diese zu begleiten, Herausforderungen aus einer anderen Perspektive zu sehen und dabei zu unterstützen neue Lösungswege zu finden. Gleichzeitig Halt und Stabilität zu geben, bei Bedarf aus alten Routinen auszubrechen und die Möglichkeit zu eröffnen, heilsame Erfahrungen zu machen. Vorrangig mit dem Ziel (wieder-)entdeckte Ressourcen eigenständig nutzbar zu machen, um gestärkt in die Gegenwart und Zukunft gehen zu können.",
+            "Psychotherapie bedeutet für mich, Menschen wertschätzend zu begegnen, diese zu begleiten, um Herausforderungen aus einer anderen Perspektive zu sehen und dabei zu unterstützen neue Lösungswege zu finden. Gleichzeitig Halt und Stabilität zu geben, bei Bedarf aus alten Routinen auszubrechen und die Möglichkeit zu eröffnen, heilsame Erfahrungen zu machen. Vorrangig mit dem Ziel (wieder-)entdeckte Ressourcen eigenständig nutzbar zu machen, um gestärkt in die Gegenwart und Zukunft gehen zu können.",
         languages: ["Deutsch", "Englisch"],
         qualifications: [
             "Approbation als Psychologischer Psychotherapeut",
