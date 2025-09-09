@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, ReactNode } from "react";
 
 import Typograf from "typograf";
 
@@ -14,14 +14,24 @@ tp.enableRule([
     "common/symbols/cf", // Replace (c) → ©, etc.
 ]);
 
-function GermanText({ children, className = "" }) {
+interface GermanTextProps {
+    children: ReactNode;
+    className?: string;
+}
+
+function GermanText({ children, className = "" }: GermanTextProps) {
     // Process text only once when children change
     const processedText = useMemo(() => {
         if (typeof children !== "string") return children;
         return tp.execute(children);
     }, [children]);
 
-    return <span className={className} dangerouslySetInnerHTML={{ __html: processedText }} />;
+    // If processedText is a string, use dangerouslySetInnerHTML, otherwise render as children
+    if (typeof processedText === "string") {
+        return <span className={className} dangerouslySetInnerHTML={{ __html: processedText }} />;
+    }
+
+    return <span className={className}>{processedText}</span>;
 }
 
 export { GermanText };

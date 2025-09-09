@@ -1,9 +1,10 @@
-import fs from 'fs';
+import fs from "fs";
 import path from "path";
-import pdfGenerator from '../../utils/pdfGenerator';
-import { ApprovalSchema } from '../models/approvalModel';
-import sendEmail, { teamEmail } from '../../utils/sendEmail';
-import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
+import { ApprovalSchema } from "../models/approvalModel";
+import sendEmail, { teamEmail } from "@package/utils/email/sendEmail";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
+import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
+import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface AdditionalQualificationOption {
     emdr?: boolean;
@@ -32,13 +33,11 @@ interface FormData {
     additionalQualificationOption?: AdditionalQualificationOption;
 }
 
-export const additionalQualification = async (
-    data: FormData,
-): Promise<object> => {
+export const additionalQualification = async (data: FormData): Promise<object> => {
     try {
         const date = new Date();
-        const day = date.getDate().toString().padStart(2, '0');
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, "0");
+        const month = (date.getMonth() + 1).toString().padStart(2, "0");
         const year = date.getFullYear();
 
         // Generate a random 3-digit number for file naming
@@ -56,24 +55,30 @@ export const additionalQualification = async (
             {
                 key: "childAndAdolescentPsychotherapy",
                 oldKey: "Kinder_und_Jugendlichenpsychotherapie",
-                title: `Kinder- und Jugendlichenpsychotherapie in der ${data.procedure || 'Systemischen Therapie'}`,
-                subtitle: "Die Ausbildungsteilnehmer:in hat im Zuge der Ausbildung zur Psychologischen Psychotherapeut:in eingehende Kenntnisse, Erfahrungen und Fertigkeiten in der Behandlung von Kindern und Jugendlichen erworben.",
+                title: `Kinder- und Jugendlichenpsychotherapie in der ${data.procedure || "Systemischen Therapie"}`,
+                subtitle:
+                    "Die Ausbildungsteilnehmer:in hat im Zuge der Ausbildung zur Psychologischen Psychotherapeut:in eingehende Kenntnisse, Erfahrungen und Fertigkeiten in der Behandlung von Kindern und Jugendlichen erworben.",
                 description: `im Umfang von mindestens 200 Stunden eingehende theoretische Kenntnisse und Erfahrungen in der Einzelpsychotherapie, einschließlich der Entwicklungspsychologie, der Lernpsychologie, der verfahrensspezifischen Grundlagen psychischer Störungen und Psychodiagnostik bei Kindern und Jugendlichen und der verfahrensspezifischen Anwendung psychotherapeutischer Methoden und Techniken; mindestens 200 Therapieeinheiten eingehende praktische Erfahrungen und Fertigkeiten durch Patientenbehandlungen bei Kindern und Jugendlichen in mindestens drei Behandlungsfällen, davon mindestens ein Behandlungsfall in Langzeittherapie mit einer Mindestbehandlungsdauer entsprechend dem ersten Bewilligungsschritt für eine Langzeittherapie gemäß § 30 Psychotherapie-Richtlinie für das jeweilige Psychotherapieverfahren und mindestens ein Behandlungsfall in Kurzzeittherapie und mindestens 50 Stunden Supervision der Patientenbehandlungen.`,
             },
             {
                 key: "groupPsychotherapy",
                 oldKey: "Psychotherapie_in_Gruppen",
-                title: `Psychotherapie in Gruppen in der ${data.procedure || 'Systemischen Therapie'}`,
-                subtitle: "Die Ausbildungsteilnehmer:in hat im Zuge der Ausbildung zur Psychologischen Psychotherapeut:in eingehende Kenntnisse, Erfahrungen und Fertigkeiten in der Gruppenpsychotherapie erworben.",
+                title: `Psychotherapie in Gruppen in der ${data.procedure || "Systemischen Therapie"}`,
+                subtitle:
+                    "Die Ausbildungsteilnehmer:in hat im Zuge der Ausbildung zur Psychologischen Psychotherapeut:in eingehende Kenntnisse, Erfahrungen und Fertigkeiten in der Gruppenpsychotherapie erworben.",
                 description: `im Umfang von mindestens 48 Stunden eingehende theoretische Kenntnisse in der Gruppenpsychotherapie und Gruppendynamik, einschließlich der verfahrens- und altersspezifischen Anwendung psychotherapeutischer Methoden und Techniken; mindestens 40 Doppelstunden Gruppenselbsterfahrung im jeweiligen Psychotherapieverfahren; mindestens 60 Therapieeinheiten eingehende praktische Erfahrungen und Fertigkeiten durch Patientenbehandlungen in kontinuierlicher Gruppenbehandlung im jeweiligen Psychotherapieverfahren, auch in mehreren Gruppen, und mindestens 30 Stunden Supervision der Patientenbehandlungen.`,
             },
             {
                 key: "pmrAutogenicTrainingAndHypnosis",
                 oldKey: "PMR_AT_und_Hypnose",
                 title: "Progressive Muskelrelaxation nach Jacobson (PMR), Autogenes Training (AT), Hypnose",
-                subtitle: "Die Ausbildungsteilnehmer:in hat im Zuge der Ausbildung zur Psychologischen Psychotherapeut:in eingehende Kenntnisse, Erfahrungen und Fertigkeiten in der Anwendung folgender Methoden und Maßnahmen der Psychosomatischen Grundversorgung erworben:",
+                subtitle:
+                    "Die Ausbildungsteilnehmer:in hat im Zuge der Ausbildung zur Psychologischen Psychotherapeut:in eingehende Kenntnisse, Erfahrungen und Fertigkeiten in der Anwendung folgender Methoden und Maßnahmen der Psychosomatischen Grundversorgung erworben:",
                 description: [
-                    { subtitle: "Progressive Muskelrelaxation nach Jacobson (PMR)", text: "als Einzel- und Gruppenbehandlung" },
+                    {
+                        subtitle: "Progressive Muskelrelaxation nach Jacobson (PMR)",
+                        text: "als Einzel- und Gruppenbehandlung",
+                    },
                     { subtitle: "Autogenes Training (AT)", text: "als Einzel- und Gruppenbehandlung" },
                     { subtitle: "Hypnose", text: "als Einzelbehandlung" },
                 ],
@@ -114,14 +119,14 @@ export const additionalQualification = async (
 
                 // Prepare template variables for this specific qualification
                 const qualificationTemplateVariables = {
-                    salutation: data?.salutation || '',
-                    title: data?.title || '',
-                    firstName: data?.firstName || '',
-                    lastName: data?.lastName || '',
-                    streetAndHouseNumber: data?.streetAndHouseNumber || '',
-                    postalCode: data?.postalCode || '',
-                    city: data?.city || '',
-                    country: data?.country || '',
+                    salutation: data?.salutation || "",
+                    title: data?.title || "",
+                    firstName: data?.firstName || "",
+                    lastName: data?.lastName || "",
+                    streetAndHouseNumber: data?.streetAndHouseNumber || "",
+                    postalCode: data?.postalCode || "",
+                    city: data?.city || "",
+                    country: data?.country || "",
                     todayDate: `${day}.${month}.${year}`,
                     subtitle: qualification.subtitle,
                     content: content,
@@ -145,7 +150,7 @@ export const additionalQualification = async (
                 // Ensure the pdfs directory exists
                 const pdfDir = path.dirname(pdfFilePath);
                 if (!fs.existsSync(pdfDir)) {
-                    fs.mkdirSync(pdfDir, { recursive: true });
+                    ensureDirectoryExists(pdfDir);
                 }
 
                 const pdfBuffer = await pdfGenerator({
@@ -153,8 +158,8 @@ export const additionalQualification = async (
                     templateVariables: qualificationTemplateVariables,
                     margin: {
                         top: "0px",
-                        bottom: "0px"
-                    }
+                        bottom: "0px",
+                    },
                 });
 
                 if (!pdfBuffer) {
@@ -186,12 +191,12 @@ export const additionalQualification = async (
         // Create temp copies of PDFs for download
         const tempDir = path.join(__dirname, "../../public/pdfs/temp");
         if (!fs.existsSync(tempDir)) {
-            fs.mkdirSync(tempDir, { recursive: true });
+            ensureDirectoryExists(tempDir);
         }
 
         // Copy all generated PDFs to temp directory
         const tempPaths: string[] = [];
-        generatedPDFs.forEach(pdf => {
+        generatedPDFs.forEach((pdf) => {
             const tempPath = path.join(tempDir, pdf.oldPdfName);
             if (fs.existsSync(pdf.pdfFilePath)) {
                 fs.copyFileSync(pdf.pdfFilePath, tempPath);
@@ -205,7 +210,7 @@ export const additionalQualification = async (
             const subject = "Bitte Anlage prüfen";
 
             const emailTemplate = {
-                contentFileName: 'approvalRequest',
+                contentFileName: "approvalRequest",
                 baseData: {
                     emailSubject: subject,
                 },
@@ -213,21 +218,21 @@ export const additionalQualification = async (
                     recipientGreetingName: "Systemica",
                 },
                 contentData: {
-                    firstName: data.firstName || '',
-                    lastName: data.lastName || '',
+                    firstName: data.firstName || "",
+                    lastName: data.lastName || "",
                     approveLink: `${process.env.FRONTEND_URL}form/approve/${resData._id}`,
                     disApproveLink: `${process.env.FRONTEND_URL}form/reject/${resData._id}`,
                     disApproveLinkJustification: `${process.env.FRONTEND_URL}form/reject-justification/${resData._id}`,
-                }
+                },
             };
 
             // Prepare attachments using tempPaths
-            const attachments = tempPaths.map(tempPath => {
+            const attachments = tempPaths.map((tempPath) => {
                 const pdfBuffer = fs.readFileSync(tempPath);
                 return {
                     filename: path.basename(tempPath),
                     content: pdfBuffer,
-                    contentType: 'application/pdf'
+                    contentType: "application/pdf",
                 };
             });
 
@@ -240,15 +245,16 @@ export const additionalQualification = async (
                 fs.unlinkSync(tempPath);
             }
         });
-        console.log('tempPaths', tempPaths)
-        console.log('pdfPaths', pdfPaths)
+        console.log("tempPaths", tempPaths);
+        console.log("pdfPaths", pdfPaths);
 
         return {
-            pdfFilePath: pdfPaths
+            pdfFilePath: pdfPaths,
         };
-
     } catch (error) {
-        console.error('Error in additionalQualification service:', error);
-        throw new Error(`Failed to generate additional qualification certificate: ${error instanceof Error ? error.message : 'Unknown error'}`);
+        console.error("Error in additionalQualification service:", error);
+        throw new Error(
+            `Failed to generate additional qualification certificate: ${error instanceof Error ? error.message : "Unknown error"}`
+        );
     }
 };

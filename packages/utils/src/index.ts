@@ -1,2 +1,3 @@
-export * from "./cn";
-export * from "./german-text";
+// Client-side utilities
+export { cn } from "./text/cn";
+export { GermanText } from "./text/german-text";

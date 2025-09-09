@@ -1,7 +1,7 @@
 {
   "name": "@repo/utils",
   "version": "0.0.0",
-  "main": "./dist/index.ts",
+  "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "sideEffects": false,
@@ -27,11 +27,16 @@
     "jsdom": "^24.1.0",
     "react": "^18.3.1",
     "tailwind-merge": "^2.3.0",
+    "tsconfig-paths": "^4.2.0",
     "tsup": "^8.1.0",
     "typescript": "^5.4.5",
     "vitest": "^1.6.0"
   },
   "dependencies": {
-    "typograf": "^7.4.4"
+    "puppeteer": "^24.12.0",
+    "react": "^18.3.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.3.0",
+    "typograf": "^7.0.0"
   }
 }

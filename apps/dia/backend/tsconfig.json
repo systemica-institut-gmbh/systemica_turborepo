@@ -15,7 +15,8 @@
     "outDir": "./dist",
     "baseUrl": "../../../",
     "paths": {
-      "@blueprint/*": ["blueprint/*"]
+      "@blueprint/*": ["blueprint/*"],
+      "@package/utils/*": ["packages/utils/src/*"],
     }
   },
   "include": [

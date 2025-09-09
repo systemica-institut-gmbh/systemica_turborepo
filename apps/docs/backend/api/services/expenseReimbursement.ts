@@ -1,11 +1,12 @@
-import fs from 'fs';
-import path from 'path';
-import { ExpenseReimbursementInvoiceSchema } from '../models/expenseReimbursementModel';
-import pdfGenerator from '../../utils/pdfGenerator';
-import sendEmail, { teamEmail } from '../../utils/sendEmail';
-import createEpcQrCode from '../../utils/createEpcQrCode';
-import { mergePdfProcessor } from '@blueprint/shared/processors/pdf/mergePdfProcessor';
-import { getConfig as getPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
+import fs from "fs";
+import path from "path";
+import { ExpenseReimbursementInvoiceSchema } from "../models/expenseReimbursementModel";
+import sendEmail, { teamEmail } from "@package/utils/email/sendEmail";
+import pdfGenerator from "@package/utils/pdf/pdfGenerator";
+import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
+import { createQrCode } from "../../utils/epcQr";
+import { mergePdfProcessor } from "@blueprint/shared/processors/pdf/mergePdfProcessor";
+import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface FormData {
     salutation?: string;
@@ -26,9 +27,7 @@ interface FormData {
     filenames?: string[]; // Array of uploaded file names for merging
 }
 
-export const expenseReimbursement = async (
-    data: FormData,
-): Promise<object> => {
+export const expenseReimbursement = async (data: FormData): Promise<object> => {
     try {
         const date = new Date();
         const startOfToday = new Date();
@@ -45,7 +44,9 @@ export const expenseReimbursement = async (
         }).sort({ createdAt: -1 });
 
         // Calculate new last two digits or default to "01" if no invoice found
-        const newLastTwoDigits = checkInvoiceNum ? (parseInt(checkInvoiceNum.invoiceNumber.slice(-2), 10) + 1).toString().padStart(2, "0") : "01";
+        const newLastTwoDigits = checkInvoiceNum
+            ? (parseInt(checkInvoiceNum.invoiceNumber.slice(-2), 10) + 1).toString().padStart(2, "0")
+            : "01";
 
         // delete all invoices record
         await ExpenseReimbursementInvoiceSchema.deleteMany({});
@@ -66,26 +67,32 @@ export const expenseReimbursement = async (
             ? `${data?.title} ${data?.firstName} ${data?.lastName}`
             : `${data?.firstName} ${data?.lastName}`;
 
-        const qrCode = await createEpcQrCode(parseFloat(data?.total || "0"), invoiceNumber, "", CreditorName, data?.iban);
+        const qrCode = await createQrCode({
+            paymentAmount: parseFloat(data?.total || "0"),
+            invoiceNumber,
+            BIC: "",
+            CreditorName,
+            IBAN: data?.iban,
+        });
 
-        const day = date.getDate().toString().padStart(2, '0');
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, "0");
+        const month = (date.getMonth() + 1).toString().padStart(2, "0");
         const year = date.getFullYear();
 
         const templateVariables = {
             // Keep original variables for backward compatibility
-            title: data?.title || '',
-            firstName: data?.firstName || '',
-            lastName: data?.lastName || '',
-            streetAndHouseNumber: data?.streetAndHouseNumber || '',
-            postalCode: data?.postalCode || '',
-            city: data?.city || '',
-            country: data?.country || '',
-            phoneNumber: data?.phoneNumber || '',
-            invoiceNumber: invoiceNumber || '',
-            iban: data?.iban || '',
-            statement: data.statement || '',
-            total: data.total || '',
+            title: data?.title || "",
+            firstName: data?.firstName || "",
+            lastName: data?.lastName || "",
+            streetAndHouseNumber: data?.streetAndHouseNumber || "",
+            postalCode: data?.postalCode || "",
+            city: data?.city || "",
+            country: data?.country || "",
+            phoneNumber: data?.phoneNumber || "",
+            invoiceNumber: invoiceNumber || "",
+            iban: data?.iban || "",
+            statement: data.statement || "",
+            total: data.total || "",
             qrCode: qrCode || "",
             todayDate: `${day}.${month}.${year}`,
         };
@@ -105,19 +112,22 @@ export const expenseReimbursement = async (
         // Ensure the pdfs directory exists
         const pdfDir = path.dirname(pdfFilePath);
         if (!fs.existsSync(pdfDir)) {
-            fs.mkdirSync(pdfDir, { recursive: true });
+            ensureDirectoryExists(pdfDir);
         }
 
         // Read footer template
-        const headerPath = path.join(__dirname, "../../templates/pdf/components/header/expenseReimbursementHeader.html");
-        let header = '<div></div>'; // Default empty header
+        const headerPath = path.join(
+            __dirname,
+            "../../templates/pdf/components/header/expenseReimbursementHeader.html"
+        );
+        let header = "<div></div>"; // Default empty header
         if (fs.existsSync(headerPath)) {
             header = fs.readFileSync(headerPath, "utf8");
         }
 
         // Read footer template
         const footerPath = path.join(__dirname, "../../templates/pdf/components/footer.html");
-        let footer = '<div></div>'; // Default empty footer
+        let footer = "<div></div>"; // Default empty footer
         if (fs.existsSync(footerPath)) {
             footer = fs.readFileSync(footerPath, "utf8");
         }
@@ -125,7 +135,7 @@ export const expenseReimbursement = async (
         const pdfBuffer = await pdfGenerator({ templatePath, templateVariables, footer, header });
 
         if (!pdfBuffer) {
-            throw new Error('PDF generation failed - no buffer returned');
+            throw new Error("PDF generation failed - no buffer returned");
         }
 
         // Write the PDF buffer to file
@@ -136,7 +146,9 @@ export const expenseReimbursement = async (
 
         // Handle PDF merging if additional files are provided
         if (data?.filenames && data.filenames.length > 0) {
-            const pdfPaths = data.filenames.map((filename) => path.join(__dirname, "../../public/pdfs/uploads/" + filename));
+            const pdfPaths = data.filenames.map((filename) =>
+                path.join(__dirname, "../../public/pdfs/uploads/" + filename)
+            );
             const mergedPdfPath = path.join(__dirname, `../../public/pdfs/merged_${date.getTime()}.pdf`);
             const mergedFiles = [pdfFilePath, ...pdfPaths];
 
@@ -144,7 +156,7 @@ export const expenseReimbursement = async (
             // First file (main document) should have no annotation, only uploaded files get annotations
             const filenameAnnotations = [
                 "", // No annotation for the main expense reimbursement document
-                ...data.filenames.map(filename => {
+                ...data.filenames.map((filename) => {
                     // Apply exact docs-old logic: split by underscore, remove last element, join back
                     const splitFile = filename.split("_"); // Split the file name by underscore
 
@@ -155,7 +167,7 @@ export const expenseReimbursement = async (
 
                     splitFile.pop(); // Remove the last element from the array
                     return splitFile.join("_") + ".pdf"; // Join back after removing the last part and add .pdf extension
-                })
+                }),
             ];
 
             try {
@@ -165,11 +177,11 @@ export const expenseReimbursement = async (
                     outputType: "file",
                     originalFilenameAnnotations: filenameAnnotations,
                     annotationStyle: {
-                        x: 70,           // Left margin
-                        y: 820,          // Top position (near header)
-                        fontSize: 10,    // Small, readable font size
-                        color: { r: 1, g: 0, b: 0 } // Red color for visibility
-                    }
+                        x: 70, // Left margin
+                        y: 820, // Top position (near header)
+                        fontSize: 10, // Small, readable font size
+                        color: { r: 1, g: 0, b: 0 }, // Red color for visibility
+                    },
                 });
 
                 // Update final path to use merged PDF
@@ -182,8 +194,8 @@ export const expenseReimbursement = async (
                     }
                 });
             } catch (error) {
-                console.error('Error merging PDFs:', error);
-                throw new Error(`PDF merge failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+                console.error("Error merging PDFs:", error);
+                throw new Error(`PDF merge failed: ${error instanceof Error ? error.message : "Unknown error"}`);
             }
         }
 
@@ -194,19 +206,19 @@ export const expenseReimbursement = async (
         // Send email if email address is provided and not a test
         const email = data?.emailAddress;
         if (!data?.isTest) {
-            const recipientName = `${data.salutation || ''} ${data.firstName || ''} ${data.lastName || ''}`.trim();
+            const recipientName = `${data.salutation || ""} ${data.firstName || ""} ${data.lastName || ""}`.trim();
             const subject = `Auslagenerstattungsbeleg vom ${date.getDate().toString().padStart(2, "0") + "." + (date.getMonth() + 1).toString().padStart(2, "0") + "." + date.getFullYear()}`;
 
             // Prepare template data for predefined email processor
             const emailTemplate = {
-                contentFileName: 'expenseReimbursement',
+                contentFileName: "expenseReimbursement",
                 baseData: {
                     emailSubject: subject,
                 },
                 greetingsData: {
                     recipientGreetingName: recipientName,
                 },
-                contentData: {}
+                contentData: {},
             };
 
             // Read PDF file for attachment (use final path which could be merged)
@@ -216,9 +228,9 @@ export const expenseReimbursement = async (
                 {
                     filename: path.basename(pdf_name),
                     content: pdfBuffer,
-                    contentType: 'application/pdf'
-                }
-            ]
+                    contentType: "application/pdf",
+                },
+            ];
 
             if (email) {
                 // Send email to user with BCC to team
@@ -243,7 +255,7 @@ export const expenseReimbursement = async (
         return {
             encoded_file: base64Str,
             file_name: pdf_name,
-        }
+        };
     } catch (error) {
         throw error;
     }

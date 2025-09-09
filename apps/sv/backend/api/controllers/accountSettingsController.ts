@@ -1,9 +1,6 @@
-import { Request, Response } from 'express';
-import jwt from 'jsonwebtoken';
-import * as bcrypt from 'bcryptjs';
-import { SupervisorSchema } from '../models/supervisorModel';
-import sendEmail, { teamEmail } from '../../utils/sendEmail';
-import { saveAccountSettings, getAccountSettings, getAllSupervisors } from '../services/accountSettingsService';
+import { Request, Response } from "express";
+import jwt from "jsonwebtoken";
+import { saveAccountSettings, getAccountSettings, getAllSupervisors } from "../services/accountSettingsService";
 
 export const save = async (req: Request, res: Response): Promise<Response> => {
     try {
@@ -73,4 +70,4 @@ export const getAllSupervisor = async (_: Request, res: Response): Promise<Respo
             data: error,
         });
     }
-}; 
+};
