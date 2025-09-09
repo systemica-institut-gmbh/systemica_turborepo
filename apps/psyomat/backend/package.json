@@ -34,7 +34,6 @@
         "winston": "^3.13.1",
         "winston-transport": "^4.9.0",
         "zod": "3.24.1",
-        "@blueprint/shared": "workspace:*",
         "svelte": "^4.2.19",
         "playwright-chromium": "^1.51.1"
     },
