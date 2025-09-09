@@ -74,7 +74,7 @@ export default function KontaktPage() {
 
     const validateForm = () => {
         const newErrors: Record<string, string> = {};
-        const requiredFields = ["vorname", "nachname", "telefon", "email", "kostentraeger", "standort", "leistung"];
+        const requiredFields = ["vorname", "nachname", "telefon", "email", "kostentraeger", "standort"];
 
         requiredFields.forEach((field) => {
             const error = validateField(field, formData[field as keyof typeof formData]);
@@ -110,14 +110,44 @@ export default function KontaktPage() {
         if (!validateForm()) {
             return;
         }
-
         setIsSubmitting(true);
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-        const success = Math.random() > 0.3;
-        setSubmitStatus(success ? "success" : "error");
-        setIsSubmitting(false);
 
-        if (success) {
+        // Create email body with form data
+        const emailBody = `Terminanfrage - Neue Kontaktanfrage
+
+Persönliche Daten:
+- Vorname: ${formData.vorname}
+- Nachname: ${formData.nachname}
+- Telefon: ${formData.telefon}
+- E-Mail: ${formData.email}
+
+Anfrage Details:
+- Kostenträger: ${formData.kostentraeger}
+- Gewünschter Standort: ${formData.standort}
+
+${
+    formData.nachricht
+        ? `Nachricht:
+${formData.nachricht}`
+        : ""
+}
+
+---`;
+
+        // Create mailto URL
+        const subject = encodeURIComponent("Terminanfrage - Neue Kontaktanfrage");
+        const body = encodeURIComponent(emailBody);
+        const mailtoUrl = `mailto:kontakt@rotter-kollegen.de?subject=${subject}&body=${body}`;
+
+        try {
+            // Open default email client
+            window.location.href = mailtoUrl;
+        } catch (error) {
+            console.error("Error opening mailto link:", error);
+        }
+
+        // Clear form after a short delay to allow mailto to trigger
+        setTimeout(() => {
             setFormData({
                 vorname: "",
                 nachname: "",
@@ -129,8 +159,10 @@ export default function KontaktPage() {
                 nachricht: "",
             });
             setErrors({});
-        }
+            setIsSubmitting(false);
+        }, 1000);
     };
+
     const renderContactText = (info: ContactInfo) => {
         if (info.title === "Email") {
             return (
@@ -359,41 +391,6 @@ export default function KontaktPage() {
                                         </div>
                                     </div>
 
-                                    {/* Status Messages */}
-                                    {submitStatus === "success" && (
-                                        <div
-                                            className="flex items-center gap-2 border border-green-200 bg-green-50 p-3 dark:border-green-800 dark:bg-green-950"
-                                            role="alert"
-                                            aria-live="polite"
-                                        >
-                                            <CheckCircle className="size-6 text-green-600 dark:text-green-400" />
-                                            <Text
-                                                variant="body"
-                                                weight="medium"
-                                                className="text-green-800 dark:text-green-200"
-                                            >
-                                                Nachricht erfolgreich gesendet! Wir melden uns bald bei Ihnen.
-                                            </Text>
-                                        </div>
-                                    )}
-
-                                    {submitStatus === "error" && (
-                                        <div
-                                            className="flex items-center gap-2 border border-red-200 bg-red-50 p-3 dark:border-red-800 dark:bg-red-950"
-                                            role="alert"
-                                            aria-live="polite"
-                                        >
-                                            <AlertCircle className="size-6 text-red-600 dark:text-red-400" />
-                                            <Text
-                                                variant="body"
-                                                weight="medium"
-                                                className="text-red-800 dark:text-red-200"
-                                            >
-                                                Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.
-                                            </Text>
-                                        </div>
-                                    )}
-
                                     {/* Submit Button */}
                                     <Button
                                         onClick={handleSubmit}
@@ -406,7 +403,7 @@ export default function KontaktPage() {
                                         {isSubmitting ? (
                                             <div className="flex items-center gap-4">
                                                 <div className="h-4 w-4 animate-spin border-2 border-current border-t-transparent" />
-                                                <span>NACHRICHT WIRD GESENDET...</span>
+                                                <span>E-MAIL WIRD GEÖFFNET...</span>
                                             </div>
                                         ) : (
                                             "JETZT KONTAKT AUFNEHMEN"
@@ -414,7 +411,9 @@ export default function KontaktPage() {
                                     </Button>
 
                                     <div id="submit-status" className="sr-only" aria-live="polite">
-                                        {isSubmitting ? "Formular wird übermittelt" : "Formular bereit zum Absenden"}
+                                        {isSubmitting
+                                            ? "E-Mail Programm wird geöffnet"
+                                            : "Formular bereit zum Absenden"}
                                     </div>
                                 </div>
                             </CardContent>

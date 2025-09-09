@@ -100,9 +100,17 @@ export default function TeamIdPage({ params }: Props) {
                             <Text as="p" variant="body">
                                 {member.academicDegree}
                             </Text>
-                            <Text as="p" variant="body">
-                                {member.title}
-                            </Text>
+                            {member.title.includes(",") ? (
+                                member.title.split(",").map((title, index) => (
+                                    <Text as="p" key={index} variant="body">
+                                        {title.trim()}
+                                    </Text>
+                                ))
+                            ) : (
+                                <Text as="p" variant="body">
+                                    {member.title}
+                                </Text>
+                            )}
                         </div>
                         <div className="grid gap-10 sm:grid-cols-2 sm:gap-0">
                             <div className="flex flex-col">

@@ -100,9 +100,21 @@ const TeamWithFour = ({
                                             <Text as="h3" variant="medium" weight="bold" className="uppercase">
                                                 {renderText(member.name, isGermany)}
                                             </Text>
-                                            <Text variant="muted" className="text-base leading-5">
-                                                {renderText(member.title, isGermany)}
-                                            </Text>
+                                            {member.title.includes(",") ? (
+                                                member.title.split(",").map((title, titleIndex) => (
+                                                    <Text
+                                                        key={titleIndex}
+                                                        variant="muted"
+                                                        className="text-base leading-5"
+                                                    >
+                                                        {renderText(title.trim(), isGermany)}
+                                                    </Text>
+                                                ))
+                                            ) : (
+                                                <Text variant="muted" className="text-base leading-5">
+                                                    {renderText(member.title, isGermany)}
+                                                </Text>
+                                            )}
                                         </Link>
                                         <Link href={`standort/${member.location.toLowerCase()}`}>
                                             <Text variant="muted" className="text-base leading-5">

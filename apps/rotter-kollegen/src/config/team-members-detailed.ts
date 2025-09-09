@@ -2,14 +2,14 @@ const teamMembers = [
     {
         id: "dominik-rotter",
         name: "Dominik Rotter",
-        academicDegree: "M.Sc.",
-        title: "Psychologischer Psychotherapeut<br> Stellvertretender Vorsitzender der Kreispsychotherapeutenschaft Ulm",
+        academicDegree: "M. Sc.",
+        title: "Psychologischer Psychotherapeut, Stellvertretender Vorsitzender der Kreispsychotherapeutenschaft Ulm",
         locations: ["Rotter & Kollegen", "Münsterplatz 40", "89077 Ulm"],
         locationId: "ulm",
         locationNavigation: "https://www.google.com/maps/place/M%C3%BCnsterplatz+40%2C+89077+Ulm",
         image: "/providers/dominik-rotter.webp",
         telephone: "+49 731 718 862 50",
-        mail: "kontakt@rotter-kollegen.de",
+        mail: "d.rotter@rotter-kollegen.de",
         description:
             "Psychotherapie bedeutet für mich Anderen dabei zu helfen, heilsame Erfahrungen zu machen und individuelle Freiheiten und eigene Ressourcen zu gewinnen und (wieder-) zu entdecken.",
         languages: ["Deutsch", "Englisch"],
@@ -58,7 +58,7 @@ const teamMembers = [
         locationNavigation: "https://www.google.com/maps/place/Martin-Luther-Stra%C3%9Fe+22%2C+70372+Stuttgart",
         image: "/providers/tonino-jahn.webp",
         telephone: "+49 731 718 862 50",
-        mail: "kontakt@rotter-kollegen.de",
+        mail: "t.jahn@rotter-kollegen.de",
         description:
             "Psychotherapie bedeutet für mich, Menschen wertschätzend zu begegnen, diese zu begleiten, um Herausforderungen aus einer anderen Perspektive zu sehen und dabei zu unterstützen neue Lösungswege zu finden. Gleichzeitig Halt und Stabilität zu geben, bei Bedarf aus alten Routinen auszubrechen und die Möglichkeit zu eröffnen, heilsame Erfahrungen zu machen. Vorrangig mit dem Ziel (wieder-)entdeckte Ressourcen eigenständig nutzbar zu machen, um gestärkt in die Gegenwart und Zukunft gehen zu können.",
         languages: ["Deutsch", "Englisch"],
@@ -99,14 +99,14 @@ const teamMembers = [
     {
         id: "fabian-neuchel",
         name: "Fabian Neuchel",
-        academicDegree: "M.Sc.",
+        academicDegree: "M. Sc.",
         title: "Systemischer Experte",
         locations: ["Rotter & Kollegen", "Ettlinger Str. 59", "76137 Karlsruhe"],
         locationId: "karlsruhe",
         locationNavigation: "https://www.google.com/maps/place/Ettlinger+Str.+59%2C+76137+Karlsruhe",
         image: "/providers/fabian-neuchel.webp",
         telephone: "+49 731 718 862 50",
-        mail: "kontakt@rotter-kollegen.de",
+        mail: "f.neuchel@rotter-kollegen.de",
         description:
             "Psychotherapie bedeutet für mich Menschen zu begleiten, alternative Möglichkeitsräume und Lösungsansätze zu explorieren, in welchem Sie neue und heilsame Fühl-, Denk-, und Verhaltensmuster erfahren dürfen. Als Hilfe zur Selbsthilfe, die so kurz wie möglich und so lange wie nötig, ganz im Sinne ihres Anliegens und Auftrages, andauern wird.",
         languages: ["Deutsch", "Englisch"],
