@@ -71,8 +71,8 @@ function FooterBanner({ title, boosterKeywords = [], links = [] }: FooterBannerP
                         </h4>
                     </div>
 
-                    {/* Image positioned absolutely at bottom right - sits on footer */}
-                    <div className="absolute bottom-0 right-6 hidden h-[24rem] translate-y-32 md:right-12 md:h-[26rem] md:translate-y-36 lg:right-16 lg:h-[28rem] lg:translate-y-40 xl:right-24 xl:block xl:h-[32rem] xl:translate-y-44">
+                    {/* Image positioned absolutely at bottom right - moved up slightly to hover more in green region */}
+                    <div className="absolute bottom-0 right-6 hidden h-[24rem] translate-y-24 md:right-12 md:h-[26rem] md:translate-y-28 lg:right-16 lg:h-[28rem] lg:translate-y-32 xl:right-24 xl:block xl:h-[32rem] xl:translate-y-36">
                         <picture>
                             <source srcSet="/footerbanner/terminvereinbarung-psychotherapie.avif" type="image/avif" />
                             <source srcSet="/footerbanner/terminvereinbarung-psychotherapie.webp" type="image/webp" />
