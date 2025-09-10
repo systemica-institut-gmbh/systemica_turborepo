@@ -3,7 +3,7 @@ export const teamMembers = [
         id: "dominik-rotter",
         name: "Dominik Rotter, M. Sc.",
         namen: "Dominik Rotter",
-        title: "Psychologischer Psychotherapeut, Stellvertretender Vorsitzender der Kreispsychotherapeutenschaft Ulm",
+        title: "Psychologischer Psychotherapeut",
         location: "Ulm",
         image: "/providers/dominik-rotter",
         imageAvif: "/providers/dominik-rotter.avif",
