@@ -51,7 +51,7 @@ const teamMembers = [
     {
         id: "tonino-jahn",
         name: "Tonino Jahn",
-        academicDegree: "M. A.",
+        academicDegree: "M. Sc.",
         title: "Psychologischer Psychotherapeut",
         locations: ["Rotter & Kollegen", "Martin-Luther-Straße 22", "70372 Stuttgart"],
         locationId: "stuttgart",
@@ -99,7 +99,7 @@ const teamMembers = [
     {
         id: "fabian-neuchel",
         name: "Fabian Neuchel",
-        academicDegree: "M. Sc.",
+        academicDegree: "M. A.",
         title: "Systemischer Experte",
         locations: ["Rotter & Kollegen", "Ettlinger Str. 59", "76137 Karlsruhe"],
         locationId: "karlsruhe",
