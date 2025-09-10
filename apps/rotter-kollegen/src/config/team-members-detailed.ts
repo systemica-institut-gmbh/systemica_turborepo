@@ -3,7 +3,7 @@ const teamMembers = [
         id: "dominik-rotter",
         name: "Dominik Rotter",
         academicDegree: "M. Sc.",
-        title: "Psychologischer Psychotherapeut, Stellvertretender Vorsitzender der Kreispsychotherapeutenschaft Ulm",
+        title: "Psychologischer Psychotherapeut",
         locations: ["Rotter & Kollegen", "Münsterplatz 40", "89077 Ulm"],
         locationId: "ulm",
         locationNavigation: "https://www.google.com/maps/place/M%C3%BCnsterplatz+40%2C+89077+Ulm",
@@ -15,6 +15,7 @@ const teamMembers = [
         languages: ["Deutsch", "Englisch"],
         qualifications: [
             "Approbation als Psychologischer Psychotherapeut",
+            "Stellvertretender Vorsitzender der Kreispsychotherapeutenschaft Ulm",
             "Master of Science in Psychologie",
             "Fachkunde in Verhaltenstherapie",
             "Leitung Ulm",
