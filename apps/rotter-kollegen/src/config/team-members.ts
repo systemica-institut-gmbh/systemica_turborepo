@@ -11,9 +11,9 @@ export const teamMembers = [
     },
     {
         id: "tonino-jahn",
-        name: "Tonino Jahn, M. A.",
+        name: "Tonino Jahn, M. Sc.",
         namen: "Tonino Jahn",
-        title: "Psychologische Psychotherapeutin",
+        title: "Psychologische Psychotherapeut",
         location: "Stuttgart",
         image: "/providers/tonino-jahn",
         imageAvif: "/providers/tonino-jahn.avif",
@@ -21,7 +21,7 @@ export const teamMembers = [
     },
     {
         id: "fabian-neuchel",
-        name: "Fabian Neuchel, M. Sc.",
+        name: "Fabian Neuchel, M. A.",
         namen: "Fabian Neuchel",
         title: "Systemischer Experte",
         location: "Karlsruhe",
