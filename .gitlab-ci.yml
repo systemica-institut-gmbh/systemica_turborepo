@@ -34,7 +34,7 @@ deploy_to_argocd:
   stage: deploy
   image: ubuntu:22.04
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "production"'
     - if: '$CI_COMMIT_BRANCH == "staging"'
     - when: never 
 
@@ -50,7 +50,14 @@ deploy_to_argocd:
     - cd gitops
     - git checkout main
     - echo "$(git rev-parse --abbrev-ref HEAD)"
-    - cd k8s/blueprint_turborepo/rotter-kollegen/overlays/staging
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "staging" ]; then
+        cd k8s/blueprint_turborepo/rotter-kollegen/overlays/staging
+      elif [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        cd k8s/blueprint_turborepo/rotter-kollegen/overlays/production
+      else
+        exit 1
+      fi
     - yq eval ".spec.template.spec.containers[0].image = \"registry.rrfo.de/rrfoorg/dev/blueprint-turborepo/blueprint_turborepo:${TAG}\"" -i deployment-patch.yaml
     - git add deployment-patch.yaml
     - git commit -m "staging-deployment"
