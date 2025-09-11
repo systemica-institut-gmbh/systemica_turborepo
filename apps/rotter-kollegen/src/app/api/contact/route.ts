@@ -46,8 +46,7 @@ ${nachricht}`
         // Send email
         await transporter.sendMail({
             from: "email-configuration@psyomat.de",
-            // to: "kontakt@rotter-kollegen.de",
-            to: "sandydasari977@gmail.com",
+            to: "kontakt@rotter-kollegen.de",
             subject: emailSubject,
             text: emailBody,
         });
