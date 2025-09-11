@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, CheckCircle, Mail, MessagesSquare, Phone, ChevronDown } from "lucide-react";
+import { AlertCircle, CheckCircle, Mail, MessagesSquare, Phone, ChevronDown, Loader2 } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@repo/ui-shadcn/button";
@@ -110,57 +110,44 @@ export default function KontaktPage() {
         if (!validateForm()) {
             return;
         }
+
         setIsSubmitting(true);
-
-        // Create email body with form data
-        const emailBody = `Terminanfrage - Neue Kontaktanfrage
-
-Persönliche Daten:
-- Vorname: ${formData.vorname}
-- Nachname: ${formData.nachname}
-- Telefon: ${formData.telefon}
-- E-Mail: ${formData.email}
-
-Anfrage Details:
-- Kostenträger: ${formData.kostentraeger}
-- Gewünschter Standort: ${formData.standort}
-
-${
-    formData.nachricht
-        ? `Nachricht:
-${formData.nachricht}`
-        : ""
-}
-
----`;
-
-        // Create mailto URL
-        const subject = encodeURIComponent("Terminanfrage - Neue Kontaktanfrage");
-        const body = encodeURIComponent(emailBody);
-        const mailtoUrl = `mailto:kontakt@rotter-kollegen.de?subject=${subject}&body=${body}`;
+        setSubmitStatus("idle");
 
         try {
-            // Open default email client
-            window.location.href = mailtoUrl;
-        } catch (error) {
-            console.error("Error opening mailto link:", error);
-        }
-
-        // Clear form after a short delay to allow mailto to trigger
-        setTimeout(() => {
-            setFormData({
-                vorname: "",
-                nachname: "",
-                telefon: "",
-                email: "",
-                kostentraeger: "",
-                standort: "",
-                leistung: "",
-                nachricht: "",
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData),
             });
-            setErrors({});
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                setSubmitStatus("success");
+                // Clear form on success
+                setFormData({
+                    vorname: "",
+                    nachname: "",
+                    telefon: "",
+                    email: "",
+                    kostentraeger: "",
+                    standort: "",
+                    leistung: "",
+                    nachricht: "",
+                });
+                setErrors({});
+            } else {
+                setSubmitStatus("error");
+            }
+        } catch (error) {
+            console.error("Error submitting form:", error);
+            setSubmitStatus("error");
+        } finally {
             setIsSubmitting(false);
-        }, 1000);
+        }
     };
 
     const renderContactText = (info: ContactInfo) => {
@@ -207,6 +194,22 @@ ${formData.nachricht}`
                         <Card className="border-0 bg-transparent shadow-none" id="contact-form">
                             <CardContent className="p-0 text-left">
                                 <div className="space-y-10">
+                                    {/* Success/Error Messages */}
+                                    {submitStatus === "success" && (
+                                        <div className="flex items-center gap-2 rounded-md bg-green-50 p-4 text-green-700">
+                                            <CheckCircle className="size-5" />
+                                            <Text variant="body">Ihre Nachricht wurde erfolgreich versendet!</Text>
+                                        </div>
+                                    )}
+                                    {submitStatus === "error" && (
+                                        <div className="flex items-center gap-2 rounded-md bg-red-50 p-4 text-red-700">
+                                            <AlertCircle className="size-5" />
+                                            <Text variant="body">
+                                                Fehler beim Versenden. Bitte versuchen Sie es erneut.
+                                            </Text>
+                                        </div>
+                                    )}
+
                                     {/* Personal Information Section */}
                                     <div className="space-y-8">
                                         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -402,8 +405,8 @@ ${formData.nachricht}`
                                     >
                                         {isSubmitting ? (
                                             <div className="flex items-center gap-4">
-                                                <div className="h-4 w-4 animate-spin border-2 border-current border-t-transparent" />
-                                                <span>E-MAIL WIRD GEÖFFNET...</span>
+                                                <Loader2 className="h-4 w-4 animate-spin" />
+                                                <span>E-MAIL WIRD VERSENDET...</span>
                                             </div>
                                         ) : (
                                             "JETZT KONTAKT AUFNEHMEN"
@@ -412,8 +415,12 @@ ${formData.nachricht}`
 
                                     <div id="submit-status" className="sr-only" aria-live="polite">
                                         {isSubmitting
-                                            ? "E-Mail Programm wird geöffnet"
-                                            : "Formular bereit zum Absenden"}
+                                            ? "E-Mail wird versendet"
+                                            : submitStatus === "success"
+                                              ? "E-Mail erfolgreich versendet"
+                                              : submitStatus === "error"
+                                                ? "Fehler beim Versenden"
+                                                : "Formular bereit zum Absenden"}
                                     </div>
                                 </div>
                             </CardContent>
