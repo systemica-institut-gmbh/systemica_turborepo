@@ -8,6 +8,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@repo/ui-shadcn/card";
 import { Input } from "@repo/ui-shadcn/input";
 import { Textarea } from "@repo/ui-shadcn/text-area";
 import { Heading, Text } from "@/components/ui/typography";
+import type { Metadata } from "next";
+import { createMetadata } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
 
 interface ContactInfo {
     icon: React.ReactNode;
@@ -37,6 +40,34 @@ const contactInfo: ContactInfo[] = [
         href: "tel:+4973171886250",
     },
 ];
+export const metadata: Metadata = createMetadata({
+    title: "Terminvereinbarung - Schnelle Psychotherapie Termine",
+    description:
+        "Vereinbaren Sie schnell und unkompliziert einen Termin für private Psychotherapie in Ulm, Stuttgart oder Karlsruhe. Rufen Sie uns an oder schreiben Sie uns.",
+    canonical: `${seoConfig.siteUrl}/terminvereinbarung`,
+    openGraph: {
+        title: "Terminvereinbarung - Rotter & Kollegen",
+        description:
+            "Vereinbaren Sie schnell einen Termin für private Psychotherapie in Ulm, Stuttgart oder Karlsruhe.",
+        type: "website",
+    },
+    structuredData: [
+        {
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            "@id": `${seoConfig.siteUrl}/terminvereinbarung#contactpage`,
+            url: `${seoConfig.siteUrl}/terminvereinbarung`,
+            name: "Terminvereinbarung - Rotter & Kollegen",
+            description: "Kontaktseite für Terminvereinbarungen",
+            isPartOf: {
+                "@id": `${seoConfig.siteUrl}#website`,
+            },
+            mainEntity: {
+                "@id": `${seoConfig.siteUrl}#organization`,
+            },
+        },
+    ],
+});
 
 export default function KontaktPage() {
     const [formData, setFormData] = useState({

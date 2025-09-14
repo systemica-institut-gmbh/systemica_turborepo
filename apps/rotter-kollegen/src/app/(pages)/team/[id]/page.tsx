@@ -13,6 +13,9 @@ import { Heading, Text } from "@/components/ui/typography";
 import { cn } from "@repo/utils";
 import MobileMemberDetail from "@/components/team/mobile-member-detail";
 import MobileTeamSidebar from "@/components/team/mobile-team-sidebar";
+import type { Metadata } from "next";
+import { createMetadata, generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
 
 interface TeamMember {
     id: string;
@@ -23,11 +26,115 @@ interface TeamMember {
     location: string;
 }
 
+// Fix the Props interface to match Next.js App Router pattern
 interface Props {
+    params: { id: string }; // Remove Promise wrapper for metadata generation
+    searchParams: { [key: string]: string | string[] | undefined };
+}
+
+// Update the generateMetadata function
+export const generateMetadata = generateMetadataFactory(async ({ params, searchParams }: Props) => {
+    // Access id directly since we removed Promise wrapper
+    const member = teamMembers.find((m) => m.id === params.id); // Fix: use params.id instead of params.slug
+
+    if (!member) {
+        return {
+            title: "Team Member Not Found",
+            description: "The requested team member could not be found.",
+        };
+    }
+
+    const title = `${member.namen} - ${member.title} in ${member.location}`;
+    const description = `${member.namen} ist ${member.title} bei Rotter & Kollegen in ${member.location}. Professionelle Psychotherapie mit langjähriger Erfahrung.`;
+    const canonical = `${seoConfig.siteUrl}/team/${params.id}`; // Fix: use params.id
+
+    return {
+        title,
+        description,
+        canonical,
+        openGraph: {
+            title,
+            description,
+            type: "website",
+            ...(member.imageWebp && {
+                images: [
+                    {
+                        url: `${seoConfig.siteUrl}${member.imageWebp}`,
+                        width: 400,
+                        height: 400,
+                        alt: member.namen,
+                    },
+                ],
+            }),
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+        },
+        structuredData: [
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "@id": `${canonical}#person`,
+                name: member.namen,
+                jobTitle: member.title,
+                description: description,
+                worksFor: {
+                    "@id": `${seoConfig.siteUrl}#organization`,
+                },
+                workLocation: {
+                    "@type": "Place",
+                    name: member.location,
+                    address: {
+                        "@type": "PostalAddress",
+                        addressLocality: member.location,
+                        addressCountry: "DE",
+                    },
+                },
+                ...(member.imageWebp && {
+                    image: `${seoConfig.siteUrl}${member.imageWebp}`,
+                }),
+                hasCredential: [
+                    {
+                        "@type": "EducationalOccupationalCredential",
+                        credentialCategory: "Approbierter Psychotherapeut",
+                    },
+                ],
+                knowsAbout: ["Psychotherapie", "Beratung", "Coaching"],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: "Home",
+                        item: seoConfig.siteUrl,
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: "Team",
+                        item: `${seoConfig.siteUrl}/team`,
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 3,
+                        name: member.namen,
+                        item: canonical,
+                    },
+                ],
+            },
+        ],
+    };
+});
+interface ComponentProps {
     params: Promise<{ id: string }>;
 }
 
-export default function TeamIdPage({ params }: Props) {
+export default function TeamIdPage({ params }: ComponentProps) {
     const { id } = use(params);
     const [showMemberDetail, setShowMemberDetail] = useState(false);
     const [selectedMemberId, setSelectedMemberId] = useState(id);

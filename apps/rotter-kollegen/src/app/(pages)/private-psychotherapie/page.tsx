@@ -1,11 +1,42 @@
 import React from "react";
-
+import { Metadata } from "next";
+import { createMetadata } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import { Heading } from "@/components/ui/typography";
 import { services } from "@/config/services";
 
 import Content from "@/components/shared/content";
+export const metadata: Metadata = createMetadata({
+    title: "Private Psychotherapie ohne Wartezeit",
+    description:
+        "Private Psychotherapie in Ulm, Stuttgart & Karlsruhe. Schnelle Termine ohne Wartezeit. Professionelle Behandlung durch approbierte Psychotherapeuten.",
+    canonical: `${seoConfig.siteUrl}/private-psychotherapie`,
+    openGraph: {
+        title: "Private Psychotherapie - Rotter & Kollegen",
+        description: "Private Psychotherapie ohne Wartezeit in Ulm, Stuttgart & Karlsruhe.",
+        type: "website",
+    },
+    structuredData: [
+        {
+            "@context": "https://schema.org",
+            "@type": "MedicalBusiness",
+            name: seoConfig.businessInfo.name,
+            description: seoConfig.businessInfo.description,
+            url: seoConfig.siteUrl,
+            telephone: seoConfig.businessInfo.telephone,
+            email: seoConfig.businessInfo.email,
+            address: seoConfig.businessInfo.locations.map((location) => ({
+                "@type": "PostalAddress",
+                streetAddress: location.address.split(",")[0],
+                addressLocality: location.name,
+                addressCountry: "DE",
+            })),
+            medicalSpecialty: ["Psychotherapy", "Mental Health Counseling"],
+        },
+    ],
+});
 
 export default function PrivatePsychotherapie() {
     const serviceData = services["private-psychotherapie"];

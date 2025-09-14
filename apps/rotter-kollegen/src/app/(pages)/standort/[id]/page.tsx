@@ -11,28 +11,85 @@ import { openingHours } from "@/config/opening-hours";
 import { contactUs } from "@/config/contact-us";
 import { Heading, Text } from "@/components/ui/typography";
 import { teamMembers } from "@/config/team-members";
+import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
+import { generateLocationMeta, generateLocalBusinessSchema } from "@/lib/seo-utils";
 
 interface Props {
     params: Promise<{ id: string }>;
     searchParams: Promise<{ memberId?: string }>;
 }
+interface LocationPageProps {
+    params: { location: string };
+}
+interface MetadataProps {
+    params: { id: string }; // For metadata generation (synchronous)
+    searchParams: { [key: string]: string | string[] | undefined };
+}
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-    const { id } = await params;
-    const location = getLocationById(id);
+interface ComponentProps {
+    params: Promise<{ id: string }>; // For component (async)
+    searchParams: Promise<{ memberId?: string }>;
+}
 
-    if (!location) {
-        notFound();
+export const generateMetadata = generateMetadataFactory(async ({ params }: MetadataProps) => {
+    const locationName = params.id; // Use id instead of location
+    const validLocations = ["ulm", "stuttgart", "karlsruhe"];
+
+    if (!validLocations.includes(locationName.toLowerCase())) {
+        return {
+            title: "Standort nicht gefunden",
+            description: "Der angeforderte Standort konnte nicht gefunden werden.",
+        };
     }
 
+    const capitalizedLocation = locationName.charAt(0).toUpperCase() + locationName.slice(1);
+    const meta = generateLocationMeta(capitalizedLocation);
+    const localBusinessSchema = generateLocalBusinessSchema(capitalizedLocation);
+
     return {
-        title: {
-            default: `${location.name} | Rotter Kollegen`,
-            template: "Rotter Kollegen",
-        },
-        description: `Besuchen Sie Rotter & Kollegen in ${location.name}, Deutschland. Unser Büro befindet sich in zentraler Lage: ${location.address.join(", ") + ", Deutschland"}. Entdecken Sie unsere fachkundigen Rechts- und Unternehmensberatungsdienste, speziell zugeschnitten auf den deutschen Markt. Kontaktieren Sie uns für professionelle Beratung in ${location.name}.`,
+        ...meta,
+        structuredData: localBusinessSchema
+            ? [
+                  localBusinessSchema,
+                  {
+                      "@context": "https://schema.org",
+                      "@type": "WebPage",
+                      "@id": `${meta.canonical}#webpage`,
+                      url: meta.canonical,
+                      name: meta.title,
+                      description: meta.description,
+                      isPartOf: {
+                          "@id": `${seoConfig.siteUrl}#website`,
+                      },
+                      breadcrumb: {
+                          "@type": "BreadcrumbList",
+                          itemListElement: [
+                              {
+                                  "@type": "ListItem",
+                                  position: 1,
+                                  name: "Home",
+                                  item: seoConfig.siteUrl,
+                              },
+                              {
+                                  "@type": "ListItem",
+                                  position: 2,
+                                  name: "Standorte",
+                                  item: `${seoConfig.siteUrl}/standorte`,
+                              },
+                              {
+                                  "@type": "ListItem",
+                                  position: 3,
+                                  name: capitalizedLocation,
+                                  item: meta.canonical,
+                              },
+                          ],
+                      },
+                  },
+              ]
+            : [],
     };
-}
+});
 
 async function page({ params, searchParams }: Props) {
     const { id } = await params;
