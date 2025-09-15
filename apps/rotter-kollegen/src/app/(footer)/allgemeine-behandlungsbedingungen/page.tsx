@@ -193,14 +193,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                         (2)
                                     </Text>
                                     <Text variant="body" className="hyphens-auto break-words">
-                                        im Rahmen unseres Portals unter{" "}
-                                        <Link
-                                            href="/patientinnenportal"
-                                            className="text-secondary break-words font-medium hover:opacity-70"
-                                        >
-                                            https://www.systemica-ambulanz.de/patientinnenportal
-                                        </Link>
-                                        , insbesondere zur Aufnahme einer Behandlung sowie zur regelmäßigen
+                                        im Rahmen unseres Portals, insbesondere zur Aufnahme einer Behandlung sowie zur regelmäßigen
                                         Fragebogentestung mit unserer Plattform Psyscreen®;
                                     </Text>
                                 </div>
