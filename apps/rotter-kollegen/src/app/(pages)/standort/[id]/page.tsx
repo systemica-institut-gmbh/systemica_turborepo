@@ -11,28 +11,101 @@ import { openingHours } from "@/config/opening-hours";
 import { contactUs } from "@/config/contact-us";
 import { Heading, Text } from "@/components/ui/typography";
 import { teamMembers } from "@/config/team-members";
+import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
 
 interface Props {
     params: Promise<{ id: string }>;
     searchParams: Promise<{ memberId?: string }>;
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-    const { id } = await params;
+export const generateMetadata = generateMetadataFactory(async ({ params }) => {
+    // Await params before accessing properties
+    const resolvedParams = await params;
+    const id = Array.isArray(resolvedParams.id) ? resolvedParams.id[0] : resolvedParams.id;
     const location = getLocationById(id);
 
     if (!location) {
-        notFound();
+        return {
+            title: "Location Not Found",
+            description: "The requested location could not be found.",
+        };
     }
 
+    const title = `Rotter & Kollegen Standort ${location.name}`;
+    const description = `Besuchen Sie Rotter & Kollegen in ${location.name}. Unser Standort befindet sich in zentraler Lage: ${location.address.join(", ")}. Professionelle private Psychotherapie, Beratung und Coaching in ${location.name}.`;
+    const canonical = `${seoConfig.siteUrl}/standort/${resolvedParams.id}`;
+
     return {
-        title: {
-            default: `${location.name} | Rotter Kollegen`,
-            template: "Rotter Kollegen",
+        title,
+        description,
+        canonical,
+        openGraph: {
+            title,
+            description,
+            type: "website",
+            url: canonical,
+            images: [
+                {
+                    url: `${seoConfig.siteUrl}${location.image}`,
+                    width: 800,
+                    height: 600,
+                    alt: `Rotter & Kollegen Standort ${location.name}`,
+                },
+            ],
         },
-        description: `Besuchen Sie Rotter & Kollegen in ${location.name}, Deutschland. Unser Büro befindet sich in zentraler Lage: ${location.address.join(", ") + ", Deutschland"}. Entdecken Sie unsere fachkundigen Rechts- und Unternehmensberatungsdienste, speziell zugeschnitten auf den deutschen Markt. Kontaktieren Sie uns für professionelle Beratung in ${location.name}.`,
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+        },
+        structuredData: [
+            {
+                "@context": "https://schema.org",
+                "@type": "Place",
+                "@id": `${canonical}#place`,
+                name: `Rotter & Kollegen ${location.name}`,
+                description: description,
+                address: {
+                    "@type": "PostalAddress",
+                    streetAddress: location.address[0],
+                    addressLocality: location.name,
+                    addressCountry: "DE",
+                },
+                telephone: seoConfig.businessInfo.telephone,
+                url: canonical,
+                image: `${seoConfig.siteUrl}${location.image}`,
+                openingHours: ["Mo-Fr 08:00-18:00", "Sa 09:00-13:00"],
+                priceRange: "€€€",
+                paymentAccepted: ["private insurance", "self-pay"],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: "Home",
+                        item: seoConfig.siteUrl,
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: "Standorte",
+                        item: `${seoConfig.siteUrl}/standort`,
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 3,
+                        name: location.name,
+                        item: canonical,
+                    },
+                ],
+            },
+        ],
     };
-}
+});
 
 async function page({ params, searchParams }: Props) {
     const { id } = await params;

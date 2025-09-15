@@ -1,8 +1,236 @@
 import Link from "next/link";
+import { Metadata } from "next";
 import { Heading, Text } from "@/components/ui/typography";
 import { Mail, Phone } from "lucide-react";
 import IconLink from "@/components/ui/icon-link";
 import NavLink from "@/components/ui/nav-link";
+import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
+
+export const generateMetadata = generateMetadataFactory(async () => {
+    const title = "Impressum | Rechtliche Angaben | Rotter & Kollegen";
+    const description =
+        "Impressum und rechtliche Angaben zu Rotter & Kollegen - Systemica Institut GmbH. Vollständige Geschäftsinformationen, Kontaktdaten und gesetzliche Pflichtangaben.";
+    const canonical = `${seoConfig.siteUrl}/impressum`;
+
+    return {
+        title,
+        description,
+        canonical,
+        robots: "index, follow",
+        openGraph: {
+            title,
+            description,
+            type: "website",
+            url: canonical,
+        },
+        twitter: {
+            card: "summary",
+            title,
+            description,
+        },
+        structuredData: [
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": `${canonical}#webpage`,
+                url: canonical,
+                name: title,
+                description: description,
+                isPartOf: {
+                    "@type": "WebSite",
+                    url: seoConfig.siteUrl,
+                    name: seoConfig.businessInfo.name,
+                },
+                about: {
+                    "@type": "Thing",
+                    name: "Legal Notice",
+                    description: "Legal imprint and business information as required by German law",
+                },
+                publisher: {
+                    "@type": "Organization",
+                    name: "Systemica Institut GmbH",
+                    url: seoConfig.siteUrl,
+                },
+                dateModified: new Date().toISOString(),
+                inLanguage: "de-DE",
+                genre: "Legal Notice",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "@id": `${seoConfig.siteUrl}#organization`,
+                name: "Systemica Institut GmbH",
+                alternateName: "Rotter & Kollegen",
+                legalName: "Systemica Institut GmbH",
+                url: seoConfig.siteUrl,
+                telephone: "+49 731 718 862 50",
+                email: "kontakt@rotter-kollegen.de",
+                address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "Einsteinstraße 35",
+                    addressLocality: "Ulm",
+                    postalCode: "89077",
+                    addressCountry: "DE",
+                    addressRegion: "Baden-Württemberg",
+                },
+                foundingLocation: {
+                    "@type": "Place",
+                    name: "Ulm",
+                    address: {
+                        "@type": "PostalAddress",
+                        addressLocality: "Ulm",
+                        addressCountry: "DE",
+                    },
+                },
+                founder: {
+                    "@type": "Person",
+                    name: "Patrick Rotter",
+                    jobTitle: "Geschäftsführer",
+                },
+                employee: [
+                    {
+                        "@type": "Person",
+                        name: "Patrick Rotter",
+                        jobTitle: "Geschäftsführer",
+                    },
+                ],
+                serviceType: "Private Psychotherapy",
+                areaServed: [
+                    {
+                        "@type": "City",
+                        name: "Stuttgart",
+                    },
+                    {
+                        "@type": "City",
+                        name: "Karlsruhe",
+                    },
+                    {
+                        "@type": "City",
+                        name: "Ulm",
+                    },
+                ],
+                duns: "739461", // Handelsregister number
+                taxID: "DE328932264", // VAT ID
+                vatID: "DE328932264",
+                leiCode: "HRB 739461",
+                naics: "621330", // Mental Health and Substance Abuse Centers
+                memberOf: {
+                    "@type": "ProfessionalService",
+                    name: "Landespsychotherapeutenkammer Baden-Württemberg",
+                    description: "State Chamber for Psychological Psychotherapists Baden-Württemberg",
+                    address: {
+                        "@type": "PostalAddress",
+                        streetAddress: "Jägerstr. 40",
+                        addressLocality: "Stuttgart",
+                        postalCode: "70174",
+                        addressCountry: "DE",
+                    },
+                    telephone: "+49 711 67 44 70 0",
+                    email: "info@lpk-bw.de",
+                },
+                hasCredential: [
+                    {
+                        "@type": "EducationalOccupationalCredential",
+                        name: "Approbierte Psychologische Psychotherapeuten",
+                        description: "Licensed Psychological Psychotherapists",
+                        recognizedBy: {
+                            "@type": "Country",
+                            name: "Germany",
+                        },
+                    },
+                    {
+                        "@type": "EducationalOccupationalCredential",
+                        name: "Fachpsychotherapeuten",
+                        description: "Specialist Psychotherapists",
+                        recognizedBy: {
+                            "@type": "Country",
+                            name: "Germany",
+                        },
+                    },
+                ],
+                contactPoint: {
+                    "@type": "ContactPoint",
+                    telephone: "+49 731 718 862 50",
+                    email: "kontakt@rotter-kollegen.de",
+                    contactType: "customer service",
+                    availableLanguage: ["de", "en"],
+                },
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "MedicalBusiness",
+                "@id": `${canonical}#medicalbusiness`,
+                name: "Rotter & Kollegen",
+                description: "Private psychotherapy practice offering psychological therapy, counseling and coaching",
+                url: seoConfig.siteUrl,
+                telephone: "+49 731 718 862 50",
+                email: "kontakt@rotter-kollegen.de",
+                address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "Einsteinstraße 35",
+                    addressLocality: "Ulm",
+                    postalCode: "89077",
+                    addressCountry: "DE",
+                },
+                medicalSpecialty: ["Psychotherapy", "Clinical Psychology", "Counseling Psychology"],
+                paymentAccepted: ["private insurance", "self-pay"],
+                currenciesAccepted: "EUR",
+                priceRange: "€€€",
+                serviceType: "Private Healthcare",
+                hasPolicy: [
+                    {
+                        "@type": "PrivacyPolicy",
+                        url: `${seoConfig.siteUrl}/datenschutz`,
+                    },
+                    {
+                        "@type": "TermsOfService",
+                        url: `${seoConfig.siteUrl}/allgemeine-behandlungsbedingungen`,
+                    },
+                ],
+                isAccreditedBy: {
+                    "@type": "Organization",
+                    name: "Landespsychotherapeutenkammer Baden-Württemberg",
+                },
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "LegalService",
+                "@id": `${canonical}#legalservice`,
+                name: "Legal Imprint",
+                description: "Mandatory legal information for German business websites",
+                provider: {
+                    "@type": "Organization",
+                    name: "Systemica Institut GmbH",
+                },
+                applicableJurisdiction: {
+                    "@type": "Country",
+                    name: "Germany",
+                },
+                serviceType: "Legal Compliance",
+                category: "Business Information Disclosure",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: "Home",
+                        item: seoConfig.siteUrl,
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: "Impressum",
+                        item: canonical,
+                    },
+                ],
+            },
+        ],
+    };
+});
 
 export default function ImpressumPage() {
     return (
