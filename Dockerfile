@@ -12,7 +12,8 @@ COPY . .
 # Install dependencies with pnpm
 RUN pnpm install --filter rotter-kollegen
 #  Build the project
-RUN pnpm build --filter rotter-kollegen
+#RUN pnpm build --filter rotter-kollegen
+RUN pnpm build:rotter-kollegen
 
 #  Expose the port used by rotter-kollegen
 EXPOSE 3000
