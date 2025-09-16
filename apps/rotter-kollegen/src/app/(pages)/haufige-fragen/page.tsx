@@ -1,8 +1,10 @@
 import React from "react";
-
+import { Metadata } from "next";
 import Content from "@/components/shared/content";
 import { Heading } from "@/components/ui/typography";
 import { services } from "@/config/services";
+import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
 
 interface ContentItem {
     type: "text";
@@ -13,6 +15,147 @@ interface Section {
     title: string;
     content: ContentItem[];
 }
+
+export const generateMetadata = generateMetadataFactory(async () => {
+    const title = "Häufige Fragen zur Psychotherapie | Rotter & Kollegen";
+    const description =
+        "Antworten auf häufig gestellte Fragen zur privaten Psychotherapie, Beratung und Coaching. Informationen zu Ablauf, Kosten und Terminen bei Rotter & Kollegen.";
+    const canonical = `${seoConfig.siteUrl}/haufige-fragen`;
+
+    return {
+        title,
+        description,
+        canonical,
+        openGraph: {
+            title,
+            description,
+            type: "website",
+            url: canonical,
+            images: [
+                {
+                    url: `${seoConfig.siteUrl}/pages/haufige-fragen.webp`,
+                    width: 800,
+                    height: 600,
+                    alt: "Häufige Fragen zur Psychotherapie bei Rotter & Kollegen",
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+        },
+        structuredData: [
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "@id": `${canonical}#faqpage`,
+                mainEntity: [
+                    {
+                        "@type": "Question",
+                        name: "Wie läuft eine Psychotherapie ab?",
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: "Eine Psychotherapie beginnt mit einem Erstgespräch, in dem wir Ihre Anliegen besprechen und gemeinsam das weitere Vorgehen planen. Die Behandlung erfolgt in regelmäßigen Sitzungen in einem geschützten und vertraulichen Rahmen.",
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        name: "Was kostet eine Psychotherapie?",
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: "Die Kosten für eine private Psychotherapie richten sich nach der Gebührenordnung für Psychotherapeuten (GOP). Private Krankenversicherungen übernehmen in der Regel die Kosten, gesetzlich Versicherte zahlen die Behandlung selbst.",
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        name: "Wie bekomme ich einen Termin?",
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: "Sie können uns telefonisch oder per E-Mail kontaktieren. Wir bieten zeitnahe Termine und kurze Wartezeiten für private Psychotherapie in Stuttgart, Karlsruhe und Ulm.",
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        name: "Unterliegt die Psychotherapie der Schweigepflicht?",
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: "Ja, alle Psychotherapeuten unterliegen der strengen Schweigepflicht. Ihre Gespräche und Inhalte werden vertraulich behandelt und nicht an Dritte weitergegeben.",
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        name: "Für wen ist eine Psychotherapie geeignet?",
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: "Psychotherapie hilft bei verschiedenen psychischen Belastungen wie Depressionen, Angststörungen, Burnout, Beziehungsproblemen oder Lebenskrisen. Wir beraten Sie gerne zu Ihren individuellen Bedürfnissen.",
+                        },
+                    },
+                ],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": `${canonical}#webpage`,
+                url: canonical,
+                name: title,
+                description: description,
+                isPartOf: {
+                    "@type": "WebSite",
+                    url: seoConfig.siteUrl,
+                    name: seoConfig.businessInfo.name,
+                },
+                about: {
+                    "@type": "Thing",
+                    name: "Psychotherapy FAQ",
+                    description: "Frequently asked questions about psychotherapy, counseling and coaching services",
+                },
+                provider: {
+                    "@type": "Organization",
+                    name: seoConfig.businessInfo.name,
+                    url: seoConfig.siteUrl,
+                    telephone: seoConfig.businessInfo.telephone,
+                    address: {
+                        "@type": "PostalAddress",
+                        addressCountry: "DE",
+                    },
+                    areaServed: [
+                        {
+                            "@type": "City",
+                            name: "Stuttgart",
+                        },
+                        {
+                            "@type": "City",
+                            name: "Karlsruhe",
+                        },
+                        {
+                            "@type": "City",
+                            name: "Ulm",
+                        },
+                    ],
+                },
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: "Home",
+                        item: seoConfig.siteUrl,
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: "Häufige Fragen",
+                        item: canonical,
+                    },
+                ],
+            },
+        ],
+    };
+});
 
 export default function HaufigeFragen() {
     const serviceData = services["haufige-fragen"];

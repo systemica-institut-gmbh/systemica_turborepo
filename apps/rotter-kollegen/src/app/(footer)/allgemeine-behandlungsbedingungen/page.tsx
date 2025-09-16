@@ -1,5 +1,150 @@
 import Link from "next/link";
+import { Metadata } from "next";
 import { Heading, Text } from "@/components/ui/typography";
+import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
+
+export const generateMetadata = generateMetadataFactory(async () => {
+    const title = "Allgemeine Behandlungsbedingungen | Rotter & Kollegen";
+    const description =
+        "Transparente Behandlungsbedingungen für private Psychotherapie bei Rotter & Kollegen. Informationen zu Kosten, Terminen, Datenschutz und Schweigepflicht.";
+    const canonical = `${seoConfig.siteUrl}/allgemeine-behandlungsbedingungen`;
+
+    return {
+        title,
+        description,
+        canonical,
+        robots: "index, follow",
+        openGraph: {
+            title,
+            description,
+            type: "website",
+            url: canonical,
+        },
+        twitter: {
+            card: "summary",
+            title,
+            description,
+        },
+        structuredData: [
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": `${canonical}#webpage`,
+                url: canonical,
+                name: title,
+                description: description,
+                isPartOf: {
+                    "@type": "WebSite",
+                    url: seoConfig.siteUrl,
+                    name: seoConfig.businessInfo.name,
+                },
+                about: {
+                    "@type": "Thing",
+                    name: "Treatment Terms and Conditions",
+                    description: "Legal terms and conditions for psychotherapy treatment",
+                },
+                publisher: {
+                    "@type": "Organization",
+                    name: seoConfig.businessInfo.name,
+                    url: seoConfig.siteUrl,
+                    telephone: seoConfig.businessInfo.telephone,
+                },
+                dateModified: "2025-08-01",
+                inLanguage: "de-DE",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "LegalService",
+                "@id": `${canonical}#legalservice`,
+                name: "Psychotherapy Treatment Terms",
+                description: "Legal framework and conditions for private psychotherapy services",
+                provider: {
+                    "@type": "MedicalBusiness",
+                    name: seoConfig.businessInfo.name,
+                    url: seoConfig.siteUrl,
+                    telephone: seoConfig.businessInfo.telephone,
+                    address: {
+                        "@type": "PostalAddress",
+                        addressCountry: "DE",
+                        addressRegion: "Baden-Württemberg",
+                    },
+                    areaServed: [
+                        {
+                            "@type": "City",
+                            name: "Stuttgart",
+                        },
+                        {
+                            "@type": "City",
+                            name: "Karlsruhe",
+                        },
+                        {
+                            "@type": "City",
+                            name: "Ulm",
+                        },
+                    ],
+                },
+                termsOfService: canonical,
+                serviceType: "Legal Terms for Healthcare Services",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "@id": `${seoConfig.siteUrl}#organization`,
+                name: "Systemica Institut GmbH",
+                alternateName: "Rotter & Kollegen",
+                url: seoConfig.siteUrl,
+                telephone: seoConfig.businessInfo.telephone,
+                address: {
+                    "@type": "PostalAddress",
+                    addressCountry: "DE",
+                    addressRegion: "Baden-Württemberg",
+                },
+                serviceType: "Private Psychotherapy",
+                hasPolicy: [
+                    {
+                        "@type": "PrivacyPolicy",
+                        url: `${seoConfig.siteUrl}/datenschutz`,
+                    },
+                    {
+                        "@type": "TermsOfService",
+                        url: canonical,
+                    },
+                ],
+                compliance: [
+                    {
+                        "@type": "LegalService",
+                        name: "GDPR Compliance",
+                        description: "Full compliance with German and European data protection laws",
+                    },
+                    {
+                        "@type": "LegalService",
+                        name: "Medical Confidentiality",
+                        description: "Strict adherence to medical confidentiality requirements",
+                    },
+                ],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: "Home",
+                        item: seoConfig.siteUrl,
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: "Allgemeine Behandlungsbedingungen",
+                        item: canonical,
+                    },
+                ],
+            },
+        ],
+    };
+});
 
 export default function AllgemeinBehandlungsbedingungenPage() {
     return (
@@ -171,7 +316,7 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                     href="/datenschutz"
                                     className="text-secondary break-words font-medium hover:opacity-70"
                                 >
-                                    https://www.rotter-kollegen.de/datenschutz
+                                    https://rotter-kollegen.de/datenschutz
                                 </Link>{" "}
                                 entnehmen.
                             </Text>

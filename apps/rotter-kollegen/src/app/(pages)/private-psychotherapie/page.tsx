@@ -1,11 +1,215 @@
 import React from "react";
-
+import { Metadata } from "next";
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import { Heading } from "@/components/ui/typography";
 import { services } from "@/config/services";
-
+import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
 import Content from "@/components/shared/content";
+
+export const generateMetadata = generateMetadataFactory(async () => {
+    const title = "Private Psychotherapie | Rotter & Kollegen";
+    const description =
+        "Professionelle private Psychotherapie in Stuttgart, Karlsruhe und Ulm. Schnelle Termine ohne Wartezeit für Privatversicherte und Selbstzahler. Systemische Therapie und psychologische Beratung.";
+    const canonical = `${seoConfig.siteUrl}/private-psychotherapie`;
+
+    return {
+        title,
+        description,
+        canonical,
+        openGraph: {
+            title,
+            description,
+            type: "website",
+            url: canonical,
+            images: [
+                {
+                    url: `${seoConfig.siteUrl}/pages/private-psychotherapie.webp`,
+                    width: 800,
+                    height: 600,
+                    alt: "Private Psychotherapie Praxis bei Rotter & Kollegen",
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+        },
+        structuredData: [
+            {
+                "@context": "https://schema.org",
+                "@type": "MedicalBusiness",
+                "@id": `${canonical}#business`,
+                name: seoConfig.businessInfo.name,
+                description: description,
+                url: seoConfig.siteUrl,
+                telephone: seoConfig.businessInfo.telephone,
+                priceRange: "€€€",
+                paymentAccepted: ["private insurance", "self-pay"],
+                medicalSpecialty: "Psychotherapy",
+                address: [
+                    {
+                        "@type": "PostalAddress",
+                        addressLocality: "Stuttgart",
+                        addressCountry: "DE",
+                    },
+                    {
+                        "@type": "PostalAddress",
+                        addressLocality: "Karlsruhe",
+                        addressCountry: "DE",
+                    },
+                    {
+                        "@type": "PostalAddress",
+                        addressLocality: "Ulm",
+                        addressCountry: "DE",
+                    },
+                ],
+                areaServed: [
+                    {
+                        "@type": "City",
+                        name: "Stuttgart",
+                    },
+                    {
+                        "@type": "City",
+                        name: "Karlsruhe",
+                    },
+                    {
+                        "@type": "City",
+                        name: "Ulm",
+                    },
+                ],
+                hasOfferCatalog: {
+                    "@type": "OfferCatalog",
+                    name: "Private Psychotherapy Services",
+                    itemListElement: [
+                        {
+                            "@type": "Offer",
+                            itemOffered: {
+                                "@type": "MedicalTherapy",
+                                name: "Systemische Psychotherapie",
+                                description: "Systemische Psychotherapie für Erwachsene",
+                            },
+                        },
+                        {
+                            "@type": "Offer",
+                            itemOffered: {
+                                "@type": "MedicalTherapy",
+                                name: "Paartherapie",
+                                description: "Systemische Paartherapie und Beziehungsberatung",
+                            },
+                        },
+                        {
+                            "@type": "Offer",
+                            itemOffered: {
+                                "@type": "Service",
+                                name: "Psychologisches Coaching",
+                                description: "Professionelles Coaching für berufliche und private Anliegen",
+                            },
+                        },
+                    ],
+                },
+                openingHours: ["Mo-Fr 08:00-18:00", "Sa 09:00-13:00"],
+                image: `${seoConfig.siteUrl}/pages/private-psychotherapie.webp`,
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "Service",
+                "@id": `${canonical}#service`,
+                name: "Private Psychotherapie",
+                description: "Professionelle private psychotherapeutische Behandlung ohne Wartezeiten",
+                provider: {
+                    "@type": "Organization",
+                    name: seoConfig.businessInfo.name,
+                    url: seoConfig.siteUrl,
+                },
+                serviceType: "Psychotherapy",
+                category: "Mental Health",
+                areaServed: [
+                    {
+                        "@type": "State",
+                        name: "Baden-Württemberg",
+                    },
+                ],
+                availableChannel: [
+                    {
+                        "@type": "ServiceChannel",
+                        serviceUrl: `${seoConfig.siteUrl}/terminvereinbarung`,
+                        serviceName: "Online Terminvereinbarung",
+                    },
+                    {
+                        "@type": "ServiceChannel",
+                        servicePhone: seoConfig.businessInfo.telephone,
+                        serviceName: "Telefonische Terminvereinbarung",
+                    },
+                ],
+                offers: {
+                    "@type": "Offer",
+                    description: "Private Psychotherapie für Privatversicherte und Selbstzahler",
+                    availability: "InStock",
+                },
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": `${canonical}#webpage`,
+                url: canonical,
+                name: title,
+                description: description,
+                isPartOf: {
+                    "@type": "WebSite",
+                    url: seoConfig.siteUrl,
+                    name: seoConfig.businessInfo.name,
+                },
+                about: {
+                    "@type": "Thing",
+                    name: "Private Psychotherapy",
+                    description: "Professional private psychotherapy services without waiting times",
+                },
+                mainEntity: {
+                    "@type": "FAQPage",
+                    mainEntity: [
+                        {
+                            "@type": "Question",
+                            name: "Was ist private Psychotherapie?",
+                            acceptedAnswer: {
+                                "@type": "Answer",
+                                text: "Private Psychotherapie ermöglicht schnelle Terminvergabe ohne Wartezeiten. Die Behandlung erfolgt außerhalb des kassenärztlichen Systems und bietet flexible Termingestaltung.",
+                            },
+                        },
+                        {
+                            "@type": "Question",
+                            name: "Für wen ist private Psychotherapie geeignet?",
+                            acceptedAnswer: {
+                                "@type": "Answer",
+                                text: "Private Psychotherapie eignet sich für Privatversicherte und Selbstzahler, die zeitnahe professionelle Hilfe bei psychischen Belastungen benötigen.",
+                            },
+                        },
+                    ],
+                },
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: "Home",
+                        item: seoConfig.siteUrl,
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: "Private Psychotherapie",
+                        item: canonical,
+                    },
+                ],
+            },
+        ],
+    };
+});
 
 export default function PrivatePsychotherapie() {
     const serviceData = services["private-psychotherapie"];
