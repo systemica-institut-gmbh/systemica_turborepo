@@ -13,6 +13,7 @@ COPY . .
 RUN pnpm install --filter rotter-kollegen
 #  Build the project
 #RUN pnpm build --filter rotter-kollegen
+ENV NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
 RUN pnpm build:rotter-kollegen
 
 #  Expose the port used by rotter-kollegen
