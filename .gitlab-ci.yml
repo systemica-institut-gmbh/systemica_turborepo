@@ -90,3 +90,52 @@ deploy_rotter_kollegen_production:
     - git add deployment-patch.yaml
     - git commit -m "production deployment rotter-kollegen"
     - git push origin main
+
+
+
+deploy_systemica_ambulanz_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/systemica-ambulanz/frontend/**
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/systemica-ambulanz/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/systemica-ambulanz:${TAG}\"" -i deployment-patch.yaml
+    - git add deployment-patch.yaml
+    - git commit -m "staging deployment systemica-ambulanz"
+    - git push origin main
+
+
+deploy_systemica_ambulanz_production:
+  stage: deploy
+  image: ubuntu:22.04
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/systemica-ambulanz/frontend/**
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/systemica-ambulanz/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/systemica-ambulanz:${TAG}\"" -i deployment-patch.yaml
+    - git add deployment-patch.yaml
+    - git commit -m "production deployment systemica-ambulanz"
+    - git push origin main
