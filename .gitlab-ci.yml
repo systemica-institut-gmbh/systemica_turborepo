@@ -38,7 +38,7 @@ build_systemica_ambulanz:
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
       changes:
-        - apps/systemica-ambulanz/**
+        - apps/systemica-ambulanz/frontend/**
   script:
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
     - docker build -f apps/systemica-ambulanz/frontend/Dockerfile \
