@@ -9,7 +9,7 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 
 COPY . .
 
-# Install dependencies with pnpm
+# Install dependencies with pnpm Abc
 RUN pnpm install --filter rotter-kollegen
 #  Build the project
 #RUN pnpm build --filter rotter-kollegen
