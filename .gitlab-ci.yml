@@ -36,7 +36,7 @@ build_rotter_kollegen:
 build_systemica_ambulanz:
   stage: build
   rules:
-    - if: '$CI_COMMIT_BRANCH == "ambulanz" || $CI_COMMIT_BRANCH == "production"'
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
       changes:
         - apps/systemica-ambulanz/**
   script:
