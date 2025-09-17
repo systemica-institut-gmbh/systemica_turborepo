@@ -24,7 +24,7 @@ before_script:
 build_rotter_kollegen:
   stage: build
   rules:
-    - if: '$CI_COMMIT_BRANCH == "pipeline-testing" || $CI_COMMIT_BRANCH == "production"'
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
       changes:
         - apps/rotter-kollegen/**
   script:
@@ -36,7 +36,7 @@ deploy_rotter_kollegen_staging:
   stage: deploy
   image: ubuntu:22.04
   rules:
-    - if: '$CI_COMMIT_BRANCH == "pipeline-testing"'
+    - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
         - apps/rotter-kollegen/**
   before_script:
