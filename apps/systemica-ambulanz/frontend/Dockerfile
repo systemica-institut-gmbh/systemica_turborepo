@@ -7,7 +7,7 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 COPY . .
 
 # Install all workspace dependencies (not just filtered ones)
-RUN pnpm install --frozen-lockfile
+RUN pnpm install ---filter systemica-ambulanz
 
 # Build only the specific app
 ENV NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
