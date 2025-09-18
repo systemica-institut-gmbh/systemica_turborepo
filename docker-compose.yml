@@ -178,10 +178,10 @@ services:
     systemica-ambulanz:
         build:
             context: .
-            dockerfile: apps/systemica-ambulanz/frontend/Dockerfile
+            dockerfile: apps/systemica-ambulanz/Dockerfile
             cache_from:
-                - systemica-ambulanz-frontend:latest
-        container_name: systemica-ambulanz-frontend
+                - systemica-ambulanz:latest
+        container_name: systemica-ambulanz
         restart: unless-stopped
         ports:
             - "3005:3000"

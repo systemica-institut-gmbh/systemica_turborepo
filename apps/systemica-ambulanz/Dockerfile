@@ -7,7 +7,7 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 COPY . .
 
 # Copy environment file for production
-COPY apps/systemica-ambulanz/frontend/.env.production /app/apps/systemica-ambulanz/frontend/.env.production
+COPY apps/systemica-ambulanz/.env.production /app/apps/systemica-ambulanz/.env.production
 
 # Install all workspace dependencies
 RUN pnpm install --filter systemica-ambulanz
