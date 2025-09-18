@@ -175,13 +175,13 @@ services:
         environment:
             - NODE_ENV=production
 
-    systemicaambulanzwebsite-frontend:
+    systemica-ambulanz:
         build:
             context: .
-            dockerfile: apps/systemicaambulanzwebsite/frontend/Dockerfile
+            dockerfile: apps/systemica-ambulanz/Dockerfile
             cache_from:
-                - systemicaambulanzwebsite-frontend:latest
-        container_name: systemicaambulanzwebsite-frontend
+                - systemica-ambulanz:latest
+        container_name: systemica-ambulanz
         restart: unless-stopped
         ports:
             - "3005:3000"

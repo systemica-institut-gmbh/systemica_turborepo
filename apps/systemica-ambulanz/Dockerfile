@@ -6,10 +6,14 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 
 COPY . .
 
+# Copy environment file for production
+COPY apps/systemica-ambulanz/.env.production /app/apps/systemica-ambulanz/.env.production
+
 # Install all workspace dependencies
-RUN pnpm install ---filter systemica-ambulanz
+RUN pnpm install --filter systemica-ambulanz
 
 # Build only the specific app
+ENV NODE_ENV=production
 ENV NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
 RUN pnpm build --filter systemica-ambulanz
 
