@@ -12,7 +12,7 @@ COPY apps/systemica-ambulanz/.env.production /app/apps/systemica-ambulanz/.env.p
 # Install all workspace dependencies
 RUN pnpm install --filter systemica-ambulanz
 
-# Build only the specific app abc
+# Build only the specific app 
 ENV NODE_ENV=production
 ENV NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
 RUN pnpm build --filter systemica-ambulanz
