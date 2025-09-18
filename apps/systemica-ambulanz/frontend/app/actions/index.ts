@@ -1,89 +1,94 @@
-'use server';
+"use server";
 
-const fs = require('fs');
-const path = require('path');
-const nodemailer = require('nodemailer');
+const fs = require("fs");
+const path = require("path");
+const nodemailer = require("nodemailer");
 
-import { UserFormAnswers } from '@/interfaces';
+import { UserFormAnswers } from "@/interfaces";
 
-const {
-  EmailHost,
-  EmailPort,
-  EmailUser,
-  EmailPassword,
-  EmailFrom,
-} = require('./constants');
+export const sendSMTPMail = async (userFormAnswers: UserFormAnswers) => {
+    let transporter = nodemailer.createTransport({
+        host: process.env.EMAIL_HOST || "stalwart.rrfo.de",
+        port: parseInt(process.env.EMAIL_PORT || "465"),
+        secure: true, // Use SSL for port 465
+        auth: {
+            user: process.env.EMAIL_USER || "email-configuration@psyomat.de",
+            pass: process.env.EMAIL_PASSWORD || "",
+        },
+    });
 
-export const sendSMTPMail = async (
-  userFormAnswers: UserFormAnswers
-) => {
-  let transporter = nodemailer.createTransport({
-    host: EmailHost,
-    port: EmailPort,
-    auth: {
-      user: EmailUser,
-      pass: EmailPassword,
-    },
-  });
+    // Test connection first
+    try {
+        await transporter.verify();
+        console.log("✅ SMTP connection verified successfully");
+    } catch (error) {
+        console.error("❌ SMTP connection failed:", error);
+        return null;
+    }
 
-  const userResponse = generateResponseHtml(userFormAnswers);
+    const userResponse = generateResponseHtml(userFormAnswers);
 
-  let info = await transporter.sendMail({
-    from: EmailFrom,
-    to: 'kontakt@systemica-ambulanz.de',
-    // to: 'hassshaks1233@gmail.com',
-    subject: userFormAnswers.subject,
-    html: userResponse,
-  });
+    try {
+        let info = await transporter.sendMail({
+            from: process.env.EMAIL_FROM || "Systemica Ambulanz <email-configuration@psyomat.de>",
+            to: process.env.EMAIL_TO || "kontakt@systemica-ambulanz.de",
+            subject: userFormAnswers.subject,
+            html: userResponse,
+        });
 
-  transporter.close();
-  console.log(info);
-  return info?.messageId;
+        transporter.close();
+        console.log("📬 Email sent successfully:", info);
+        return info?.messageId;
+    } catch (error) {
+        console.error("❌ Email sending failed:", error);
+        transporter.close();
+        return null;
+    }
 };
 
 const generateResponseHtml = (userFormAnswers: UserFormAnswers) => {
-  let questionGroupsHtml = '';
-  let questionnairesHtml = '';
+    let questionGroupsHtml = "";
+    let questionnairesHtml = "";
 
-  const { questionGroups, questionnaire } = userFormAnswers;
+    const { questionGroups, questionnaire } = userFormAnswers;
 
-  if (questionGroups) {
-    questionGroupsHtml = questionGroups
-      .map((group) => {
-        return `
+    if (questionGroups) {
+        questionGroupsHtml = questionGroups
+            .map((group) => {
+                return `
           <tr>
             <th colspan="3">${group.title}</th>
           </tr>
           ${group.responses
-            .map((response) => {
-              return `
+              .map((response) => {
+                  return `
                 <tr>
                   <td>${response.title}</td>
                   <td>${response.response}</td>
                 </tr>
               `;
-            })
-            .join('')}
+              })
+              .join("")}
         `;
-      })
-      .join('\n');
-  }
+            })
+            .join("\n");
+    }
 
-  if (questionnaire?.responses) {
-    questionnairesHtml = questionnaire.responses
-      .map((question) => {
-        return `
+    if (questionnaire?.responses) {
+        questionnairesHtml = questionnaire.responses
+            .map((question) => {
+                return `
         <tr>
           <td style="width: 70%;">${question.question}</td>
           <td>${question.reponseText}</td>
           <td>${question.reponseVal}</td>
         </tr>
       `;
-      })
-      .join('\n');
-  }
+            })
+            .join("\n");
+    }
 
-  const mappedHtml = `
+    const mappedHtml = `
     <div>
       <table style="margin-bottom: 4rem">
         ${questionGroupsHtml}
@@ -91,8 +96,8 @@ const generateResponseHtml = (userFormAnswers: UserFormAnswers) => {
     </div>
 
    ${
-     questionnaire.responses?.length
-       ? ` <div>
+       questionnaire.responses?.length
+           ? ` <div>
       <h4>${questionnaire?.title}</h4>
       <table>
         <tr>
@@ -103,17 +108,14 @@ const generateResponseHtml = (userFormAnswers: UserFormAnswers) => {
         ${questionnairesHtml}
       </table>
     </div>`
-       : ''
+           : ""
    }
   `;
 
-  const filePath = path.join('public', 'docs', 'form-email.html');
-  let responseHtml = fs.readFileSync(filePath, 'utf-8') as string;
+    const filePath = path.join("public", "docs", "form-email.html");
+    let responseHtml = fs.readFileSync(filePath, "utf-8") as string;
 
-  responseHtml = responseHtml.replace(
-    '<!-- form-data -->',
-    mappedHtml
-  );
+    responseHtml = responseHtml.replace("<!-- form-data -->", mappedHtml);
 
-  return responseHtml;
+    return responseHtml;
 };

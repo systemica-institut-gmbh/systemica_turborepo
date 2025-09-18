@@ -21,7 +21,7 @@ export default function CustomLayout({
             <ToastSetup />
             {!pathsNotToShowCookieBox.includes(pathname) && <CookieBox />}
             <Header />
-            <main className="bg-[#F8F9Fa] pt-[3rem]">{children}</main>
+            <main className="bg-[#F8F9Fa] pt-[3.5rem]">{children}</main>
             <Footer />
         </>
     );
