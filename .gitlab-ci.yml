@@ -41,7 +41,7 @@ build_systemica_ambulanz:
         - apps/systemica-ambulanz/frontend/**
   script:
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
-    - docker build -f apps/systemica-ambulanz/frontend/Dockerfile -t "$CI_REGISTRY_IMAGE/systemica-ambulanz:$TAG" .
+    - docker build -f apps/systemica-ambulanz/Dockerfile -t "$CI_REGISTRY_IMAGE/systemica-ambulanz:$TAG" .
     - docker push "$CI_REGISTRY_IMAGE/systemica-ambulanz:$TAG"
 
 deploy_rotter_kollegen_staging:
