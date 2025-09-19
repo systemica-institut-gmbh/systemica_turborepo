@@ -20,7 +20,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
     width = 520,
     height = 300,
     sizes = "100vw",
-    priority = true,
+    priority = false,
     quality = 85,
     placeholder,
 }) => {
