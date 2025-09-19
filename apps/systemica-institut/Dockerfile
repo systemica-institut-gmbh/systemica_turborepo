@@ -6,9 +6,6 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 
 COPY . .
 
-# Copy environment file for production
-COPY apps/systemica-institut/.env.production /app/apps/systemica-institut/.env.production
-
 # Install all workspace dependencies
 RUN pnpm install --filter systemica-institut
 

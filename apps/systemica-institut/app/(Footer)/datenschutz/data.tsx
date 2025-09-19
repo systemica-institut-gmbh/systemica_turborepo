@@ -12,13 +12,11 @@ export const gridSectionsData: GridSectionsDataType = [
         title: "Sitz der Gesellschaft ",
         size: "md:text-lg",
         paragraphs: [
-            <>
-                <span className="flex flex-col gap-1">
-                    <span>Systemica Institut GmbH</span>
-                    <span>Einsteinstraße 35</span>
-                    <span>89077 Ulm</span>
-                </span>
-            </>,
+            <span className="flex flex-col gap-1">
+                <span>Systemica Institut GmbH</span>
+                <span>Einsteinstraße 35</span>
+                <span>89077 Ulm</span>
+            </span>,
         ],
     },
     {
