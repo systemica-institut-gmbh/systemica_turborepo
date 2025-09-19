@@ -1,12 +1,14 @@
-import { Metadata } from 'next';
+import CookieContent from "./CookieContent";
+import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createPageMetadata } from "@/config/seo";
 
-import CookieContent from './CookieContent';
+export const generateMetadata = generateMetadataFactory(async () => {
+    const title = "Ambulanz - Cookie";
+    const description = "Cookieeinstellungen der Systemica Ambulanz GmbH";
 
-export const metadata: Metadata = {
-  title: 'Ambulanz - Cookie',
-  description: 'Cookieeinstellungen der Systemica Ambulanz GmbH',
-};
+    return createPageMetadata(title, description);
+}) as any;
 
-const Cookie = () => <CookieContent />
+const Cookie = () => <CookieContent />;
 
 export default Cookie;

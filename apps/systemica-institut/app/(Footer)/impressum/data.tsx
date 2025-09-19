@@ -1,12 +1,8 @@
 import Link from "next/link";
-import mailIcon from "@/public/images/icons/mail.svg";
-import phoneIcon from "@/public/images/icons/phone.svg";
-import faxIcon from "@/public/images/icons/fax.svg";
 import externalLinkIcon from "@/public/images/icons/external-link.svg";
 
 import { GridSectionsDataType } from "@interfaces/index";
 import NavLink from "@components/custom/NavLink";
-import IconLink from "@components/custom/IconLink";
 
 export const gridSectionsData: GridSectionsDataType = [
     {
@@ -44,23 +40,21 @@ export const gridSectionsData: GridSectionsDataType = [
         paragraphs: [
             <>
                 <div className="grid gap-2">
-                    <div className="grid gap-1 [&_a]:text-[#6f7680]">
-                        <IconLink
-                            href="tel:+4973171886242"
-                            icon={phoneIcon}
-                            text="+49 731 718 862 42 "
-                            isLink={false}
-                        />
-                        <IconLink
-                            href="mailto:kontakt@systemica-institut.de"
-                            icon={mailIcon}
-                            text="kontakt@systemica-institut.de"
-                            isLink={false}
+                    <div className="grid gap-1 [&_a]:text-[#005859]">
+                        <a href="tel:+4973171886242" style={{ fontWeight: 400 }}>
+                            +49 731 718 862 42
+                        </a>
+                        <a href="mailto:kontakt@systemica-institut.de" style={{ fontWeight: 400 }}>
+                            kontakt@systemica-institut.de
+                        </a>
+                        <NavLink
+                            href="/kontakt"
+                            target="_self"
+                            text="Kontaktformular"
+                            inline
+                            style={{ fontWeight: 400 }}
                         />
                     </div>
-                    <span>
-                        <NavLink href="/kontakt" target="_self" text="Kontaktformular" inline />
-                    </span>
                 </div>
             </>,
             <>
@@ -127,10 +121,16 @@ export const gridSectionsData: GridSectionsDataType = [
                 </div>
             </>,
             <>
-                <div className="grid gap-1 [&_a]:text-[#6f7680]">
-                    <IconLink href="tel:+497116744700" icon={phoneIcon} text="+49 711 67 44 70 0" isLink={false} />
-                    <IconLink href="tel:+4971167447015" icon={faxIcon} text="+49 711 67 44 70 15" isLink={false} />
-                    <IconLink href="mailto:info@lpk-bw.de" icon={mailIcon} text="info@lpk-bw.de" isLink={false} />
+                <div className="grid gap-1 [&_a]:text-[#005859]">
+                    <a href="tel:+497116744700" style={{ fontWeight: 400 }}>
+                        +49 711 67 44 70 0
+                    </a>
+                    <a href="tel:+4971167447015" style={{ fontWeight: 400 }}>
+                        +49 711 67 44 70 15
+                    </a>
+                    <a href="mailto:info@lpk-bw.de" style={{ fontWeight: 400 }}>
+                        info@lpk-bw.de
+                    </a>
                 </div>
             </>,
         ],
@@ -148,10 +148,16 @@ export const gridSectionsData: GridSectionsDataType = [
                 </div>
             </>,
             <>
-                <div className="grid gap-1 [&_a]:text-[#6f7680]">
-                    <IconLink href="tel:+4971178750" icon={phoneIcon} text="+49 711 7875 0" isLink={false} />
-                    <IconLink href="tel:+4971178753274" icon={faxIcon} text="+49 711 7875 3274" isLink={false} />
-                    <IconLink href="mailto:info@lpk-bw.de" icon={mailIcon} text="info@lpk-bw.de" isLink={false} />
+                <div className="grid gap-1 [&_a]:text-[#005859]">
+                    <a href="tel:+4971178750" style={{ fontWeight: 400 }}>
+                        +49 711 7875 0
+                    </a>
+                    <a href="tel:+4971178753274" style={{ fontWeight: 400 }}>
+                        +49 711 7875 3274
+                    </a>
+                    <a href="mailto:info@lpk-bw.de" style={{ fontWeight: 400 }}>
+                        info@lpk-bw.de
+                    </a>
                 </div>
             </>,
         ],
@@ -217,10 +223,16 @@ export const gridSectionsData: GridSectionsDataType = [
                 </div>
             </>,
             <>
-                <div className="grid gap-1 [&_a]:text-[#6f7680]">
-                    <IconLink href="tel:+4971178750" icon={phoneIcon} text="+49 711 7875 0" isLink={false} />
-                    <IconLink href="tel:+4971178753274" icon={faxIcon} text="+49 711 7875 3274" isLink={false} />
-                    <IconLink href="mailto:info@lpk-bw.de" icon={mailIcon} text="info@lpk-bw.de" isLink={false} />
+                <div className="grid gap-1 [&_a]:text-[#005859]">
+                    <a href="tel:+4971178750" style={{ fontWeight: 400 }}>
+                        +49 711 7875 0
+                    </a>
+                    <a href="tel:+4971178753274" style={{ fontWeight: 400 }}>
+                        +49 711 7875 3274
+                    </a>
+                    <a href="mailto:info@lpk-bw.de" style={{ fontWeight: 400 }}>
+                        info@lpk-bw.de
+                    </a>
                 </div>
             </>,
         ],

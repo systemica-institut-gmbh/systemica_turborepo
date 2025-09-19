@@ -1,18 +1,20 @@
-import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
 import Script from "next/script";
 import { metroFont } from "@/utils/fonts";
 import CustomLayout from "@/components/CustomLayout";
+import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { SEO_CONSTANTS, createPageMetadata } from "@/config/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 
-export const metadata: Metadata = {
-    title: "Ambulante Psychotherapie - Aufnahme Online Oder Telefonisch",
-    description:
-        "Ambulante Psychotherapie: Als Neupatient:in können Sie uns unter 0731 718 862 42 erreichen oder unser digitales Patient:innenportal zur Terminvergabe nutzen.",
-};
+export const generateMetadata = generateMetadataFactory(async () => {
+    const title = "Ambulante Psychotherapie - Aufnahme Online Oder Telefonisch";
+    const description = SEO_CONSTANTS.defaultDescription;
+
+    return createPageMetadata(title, description);
+}) as any;
 
 export default function RootLayout({
     children,
@@ -22,6 +24,8 @@ export default function RootLayout({
     return (
         <html lang="de">
             <head>
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <link rel="dns-prefetch" href="//systemica-ambulanz.de" />
                 <Script
                     type="module"
                     src="/systemica-components/components/components.esm.js"
