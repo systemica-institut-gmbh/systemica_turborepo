@@ -4,8 +4,6 @@ const nodemailer = require("nodemailer");
 
 import { EmailAttachment, UserFormAnswers } from "@interfaces/index";
 
-const { EmailHost, EmailPort, EmailUser, EmailPassword, EmailFrom } = require("./constants");
-
 export const sendSMTPMail = async (
     submissionEmail: string,
     subject: string,
@@ -13,13 +11,23 @@ export const sendSMTPMail = async (
     attachments?: EmailAttachment[]
 ) => {
     let transporter = nodemailer.createTransport({
-        host: EmailHost,
-        port: EmailPort,
+        host: process.env.EMAIL_HOST || "stalwart.rrfo.de",
+        port: parseInt(process.env.EMAIL_PORT || "465"),
+        secure: true, // Use SSL for port 465
         auth: {
-            user: EmailUser,
-            pass: EmailPassword,
+            user: process.env.EMAIL_USER || "email-configuration@psyomat.de",
+            pass: process.env.EMAIL_PASSWORD || "",
         },
     });
+
+    // Test connection first
+    try {
+        await transporter.verify();
+        console.log("✅ SMTP connection verified successfully");
+    } catch (error) {
+        console.error("❌ SMTP connection failed:", error);
+        return null;
+    }
 
     const userResponse = generateResponseHtml(userFormAnswers);
 
@@ -30,19 +38,23 @@ export const sendSMTPMail = async (
     }));
 
     let mailOptions = {
-        from: EmailFrom,
+        from: process.env.EMAIL_FROM || "Systemica Institut <email-configuration@psyomat.de>",
         to: submissionEmail,
-        // to: 'hassshaks1233@gmail.com',
         subject: subject,
         html: userResponse,
         attachments: processedAttachments ?? [],
     };
 
-    let info = await transporter.sendMail(mailOptions);
-
-    transporter.close();
-    console.log(info);
-    return info?.messageId;
+    try {
+        let info = await transporter.sendMail(mailOptions);
+        transporter.close();
+        console.log("📬 Email sent successfully:", info);
+        return info?.messageId;
+    } catch (error) {
+        console.error("❌ Email sending failed:", error);
+        transporter.close();
+        return null;
+    }
 };
 
 const generateResponseHtml = (userFormAnswers: UserFormAnswers) => {

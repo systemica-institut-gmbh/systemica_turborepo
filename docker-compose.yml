@@ -162,13 +162,13 @@ services:
         depends_on:
             - psyomat-backend
 
-    systemicainstitutwebsite-frontend:
+    systemica-institut:
         build:
             context: .
-            dockerfile: apps/systemicainstitutwebsite/frontend/Dockerfile
+            dockerfile: apps/systemica-institut/Dockerfile
             cache_from:
-                - systemicainstitutwebsite-frontend:latest
-        container_name: systemicainstitutwebsite-frontend
+                - systemica-institut:latest
+        container_name: systemica-institut
         restart: unless-stopped
         ports:
             - "3004:3000"

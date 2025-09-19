@@ -1140,7 +1140,7 @@ importers:
         specifier: ^5.8.3
         version: 5.8.3
 
-  apps/systemica-institut/frontend:
+  apps/systemica-institut:
     dependencies:
       '@emotion/react':
         specifier: ^11.14.0
@@ -1189,14 +1189,14 @@ importers:
         version: 0.33.5
       systemica-components:
         specifier: workspace:*
-        version: link:../../../packages/systemica-components
+        version: link:../../packages/systemica-components
     devDependencies:
       '@repo/eslint-config':
         specifier: workspace:*
-        version: link:../../../packages/eslint-config
+        version: link:../../packages/eslint-config
       '@repo/typescript-config':
         specifier: workspace:*
-        version: link:../../../packages/typescript-config
+        version: link:../../packages/typescript-config
       '@tailwindcss/postcss':
         specifier: ^4.1.11
         version: 4.1.11
