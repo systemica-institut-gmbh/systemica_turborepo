@@ -12,6 +12,7 @@ import { Logo2 } from "@/components/logo2";
 import "../styles/globals.css";
 import LocationSheet from "@/components/widget/location-sheet";
 import { Logo3 } from "@/components/logo3";
+import { CookieBanner } from "@/components/cookies/cookie-banner";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -47,6 +48,7 @@ export default function RootLayout({
                     "font-sans font-normal"
                 )}
             >
+                <CookieBanner isGermany={true} />
                 <Header menu={navigationLinks} logo={<Logo />} logo2={<Logo2 />} logo3={<Logo3 />} />
                 {/* 
                 Updated spacing to account for fixed header:
