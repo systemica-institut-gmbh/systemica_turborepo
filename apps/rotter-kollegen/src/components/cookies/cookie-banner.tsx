@@ -67,7 +67,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
                                 <Text as="div" variant="paragraph" weight="bold" className="hidden text-white md:block">
                                     {renderText("Wir schätzen Ihre Privatsphäre.", isGermany)}
                                 </Text>
-                                <Text as="div" variant="muted" className="text-white">
+                                <Text as="div" variant="medium" className="text-white">
                                     {renderText(
                                         "Cookies ermöglichen uns beispielsweise zu merken, ob Sie bereits einmal hier waren oder Nutzungsstatistiken zu erheben.",
                                         isGermany
