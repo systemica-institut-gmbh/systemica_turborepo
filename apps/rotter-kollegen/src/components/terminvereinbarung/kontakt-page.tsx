@@ -8,6 +8,7 @@ import { Card, CardContent } from "@repo/ui-shadcn/card";
 import { Input } from "@repo/ui-shadcn/input";
 import { Textarea } from "@repo/ui-shadcn/text-area";
 import { Heading, Text } from "@/components/ui/typography";
+import { terminvereinbarungContent } from "@/config/services";
 
 interface ContactInfo {
     icon: React.ReactNode;
@@ -414,6 +415,18 @@ ${formData.nachricht}`
                                         {isSubmitting
                                             ? "E-Mail Programm wird geöffnet"
                                             : "Formular bereit zum Absenden"}
+                                    </div>
+
+                                    {/* Additional Content Section */}
+                                    <div className="mt-12 space-y-8 pt-8">
+                                        <Heading level="h2">{terminvereinbarungContent.title}</Heading>
+                                        <div className="space-y-6">
+                                            {terminvereinbarungContent.paragraphs.map((paragraph, index) => (
+                                                <Text key={index} variant="body" className="text-secondary-text">
+                                                    {paragraph}
+                                                </Text>
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
                             </CardContent>

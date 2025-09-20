@@ -599,3 +599,16 @@ export const services: Record<string, ServiceData> = {
         ],
     },
 };
+
+export interface TerminvereinbarungContent {
+    title: string;
+    paragraphs: string[];
+}
+
+export const terminvereinbarungContent: TerminvereinbarungContent = {
+    title: "Angebote und Terminvereinbarung",
+    paragraphs: [
+        "Rotter & Kolleg:innen bietet Psychotherapie, Beratung und Coaching in Ulm, Stuttgart und Karlsruhe an. Wir nehmen uns bewusst Zeit, um eine ruhige und vertrauensvolle Atmosphäre zu schaffen. Wir geben Ihnen eine Raum für persönliche und individuelle Begleitung und Weiterentwicklung. Ihre Terminzeit ist dabei ausschließlich für Sie reserviert, damit Sie sich voll auf den therapeutischen Prozess einlassen können. Wenn Sie eine Psychotherapie, eine Beratung oder ein Coaching bei Rotter & Kolleg:innnen aufnehmen möchten, können Sie sich online oder telefonisch anmelden. Falls wir keinen freien Termin haben sollten, werden wir Sie auf unsere Warteliste setzen und zeitnah für eine Terminvereinbarung kontaktieren.",
+        "Neben Psychotherapie, Beratung und Coaching im Einzel- und Gruppensetting bieten wir auch Familien- und Paarberatung sowie -therapie oder psychodiagnostische Leistungen (bspw. bei Verdacht auf ADHS oder Autismus) sowie Gutachten (bspw. bei Adipositas und gewünschter Magenverkleinerungs-OP) an.",
+    ],
+};
