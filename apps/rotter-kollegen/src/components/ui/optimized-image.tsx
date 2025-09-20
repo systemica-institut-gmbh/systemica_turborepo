@@ -11,6 +11,7 @@ interface OptimizedImageProps {
     priority?: boolean;
     quality?: number;
     placeholder?: "blur";
+    loading?: "lazy" | "eager";
 }
 
 const OptimizedImage: React.FC<OptimizedImageProps> = ({
@@ -20,9 +21,10 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
     width = 520,
     height = 300,
     sizes = "100vw",
-    priority = true,
+    priority = false,
     quality = 85,
     placeholder,
+    loading = "lazy",
 }) => {
     return (
         <picture className={className}>
@@ -38,6 +40,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
                 quality={quality}
                 className="object-cover"
                 placeholder={placeholder}
+                loading={loading}
             />
         </picture>
     );

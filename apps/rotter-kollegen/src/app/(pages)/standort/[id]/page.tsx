@@ -13,6 +13,7 @@ import { Heading, Text } from "@/components/ui/typography";
 import { teamMembers } from "@/config/team-members";
 import { generateMetadataFactory } from "@rrfo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
+import { locationContent } from "@/config/location-content";
 
 interface Props {
     params: Promise<{ id: string }>;
@@ -123,6 +124,9 @@ async function page({ params, searchParams }: Props) {
 
     const backHref = teamMember ? `/team/${teamMember.id}` : "/team";
 
+    // Get location-specific content
+    const locationSpecificContent = locationContent[id.toLowerCase()];
+
     const LucideIcons = {
         Phone: Phone,
         Mail: Mail,
@@ -172,6 +176,34 @@ async function page({ params, searchParams }: Props) {
                                 <ChevronRight width={20} height={20} />
                             </Link>
                         </div>
+
+                        {/* Location-specific content */}
+                        {locationSpecificContent && (
+                            <>
+                                <div className={"md:text-paragraph flex flex-col gap-5"}>
+                                    <Heading level="h2">{locationSpecificContent.offers.title}</Heading>
+                                    <Text variant="body" className={"text-secondary-text"}>
+                                        {locationSpecificContent.offers.content}
+                                    </Text>
+                                </div>
+
+                                <div className={"md:text-paragraph flex flex-col gap-5"}>
+                                    <Heading level="h2">{locationSpecificContent.treatmentFocus.title}</Heading>
+                                    <Text variant="body" className={"text-secondary-text mb-3"}>
+                                        {locationSpecificContent.treatmentFocus.description}
+                                    </Text>
+                                    <ul className={"text-secondary-text space-y-2"}>
+                                        {locationSpecificContent.treatmentFocus.items.map((item, index) => (
+                                            <li key={index} className={"flex items-start"}>
+                                                <span className={"text-primary mr-2"}>•</span>
+                                                <Text variant="body">{item}</Text>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </>
+                        )}
+
                         <div className={"relative hidden h-[478px] w-[520px] md:block lg:hidden"}>
                             <Image
                                 src={location.image}
