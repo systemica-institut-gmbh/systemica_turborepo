@@ -1,13 +1,13 @@
 export const seoConfig = {
-    defaultTitle: "Rotter & Kollegen - Private Psychotherapie in Ulm, Stuttgart & Karlsruhe",
-    titleTemplate: "%s | Rotter & Kollegen",
+    defaultTitle: "Privatpraxis für Psychotherapie - Rotter & Kolleg:innen",
+    titleTemplate: "%s | Rotter & Kolleg:innen",
     defaultDescription:
-        "Professionelle private Psychotherapie, Beratung und Coaching. Unser erfahrenes Team aus approbierten Psychotherapeut:innen bietet schnelle Hilfe für Privatversicherte und Selbstzahler:innen.",
+        "Private Psychotherapie als Einzel- oder Gruppentherapie. Wir unterstützten Sie bei Depression, Angst, Panik und Stress und Burnout, Schlaf- und Anpassungsstörungen sowie Trauer.",
     siteUrl: "https://rotter-kollegen.de",
-    siteName: "Rotter & Kollegen",
+    siteName: "Rotter & Kolleg:innen",
     keywords: [
         "Psychotherapie",
-        "private Psychotherapie",
+        "Private Psychotherapie",
         "Ulm",
         "Stuttgart",
         "Karlsruhe",
@@ -20,16 +20,16 @@ export const seoConfig = {
     openGraph: {
         type: "website",
         locale: "de_DE",
-        siteName: "Rotter & Kollegen",
+        siteName: "Rotter & Kolleg:innen",
     },
     twitter: {
         card: "summary_large_image",
         site: "@rotterkollegen",
     },
     businessInfo: {
-        name: "Rotter & Kollegen",
+        name: "Privatpraxis für Psychotherapie - Rotter & Kolleg:innen",
         legalName: "Systemica Institut GmbH",
-        description: "Private Psychotherapie, Beratung und Coaching",
+        description: "Private Psychotherapie als Einzel- oder Gruppentherapie. Wir unterstützten Sie bei Depression, Angst, Panik und Stress und Burnout, Schlaf- und Anpassungsstörungen sowie Trauer.",
         telephone: "+49-731-718-862-50",
         email: "kontakt@rotter-kollegen.de",
         locations: [
