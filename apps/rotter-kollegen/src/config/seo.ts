@@ -73,7 +73,6 @@ export const seoConfig = {
     },
     performance: {
         preload: ["/fonts/Metropolis/Metropolis-Bold.otf", "/fonts/Metropolis/Metropolis-Regular.otf"],
-        dns: ["fonts.googleapis.com"],
         lazyImages: true,
     },
 };
