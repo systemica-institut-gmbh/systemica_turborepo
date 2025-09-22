@@ -26,18 +26,21 @@ export const gridSectionsData: GridSectionsDataType = [
         paragraphs: [
             <>
                 <div className="grid gap-2">
-                    <div className="grid gap-1 [&_a]:text-[#6f7680]">
-                        <IconLink href="tel:+4973171886240" icon={phoneIcon} text="+49 731 718 862 40" isLink={false} />
-                        <IconLink
-                            href="mailto:datenschutz@systemica-institut.de"
-                            icon={mailIcon}
-                            text="datenschutz@systemica-institut.de"
-                            isLink={false}
+                    <div className="grid gap-1 [&_a]:text-[#005859]">
+                        <a href="tel:+4973171886240" style={{ fontWeight: 400 }}>
+                            +49 731 718 862 40
+                        </a>
+                        <a href="mailto:datenschutz@systemica-institut.de" style={{ fontWeight: 400 }}>
+                            datenschutz@systemica-institut.de
+                        </a>
+                        <NavLink
+                            href="/kontakt"
+                            target="_self"
+                            text="Kontaktformular"
+                            inline
+                            style={{ fontWeight: 400 }}
                         />
                     </div>
-                    <span>
-                        <NavLink href="/kontakt" target="_self" text="Kontaktformular" />
-                    </span>
                 </div>
             </>,
             <>
