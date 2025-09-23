@@ -6,7 +6,7 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 
 COPY . .
 
-# Install all workspace dependencies
+# Install all workspace dependencies abc
 RUN pnpm install --filter systemica-ambulanz
 
 # Build only the specific app 
