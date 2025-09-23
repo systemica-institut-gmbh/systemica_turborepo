@@ -1,10 +1,53 @@
 import React from "react";
 import { Metadata } from "next";
+import { createMetadata } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
 
-export const metadata: Metadata = {
-    title: "Institut - Kalender",
-    description: "Systemica Institut Kalender",
-};
+export const metadata: Metadata = createMetadata({
+    title: "Kalender - Systemica Institut Veranstaltungen und Termine",
+    description:
+        "Aktuelle Termine und Veranstaltungen des Systemica Instituts. Finden Sie Seminare, Fortbildungen und Ausbildungsveranstaltungen für systemische Therapie in Ulm, Stuttgart und Karlsruhe.",
+    canonical: `${seoConfig.siteUrl}/kalender`,
+    openGraph: {
+        title: "Kalender - Systemica Institut Veranstaltungen",
+        description:
+            "Bleiben Sie auf dem Laufenden mit unserem Veranstaltungskalender. Seminare, Fortbildungen und Curricula für systemische Therapie und Beratung.",
+        type: "website",
+        url: `${seoConfig.siteUrl}/kalender`,
+    },
+    structuredData: [
+        {
+            "@context": "https://schema.org",
+            "@type": "EventPage",
+            "@id": `${seoConfig.siteUrl}/kalender#page`,
+            name: "Systemica Institut Veranstaltungskalender",
+            description: "Aktuelle Termine und Veranstaltungen für systemische Therapie Ausbildung und Weiterbildung",
+            provider: {
+                "@type": "EducationalOrganization",
+                "@id": `${seoConfig.siteUrl}#organization`,
+                name: "Systemica Institut",
+                address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "Einsteinstraße 35",
+                    addressLocality: "Ulm",
+                    postalCode: "89077",
+                    addressCountry: "DE",
+                },
+                telephone: "0731 718 862 40",
+                email: "kontakt@systemica-institut.de",
+                areaServed: ["Ulm", "Stuttgart", "Karlsruhe"],
+            },
+            potentialAction: {
+                "@type": "ViewAction",
+                target: `${seoConfig.siteUrl}/kalender`,
+                object: {
+                    "@type": "WebPage",
+                    name: "Veranstaltungskalender",
+                },
+            },
+        },
+    ],
+});
 
 const Kalender = () => {
     return (
