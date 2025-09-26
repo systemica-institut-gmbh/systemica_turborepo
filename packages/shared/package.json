@@ -10,8 +10,8 @@
         "dist/**"
     ],
     "scripts": {
-        "build": "tsup src/index.ts --format esm,cjs --dts --external winston",
-        "dev": "tsup src/index.ts --format esm,cjs --watch --dts --external winston",
+        "build": "tsup src/index.ts --format esm,cjs --dts --external winston,puppeteer",
+        "dev": "tsup src/index.ts --format esm,cjs --watch --dts --external winston,puppeteer",
         "lint": "eslint \"src/**/*.ts*\"",
         "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist"
     },
@@ -40,6 +40,7 @@
         "svelte": "^4.2.19",
         "esbuild": "^0.19.0",
         "nodemailer": "^6.10.0",
-        "qrcode": "^1.5.4"
+        "qrcode": "^1.5.4",
+        "puppeteer": "^21.0.0"
     }
 }

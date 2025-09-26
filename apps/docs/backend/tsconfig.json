@@ -15,9 +15,7 @@
     "jsx": "react-jsx",
     "outDir": "./dist",
     "baseUrl": "../../../",
-    "paths": {
-      "@package/utils/*": ["packages/utils/src/*"]
-    }
+    "paths": {}
   },
   "include": [
     "**/*.ts",

@@ -24,6 +24,12 @@ export { renderEmailTemplateProcessor } from "./processors/email/renderEmailTemp
 export { sendEmailProcessor } from "./processors/email/sendEmailProcessor";
 export { generateEpcQrCodeProcessor } from "./processors/qrcode/generateEpcQrCodeProcessor";
 
+// Utility functions
+export { default as pdfGenerator } from "./utils/pdf/pdfGenerator";
+export { default as sendEmail, teamEmail, bccEmail } from "./utils/email/sendEmail";
+export { default as createEpcQrCode } from "./utils/qrcode/createEpcQrCode";
+export { ensureDirectoryExists } from "./utils/file/ensureDirectoryExists";
+
 // Middleware utilities
 export { apiLimiter } from "./middleware/rateLimiterMiddleware";
 export { notFoundHandler, globalErrorHandler } from "./middleware/errorMiddleware";
@@ -41,3 +47,7 @@ export type {
 } from "./types/pdfInterface";
 export type { EmailMessage, BaseData, GreetingsData, SmtpTemplate } from "./types/smtpInterface";
 export type { IGenerateQrCode, IQrCodeDataElement, QrCodeDataArray, QrCodeType } from "./types/qrCodeInterface";
+
+// Utility type definitions
+export type { PdfGeneratorParams } from "./utils/pdf/pdfGenerator";
+export type { EpcQrCodeParams } from "./utils/qrcode/createEpcQrCode";

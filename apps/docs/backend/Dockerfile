@@ -35,7 +35,6 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 COPY .npmrc ./
 
 # Copy workspace packages
-COPY packages/utils ./packages/utils/
 COPY packages/shared ./packages/shared/
 COPY packages/typescript-config ./packages/typescript-config/
 COPY packages/eslint-config ./packages/eslint-config/
@@ -80,8 +79,7 @@ COPY --from=deps /app/apps/docs/backend/package.json ./apps/docs/backend/
 
 # Install production dependencies
 RUN pnpm install --production --ignore-scripts && \
-    cd packages/utils && pnpm install --production --ignore-scripts && \
-    cd ../shared && pnpm install --production --ignore-scripts
+    cd packages/shared && pnpm install --production --ignore-scripts
 
 # Copy built application
 COPY --from=builder /app/apps/docs/backend/dist ./apps/docs/backend/dist/
@@ -90,7 +88,7 @@ COPY --from=builder /app/apps/docs/backend/dist ./apps/docs/backend/dist/
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist/
 
 # Set working directory to built application
-WORKDIR /app/apps/docs/backend/dist/apps/docs/backend
+WORKDIR /app/apps/docs/backend/dist
 
 # Copy runtime configuration
 COPY --from=builder /app/apps/docs/backend/package.json ./

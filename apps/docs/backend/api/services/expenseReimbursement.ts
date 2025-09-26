@@ -1,9 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { ExpenseReimbursementInvoiceSchema } from "../models/expenseReimbursementModel";
-import sendEmail, { teamEmail } from "@package/utils/email/sendEmail";
-import pdfGenerator from "@package/utils/pdf/pdfGenerator";
-import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
+import { sendEmail, teamEmail, pdfGenerator, ensureDirectoryExists } from "@repo/shared";
 import { createQrCode } from "../../utils/epcQr";
 import { mergePdfProcessor, getConfig as getPdfConfig } from "@repo/shared";
 

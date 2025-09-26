@@ -1,4 +1,4 @@
-import createEpcQrCode, { type EpcQrCodeParams } from "@package/utils/qrcode/createEpcQrCode";
+import { createEpcQrCode, type EpcQrCodeParams } from "@repo/shared";
 
 export const DOCS_DEFAULT_CREDITOR_NAME = "Systemica Ambulanz";
 export const DOCS_DEFAULT_IBAN = "DE36100101236698691565";

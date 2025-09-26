@@ -1,7 +1,7 @@
 import { ApprovalSchema } from "../models/approvalModel";
 import fs from "fs";
 import path from "path";
-import sendEmail from "@package/utils/email/sendEmail";
+import { sendEmail } from "@repo/shared";
 import { SmtpTemplate } from "@repo/shared";
 
 // Define interfaces for type safety
