@@ -3,8 +3,7 @@ import path from "path";
 import sendEmail from "@package/utils/email/sendEmail";
 import pdfGenerator from "@package/utils/pdf/pdfGenerator";
 import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
-import { mergePdfProcessor } from "@blueprint/shared/processors/pdf/mergePdfProcessor";
-import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
+import { mergePdfProcessor, getConfig as getPdfConfig } from "@repo/shared";
 
 interface FormData {
     salutation?: string;

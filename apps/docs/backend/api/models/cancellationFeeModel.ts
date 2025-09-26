@@ -1,5 +1,5 @@
 import { Schema } from "mongoose";
-import { mongoose } from "@blueprint/shared/config/db/databaseConfig";
+import { mongoose } from "@repo/shared";
 
 const cancellationFeeInvoiceAppSchema = new Schema({
     // Rechnungsnummer
@@ -13,9 +13,6 @@ const cancellationFeeInvoiceAppSchema = new Schema({
     },
 });
 
-const CancellationFeeInvoiceSchema = mongoose.model(
-    "cancellationFeeInvoice",
-    cancellationFeeInvoiceAppSchema
-);
+const CancellationFeeInvoiceSchema = mongoose.model("cancellationFeeInvoice", cancellationFeeInvoiceAppSchema);
 
 export { CancellationFeeInvoiceSchema };

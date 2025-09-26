@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import sendEmail from "@package/utils/email/sendEmail";
 import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
-import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
+import { SmtpTemplate } from "@repo/shared";
 
 // Define interfaces for type safety
 interface JsonData {
