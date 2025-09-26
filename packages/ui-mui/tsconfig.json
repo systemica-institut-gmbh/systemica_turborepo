@@ -19,9 +19,6 @@
     "outDir": "dist",
     "baseUrl": ".",
     "allowSyntheticDefaultImports": true,
-    "paths": {
-      "@types-mui/*": ["../types/mui/*"]
-    }
   },
   "include": ["components/**/*.ts", "components/**/*.tsx"],
   "exclude": ["node_modules", "dist", "**/*.test.*"]

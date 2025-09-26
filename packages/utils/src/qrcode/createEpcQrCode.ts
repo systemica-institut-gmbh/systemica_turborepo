@@ -1,4 +1,4 @@
-import { generateEpcQrCodeProcessor } from "@blueprint/shared/processors/qrcode/generateEpcQrCodeProcessor";
+import { generateEpcQrCodeProcessor } from "@repo/shared";
 
 interface EpcQrCodeParams {
     paymentAmount: string | number;

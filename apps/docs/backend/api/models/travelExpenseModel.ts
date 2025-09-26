@@ -1,5 +1,5 @@
 import { Schema } from "mongoose";
-import { mongoose } from "@blueprint/shared/config/db/databaseConfig";
+import { mongoose } from "@repo/shared";
 
 const travelExpenseAppSchema = new Schema({
     // Rechnungsnummer
@@ -13,8 +13,5 @@ const travelExpenseAppSchema = new Schema({
     },
 });
 
-const TravelExpenseSchema = mongoose.model(
-    "travelExpense",
-    travelExpenseAppSchema
-);
+const TravelExpenseSchema = mongoose.model("travelExpense", travelExpenseAppSchema);
 export { TravelExpenseSchema };

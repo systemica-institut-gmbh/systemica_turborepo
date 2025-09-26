@@ -4,9 +4,6 @@
     "exclude": ["dist", "build", "node_modules"],
     "compilerOptions": {
       "types": ["vitest/globals"],
-      "baseUrl": "../../",
-      "paths": {
-        "@blueprint/*": ["blueprint/*"]
-      }
+      "baseUrl": "../../"
     }
 }
