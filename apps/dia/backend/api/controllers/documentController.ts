@@ -5,8 +5,7 @@ import { PDFDocument } from "pdf-lib";
 import path from "path";
 import { DocumentSchema, type IDocument } from "../models/documentModel";
 import { DownloadSchema, type IDownload } from "../models/downloadModel";
-import sendEmail from "@package/utils/email/sendEmail";
-import pdfGenerator from "@package/utils/pdf/pdfGenerator";
+import { sendEmail, pdfGenerator } from "@repo/shared";
 import { GraphDataItem, RequestBody } from "../../types/steps";
 import { Step3DataItem, ExtractedValue } from "../../types/steps";
 import { getInitials, processRing } from "../../helpers/documentHelper";
@@ -380,7 +379,7 @@ export const generatePdf = async (
             const [firstPage] = await combinedDoc.copyPages(firstPageDoc, [0]);
             combinedDoc.addPage(firstPage);
             const restPages = await combinedDoc.copyPages(restOfThePagesDoc, restOfThePagesDoc.getPageIndices());
-            restPages.forEach((page) => combinedDoc.addPage(page));
+            restPages.forEach((page: any) => combinedDoc.addPage(page));
             const combinedBytes = await combinedDoc.save();
             await fs.promises.writeFile(pdfFilePath, combinedBytes);
         } else {

@@ -69,7 +69,7 @@ async function generateCustomPdf({
 }): Promise<Buffer> {
     // Launch Puppeteer
     const browser = await puppeteer.launch({
-        headless: true,
+        headless: "new",
         executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
         args: ["--no-sandbox", "--font-render-hinting=none"],
     });
