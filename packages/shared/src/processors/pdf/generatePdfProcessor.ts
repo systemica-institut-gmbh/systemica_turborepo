@@ -33,7 +33,7 @@ async function getBrowserInstance(): Promise<Browser> {
     if (!browserInstance) {
         logger.info("Launching new persistent Playwright browser instance.");
         browserInstance = await chromium.launch({
-            headless: true,
+            headless: "new" as any,
             // executablePath: process.env.CHROMIUM_PATH ?? "/usr/bin/chromium-browser",
             args: [
                 "--no-sandbox",

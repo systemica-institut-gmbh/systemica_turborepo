@@ -92,5 +92,5 @@ docker run -p 4006:4006 psyomat-backend
 ## 🔗 Related
 
 - [Psyomat Frontend](../frontend) - Frontend application
-- [Blueprint Shared](../../../blueprint/shared) - Shared utilities
+- [Package Shared](../../../packages/shared) - Shared utilities
 - [Main Repository](../../../) - Overall docs 

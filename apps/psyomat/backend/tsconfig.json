@@ -15,7 +15,6 @@
     "outDir": "./dist",
     "baseUrl": "../../../",
     "paths": {
-      "@blueprint/*": ["blueprint/*"],
       "@package/utils/*": ["packages/utils/src/*"]
     }
   },
@@ -25,23 +24,7 @@
   ],
   "exclude": [
     "node_modules",
-    "dist",
-    "../../../blueprint/shared/__tests__/**/*",
-    "../../../blueprint/shared/**/*.test.ts",
-    "../../../blueprint/shared/**/*.test.js",
-    "../../../blueprint/shared/vitest.config.ts",
-    "../../../blueprint/shared/plugins/encryption/__test__/**/*",
-    "../../../blueprint/shared/processors/email/__test__/**/*",
-    "../../../blueprint/shared/processors/encryption/__tests__/**/*",
-    "../../../blueprint/shared/processors/file/__tests__/**/*",
-    "../../../blueprint/shared/processors/invoice/__test__/**/*",
-    "../../../blueprint/shared/processors/pdf/__test__/**/*",
-    "../../../blueprint/shared/processors/qrcode/__test__/**/*",
-    "../../../blueprint/shared/processors/reencrypt/__test__/**/*",
-    "../../../blueprint/shared/processors/rewrap/__test__/**/*",
-    "../../../blueprint/shared/processors/vault/__test__/**/*",
-    "../../../blueprint/shared/scripts/vault/__test__/**/*",
-    "../../../blueprint/shared/utils/__test__/**/*"
+    "dist"
   ],
   "ts-node": {
     "esm": false

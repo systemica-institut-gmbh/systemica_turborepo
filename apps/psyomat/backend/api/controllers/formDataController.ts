@@ -5,7 +5,7 @@ import { FormDataSchema } from "../models/formDataModel";
 import sendEmail from "@package/utils/email/sendEmail";
 import pdfGenerator from "@package/utils/pdf/pdfGenerator";
 import { formScoreData } from "../../utils/resultCalculation";
-import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
+import { SmtpTemplate } from "@repo/shared";
 
 /**
  * @swagger

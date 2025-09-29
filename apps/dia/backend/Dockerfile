@@ -31,21 +31,12 @@ WORKDIR /app
 # ===== Dependencies Stage =====
 FROM base AS deps
 
-# Install git for submodule operations (only needed in deps stage)
-RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
-
 # Copy workspace configuration
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 COPY .npmrc ./
 
-# Initialize git submodules
-COPY .gitmodules ./
-COPY .git ./.git/
-RUN git submodule init && git submodule update --depth 1
-
 # Copy workspace packages
-COPY blueprint/shared ./blueprint/shared/
-COPY packages/utils ./packages/utils/
+COPY packages/shared ./packages/shared/
 COPY packages/typescript-config ./packages/typescript-config/
 COPY packages/eslint-config ./packages/eslint-config/
 
@@ -60,7 +51,12 @@ RUN pnpm install
 # ===== Builder Stage =====
 FROM deps AS builder
 
+# Build the shared package first
+WORKDIR /app/packages/shared
+RUN pnpm run build
+
 # Copy backend source code
+WORKDIR /app
 COPY apps/dia/backend/ ./apps/dia/backend/
 
 # Build the application
@@ -69,9 +65,7 @@ RUN pnpm run build
 
 # Copy templates to dist
 RUN mkdir -p dist/apps/dia/backend && \
-    cp -r templates dist/apps/dia/backend/ || true && \
-    mkdir -p dist/blueprint/shared && \
-    cp -r ../../../blueprint/shared/templates dist/blueprint/shared/ || true
+    cp -r templates dist/apps/dia/backend/ || true
 
 # ===== Production Stage =====
 FROM base AS runner
@@ -81,30 +75,30 @@ WORKDIR /app
 
 # Copy workspace configuration and dependencies
 COPY --from=deps /app/package.json /app/pnpm-workspace.yaml ./
-COPY --from=deps /app/blueprint/shared ./blueprint/shared/
 COPY --from=deps /app/packages/ ./packages/
 COPY --from=deps /app/apps/dia/backend/package.json ./apps/dia/backend/
 
 # Install production dependencies
 RUN pnpm install --production --ignore-scripts && \
-    cd packages/utils && pnpm install --production --ignore-scripts
+    cd packages/shared && pnpm install --production --ignore-scripts
 
-# Copy built application
+# Copy built application and shared package
 COPY --from=builder /app/apps/dia/backend/dist ./apps/dia/backend/dist/
+COPY --from=builder /app/packages/shared/dist ./packages/shared/dist/
+COPY --from=builder /app/apps/dia/backend/templates ./apps/dia/backend/dist/templates/
 
 # Set working directory to built application
-WORKDIR /app/apps/dia/backend/dist/apps/dia/backend
+WORKDIR /app/apps/dia/backend/dist
 
 # Copy runtime configuration
 COPY --from=builder /app/apps/dia/backend/package.json ./
 COPY apps/dia/backend/.env.production ./.env.production
 
 # Set up path aliases and production environment
-RUN mkdir -p /app/node_modules/@blueprint && \
-    ln -sf /app/blueprint/shared /app/node_modules/@blueprint/shared && \
-    mkdir -p /app/node_modules/@package && \
+RUN mkdir -p /app/node_modules/@package && \
     ln -sf /app/packages /app/node_modules/@package && \
-    sed -i 's/NODE_ENV=development/NODE_ENV=production/g' ./.env.production
+    mkdir -p /app/node_modules/@repo && \
+    ln -sf /app/packages/shared /app/node_modules/@repo/shared
 
 # Install Playwright browsers (as root)
 RUN npx playwright install chromium
