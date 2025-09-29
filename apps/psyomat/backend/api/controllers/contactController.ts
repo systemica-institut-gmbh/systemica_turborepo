@@ -3,7 +3,7 @@ import path from "path";
 import fs from "fs";
 import { ContactSchema } from "../models/contactModel";
 import sendEmail from "@package/utils/email/sendEmail";
-import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
+import { SmtpTemplate } from "@repo/shared";
 
 // Keep Psyomat-specific team email
 const teamEmail = "app@psyomat.de";

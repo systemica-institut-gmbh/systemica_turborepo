@@ -1,5 +1,5 @@
 import { Schema } from "mongoose";
-import { mongoose } from "@blueprint/shared/config/db/databaseConfig";
+import { mongoose } from "@repo/shared";
 import encrypt from "mongoose-encryption";
 
 export interface IContact {

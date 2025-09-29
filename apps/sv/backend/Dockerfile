@@ -29,9 +29,6 @@ WORKDIR /app
 # ===== Dependencies Stage =====
 FROM base AS deps
 
-# Install git (needed for dependencies)
-RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
-
 # Copy workspace configuration
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 COPY .npmrc ./
@@ -96,6 +93,7 @@ WORKDIR /app/apps/sv/backend/dist
 
 # Copy runtime configuration
 COPY --from=builder /app/apps/sv/backend/package.json ./
+COPY --from=builder /app/apps/docs/backend/templates ./templates/
 COPY apps/sv/backend/.env.production ./.env.production
 
 # Set up path aliases and production environment
