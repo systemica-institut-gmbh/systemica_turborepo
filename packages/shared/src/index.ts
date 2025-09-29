@@ -29,6 +29,8 @@ export { default as pdfGenerator } from "./utils/pdf/pdfGenerator";
 export { default as sendEmail, teamEmail, bccEmail } from "./utils/email/sendEmail";
 export { default as createEpcQrCode } from "./utils/qrcode/createEpcQrCode";
 export { ensureDirectoryExists } from "./utils/file/ensureDirectoryExists";
+export { formatDateToDDMMYYYY } from "./utils/datetime/formatDateToDDMMYYYY";
+export { formatDateToDDMMYY } from "./utils/datetime/formatDateToDDMMYY";
 
 // Middleware utilities
 export { apiLimiter } from "./middleware/rateLimiterMiddleware";

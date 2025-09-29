@@ -781,6 +781,9 @@ importers:
       '@asteasolutions/zod-to-openapi':
         specifier: ^7.3.0
         version: 7.3.4(zod@4.0.5)
+      '@repo/shared':
+        specifier: workspace:*
+        version: link:../../../packages/shared
       '@types/nodemailer':
         specifier: ^6.4.17
         version: 6.4.17
@@ -954,6 +957,9 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../../packages/eslint-config
+      '@repo/shared':
+        specifier: workspace:*
+        version: link:../../../packages/shared
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../../../packages/typescript-config

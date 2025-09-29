@@ -29,20 +29,16 @@ WORKDIR /app
 # ===== Dependencies Stage =====
 FROM base AS deps
 
-# Install git for submodule operations (only needed in deps stage)
+# Install git (needed for dependencies)
 RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
 
 # Copy workspace configuration
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 COPY .npmrc ./
 
-# Initialize git submodules
-COPY .gitmodules ./
-COPY .git ./.git/
-RUN git submodule init && git submodule update --depth 1
 
 # Copy workspace packages
-COPY blueprint/shared ./blueprint/shared/
+COPY packages/shared ./packages/shared/
 COPY packages/utils ./packages/utils/
 COPY packages/typescript-config ./packages/typescript-config/
 COPY packages/eslint-config ./packages/eslint-config/
@@ -58,7 +54,12 @@ RUN pnpm install
 # ===== Builder Stage =====
 FROM deps AS builder
 
+# Build packages/shared first
+WORKDIR /app/packages/shared
+RUN pnpm run build
+
 # Copy backend source code
+WORKDIR /app
 COPY apps/sv/backend/ ./apps/sv/backend/
 
 # Build the application
@@ -66,10 +67,10 @@ WORKDIR /app/apps/sv/backend
 RUN pnpm run build
 
 # Copy templates to dist
-RUN mkdir -p dist/apps/sv/backend && \
-    cp -r templates dist/apps/sv/backend/ || true && \
-    mkdir -p dist/blueprint/shared && \
-    cp -r ../../../blueprint/shared/templates dist/blueprint/shared/ || true
+RUN cp -r templates dist/ || true
+
+# Copy built packages/shared to runner stage
+WORKDIR /app
 
 # ===== Production Stage =====
 FROM base AS runner
@@ -79,8 +80,8 @@ WORKDIR /app
 
 # Copy workspace configuration and dependencies
 COPY --from=deps /app/package.json /app/pnpm-workspace.yaml ./
-COPY --from=deps /app/blueprint/shared ./blueprint/shared/
 COPY --from=deps /app/packages/ ./packages/
+COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=deps /app/apps/sv/backend/package.json ./apps/sv/backend/
 
 # Install production dependencies
@@ -91,17 +92,15 @@ RUN pnpm install --production --ignore-scripts && \
 COPY --from=builder /app/apps/sv/backend/dist ./apps/sv/backend/dist/
 
 # Set working directory to the built application
-WORKDIR /app/apps/sv/backend/dist/apps/sv/backend
+WORKDIR /app/apps/sv/backend/dist
 
 # Copy runtime configuration
 COPY --from=builder /app/apps/sv/backend/package.json ./
 COPY apps/sv/backend/.env.production ./.env.production
 
 # Set up path aliases and production environment
-RUN mkdir -p /app/node_modules/@blueprint && \
-    ln -sf /app/blueprint/shared /app/node_modules/@blueprint/shared && \
-    mkdir -p /app/node_modules/@package && \
-    ln -sf /app/packages /app/node_modules/@package && \
+RUN mkdir -p /app/node_modules/@repo && \
+    ln -sf /app/packages/shared /app/node_modules/@repo/shared && \
     sed -i 's/NODE_ENV=development/NODE_ENV=production/g' ./.env.production
 
 # Create non-root user for security

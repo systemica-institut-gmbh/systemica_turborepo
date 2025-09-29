@@ -90,5 +90,5 @@ docker run -p 4000:4000 sv-backend
 ## 🔗 Related
 
 - [SV Frontend](../frontend) - Frontend application
-- [Blueprint Shared](../../../blueprint/shared) - Shared utilities
+- [Package Shared](../../../packages/shared) - Shared utilities
 - [Main Repository](../../../) - Overall docs 
