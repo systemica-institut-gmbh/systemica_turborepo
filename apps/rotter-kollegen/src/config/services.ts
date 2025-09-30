@@ -612,3 +612,98 @@ export const terminvereinbarungContent: TerminvereinbarungContent = {
         "Neben Psychotherapie, Beratung und Coaching im Einzel- und Gruppensetting bieten wir auch Familien- und Paarberatung sowie -therapie oder psychodiagnostische Leistungen (bspw. bei Verdacht auf ADHS oder Autismus) sowie Gutachten (bspw. bei Adipositas und gewünschter Magenverkleinerungs-OP) an.",
     ],
 };
+export function getLocationSpecificSections(locationId: string): ContentSection[] {
+    const locationContent = locationSpecificSections[locationId];
+    if (!locationContent) return [];
+
+    return [
+        {
+            title: locationContent.angeboteTitle,
+            content: [
+                {
+                    type: "text",
+                    text: locationContent.angeboteText,
+                },
+            ],
+        },
+        {
+            title: locationContent.behandlungsschwerpunkteTitle,
+            content: [
+                {
+                    type: "list",
+                    listItems: locationContent.behandlungsschwerpunkteList,
+                },
+            ],
+        },
+    ];
+}
+// Add after the existing interfaces
+export interface LocationSpecificContent {
+    angeboteTitle: string;
+    angeboteText: string;
+    behandlungsschwerpunkteTitle: string;
+    behandlungsschwerpunkteList: string[];
+}
+
+export const locationSpecificSections: Record<string, LocationSpecificContent> = {
+    ulm: {
+        angeboteTitle: "Angebote am Standort Ulm",
+        angeboteText:
+            "An unserem Standort in Ulm in unseren Räumlichkeiten am Münsterplatz 40 und in der Einsteinstraße 35 bieten wir Ihnen sowohl Einzel- als auch Gruppenpsychotherapie, Beratung und Coaching an. Zusätzliche Angebote umfassen Paar- und Familienberatung sowie -therapie oder diagnostische Leistungen (bspw. bei ADHS oder Autismus) sowie Gutachtenerstellung (bspw. Magen-OP bei Adipositas oder Namensveränderung aufgrund klinischen Leidensdrucks). Selbstredend bieten wir auch kollegiale Fachberatung und Supervision sowie auf Sie zugeschnittene individuelle Seminare oder Workshops an.",
+        behandlungsschwerpunkteTitle: "Behandlungsschwerpunkte",
+        behandlungsschwerpunkteList: [
+            "Depressives Erleben und Verhalten",
+            "Prolongierte Trauer und Verbitterung",
+            "Manisches und bipolares Erleben und Verhalten",
+            "Umgang mit Erschöpfung, Stress und Burnout",
+            "Angst-, Panik- und Zwangserleben",
+            "Anorektisches und bulimisches Erleben und Verhalten",
+            "Traumabewältigung und PTBS",
+            "Sexuelle Funktionsstörungen",
+            "Schlafstörungen und -probleme",
+            "Psychosomatische Beschwerden und Schmerzen",
+            "Interaktions- und Persönlichkeitsstörungen",
+            "Suchtbezogenes Erleben und Verhalten",
+        ],
+    },
+    stuttgart: {
+        angeboteTitle: "Angebote am Standort Stuttgart",
+        angeboteText:
+            "An unserem Standort in Stuttgart in unseren Räumlichkeiten in der Martin-Luther-Straße 22 bieten wir Ihnen sowohl Einzel- als auch Gruppenpsychotherapie, Beratung und Coaching an. Zusätzliche Angebote umfassen Paar- und Familienberatung sowie -therapie oder diagnostische Leistungen (bspw. bei ADHS oder Autismus) sowie Gutachtenerstellung (bspw. Magen-OP bei Adipositas oder Namensveränderung aufgrund klinischen Leidensdrucks). Selbstredend bieten wir auch kollegiale Fachberatung und Supervision sowie auf Sie zugeschnittene individuelle Seminare oder Workshops an.",
+        behandlungsschwerpunkteTitle: "Behandlungsschwerpunkte",
+        behandlungsschwerpunkteList: [
+            "Depressives Erleben und Verhalten",
+            "Prolongierte Trauer und Verbitterung",
+            "Manisches und bipolares Erleben und Verhalten",
+            "Umgang mit Erschöpfung, Stress und Burnout",
+            "Angst-, Panik- und Zwangserleben",
+            "Anorektisches und bulimisches Erleben und Verhalten",
+            "Traumabewältigung und PTBS",
+            "Sexuelle Funktionsstörungen",
+            "Schlafstörungen und -probleme",
+            "Psychosomatische Beschwerden und Schmerzen",
+            "Interaktions- und Persönlichkeitsstörungen",
+            "Suchtbezogenes Erleben und Verhalten",
+        ],
+    },
+    karlsruhe: {
+        angeboteTitle: "Angebote am Standort Karlsruhe",
+        angeboteText:
+            "An unserem Standort in Karlsruhe in unseren Räumlichkeiten in der Ettlinger Straße 59 bieten wir Ihnen sowohl Einzel- als auch Gruppenpsychotherapie, Beratung und Coaching an. Zusätzliche Angebote umfassen Paar- und Familienberatung sowie -therapie oder diagnostische Leistungen (bspw. bei ADHS oder Autismus) sowie Gutachtenerstellung (bspw. Magen-OP bei Adipositas oder Namensveränderung aufgrund klinischen Leidensdrucks). Selbstredend bieten wir auch kollegiale Fachberatung und Supervision sowie auf Sie zugeschnittene individuelle Seminare oder Workshops an.",
+        behandlungsschwerpunkteTitle: "Behandlungsschwerpunkte",
+        behandlungsschwerpunkteList: [
+            "Depressives Erleben und Verhalten",
+            "Prolongierte Trauer und Verbitterung",
+            "Manisches und bipolares Erleben und Verhalten",
+            "Umgang mit Erschöpfung, Stress und Burnout",
+            "Angst-, Panik- und Zwangserleben",
+            "Anorektisches und bulimisches Erleben und Verhalten",
+            "Traumabewältigung und PTBS",
+            "Sexuelle Funktionsstörungen",
+            "Schlafstörungen und -probleme",
+            "Psychosomatische Beschwerden und Schmerzen",
+            "Interaktions- und Persönlichkeitsstörungen",
+            "Suchtbezogenes Erleben und Verhalten",
+        ],
+    },
+};
