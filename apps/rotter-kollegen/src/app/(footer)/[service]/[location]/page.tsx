@@ -8,7 +8,7 @@ import Content from "@/components/shared/content";
 import { Heading } from "@/components/ui/typography";
 import PageImage from "@/components/ui/page-image";
 
-import { services } from "@/config/services";
+import { services, getLocationSpecificSections } from "@/config/services";
 import { locationsData, getLocationById } from "@/config/location";
 import { processServiceData } from "@/lib/content-processor";
 import { contentSections } from "@/config/nav";
@@ -458,13 +458,19 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
     // Process content with location-specific variables
     const processedData = processServiceData(serviceData, locationData);
 
+    // GET LOCATION-SPECIFIC SECTIONS
+    const locationSpecificSections = getLocationSpecificSections(location);
+
     // Get H1 title from nav links
     const pageTitle = getPageTitle(service, location);
 
-    // Calculate sections for banner placement
-    const midpoint = Math.ceil(processedData.sections.length / 2);
-    const firstHalf = processedData.sections.slice(0, midpoint);
-    const secondHalf = processedData.sections.slice(midpoint);
+    // COMBINE: location-specific first, then service sections
+    const allSections = [...locationSpecificSections, ...processedData.sections];
+
+    // Calculate sections for banner placement using allSections
+    const midpoint = Math.ceil(allSections.length / 2);
+    const firstHalf = allSections.slice(0, midpoint);
+    const secondHalf = allSections.slice(midpoint);
 
     // Get image name (always returns an image, either exact match or random fallback)
     const imageName = getImageName(service, location);
