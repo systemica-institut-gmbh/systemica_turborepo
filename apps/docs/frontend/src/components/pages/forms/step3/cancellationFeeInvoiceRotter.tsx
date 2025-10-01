@@ -21,7 +21,7 @@ const CancellationFeeInvoiceRotter: React.FC<{ todaysDate: string }> = ({ todays
                         className="absolute right-0 top-0 z-10 hidden sm:mr-[200px] sm:block md:mr-[180px] lg:mr-[200px] xl:mr-[115px]"
                         style={{ marginTop: "20px" }}
                     >
-                        <a href="https://systemica-institut.de/">
+                        <a href="www.rotter-kollegen.de">
                             <Image src="/rotter.svg" alt="Systemica Rotter" width={90} height={90} />
                         </a>
                     </div>
@@ -46,11 +46,13 @@ const CancellationFeeInvoiceRotter: React.FC<{ todaysDate: string }> = ({ todays
                                                 <div className="w-full">
                                                     <div className="austd">Rechnungsnummer</div>
                                                     <div className="Rechnungsnummer">
-                                                        {"RERKAH" +
-                                                            date.getDate().toString().padStart(2, "0") +
-                                                            (date.getMonth() + 1).toString().padStart(2, "0") +
-                                                            date.getFullYear().toString().slice(-2) +
-                                                            "XX"}
+                                                        {formdata?.biller !== "RotterKollegen"
+                                                            ? "AH"
+                                                            : "RKAH" +
+                                                              date.getDate().toString().padStart(2, "0") +
+                                                              (date.getMonth() + 1).toString().padStart(2, "0") +
+                                                              date.getFullYear().toString().slice(-2) +
+                                                              "XX"}
                                                     </div>
                                                 </div>
                                                 <div className="hidden w-full sm:block">
@@ -343,7 +345,7 @@ const CancellationFeeInvoiceRotter: React.FC<{ todaysDate: string }> = ({ todays
                                 </div>
                             </td>
                             <td>
-                                <div style={{ fontSize: "10.5px" }}>
+                                <div style={{ marginTop: "-16px", fontSize: "10.5px" }}>
                                     <div className="zentrales">Rotter & Kolleg:innen Ulm</div>
                                     <div className="zentralesNum">
                                         Münsterplatz 40
@@ -351,7 +353,7 @@ const CancellationFeeInvoiceRotter: React.FC<{ todaysDate: string }> = ({ todays
                                         89073 Ulm
                                     </div>
                                 </div>
-                                <div style={{ paddingTop: "28px", fontSize: "10.5px" }}>
+                                <div style={{ paddingTop: "42px", fontSize: "10.5px" }}>
                                     <div className="zentrales">Sitz der Gesellschaft</div>
                                     <div className="zentralesNum">
                                         Rotter & Kollegen ist ein Angebot der
