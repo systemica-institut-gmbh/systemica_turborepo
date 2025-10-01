@@ -42,7 +42,15 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
         const endOfToday = new Date();
         endOfToday.setHours(23, 59, 59, 999);
 
+        const invoicePrefix = data?.biller === "RotterKollegen" ? "RKAH" : "AH";
+        const datePrefix =
+            date.getDate().toString().padStart(2, "0") +
+            (date.getMonth() + 1).toString().padStart(2, "0") +
+            date.getFullYear().toString().slice(-2);
+
+        // Find the latest invoice for this biller today
         const checkInvoiceNum = await CancellationFeeInvoiceSchema.findOne({
+            invoiceNumber: { $regex: `^${invoicePrefix}${datePrefix}` },
             createdAt: {
                 $gte: startOfToday,
                 $lt: endOfToday,
@@ -54,15 +62,12 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
             ? (parseInt(checkInvoiceNum.invoiceNumber.slice(-2), 10) + 1).toString().padStart(2, "0")
             : "01";
 
-        // delete all invoices record
-        await CancellationFeeInvoiceSchema.deleteMany({});
+        // Delete all invoice records for this specific biller only
+        await CancellationFeeInvoiceSchema.deleteMany({
+            invoiceNumber: { $regex: `^${invoicePrefix}` },
+        });
 
-        let invoiceNumber =
-            "RERKAH" +
-            date.getDate().toString().padStart(2, "0") +
-            (date.getMonth() + 1).toString().padStart(2, "0") +
-            date.getFullYear().toString().slice(-2) +
-            newLastTwoDigits;
+        let invoiceNumber = invoicePrefix + datePrefix + newLastTwoDigits;
 
         const ausfallhonorarrechnungSchema = new CancellationFeeInvoiceSchema({
             invoiceNumber: invoiceNumber,
