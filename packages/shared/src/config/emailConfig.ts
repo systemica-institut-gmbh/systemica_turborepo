@@ -2,7 +2,19 @@ import path from "path";
 
 export const configs: Record<string, any> = {
     default: {
-        templateFolderPath: path.resolve(__dirname, "..", "..", "templates", "email"),
+        templateFolderPath: (() => {
+            let rootPath = process.cwd();
+
+            // Find the repo root by looking for the packages directory
+            while (rootPath !== path.dirname(rootPath)) {
+                if (require("fs").existsSync(path.join(rootPath, "packages", "shared"))) {
+                    break;
+                }
+                rootPath = path.dirname(rootPath);
+            }
+
+            return path.resolve(rootPath, "packages", "shared", "src", "templates", "email");
+        })(),
         // CSS variables for email templates (similar to PDF cssVariables)
         cssVariables: {
             "--primary-color": "#ea4343", // Default primary color (replaces #ea4343)

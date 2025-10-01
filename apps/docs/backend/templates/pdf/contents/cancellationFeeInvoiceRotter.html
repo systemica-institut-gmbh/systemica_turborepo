@@ -1,0 +1,207 @@
+<script>
+    export let formData;
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ausfallhonorarrechnung</title>
+</head>
+
+<body>
+    <div class="pagewrap">
+        <div class="pagecont">
+            <div class="pagehe">
+                <div class="content-aus pb0">
+                    <div class="tworowpa toppaimp">
+                        <table class="tworowpart vertoptd">
+                            <tr>
+                                <td class="w70">
+                                    <div>
+                                        <div style="padding-bottom: 20px;">
+                                            <div class="invoinum darkcolorr">
+                                                <div class="headerLeftText">
+                                                    {formData.title} {formData.clientFirstName}
+                                                    {formData.clientLastName}
+                                                    <br>
+                                                    {formData.streetAndHouseNumber}
+                                                    <br>
+                                                    {formData.postalCode} {formData.city}
+                                                    <br>
+                                                </div>
+                                            </div>
+                                            <div class="RechnungsnummerDiv">
+                                                <div style="width: 100%;">
+                                                    <div class="austd">Rechnungsnummer</div>
+                                                    <div class="Rechnungsnummer">{formData.invoiceNumber}</div>
+                                                </div>
+                                                <div style="width: 100%;">
+                                                    <div class="austd">Rechnungsdatum</div>
+                                                    <div class="Rechnungsnummer">{formData.todayDate}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </td>
+                                <td>
+                                    <div style="font-size: 10.5px;">
+                                        <div class="drkgrecol">
+                                            Rotter & Kolleg:innen
+                                        </div>
+                                        <div class="invoinum" style="font-size: 10.5px; width: 65%;">
+                                            <div class="smbma10">
+                                                Privatpraxis für Psychotherapie, Beratung & Coaching.
+                                            </div>
+                                        </div>
+                                        <div class="RechnungsnummerDiv"
+                                            style="display: flex; flex-direction: column; padding-top: 98px; padding-bottom: 16px;">
+                                            <div class="zentrales" style="line-height: 18px;">Zentrale Telefonnummer
+                                                <br />für alle Anfragen
+                                            </div>
+                                            <div class="zentralesNum">0731 718 862 50
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div style="background-color:#E2F2F2; height: 38px;">
+                    <div class="content-aus">
+                        <table class="tworowpart" style="width: 100%; height: 38px;">
+                            <tr style="height: 100%;">
+                                <td
+                                    style="color: #1E9091; font-family: Metropolis; font-weight: 600; font-size: 14px; text-transform: uppercase; width: 32.2%;">
+                                    Bezeichnung</td>
+                                <td
+                                    style="color: #1E9091; font-family: Metropolis; font-weight: 600; font-size: 14px; text-transform: uppercase; width: 30%;">
+                                    Gesamt €</td>
+                                <td style="width: 30%;"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-aus">
+                    <table class="tworowpart vertoptd" style="height: 34px;">
+                        <tr>
+                            <td class="w70">
+                                <hr style="border: 1px solid #6F7680; width: 50%;
+                                margin-top: 88px;
+                                position: absolute;" />
+                                <table style="margin-top: 13px; border-collapse: collapse;">
+                                    <tr style="height: 100%;">
+                                        <td
+                                            style="color: #363F4A; font-family: Inter Tight; font-weight: 400; font-size: 14px; width: 30%;padding-top: 7px; padding-bottom: 7px;">
+                                            Ausfallhonorar {formData.cancellationTreatmentDate}</td>
+                                        <td
+                                            style="color: #363F4A; font-family: Inter Tight; font-weight: 400; font-size: 14px; width: 30%; padding-top: 7px; padding-bottom: 7px;">
+                                            {formData.lossOfCompensation} €</td>
+                                    </tr>
+                                    <tr style="height: 100%;">
+                                        <td
+                                            style="color: #363F4A; font-family: Inter Tight; font-weight: 400; font-size: 14px; width: 30%;padding-top: 10px; padding-bottom: 15px;">
+                                            zzgl. Umsatzsteuer iHv. 19%</td>
+                                        <td style=" color: #363F4A; font-family: Inter Tight; font-weight: 400;
+                                            font-size: 14px; width: 30%;padding-top: 10px; padding-bottom: 15px;">
+                                            {formData.salesTax} €</td>
+                                    </tr>
+                                    <tr style="height: 100%;">
+                                        <td
+                                            style="color: #363F4A; font-family: Inter Tight; font-weight: 500; font-size: 14px; width: 30%;padding-top: 15px; padding-bottom: 7px; line-height: 24px;">
+                                            Gesamtbetrag gemäß <br />Behandlungsvertrag</td>
+                                        <td
+                                            style="color: #363F4A; font-family: Inter Tight; font-weight: 500; font-size: 14px; width: 30%;padding-top: 15px; padding-bottom: 7px; line-height: 24px;">
+                                            {formData.total} €</td>
+                                    </tr>
+                                    <tr style="height: 100%;">
+                                        <td>
+                                            <div style="padding-top: 30px; margin-left: -8px;"><img
+                                                    src="{formData.qrCode}" height="100" width="100" />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+
+                            <td>
+                                <div style="padding-top: 20px; font-size: 10.5px;">
+                                    <div class="zentrales">Bankkonto</div>
+                                    <div class="zentralesNum">IBAN <span style="padding-left: 3px;">DE85 1101 0100 2097
+                                            8425 53</span></div>
+                                    <span class="zentralesNum">BIC <span
+                                            style="padding-left: 10px;">SOBKDEBBXXX</span></span>
+                                </div>
+                                <div style="padding-top: 28px; font-size: 10.5px;">
+                                    <div class="zentrales">Rotter & Kolleg:innen Stuttgart</div>
+                                    <div class="zentralesNum">Martin-Luther-Straße 22<br />89073 Ulm</div><br />
+                                    <div class="zentralesNum">70372 Stuttgart</div>
+                                </div>
+                                <div style="padding-top: 28px; font-size: 10.5px;">
+                                    <div class="zentrales">Rotter & Kolleg:innen Karlsruhe</div>
+                                    <div class="zentralesNum">Ettlingerstraße 59<br />76137 Karlsruhe</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="content-aus">
+                    <table class="tworowpart vertoptd" style="height: 34px;">
+                        <tr>
+                            <td class="w70">
+                                <div
+                                    style="width: 92%; font-size: 10.5px;color: #6F7680; line-height: 18px; font-weight: 400; font-family: Inter Tight;">
+                                    <p>
+                                        Wir bitten um eine Überweisung des Rechnungsbetrags unter der Angabe der
+                                        Rechnungsnummer als Verwendungszweck innerhalb von 14 Tagen auf das angegebene
+                                        Konto. Gerne können Sie den hierfür bereitgestellten QR Code verwenden.</p>
+                                    <p style="padding-top: 15px;">
+                                        Laut Behandlungsvertrag berechnen wir Ihnen für die versäumte
+                                        Behandlungssitzung ein Ausfallhonorar. Sie haben die Möglichkeit vereinbarte
+                                        Behandlungstermine spätestens 48 Stunden vor dem Termin abzusagen. Erfolgt
+                                        die Terminabsage nicht rechtzeitig innerhalb der vorgenannten Frist, können
+                                        nicht wahrgenommene oder versäumte Termine nach §304 und §615 BGB in
+                                        Rechnung gestellt werden.</p>
+                                    <p style="padding-top: 15px;">
+                                        Das Ausfallhonorar wird nicht durch eine Krankenkasse erstattet. Ihnen steht
+                                        der Nachweis zu, dass durch die Terminabsage tatsächlich kein Schaden
+                                        entstanden ist.</p>
+                                    <p style="padding-top: 15px;">
+                                        Dieses Rechnungsdokument wurde automatisch erstellt und trägt daher keine
+                                        Unterschrift.</p>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="padding-top: 28px; font-size: 10.5px;">
+                                    <div class="zentrales">Rotter & Kolleg:innen Ulm</div>
+                                    <div class="zentralesNum">Münsterplatz 40
+                                        <br />
+                                        89073 Ulm
+                                    </div>
+                                </div>
+                                <div style="padding-top: 30px; font-size: 10.5px;">
+                                    <div class="zentrales">Sitz der Gesellschaft</div>
+                                    <div class="zentralesNum">Rotter & Kollegen ist ein Angebot der<br />Systemica
+                                        Institut GmbH<br />Einsteinstraße 35<br /><br />
+                                        AG Ulm HRB 739461
+                                        <br />USt-ID DE328932264
+                                    </div>
+                                </div>
+                                <div style="padding-top: 28px; font-size: 10.5px;">
+                                    <div class="zentrales">www.rotter-kollegen.de</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

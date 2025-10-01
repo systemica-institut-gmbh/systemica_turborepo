@@ -18,6 +18,7 @@ import ExcessFreePoint from "./excessFreePoint";
 import ExpenseReimbursement from "./expenseReimbursement";
 import TravelExpense from "./travelExpense";
 import AdditionalQualification from "./additionalQualification";
+import CancellationFeeInvoiceRotter from "./cancellationFeeInvoiceRotter";
 
 const Step3: React.FC = () => {
     const { state } = useContext(FormContext);
@@ -30,62 +31,98 @@ const Step3: React.FC = () => {
         "." +
         date.getFullYear();
 
+    const formData = state?.stepAll;
+
     return (
         <>
-            {state?.stepAll?.step1 !== 13 && (
+            {formData?.step1 !== 13 && (
                 <div className="pagewrap">
                     <div className="pagecont">
                         <div className="pagehe">
-                            {state?.stepAll?.step1 !== 6 && state?.stepAll?.step1 !== 7 && state?.stepAll?.step1 !== 8 && (
+                            {formData?.step1 !== 6 && formData?.step1 !== 7 && formData?.step1 !== 8 && (
                                 <div className="content !pb-5">
-                                    <Header todaysDate={state?.stepAll?.step1 !== 11 ? todaysDate : ""} />
+                                    <Header todaysDate={formData?.step1 !== 11 ? todaysDate : ""} />
                                     <div className="tworowpa">
                                         <div className="somtopas">
                                             <div className="objecpa">
                                                 <div className="rechnung rechnunggre">
-                                                    {state?.stepAll?.step1 === 1 && "Bestätigung der Teilnahme an der Approbationsausbildung"}
-                                                    {state?.stepAll?.step1 === 2 && state?.stepAll?.subject}
-                                                    {state?.stepAll?.step1 === 3 && "Bestätigung der fachpsychotherapeutischen Weiterbildung"}
-                                                    {state?.stepAll?.step1 === 4 && "Zwischenprüfungsurkunde"}
-                                                    {state?.stepAll?.step1 === 5 && "Teilnahmebescheinigung"}
-                                                    {state?.stepAll?.step1 === 9 && "Bescheinigung über die Teilnahme an Ausbildungsveranstaltungen"}
-                                                    {state?.stepAll?.step1 === 10 &&
+                                                    {formData?.step1 === 1 &&
+                                                        "Bestätigung der Teilnahme an der Approbationsausbildung"}
+                                                    {formData?.step1 === 2 && formData?.subject}
+                                                    {formData?.step1 === 3 &&
+                                                        "Bestätigung der fachpsychotherapeutischen Weiterbildung"}
+                                                    {formData?.step1 === 4 && "Zwischenprüfungsurkunde"}
+                                                    {formData?.step1 === 5 && "Teilnahmebescheinigung"}
+                                                    {formData?.step1 === 9 &&
+                                                        "Bescheinigung über die Teilnahme an Ausbildungsveranstaltungen"}
+                                                    {formData?.step1 === 10 &&
                                                         "Bescheinigung zur Ausbildungs- und Ambulanzeinführung/-begleitung (vgl. Anlage 1 zu Para. 3 Abs. 1 mit Inhaltspunkten und Auszügen zu A10/A11, B2)"}
-                                                    {state?.stepAll?.step1 === 11 && "Bescheinigung über die Annahme der Prüfungsfälle"}
-                                                    {state?.stepAll?.step1 === 12 && "Selbsterklärung für fehlende Dokumentation"}
-                                                    {state?.stepAll?.step1 === 14 && "Überschuss Freie Spitze"}
+                                                    {formData?.step1 === 11 &&
+                                                        "Bescheinigung über die Annahme der Prüfungsfälle"}
+                                                    {formData?.step1 === 12 &&
+                                                        "Selbsterklärung für fehlende Dokumentation"}
+                                                    {formData?.step1 === 14 && "Überschuss Freie Spitze"}
                                                 </div>
                                                 <div className="smtximp">
-                                                    {state?.stepAll?.step1 !== 5 && state?.stepAll?.step1 !== 9 && state?.stepAll?.step1 !== 12 && state?.stepAll?.step1 !== 14 && (
-                                                        <div className="invoinum spbot">
-                                                            {state?.stepAll?.address} {state?.stepAll?.salutation} {state?.stepAll?.title} {state?.stepAll?.firstName} {state?.stepAll?.lastName},
-                                                        </div>
-                                                    )}
+                                                    {formData?.step1 !== 5 &&
+                                                        formData?.step1 !== 9 &&
+                                                        formData?.step1 !== 12 &&
+                                                        formData?.step1 !== 14 && (
+                                                            <div className="invoinum spbot">
+                                                                {formData?.address} {formData?.salutation}{" "}
+                                                                {formData?.title} {formData?.firstName}{" "}
+                                                                {formData?.lastName},
+                                                            </div>
+                                                        )}
 
-                                                    {state?.stepAll?.step1 === 1 && <TrainingCertificate />}
-                                                    {state?.stepAll?.step1 === 2 && <IndividualCertificate />}
-                                                    {state?.stepAll?.step1 === 3 && <ContinuingEducationCertificate />}
-                                                    {state?.stepAll?.step1 === 4 && <IntermediateExamCertificate />}
-                                                    {state?.stepAll?.step1 === 5 && <IndividualParticipation />}
-                                                    {state?.stepAll?.step1 === 9 && <CompletionCertificate />}
-                                                    {state?.stepAll?.step1 === 10 && <OutPatientIntro />}
-                                                    {state?.stepAll?.step1 === 11 && <ExamCasesCertificate />}
-                                                    {state?.stepAll?.step1 === 12 && <SelfDeclaration />}
-                                                    {state?.stepAll?.step1 === 14 && <ExcessFreePoint />}
+                                                    {formData?.step1 === 1 && <TrainingCertificate />}
+                                                    {formData?.step1 === 2 && <IndividualCertificate />}
+                                                    {formData?.step1 === 3 && <ContinuingEducationCertificate />}
+                                                    {formData?.step1 === 4 && <IntermediateExamCertificate />}
+                                                    {formData?.step1 === 5 && <IndividualParticipation />}
+                                                    {formData?.step1 === 9 && <CompletionCertificate />}
+                                                    {formData?.step1 === 10 && <OutPatientIntro />}
+                                                    {formData?.step1 === 11 && <ExamCasesCertificate />}
+                                                    {formData?.step1 === 12 && <SelfDeclaration />}
+                                                    {formData?.step1 === 14 && <ExcessFreePoint />}
                                                 </div>
                                                 <div>
-                                                    {state?.stepAll?.step1 !== 9 && state?.stepAll?.step1 !== 11 && state?.stepAll?.step1 !== 12 && state?.stepAll?.step1 !== 14 && (
+                                                    {formData?.step1 !== 9 &&
+                                                        formData?.step1 !== 11 &&
+                                                        formData?.step1 !== 12 &&
+                                                        formData?.step1 !== 14 && (
+                                                            <>
+                                                                {formData?.step1 !== 5 && (
+                                                                    <div className="invoinum spbot">
+                                                                        Freundliche Grüße
+                                                                    </div>
+                                                                )}
+                                                                {formData?.step1 !== 9 && formData?.step1 !== 11 && (
+                                                                    <div className="invoinum">
+                                                                        gez. Dominik Rotter, M. Sc.
+                                                                    </div>
+                                                                )}
+                                                                <div
+                                                                    className="invoinum specgrtxma"
+                                                                    style={{ paddingTop: "2px" }}
+                                                                >
+                                                                    Fachgebiet Aus-, Fort- und Weiterbildung
+                                                                </div>
+                                                            </>
+                                                        )}
+                                                    {(formData?.step1 === 9 || formData?.step1 === 11) && (
                                                         <>
-                                                            {state?.stepAll?.step1 !== 5 && <div className="invoinum spbot">Freundliche Grüße</div>}
-                                                            {state?.stepAll?.step1 !== 9 && state?.stepAll?.step1 !== 11 && <div className="invoinum">gez. Dominik Rotter, M. Sc.</div>}
-                                                            <div className="invoinum specgrtxma" style={{ paddingTop: "2px" }}>
-                                                                Fachgebiet Aus-, Fort- und Weiterbildung
-                                                            </div>
-                                                        </>
-                                                    )}
-                                                    {(state?.stepAll?.step1 === 9 || state?.stepAll?.step1 === 11) && (
-                                                        <>
-                                                            <Image src="/sign_stamp.png" alt="signature" width="265" height="90" style={{ width: 265, height: 90, marginLeft: "-8px" }} />
+                                                            <Image
+                                                                src="/sign_stamp.png"
+                                                                alt="signature"
+                                                                width="265"
+                                                                height="90"
+                                                                style={{
+                                                                    width: 265,
+                                                                    height: 90,
+                                                                    marginLeft: "-8px",
+                                                                }}
+                                                            />
                                                             <div className="invoinum">Ulm, den {todaysDate}</div>
                                                         </>
                                                     )}
@@ -95,17 +132,23 @@ const Step3: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {state?.stepAll?.step1 === 6 && <CancellationFeeInvoice todaysDate={todaysDate} />}
+                            {formData?.step1 === 6 && formData?.biller === "RotterKollegen" && (
+                                <CancellationFeeInvoiceRotter todaysDate={todaysDate} />
+                            )}
 
-                            {state?.stepAll?.step1 === 7 && <ExpenseReimbursement todaysDate={todaysDate} />}
+                            {formData?.step1 === 6 && formData?.biller !== "RotterKollegen" && (
+                                <CancellationFeeInvoice todaysDate={todaysDate} />
+                            )}
 
-                            {state?.stepAll?.step1 === 8 && <TravelExpense todaysDate={todaysDate} />}
+                            {formData?.step1 === 7 && <ExpenseReimbursement todaysDate={todaysDate} />}
+
+                            {formData?.step1 === 8 && <TravelExpense todaysDate={todaysDate} />}
                         </div>
-                        {state?.stepAll?.step1 !== 6 && state?.stepAll?.step1 !== 12 && state?.stepAll?.step1 !== 14 && <Footer />}
+                        {formData?.step1 !== 6 && formData?.step1 !== 12 && formData?.step1 !== 14 && <Footer />}
                     </div>
-                </div >
+                </div>
             )}
-            {state?.stepAll?.step1 === 13 && <AdditionalQualification todaysDate={todaysDate} />}
+            {formData?.step1 === 13 && <AdditionalQualification todaysDate={todaysDate} />}
         </>
     );
 };

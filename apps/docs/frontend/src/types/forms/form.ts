@@ -1,7 +1,7 @@
 // Step data interfaces for multi-step forms
-import { ProcessedPracticalActivityData } from './completion-certificate';
-import { ProcessedIndividualParticipationData } from './individual-participation';
-import { PersonalInformation, CommonFormFields } from './common';
+import { ProcessedPracticalActivityData } from "./completion-certificate";
+import { ProcessedIndividualParticipationData } from "./individual-participation";
+import { PersonalInformation, CommonFormFields } from "./common";
 import {
     MealAllowanceData,
     ProcessedTravelExpenseData,
@@ -13,9 +13,9 @@ import {
     TaxiData,
     ProcessedTaxiData,
     OvernightCostsData,
-    ProcessedOvernightCostsData
-} from './travel-expense';
-import { AdditionalQualificationOption } from './additional-qualification';
+    ProcessedOvernightCostsData,
+} from "./travel-expense";
+import { AdditionalQualificationOption } from "./additional-qualification";
 
 // LEGACY ALIAS: For backward compatibility
 export type PersonalInformationData = PersonalInformation;
@@ -145,10 +145,10 @@ export interface StepAllData extends PersonalInformation, CommonFormFields, Addi
     cancellationTreatmentDate?: Date | null; // AusfallsBehandlungsdatum
 
     // Date fields (allowing null for compatibility with step data)
-    startDate?: string | null;     // Startdatum
-    endDate?: string | null;       // Enddatum
-    start?: string | null;         // For travel/time fields
-    end?: string | null;           // For travel/time fields
+    startDate?: string | null; // Startdatum
+    endDate?: string | null; // Enddatum
+    start?: string | null; // For travel/time fields
+    end?: string | null; // For travel/time fields
     submissionDate?: string | null; // Submission date
 
     // Email field
@@ -169,6 +169,10 @@ export interface StepAllData extends PersonalInformation, CommonFormFields, Addi
 
     // Missing fields for compatibility
     type?: string; // For cancellation fee invoice type
+    biller?: string; // For cancellation fee invoice biller (Systemica or RotterKollegen)
+    amount?: number; // For cancellation fee invoice amount
+    vatAmount?: number; // For cancellation fee invoice VAT amount
+    invoiceAmount?: number; // For cancellation fee invoice total amount
     individualParticipation?: ProcessedIndividualParticipationData[];
 
     // Travel expense arrays

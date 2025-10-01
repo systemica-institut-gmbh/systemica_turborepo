@@ -106,9 +106,17 @@ export const renderEmailTemplateProcessor = async (template: SmtpTemplate): Prom
         const emailConfig = getConfig();
 
         // Resolve the path to the templates directory
-        // Check if we're in production (Docker) or development
-        const isProduction = process.env.NODE_ENV === "production";
-        const rootPath = isProduction ? "/app" : process.cwd();
+        // Always find the repo root by looking for the packages directory
+        let rootPath = process.cwd();
+
+        // Find the repo root by looking for the packages directory
+        while (rootPath !== path.dirname(rootPath)) {
+            if (require("fs").existsSync(path.join(rootPath, "packages", "shared"))) {
+                break;
+            }
+            rootPath = path.dirname(rootPath);
+        }
+
         const fallbackTemplateFolder = path.resolve(rootPath, "packages", "shared", "src", "templates", "email");
         let templateFolder = fallbackTemplateFolder;
 
