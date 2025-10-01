@@ -3,7 +3,13 @@ import path from "path";
 import { CancellationFeeInvoiceSchema } from "../models/cancellationFeeModel";
 import { sendEmail, bccEmail, pdfGenerator, ensureDirectoryExists } from "@repo/shared";
 import { getConfig as getPdfConfig } from "@repo/shared";
-import { createQrCode } from "../../utils/epcQr";
+import {
+    createQrCode,
+    DOCS_DEFAULT_CREDITOR_NAME,
+    DOCS_DEFAULT_IBAN,
+    DOCS_ROTTER_CREDITOR_NAME,
+    DOCS_ROTTER_IBAN,
+} from "../../utils/epcQr";
 
 interface FormData {
     salutation?: string;
@@ -15,6 +21,8 @@ interface FormData {
     city?: string;
     cancellationTreatmentDate?: string;
     type?: string;
+    biller?: string;
+    amount?: number;
     clientFirstName?: string;
     clientLastName?: string;
     therapistFirstName?: string;
@@ -50,7 +58,7 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
         await CancellationFeeInvoiceSchema.deleteMany({});
 
         let invoiceNumber =
-            "AH" +
+            "RERKAH" +
             date.getDate().toString().padStart(2, "0") +
             (date.getMonth() + 1).toString().padStart(2, "0") +
             date.getFullYear().toString().slice(-2) +
@@ -73,7 +81,9 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
         let lossOfCompensation =
             data?.type === "Probatorik"
                 ? parseFloat(process?.env?.PROBATORIK_AUSFALLHONORAR || "0").toFixed(2)
-                : parseFloat(process?.env?.THERAPIE_AUSFALLHONORAR || "0").toFixed(2);
+                : data?.type === "Therapie"
+                  ? parseFloat(process?.env?.THERAPIE_AUSFALLHONORAR || "0").toFixed(2)
+                  : parseFloat(String(data?.amount || "0")).toFixed(2);
         let salesTax = parseFloat(
             ((parseFloat(process?.env?.VAT || "0") * parseFloat(lossOfCompensation)) / 100).toString()
         ).toFixed(2);
@@ -86,7 +96,9 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
         let qrCode = await createQrCode({
             paymentAmount: total,
             invoiceNumber,
-            BIC: "QNTODEB2XXX",
+            CreditorName: data?.biller !== "RotterKollegen" ? DOCS_DEFAULT_CREDITOR_NAME : DOCS_ROTTER_CREDITOR_NAME,
+            IBAN: data?.biller !== "RotterKollegen" ? DOCS_DEFAULT_IBAN : DOCS_ROTTER_IBAN,
+            BIC: data?.biller !== "RotterKollegen" ? "QNTODEB2XXX" : "SOBKDEBBXXX",
         });
 
         const templateVariables = {
@@ -108,13 +120,19 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
 
         // Use custom template approach with automatic CSS loading
         const pdfConfig = getPdfConfig();
-        const templatePath = path.join(pdfConfig.templateFolderPath, "cancellationFeeInvoice.html");
+        const templatePath = path.join(
+            pdfConfig.templateFolderPath,
+            data?.biller !== "RotterKollegen" ? "cancellationFeeInvoice.html" : "cancellationFeeInvoiceRotter.html"
+        );
 
         if (!fs.existsSync(templatePath)) {
             throw new Error(`Custom template file not found: ${templatePath}`);
         }
 
-        const pdf_name = `${invoiceNumber}_Ausfallhonorar_${data?.type}_${data?.therapistFirstName}_${data?.therapistLastName}_${data?.clientFirstName}_${data?.clientLastName}.pdf`;
+        const pdf_name =
+            data?.biller !== "RotterKollegen"
+                ? `${invoiceNumber}_Ausfallhonorar_${data?.type}_${data?.therapistFirstName}_${data?.therapistLastName}_${data?.clientFirstName}_${data?.clientLastName}.pdf`
+                : `${invoiceNumber}_Ausfallhonorar_${data?.therapistFirstName}_${data?.therapistLastName}_${data?.clientFirstName}_${data?.clientLastName}.pdf`;
         const pdfFilePath = path.join(__dirname, "../../public/pdfs/", pdf_name);
 
         // Ensure the pdfs directory exists
@@ -125,7 +143,9 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
 
         const headerPath = path.join(
             __dirname,
-            "../../templates/pdf/components/header/cancellationFeeInvoiceHeader.html"
+            data?.biller !== "RotterKollegen"
+                ? "../../templates/pdf/components/header/cancellationFeeInvoiceHeader.html"
+                : "../../templates/pdf/components/header/cancellationFeeInvoiceRotterHeader.html"
         );
         let header = "<div></div>"; // Default empty header
         if (fs.existsSync(headerPath)) {

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { Box, Button, Grid } from "@mui/material";
 import { useState, useContext } from "react";
@@ -23,14 +23,9 @@ import {
     PdfGenerationData,
     PdfGenerationRequest,
     PdfGenerationResponse,
-    FormsPageData
+    FormsPageData,
 } from "@app-types/forms";
-import {
-    savePdfs,
-    saveTravelExpensesPdfs,
-    generatePdf,
-    getFileExtension,
-} from "@services/forms.service";
+import { savePdfs, saveTravelExpensesPdfs, generatePdf, getFileExtension } from "@services/forms.service";
 import Step4 from "@components/pages/forms/step4";
 
 export default function FormPage() {
@@ -40,9 +35,7 @@ export default function FormPage() {
     const { reset, setError, clearErrors } = useForm();
 
     const generatePdfFn = async (stepAll: PdfGenerationRequest): Promise<void> => {
-        console.log('stepAll', stepAll)
         try {
-            console.log('state?.controlledValues', state?.controlledValues)
             const response: PdfGenerationResponse = await generatePdf(stepAll);
 
             if (response?.data?.status === 200) {
@@ -77,7 +70,7 @@ export default function FormPage() {
         }
         setLoading(false);
     };
-    console.log('activeStep', activeStep)
+
     const handleFormSubmit = async (data: FormsPageData): Promise<void> => {
         if (activeStep === 2) {
             let mealAllowance: MealAllowanceData[] = [];
@@ -85,7 +78,7 @@ export default function FormPage() {
             if (state?.travelExpense?.mealAllowance && state.travelExpense.mealAllowance.length > 0) {
                 mealAllowance = state.travelExpense.mealAllowance.map((item) => {
                     return {
-                        mealDate: item?.mealDate || '',
+                        mealDate: item?.mealDate || "",
                         breakfast: item?.breakfast || false,
                         dinner: item?.dinner || false,
                         lunch: item?.lunch || false,
@@ -94,11 +87,14 @@ export default function FormPage() {
             }
 
             let practicalActivity: ProcessedPracticalActivityData[] = [];
-            if (state?.completionCertificate?.practicalActivity && state.completionCertificate.practicalActivity.length > 0) {
+            if (
+                state?.completionCertificate?.practicalActivity &&
+                state.completionCertificate.practicalActivity.length > 0
+            ) {
                 practicalActivity = state.completionCertificate.practicalActivity.map((item) => {
                     return {
-                        cooperationPartnerPT: item?.cooperationPartnerPT || '',
-                        scopePT: item?.scopePT || '',
+                        cooperationPartnerPT: item?.cooperationPartnerPT || "",
+                        scopePT: item?.scopePT || "",
                         startDatePT: item?.startDatePT ? dayjs(item?.startDatePT).format("DD.MM.YYYY") : null,
                         endDatePT: item?.endDatePT ? dayjs(item?.endDatePT).format("DD.MM.YYYY") : null,
                     };
@@ -106,11 +102,14 @@ export default function FormPage() {
             }
 
             let practicalActivity2: ProcessedPracticalActivityData[] = [];
-            if (state?.completionCertificate?.practicalActivity2 && state.completionCertificate.practicalActivity2.length > 0) {
+            if (
+                state?.completionCertificate?.practicalActivity2 &&
+                state.completionCertificate.practicalActivity2.length > 0
+            ) {
                 practicalActivity2 = state.completionCertificate.practicalActivity2.map((item) => {
                     return {
-                        cooperationPartnerPT: item?.cooperationPartnerPT || '',
-                        scopePT: item?.scopePT || '',
+                        cooperationPartnerPT: item?.cooperationPartnerPT || "",
+                        scopePT: item?.scopePT || "",
                         startDatePT: item?.startDatePT ? dayjs(item?.startDatePT).format("DD.MM.YYYY") : null,
                         endDatePT: item?.endDatePT ? dayjs(item?.endDatePT).format("DD.MM.YYYY") : null,
                     };
@@ -119,15 +118,27 @@ export default function FormPage() {
 
             let step2: Step2Data = {
                 ...data,
-                startDate: state?.controlledValues?.startDate ? dayjs(state?.controlledValues?.startDate).format("DD.MM.YYYY") : null,
-                endDate: state?.controlledValues?.endDate ? dayjs(state?.controlledValues?.endDate).format("DD.MM.YYYY") : null,
-                birthDate: state?.controlledValues?.birthDate ? dayjs(state?.controlledValues?.birthDate).format("DD.MM.YYYY") : null,
-                start: state?.controlledValues?.start ? dayjs(state?.controlledValues?.start).format("DD.MM.YYYY HH:mm") : null,
-                end: state?.controlledValues?.end ? dayjs(state?.controlledValues?.end).format("DD.MM.YYYY HH:mm") : null,
+                startDate: state?.controlledValues?.startDate
+                    ? dayjs(state?.controlledValues?.startDate).format("DD.MM.YYYY")
+                    : null,
+                endDate: state?.controlledValues?.endDate
+                    ? dayjs(state?.controlledValues?.endDate).format("DD.MM.YYYY")
+                    : null,
+                birthDate: state?.controlledValues?.birthDate
+                    ? dayjs(state?.controlledValues?.birthDate).format("DD.MM.YYYY")
+                    : null,
+                start: state?.controlledValues?.start
+                    ? dayjs(state?.controlledValues?.start).format("DD.MM.YYYY HH:mm")
+                    : null,
+                end: state?.controlledValues?.end
+                    ? dayjs(state?.controlledValues?.end).format("DD.MM.YYYY HH:mm")
+                    : null,
                 mealAllowance: mealAllowance,
                 practicalActivity: practicalActivity,
                 practicalActivity2: practicalActivity2,
-                submissionDate: state?.controlledValues?.submissionDate ? dayjs(state?.controlledValues?.submissionDate).format("DD.MM.YYYY") : null,
+                submissionDate: state?.controlledValues?.submissionDate
+                    ? dayjs(state?.controlledValues?.submissionDate).format("DD.MM.YYYY")
+                    : null,
             };
 
             if (state?.step1 === 7) {
@@ -156,15 +167,15 @@ export default function FormPage() {
                 let individualParticipation: ProcessedIndividualParticipationData[] = [];
                 if (state?.individualParticipation) {
                     individualParticipation = state.individualParticipation.map((item) => ({
-                        eventTitle: item?.eventTitle || '',
+                        eventTitle: item?.eventTitle || "",
                         startDate: item?.startDate ? dayjs(item?.startDate).format("DD.MM.YYYY") : null,
                         endDate: item?.endDate ? dayjs(item?.endDate).format("DD.MM.YYYY") : null,
-                        teachingUnits: item?.teachingUnits || '',
+                        teachingUnits: item?.teachingUnits || "",
                         type: item?.type || null,
-                        points: item?.points || '',
-                        videoId: item?.videoId || '',
-                        acknowledgeNumber: item?.acknowledgeNumber || '',
-                        supervisor: item?.supervisor || '',
+                        points: item?.points || "",
+                        videoId: item?.videoId || "",
+                        acknowledgeNumber: item?.acknowledgeNumber || "",
+                        supervisor: item?.supervisor || "",
                     }));
                 }
 
@@ -177,10 +188,14 @@ export default function FormPage() {
                     postalCode: data.postalCode,
                     city: data.city,
                     country: data.country,
-                    birthDate: state?.controlledValues?.birthDate ? dayjs(state?.controlledValues?.birthDate).format("DD.MM.YYYY") : null,
+                    birthDate: state?.controlledValues?.birthDate
+                        ? dayjs(state?.controlledValues?.birthDate).format("DD.MM.YYYY")
+                        : null,
                     birthPlace: data.birthPlace,
                     individualParticipation: individualParticipation,
-                    submissionDate: state?.controlledValues?.submissionDate ? dayjs(state?.controlledValues?.submissionDate).format("DD.MM.YYYY") : null,
+                    submissionDate: state?.controlledValues?.submissionDate
+                        ? dayjs(state?.controlledValues?.submissionDate).format("DD.MM.YYYY")
+                        : null,
                 };
             }
 
@@ -216,7 +231,6 @@ export default function FormPage() {
             const step4: Step4Data = {
                 emailAddress: state?.controlledValues?.emailAddress,
             };
-            console.log('step4', step4)
             dispatch({
                 type: "STEP4",
                 payload: { step4: step4 },
@@ -266,7 +280,6 @@ export default function FormPage() {
 
                     if (pdfs?.status === 200) {
                         const filenames = pdfs?.data as unknown as string[];
-                        console.log('filenames', filenames)
                         generatePdfFn({ ...stepAll, filenames });
                     }
                 } catch {
@@ -355,36 +368,40 @@ export default function FormPage() {
                                 companyVehicle: stepAll?.companyVehicle?.map((item) => {
                                     return {
                                         ...item,
-                                        fuelReceipt: typeof item?.fuelReceipt === 'object' && item?.fuelReceipt?.name
-                                            ? item.fuelReceipt.name
-                                            : undefined
+                                        fuelReceipt:
+                                            typeof item?.fuelReceipt === "object" && item?.fuelReceipt?.name
+                                                ? item.fuelReceipt.name
+                                                : undefined,
                                     };
                                 }),
                                 taxi: stepAll?.taxi?.map((item) => {
                                     return {
                                         ...item,
-                                        receipts: typeof item?.receipts === 'object' && item?.receipts?.name
-                                            ? item.receipts.name
-                                            : undefined
+                                        receipts:
+                                            typeof item?.receipts === "object" && item?.receipts?.name
+                                                ? item.receipts.name
+                                                : undefined,
                                     };
                                 }),
                                 overnightCosts: stepAll?.overnightCosts?.map((item) => {
                                     return {
                                         ...item,
-                                        receipts: typeof item?.receipts === 'object' && item?.receipts?.name
-                                            ? item.receipts.name
-                                            : undefined
+                                        receipts:
+                                            typeof item?.receipts === "object" && item?.receipts?.name
+                                                ? item.receipts.name
+                                                : undefined,
                                     };
                                 }),
                                 travelIncidentalCosts: stepAll?.travelIncidentalCosts?.map((item) => {
                                     return {
                                         ...item,
-                                        receipts: typeof item?.receipts === 'object' && item?.receipts?.name
-                                            ? item.receipts.name
-                                            : undefined
+                                        receipts:
+                                            typeof item?.receipts === "object" && item?.receipts?.name
+                                                ? item.receipts.name
+                                                : undefined,
                                     };
                                 }),
-                                mergedFileName: typeof mergedFileName === 'string' ? mergedFileName : undefined,
+                                mergedFileName: typeof mergedFileName === "string" ? mergedFileName : undefined,
                             };
                             generatePdfFn(formDataResult);
                         }
@@ -432,6 +449,7 @@ export default function FormPage() {
                             groupPsychotherapy: false,
                             pmrAutogenicTrainingAndHypnosis: false,
                         },
+                        biller: null,
                     },
                 },
             });
@@ -479,7 +497,7 @@ export default function FormPage() {
     return (
         <>
             <div className="main-content">
-                <div className="user-main-content py-14 px-44 w-full flex flex-col items-center bg-f8f8f8">
+                <div className="user-main-content bg-f8f8f8 flex w-full flex-col items-center px-44 py-14">
                     <div className="form-middle">
                         <Box sx={{ width: "100%" }} className="stepperstopNav">
                             <Steppers activeStep={activeStep} steps={steps} />
@@ -488,29 +506,25 @@ export default function FormPage() {
                                 mode="onSubmit"
                                 reValidateMode="onChange"
                                 defaultValues={{
-                                    salutation: '',
-                                    title: '',
-                                    firstName: '',
-                                    lastName: '',
-                                    streetAndHouseNumber: '',
-                                    postalCode: '',
-                                    city: '',
-                                    country: '',
-                                    address: '',
-                                    subject: '',
-                                    customText: '',
-                                    specialistPsychotherapist: '',
-                                    iban: '',
+                                    salutation: "",
+                                    title: "",
+                                    firstName: "",
+                                    lastName: "",
+                                    streetAndHouseNumber: "",
+                                    postalCode: "",
+                                    city: "",
+                                    country: "",
+                                    address: "",
+                                    subject: "",
+                                    customText: "",
+                                    specialistPsychotherapist: "",
+                                    iban: "",
                                 }}
                             >
                                 {() => (
                                     <>
-                                        {activeStep === 1 && (
-                                            <Step1 setActiveStep={setActiveStep} />
-                                        )}
-                                        {activeStep === 2 && (
-                                            <Step2 />
-                                        )}
+                                        {activeStep === 1 && <Step1 setActiveStep={setActiveStep} />}
+                                        {activeStep === 2 && <Step2 />}
                                         {activeStep === 3 && (
                                             <div style={{ paddingTop: 40 }}>
                                                 <div className="step3Background">
@@ -530,16 +544,15 @@ export default function FormPage() {
                                                             marginRight: 200,
                                                             marginTop: 400,
                                                             marginLeft: 220,
-                                                        }}>
+                                                        }}
+                                                    >
                                                         DRAFT
                                                     </div>
                                                     <Step3 />
                                                 </div>
                                             </div>
                                         )}
-                                        {activeStep === 4 && (
-                                            <Step4 />
-                                        )}
+                                        {activeStep === 4 && <Step4 />}
                                         {activeStep !== 1 && (
                                             <Grid container>
                                                 <Grid size={12}>
@@ -551,7 +564,8 @@ export default function FormPage() {
                                                             pt: 4,
                                                             pl: 1,
                                                             pr: 1,
-                                                        }}>
+                                                        }}
+                                                    >
                                                         <Button
                                                             color="inherit"
                                                             disabled={activeStep === 0}
@@ -563,7 +577,8 @@ export default function FormPage() {
                                                                 color: "var(--color-primary)",
                                                                 width: 87,
                                                                 height: 42,
-                                                            }}>
+                                                            }}
+                                                        >
                                                             Zurück
                                                         </Button>
                                                         <Box sx={{ flex: "1 1 auto" }} />
@@ -573,12 +588,13 @@ export default function FormPage() {
                                                                 "&:hover": {
                                                                     background: "var(--color-primary)",
                                                                 },
-                                                                "background": "var(--color-primary)",
-                                                                "borderRadius": 28,
-                                                                "color": "#fff",
-                                                                "width": 111,
-                                                                "height": 42,
-                                                            }}>
+                                                                background: "var(--color-primary)",
+                                                                borderRadius: 28,
+                                                                color: "#fff",
+                                                                width: 111,
+                                                                height: 42,
+                                                            }}
+                                                        >
                                                             {activeStep === 4 ? "Bestätigen" : "Fortfahren"}
                                                         </Button>
                                                     </Box>
@@ -594,4 +610,4 @@ export default function FormPage() {
             </div>
         </>
     );
-} 
+}

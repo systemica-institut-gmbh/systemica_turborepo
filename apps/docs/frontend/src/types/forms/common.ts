@@ -1,4 +1,4 @@
-import { AdditionalQualificationFormData } from './additional-qualification';
+import { AdditionalQualificationFormData } from "./additional-qualification";
 
 // Form step types - specific range of valid steps
 export type FormStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
@@ -27,6 +27,7 @@ export interface ControlledValues extends AdditionalQualificationFormData {
     gotCredit: boolean; // gotCredit
     submissionDate: Date | null; // Abgabedatum
     increasedMealAllowance: boolean; // ErhoehterVerpflegungsaufwand (increased meal allowance)
+    biller: string | null; // Biller
 }
 
 // Individual participation data interface
@@ -132,50 +133,50 @@ export interface FormState {
 
 // Form context state interface
 export interface FormContextState {
-    step1?: import('./common').FormStep;
-    step2?: import('./form').Step2Data;
-    step3?: import('./form').Step2Data;
-    step4?: import('./form').Step4Data;
-    stepAll?: import('./form').StepAllData;
-    controlledValues?: import('./common').ControlledValues;
+    step1?: import("./common").FormStep;
+    step2?: import("./form").Step2Data;
+    step3?: import("./form").Step2Data;
+    step4?: import("./form").Step4Data;
+    stepAll?: import("./form").StepAllData;
+    controlledValues?: import("./common").ControlledValues;
     uploadedAttachments?: File[];
-    individualParticipation?: import('./common').IndividualParticipation[];
-    travelExpense?: import('./travel-expense').TravelExpenseData;
-    completionCertificate?: import('./completion-certificate').CompletionCertificateFormData;
-    examCasesCertificate?: import('./exam-cases-certificate').ExamCasesCertificateFormData;
+    individualParticipation?: import("./common").IndividualParticipation[];
+    travelExpense?: import("./travel-expense").TravelExpenseData;
+    completionCertificate?: import("./completion-certificate").CompletionCertificateFormData;
+    examCasesCertificate?: import("./exam-cases-certificate").ExamCasesCertificateFormData;
 }
 
 // Form context action types
 export type FormActionType =
-    | 'STEP1'
-    | 'STEP2'
-    | 'STEP3'
-    | 'STEP4'
-    | 'STEPALL'
-    | 'CONTROLLED_VALUES'
-    | 'UPLOADED_ATTACHMENTS'
-    | 'INDIVIDUAL_PARTICIPATION'
-    | 'UPDATE_TRAVEL_EXPENSE'
-    | 'UPDATE_COMPLETION_CERTIFICATE'
-    | 'UPDATE_EXAM_CASES_CERTIFICATE'
-    | 'CLEAR_TRAVEL_COSTS'
-    | 'CLEAR_COMPLETION_CERTIFICATE';
+    | "STEP1"
+    | "STEP2"
+    | "STEP3"
+    | "STEP4"
+    | "STEPALL"
+    | "CONTROLLED_VALUES"
+    | "UPLOADED_ATTACHMENTS"
+    | "INDIVIDUAL_PARTICIPATION"
+    | "UPDATE_TRAVEL_EXPENSE"
+    | "UPDATE_COMPLETION_CERTIFICATE"
+    | "UPDATE_EXAM_CASES_CERTIFICATE"
+    | "CLEAR_TRAVEL_COSTS"
+    | "CLEAR_COMPLETION_CERTIFICATE";
 
 // Form context action interface
 export interface FormContextAction {
     type: FormActionType;
     payload?: {
-        step1?: import('./common').FormStep;
-        step2?: import('./form').Step2Data;
-        step3?: import('./form').Step2Data;
-        step4?: import('./form').Step4Data;
-        stepAll?: import('./form').StepAllData;
-        controlledValues?: import('./common').ControlledValues;
+        step1?: import("./common").FormStep;
+        step2?: import("./form").Step2Data;
+        step3?: import("./form").Step2Data;
+        step4?: import("./form").Step4Data;
+        stepAll?: import("./form").StepAllData;
+        controlledValues?: import("./common").ControlledValues;
         uploadedAttachments?: File[];
-        individualParticipation?: import('./common').IndividualParticipation[];
-        travelExpense?: import('./travel-expense').TravelExpenseData;
-        completionCertificate?: import('./completion-certificate').CompletionCertificateFormData;
-        examCasesCertificate?: import('./exam-cases-certificate').ExamCasesCertificateFormData;
+        individualParticipation?: import("./common").IndividualParticipation[];
+        travelExpense?: import("./travel-expense").TravelExpenseData;
+        completionCertificate?: import("./completion-certificate").CompletionCertificateFormData;
+        examCasesCertificate?: import("./exam-cases-certificate").ExamCasesCertificateFormData;
     };
 }
 
@@ -217,7 +218,6 @@ export type CompanyVehicleField = `companyVehicle.${number}.${"fuelReceipt" | "a
 export type CompletionCertificateField =
     | `practicalActivity.${number}.${"cooperationPartnerPT" | "scopePT" | "startDatePT" | "endDatePT"}`
     | `practicalActivity2.${number}.${"cooperationPartnerPT" | "scopePT" | "startDatePT" | "endDatePT"}`;
-
 
 // Type for meal allowance field paths
 export type MealAllowanceField = `mealAllowance.${number}.${"mealDate" | "breakfast" | "lunch" | "dinner"}`;
