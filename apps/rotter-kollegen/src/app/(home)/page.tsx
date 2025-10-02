@@ -20,6 +20,7 @@ export const metadata: Metadata = createMetadata({
         type: "website",
         siteName: seoConfig.openGraph.siteName,
         locale: seoConfig.openGraph.locale,
+        url: seoConfig.siteUrl,
         images: [
             {
                 url: `${seoConfig.siteUrl}/home/rotter-kollegen-home.webp`,
@@ -33,7 +34,8 @@ export const metadata: Metadata = createMetadata({
         card: "summary_large_image",
         title: "Privatpraxis Psychotherapie in Ulm, Stuttgart & Karlsruhe",
         description:
-            "Private Psychotherapie, Beratung & Coaching in Ulm, Stuttgart und Karlsruhe. Kurzfristige Termine, erfahrenes Team, individuelle Behandlung。",
+            "Private Psychotherapie, Beratung & Coaching in Ulm, Stuttgart und Karlsruhe. Kurzfristige Termine, erfahrenes Team, individuelle Behandlung.",
+        site: seoConfig.twitter.site,
     },
     structuredData: [
         {
