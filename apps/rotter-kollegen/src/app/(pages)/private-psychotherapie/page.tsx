@@ -9,9 +9,9 @@ import { seoConfig } from "@/config/seo";
 import Content from "@/components/shared/content";
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Private Psychotherapie | Rotter & Kollegen";
+    const title = "Private Psychotherapie";
     const description =
-        "Professionelle private Psychotherapie in Stuttgart, Karlsruhe und Ulm. Schnelle Termine ohne Wartezeit für Privatversicherte und Selbstzahler. Systemische Therapie und psychologische Beratung.";
+        "Private Psychotherapie in Stuttgart, Karlsruhe und Ulm. Schnelle Termine ohne Wartezeit für Privatversicherte und Selbstzahler:innen.";
     const canonical = `${seoConfig.siteUrl}/private-psychotherapie`;
 
     return {
@@ -28,7 +28,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                     url: `${seoConfig.siteUrl}/pages/private-psychotherapie.webp`,
                     width: 800,
                     height: 600,
-                    alt: "Private Psychotherapie Praxis bei Rotter & Kollegen",
+                    alt: "Private Psychotherapie Praxis bei Rotter & Kolleg:innen",
                 },
             ],
         },
@@ -36,6 +36,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
             card: "summary_large_image",
             title,
             description,
+            site: seoConfig.twitter.site,
         },
         structuredData: [
             {
@@ -47,8 +48,8 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 url: seoConfig.siteUrl,
                 telephone: seoConfig.businessInfo.telephone,
                 priceRange: "€€€",
-                paymentAccepted: ["private insurance", "self-pay"],
-                medicalSpecialty: "Psychotherapy",
+                paymentAccepted: ["Private Krankenversicherung", "Selbstzahler:innen"],
+                medicalSpecialty: "Psychotherapie",
                 address: [
                     {
                         "@type": "PostalAddress",
@@ -67,18 +68,9 @@ export const generateMetadata = generateMetadataFactory(async () => {
                     },
                 ],
                 areaServed: [
-                    {
-                        "@type": "City",
-                        name: "Stuttgart",
-                    },
-                    {
-                        "@type": "City",
-                        name: "Karlsruhe",
-                    },
-                    {
-                        "@type": "City",
-                        name: "Ulm",
-                    },
+                    { "@type": "City", name: "Stuttgart" },
+                    { "@type": "City", name: "Karlsruhe" },
+                    { "@type": "City", name: "Ulm" },
                 ],
                 hasOfferCatalog: {
                     "@type": "OfferCatalog",
@@ -124,14 +116,9 @@ export const generateMetadata = generateMetadataFactory(async () => {
                     name: seoConfig.businessInfo.name,
                     url: seoConfig.siteUrl,
                 },
-                serviceType: "Psychotherapy",
+                serviceType: "Psychotherapie",
                 category: "Mental Health",
-                areaServed: [
-                    {
-                        "@type": "State",
-                        name: "Baden-Württemberg",
-                    },
-                ],
+                areaServed: [{ "@type": "State", name: "Baden-Württemberg" }],
                 availableChannel: [
                     {
                         "@type": "ServiceChannel",
@@ -146,7 +133,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 ],
                 offers: {
                     "@type": "Offer",
-                    description: "Private Psychotherapie für Privatversicherte und Selbstzahler",
+                    description: "Private Psychotherapie für Privatversicherte und Selbstzahler:innen",
                     availability: "InStock",
                 },
             },
@@ -164,8 +151,8 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 },
                 about: {
                     "@type": "Thing",
-                    name: "Private Psychotherapy",
-                    description: "Professional private psychotherapy services without waiting times",
+                    name: "Private Psychotherapie",
+                    description: "Professionelle private Psychotherapie ohne Wartezeiten",
                 },
                 mainEntity: {
                     "@type": "FAQPage",
@@ -183,7 +170,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                             name: "Für wen ist private Psychotherapie geeignet?",
                             acceptedAnswer: {
                                 "@type": "Answer",
-                                text: "Private Psychotherapie eignet sich für Privatversicherte und Selbstzahler, die zeitnahe professionelle Hilfe bei psychischen Belastungen benötigen.",
+                                text: "Private Psychotherapie eignet sich für Privatversicherte und Selbstzahler:innen, die zeitnahe professionelle Hilfe bei psychischen Belastungen benötigen.",
                             },
                         },
                     ],
@@ -193,18 +180,8 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    {
-                        "@type": "ListItem",
-                        position: 1,
-                        name: "Home",
-                        item: seoConfig.siteUrl,
-                    },
-                    {
-                        "@type": "ListItem",
-                        position: 2,
-                        name: "Private Psychotherapie",
-                        item: canonical,
-                    },
+                    { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
+                    { "@type": "ListItem", position: 2, name: "Private Psychotherapie", item: canonical },
                 ],
             },
         ],
@@ -214,17 +191,14 @@ export const generateMetadata = generateMetadataFactory(async () => {
 export default function PrivatePsychotherapie() {
     const serviceData = services["private-psychotherapie"];
 
-    // Calculate sections for banner placement
     const midpoint = Math.ceil(serviceData.sections.length / 2);
     const firstHalf = serviceData.sections.slice(0, midpoint);
     const secondHalf = serviceData.sections.slice(midpoint);
     return (
         <div className="relative">
-            {/* Main content with container */}
             <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
                 <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
                     <div className="space-y-8 lg:col-span-2 lg:pr-8">
-                        {/* Main H1 Title */}
                         <Heading level="h1" className="mb-4 text-left">
                             Private Psychotherapie
                         </Heading>
@@ -260,7 +234,7 @@ export default function PrivatePsychotherapie() {
                 <Banner
                     title={"Rotter & Kolleg:innen - Psychotherapeutische Privatpraxis in Ulm, Stuttgart & Karlsruhe"}
                     description={
-                        "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler: innen schnelle Hilfe und Unterstützung."
+                        "Unser Behandlungsteam aus Psychotherapeut:innen bietet Privatversicherten und Selbstzahler:innen schnelle Hilfe und Unterstützung."
                     }
                     subtitle={"Psychotherapie, Beratung und Coaching gemeinsam gestalten"}
                     buttonText={"Zur Terminvereinbarung"}
@@ -275,7 +249,6 @@ export default function PrivatePsychotherapie() {
                 </div>
             </div>
 
-            {/* Footer banner - positioned to connect directly with footer */}
             <div className="-mb-32 mt-32 md:-mb-40 md:mt-56">
                 <FooterBanner
                     title="Für einen Termin nutzen Sie unsere digitale Terminvereinbarung oder rufen Sie uns an."
