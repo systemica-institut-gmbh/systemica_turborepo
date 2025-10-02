@@ -5,7 +5,6 @@ import NavLink from "@/components/ui/nav-link";
 import IconLink from "@/components/ui/icon-link";
 import { generateMetadataFactory } from "@rrfo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-import type { Metadata } from "next";
 
 const gridSectionsData = [
     {
@@ -49,7 +48,7 @@ const gridSectionsData = [
                             text="Kontaktformular"
                             inline={true}
                             color="text-secondary"
-                            target="_self" // Use "_self" for internal links
+                            target="_self"
                         />
                     </span>
                 </div>
@@ -60,7 +59,7 @@ const gridSectionsData = [
             </>,
             <>
                 Diese Datenschutzerklärung bietet unseren Besucher:innen einen Überblick über die Verarbeitung Ihrer
-                personenbezogenen Daten nach Artikel 4 Nr. 2 der Datenschutz-Grundverordnung (DGSVO) durch die Systemica
+                personenbezogenen Daten nach Artikel 4 Nr. 2 der Datenschutz-Grundverordnung (DSGVO) durch die Systemica
                 Institut GmbH und die Ihnen nach den datenschutzrechtlichen Regelungen zustehenden Ansprüche und Rechte.
             </>,
             <>
@@ -77,8 +76,8 @@ const gridSectionsData = [
         size: "md:text-lg",
         paragraphs: [
             <>
-                Diese Datenschutzerklärung gilt für das gesamte Webangebot von Rotter & Kollegen, ein Angebot der
-                Systemica Institut GmbH ("Rotter & Kollegen", „Systemica", „wir", „uns"). Im Rahmen unseres
+                Diese Datenschutzerklärung gilt für das gesamte Webangebot von Rotter & Kolleg:innen, ein Angebot der
+                Systemica Institut GmbH ("Rotter & Kolleg:innen", „Systemica", „wir", „uns"). Im Rahmen unseres
                 Leistungsangebots erheben und verarbeiten wir personenbezogene Daten, beispielsweise bei dem Besuch
                 unserer Website ab dem ersten Kontakt mit Ihnen als Besucher, für die Dauer Ihres Besuchs und mitunter
                 auch darüber hinaus, beispielsweise bei einer Kontaktaufnahme. Falls für von uns angebotene Leistungen
@@ -113,8 +112,8 @@ const gridSectionsData = [
                 Verarbeitungstätigkeiten bestimmt.
             </>,
             <>
-                <span className="font-bold text-[#363f4a]">Auftragsdatenverarbeiter</span> sind Stelle(n), die
-                personenbezogene Daten im Auftrag des Verantwortlichen verarbeitet.
+                <span className="font-bold text-[#363f4a]">Auftragsverarbeiter</span> sind Stelle(n), die
+                personenbezogene Daten im Auftrag des Verantwortlichen verarbeiten.
             </>,
             <>
                 <span className="font-bold text-[#363f4a]">Datenverarbeitung</span> ist ein (teil-)automatisierter oder
@@ -190,7 +189,7 @@ const gridSectionsData = [
                         <span className="flex-shrink-0">3.</span>
                         <div className="min-w-0 flex-1">
                             <span>
-                                Relevante personenbezogene Daten im Rahmen der Fragebogentestung/Psyscreen® (Annamnese
+                                Relevante personenbezogene Daten im Rahmen der Fragebogentestung/Psyscreen® (Anamnese
                                 und Regelbefragungen) können sein:
                             </span>
                             <ul className="mt-2 list-disc pl-5">
@@ -316,12 +315,12 @@ const gridSectionsData = [
                 automatisch übermittelt.
             </>,
             <>
-                Empfänger Ihrer Daten sind alle Internen Stellen, die an technischen Organisation beteiligt sind, dies
+                Empfänger Ihrer Daten sind alle internen Stellen, die an der technischen Organisation beteiligt sind, dies
                 betrifft insbesondere unsere Mitarbeiter:innen in der Organisation und IT-Administrator:innen.
             </>,
             <>
-                Der externe Auftragtragsdatenverarbeiter ist die Hetzner Online GmbH, Industriestr. 25, 91710
-                Gunzenhausen, E-Mail:{" "}
+                Der externe Auftragsverarbeiter ist die Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen,
+                E-Mail:{" "}
                 <Link href="mailto:info@hetzner.com" className="text-secondary break-words hover:opacity-70">
                     info@hetzner.com
                 </Link>
@@ -333,11 +332,11 @@ const gridSectionsData = [
                 >
                     www.hetzner.com
                 </Link>{" "}
-                gemäß Artikel 28 DSGVO, (Verarbeitung oder Nutzung personenbezogener Daten im Auftrag).
+                gemäß Artikel 28 DSGVO.
             </>,
             <>
-                Die Daten bleiben in der Regel temporär gespeichert, solange dies für die den Plattformbersuch
-                erforderlich ist. Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen.
+                Die Daten bleiben in der Regel temporär gespeichert, solange dies für den Plattformbesuch erforderlich
+                ist. Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen.
             </>,
             <>
                 Grundlage für die Datenverarbeitung ist Artikel 6 Absatz 1 b) DSGVO, welcher die Verarbeitung von Daten
@@ -356,9 +355,9 @@ const gridSectionsData = [
                 dieser Plattform ist für Sie immer freiwillig.
             </>,
             <>
-                Empfänger Ihrer Daten sind in der Regel Ihre Therapeut:in sowie alle Internen Stellen, die mit der
+                Empfänger Ihrer Daten sind in der Regel Ihre Therapeut:in sowie alle internen Stellen, die mit der
                 Betreuung der Plattformen beauftragt sind, dies betrifft insbesondere unsere Mitarbeiter:innen in der
-                Organisation, andere Behandler:innen, Supervisor:innen und IT-Administratoren.
+                Organisation, andere Behandler:innen, Supervisor:innen und IT-Administrator:innen.
             </>,
             <>
                 Die Aufbewahrungsfrist der verarbeiteten Daten beträgt 30 Tage. Anschließend werden die Daten
@@ -382,9 +381,9 @@ const gridSectionsData = [
                 von Anschlussfragen gespeichert.
             </>,
             <>
-                Empfänger Ihrer Daten sind abhängig vom Postfach alle Internen Stellen, die mit der Betreuung des
+                Empfänger Ihrer Daten sind abhängig vom Postfach alle internen Stellen, die mit der Betreuung des
                 Postfaches beauftragt sind, dies betrifft insbesondere unsere Mitarbeiter:innen in der Organisation und
-                IT-Administratoren.
+                IT-Administrator:innen.
             </>,
             <>
                 Alle personengebundenen Daten der elektronischen Kommunikation werden unmittelbar nach Auswertung Ihrer
@@ -393,8 +392,8 @@ const gridSectionsData = [
             </>,
             <>
                 Die Verarbeitung der in das Kontaktformular eingegebenen oder per Email übermittelten Daten erfolgt
-                ausschließlich auf Grundlage von Artikel 6 Absatz 1 f) DSGVO, da wir ein berechtigtes Interesse an daran
-                haben Ihre Therapie so erfolgreich wie möglich zu gestalten.
+                ausschließlich auf Grundlage von Artikel 6 Absatz 1 f) DSGVO, da wir ein berechtigtes Interesse daran
+                haben, Ihre Therapie so erfolgreich wie möglich zu gestalten.
             </>,
         ],
     },
@@ -409,9 +408,9 @@ const gridSectionsData = [
                 Anfrage und für den Fall von Anschlussfragen gespeichert.
             </>,
             <>
-                Empfänger Ihrer Daten sind abhängig vom Postfach alle Internen Stellen, die mit der Betreuung des
+                Empfänger Ihrer Daten sind abhängig vom Postfach alle internen Stellen, die mit der Betreuung des
                 Postfaches beauftragt sind, dies betrifft insbesondere unsere Mitarbeiter:innen in der Organisation,
-                Behandler:innen und IT-Administratoren.
+                Behandler:innen und IT-Administrator:innen.
             </>,
             <>
                 Die Daten bleiben gespeichert, solange dies für die Durchführung der Kommunikation oder unseren daraus
@@ -445,7 +444,7 @@ const gridSectionsData = [
             <>
                 Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden und
                 Cookies nur im Einzelfall erlauben, die Annahme von Cookies für bestimmte Fälle oder auch generell
-                ausschließen sowie das automatische Löschen von Cookies beim Schliessen des Browsers aktivieren.
+                ausschließen sowie das automatische Löschen von Cookies beim Schließen des Browsers aktivieren.
             </>,
         ],
     },
@@ -460,13 +459,13 @@ const gridSectionsData = [
                 Irland.
             </>,
             <>
-                Die Google Analytics verwendeten Cookies sowie die durch diese erzeugten Informationen über Ihre
+                Die von Google Analytics verwendeten Cookies sowie die durch diese erzeugten Informationen über Ihre
                 Benutzung unserer Webangebote werden in der Regel an einen Server von Google in den USA übertragen und
                 dort gespeichert.
             </>,
             <>Die Daten bleiben in der Regel längstens für 2 Jahre seit Ihrem letzten Besuch gespeichert.</>,
             <>
-                Die Speicherung von Cookies von Google Analytics erfolgt auf Grundlage von Artikel 6 Artikel 1 f) DSGVO,
+                Die Speicherung von Cookies von Google Analytics erfolgt auf Grundlage von Artikel 6 Absatz 1 f) DSGVO,
                 da wir ein berechtigtes Interesse an der Analyse Ihres Verhaltens auf unseren Webangeboten haben, um
                 diese zu optimieren.
             </>,
@@ -535,12 +534,12 @@ const gridSectionsData = [
         paragraphs: [
             <>Unsere Webangebote verwenden den Google Tag Manager.</>,
             <>
-                Mit dem Google Tag Manager können sogenannte Tags für Websiten über eine Oberfläche verwaltet werden.
-                Der Google Tool Manager implementiert lediglich Tags. In anderen Worten: es werden keine Cookies
-                eingesetzt und es werden keine personenbezogenen Daten erfasst. Der Google Tool Manager löst andere Tags
-                aus, die wiederum gegebenenfalls Daten erfassen. Der Google Tag Manager greift jedoch nicht auf diese
-                Daten zu. Wurde auf Domain- oder Cookie-Ebene eine Deaktivierung vorgenommen, so bleibt sie für alle
-                Tracking-Tags bestehen, insofern diese mit dem Google Tag Manager implementiert werden.
+                Mit dem Google Tag Manager können sogenannte Tags für Websites über eine Oberfläche verwaltet werden.
+                Der Google Tool Manager implementiert lediglich Tags. Es werden keine Cookies eingesetzt und es werden
+                keine personenbezogenen Daten erfasst. Der Google Tool Manager löst andere Tags aus, die wiederum
+                gegebenenfalls Daten erfassen. Der Google Tag Manager greift jedoch nicht auf diese Daten zu. Wurde auf
+                Domain- oder Cookie-Ebene eine Deaktivierung vorgenommen, so bleibt sie für alle Tracking-Tags
+                bestehen, insofern diese mit dem Google Tag Manager implementiert werden.
             </>,
         ],
     },
@@ -674,9 +673,9 @@ const gridSectionsData = [
                 personenbezogenen Daten gemäß DSGVO Art. 7.3.
             </>,
             <>
-                Wir sind verpflichtet innerhalb eines Monats auf Ihre Anfrage zu antworten, es sei denn, Ihre Anfrage
-                ist komplex, für diesen Fall können wir die Bearbeitung Ihrer auf bis zu drei Monate verlängern. Sollte
-                dies erforderlich sein, teilen wir Ihnen den Grund selbstverständlich mit.
+                Wir sind verpflichtet, innerhalb eines Monats auf Ihre Anfrage zu antworten, es sei denn, Ihre Anfrage
+                ist komplex. In diesem Fall können wir die Bearbeitung Ihrer Anfrage auf bis zu drei Monate verlängern.
+                Sollte dies erforderlich sein, teilen wir Ihnen den Grund mit.
             </>,
             <>
                 Falls Sie der Meinung sind, dass unsere Verwendung personenbezogener Daten Ihre Rechte verletzt, falls
@@ -709,10 +708,11 @@ const gridSectionsData = [
         ],
     },
 ];
+
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Datenschutzerklärung | DSGVO-konforme Datenverarbeitung | Rotter & Kollegen";
+    const title = "Datenschutzerklärung | DSGVO-konforme Datenverarbeitung";
     const description =
-        "Transparente Datenschutzerklärung nach DSGVO für Rotter & Kollegen. Informationen über Datenverarbeitung, Cookies, Ihre Rechte und unseren verantwortlichen Umgang mit personenbezogenen Daten.";
+        "Transparente Datenschutzerklärung nach DSGVO für Rotter & Kolleg:innen. Informationen über Datenverarbeitung, Cookies, Ihre Rechte und unseren verantwortlichen Umgang mit personenbezogenen Daten.";
     const canonical = `${seoConfig.siteUrl}/datenschutz`;
 
     return {
@@ -730,6 +730,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
             card: "summary",
             title,
             description,
+            site: seoConfig.twitter.site,
         },
         structuredData: [
             {
@@ -752,7 +753,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 publisher: {
                     "@type": "Organization",
                     name: "Systemica Institut GmbH",
-                    alternateName: "Rotter & Kollegen",
+                    alternateName: "Rotter & Kolleg:innen",
                     url: seoConfig.siteUrl,
                     telephone: seoConfig.businessInfo.telephone,
                     address: {
@@ -778,7 +779,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 publisher: {
                     "@type": "MedicalBusiness",
                     name: "Systemica Institut GmbH",
-                    alternateName: "Rotter & Kollegen",
+                    alternateName: "Rotter & Kolleg:innen",
                     url: seoConfig.siteUrl,
                     telephone: "+49 731 718 862 50",
                     email: "kontakt@rotter-kollegen.de",
@@ -790,68 +791,21 @@ export const generateMetadata = generateMetadataFactory(async () => {
                         addressCountry: "DE",
                     },
                     areaServed: [
-                        {
-                            "@type": "City",
-                            name: "Stuttgart",
-                        },
-                        {
-                            "@type": "City",
-                            name: "Karlsruhe",
-                        },
-                        {
-                            "@type": "City",
-                            name: "Ulm",
-                        },
+                        { "@type": "City", name: "Stuttgart" },
+                        { "@type": "City", name: "Karlsruhe" },
+                        { "@type": "City", name: "Ulm" },
                     ],
                     serviceType: "Private Psychotherapy",
                 },
-                applicableJurisdiction: {
-                    "@type": "Country",
-                    name: "Germany",
-                    sameAs: "https://www.wikidata.org/wiki/Q183",
-                },
-                dataProtectionRegulation: [
-                    {
-                        "@type": "Legislation",
-                        name: "GDPR",
-                        alternateName: "General Data Protection Regulation",
-                        sameAs: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
-                    },
-                    {
-                        "@type": "Legislation",
-                        name: "BDSG",
-                        alternateName: "Bundesdatenschutzgesetz",
-                        jurisdiction: "Germany",
-                    },
-                ],
-                dataController: {
-                    "@type": "Organization",
-                    name: "Systemica Institut GmbH",
-                    email: "kontakt@rotter-kollegen.de",
-                    address: {
-                        "@type": "PostalAddress",
-                        streetAddress: "Einsteinstraße 35",
-                        addressLocality: "Ulm",
-                        postalCode: "89077",
-                        addressCountry: "DE",
-                    },
-                },
+                applicableJurisdiction: { "@type": "Country", name: "Germany" },
                 cookiePolicy: `${canonical}#cookies`,
-                dataProcessingPurpose: [
-                    "Contract fulfillment",
-                    "Legal obligations",
-                    "Legitimate interests",
-                    "User consent",
-                    "Patient care",
-                    "Website analytics",
-                ],
             },
             {
                 "@context": "https://schema.org",
                 "@type": "Organization",
                 "@id": `${seoConfig.siteUrl}#organization`,
                 name: "Systemica Institut GmbH",
-                alternateName: "Rotter & Kollegen",
+                alternateName: "Rotter & Kolleg:innen",
                 url: seoConfig.siteUrl,
                 telephone: "+49 731 718 862 50",
                 email: "kontakt@rotter-kollegen.de",
@@ -865,51 +819,16 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 },
                 serviceType: "Private Psychotherapy",
                 hasPolicy: [
-                    {
-                        "@type": "PrivacyPolicy",
-                        url: canonical,
-                    },
-                    {
-                        "@type": "TermsOfService",
-                        url: `${seoConfig.siteUrl}/allgemeine-behandlungsbedingungen`,
-                    },
-                ],
-                compliance: [
-                    {
-                        "@type": "LegalService",
-                        name: "GDPR Compliance",
-                        description: "Full compliance with European General Data Protection Regulation",
-                        applicableJurisdiction: "European Union",
-                    },
-                    {
-                        "@type": "LegalService",
-                        name: "BDSG Compliance",
-                        description: "Compliance with German Federal Data Protection Act",
-                        applicableJurisdiction: "Germany",
-                    },
-                    {
-                        "@type": "LegalService",
-                        name: "Medical Data Protection",
-                        description: "Special protection for health and medical data according to German law",
-                    },
+                    { "@type": "PrivacyPolicy", url: canonical },
+                    { "@type": "TermsOfService", url: `${seoConfig.siteUrl}/allgemeine-behandlungsbedingungen` },
                 ],
             },
             {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    {
-                        "@type": "ListItem",
-                        position: 1,
-                        name: "Home",
-                        item: seoConfig.siteUrl,
-                    },
-                    {
-                        "@type": "ListItem",
-                        position: 2,
-                        name: "Datenschutzerklärung",
-                        item: canonical,
-                    },
+                    { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
+                    { "@type": "ListItem", position: 2, name: "Datenschutzerklärung", item: canonical },
                 ],
             },
         ],
