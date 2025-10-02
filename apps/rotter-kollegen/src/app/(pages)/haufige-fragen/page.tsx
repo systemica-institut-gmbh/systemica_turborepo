@@ -17,9 +17,9 @@ interface Section {
 }
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Häufige Fragen zur Psychotherapie | Rotter & Kollegen";
+    const title = "Häufige Fragen zur Psychotherapie";
     const description =
-        "Antworten auf häufig gestellte Fragen zur privaten Psychotherapie, Beratung und Coaching. Informationen zu Ablauf, Kosten und Terminen bei Rotter & Kollegen.";
+        "Antworten auf häufig gestellte Fragen zur privaten Psychotherapie, Beratung und Coaching. Informationen zu Ablauf, Kosten und Terminen bei Rotter & Kolleg:innen.";
     const canonical = `${seoConfig.siteUrl}/haufige-fragen`;
 
     return {
@@ -36,7 +36,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                     url: `${seoConfig.siteUrl}/pages/haufige-fragen.webp`,
                     width: 800,
                     height: 600,
-                    alt: "Häufige Fragen zur Psychotherapie bei Rotter & Kollegen",
+                    alt: "Häufige Fragen zur Psychotherapie bei Rotter & Kolleg:innen",
                 },
             ],
         },
@@ -44,6 +44,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
             card: "summary_large_image",
             title,
             description,
+            site: seoConfig.twitter.site,
         },
         structuredData: [
             {
@@ -120,18 +121,9 @@ export const generateMetadata = generateMetadataFactory(async () => {
                         addressCountry: "DE",
                     },
                     areaServed: [
-                        {
-                            "@type": "City",
-                            name: "Stuttgart",
-                        },
-                        {
-                            "@type": "City",
-                            name: "Karlsruhe",
-                        },
-                        {
-                            "@type": "City",
-                            name: "Ulm",
-                        },
+                        { "@type": "City", name: "Stuttgart" },
+                        { "@type": "City", name: "Karlsruhe" },
+                        { "@type": "City", name: "Ulm" },
                     ],
                 },
             },
@@ -139,18 +131,8 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    {
-                        "@type": "ListItem",
-                        position: 1,
-                        name: "Home",
-                        item: seoConfig.siteUrl,
-                    },
-                    {
-                        "@type": "ListItem",
-                        position: 2,
-                        name: "Häufige Fragen",
-                        item: canonical,
-                    },
+                    { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
+                    { "@type": "ListItem", position: 2, name: "Häufige Fragen", item: canonical },
                 ],
             },
         ],
