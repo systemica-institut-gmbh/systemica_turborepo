@@ -10,7 +10,7 @@ import { seoConfig } from "@/config/seo";
 const pageData = {
     title: "Psychotherapie Stuttgart freie Plätze",
     description: "Freie Therapieplätze für Psychotherapie in Stuttgart",
-    imageName: "psychotherapie-karlsruhe-privat",
+    imageName: "freie-therapieplaetze-stuttgart",
     imageAlt: "Freie Therapieplätze in Stuttgart",
     sections: [
         {
@@ -130,7 +130,7 @@ const pageData = {
 };
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = `${pageData.title} | Schnelle Termine | Rotter & Kollegen`;
+    const title = `${pageData.title} | Schnelle Termine`;
     const description =
         "Freie Therapieplätze für Psychotherapie in Stuttgart. Kürzere Wartezeiten in unserer Privatpraxis. Approbierte Psychotherapeut:innen mit langjähriger Erfahrung.";
     const canonical = `${seoConfig.siteUrl}/psychotherapie-stuttgart-freie-plaetze`;
@@ -149,13 +149,14 @@ export const generateMetadata = generateMetadataFactory(async () => {
             card: "summary_large_image",
             title,
             description,
+            site: seoConfig.twitter.site,
         },
         structuredData: [
             {
                 "@context": "https://schema.org",
                 "@type": "MedicalBusiness",
                 "@id": `${canonical}#medicalbusiness`,
-                name: "Rotter & Kollegen - Psychotherapie Stuttgart",
+                name: "Rotter & Kolleg:innen - Psychotherapie Stuttgart",
                 description: description,
                 url: canonical,
                 telephone: seoConfig.businessInfo.telephone,
