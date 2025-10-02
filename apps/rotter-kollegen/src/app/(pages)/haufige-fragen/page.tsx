@@ -168,6 +168,12 @@ export default function HaufigeFragen() {
                         <Heading level="h1" className="mb-4 text-left">
                             Häufige Fragen
                         </Heading>
+
+                        <p>
+                            Sie haben Fragen zu Psychotherapie, Beratung und Coaching? Im
+                            Folgenden erhalten Sie Antworten auf uns häufig gestellte Fragen.
+                        </p>
+
                         <div className="space-y-10">
                             {sections.map((section, idx) => (
                                 <Content key={idx} title={section.title} content={section.content} />
