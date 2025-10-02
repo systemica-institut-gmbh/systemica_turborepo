@@ -10,7 +10,7 @@ import { seoConfig } from "@/config/seo";
 const pageData = {
     title: "Psychotherapie Karlsruhe freie Plätze",
     description: "Freie Therapieplätze für Psychotherapie in Karlsruhe",
-    imageName: "psychologe-stuttgart",
+    imageName: "freie-therapieplaetze-karlsruhe",
     imageAlt: "Freie Therapieplätze in Karlsruhe",
     sections: [
         {
@@ -130,7 +130,7 @@ const pageData = {
 };
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = `${pageData.title} | Schnelle Termine | Rotter & Kollegen`;
+    const title = `${pageData.title} | Schnelle Termine`;
     const description =
         "Freie Therapieplätze für Psychotherapie in Karlsruhe. Kürzere Wartezeiten in unserer Privatpraxis. Approbierte Psychotherapeut:innen mit langjähriger Erfahrung.";
     const canonical = `${seoConfig.siteUrl}/psychotherapie-karlsruhe-freie-plaetze`;
@@ -155,7 +155,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 "@context": "https://schema.org",
                 "@type": "MedicalBusiness",
                 "@id": `${canonical}#medicalbusiness`,
-                name: "Rotter & Kollegen - Psychotherapie Karlsruhe",
+                name: "Rotter & Kolleg:innen - Psychotherapie Karlsruhe",
                 description: description,
                 url: canonical,
                 telephone: seoConfig.businessInfo.telephone,
