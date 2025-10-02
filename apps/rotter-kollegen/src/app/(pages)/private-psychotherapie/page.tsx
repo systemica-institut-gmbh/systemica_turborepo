@@ -229,12 +229,6 @@ export default function PrivatePsychotherapie() {
                             Private Psychotherapie
                         </Heading>
 
-                        <p>
-                            Sie interessieren sich für eine private Psychotherapie in Stuttgart, Karlsruhe oder Ulm?
-                            Im Folgenden zeigen wir Ihnen in Kürze, was Sie bei Rotter & Kolleg:innen erwartet. Sollten
-                            Sie darüber hinaus noch weitere Fragen haben, können Sie uns gerne persönlich kontaktieren.
-                        </p>
-
                         <div className={"space-y-10"}>
                             {firstHalf.map((section, idx) => (
                                 <Content key={idx} title={section.title} content={section.content} />
