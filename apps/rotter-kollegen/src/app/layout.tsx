@@ -13,6 +13,7 @@ import "../styles/globals.css";
 import LocationSheet from "@/components/widget/location-sheet";
 import { Logo3 } from "@/components/logo3";
 import { CookieBanner } from "@/components/cookies/cookie-banner";
+import { seoConfig } from "@/config/seo";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -29,8 +30,9 @@ const sourceserif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-    title: "Rotter Kollegen",
-    description: "Rotter Kollegen",
+    metadataBase: new URL(seoConfig.siteUrl),
+    title: { default: "Rotter & Kolleg:innen", template: "%s | Rotter & Kolleg:innen" },
+    description: seoConfig.defaultDescription,
 };
 
 export default function RootLayout({
