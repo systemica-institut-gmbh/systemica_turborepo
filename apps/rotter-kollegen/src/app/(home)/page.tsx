@@ -5,7 +5,7 @@ import { TeamWithFour } from "@/components/team-with-four";
 import { bannerDetails } from "@/config/nav";
 import { teamMembers } from "@/config/team-members";
 import HeroSection from "@/components/home/hero-section";
-import { createMetadata } from "@rrfo/seo/nextjs";
+import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import { Metadata } from "next";
 export const metadata: Metadata = createMetadata({

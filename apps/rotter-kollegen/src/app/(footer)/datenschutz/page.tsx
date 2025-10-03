@@ -3,7 +3,7 @@ import { Mail, Phone } from "lucide-react";
 import { Heading, Text } from "@/components/ui/typography";
 import NavLink from "@/components/ui/nav-link";
 import IconLink from "@/components/ui/icon-link";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import type { Metadata } from "next";
 

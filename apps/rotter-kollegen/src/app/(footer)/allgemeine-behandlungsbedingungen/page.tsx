@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Metadata } from "next";
 import { Heading, Text } from "@/components/ui/typography";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 export const generateMetadata = generateMetadataFactory(async () => {
@@ -338,8 +338,8 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                                         (2)
                                     </Text>
                                     <Text variant="body" className="hyphens-auto break-words">
-                                        im Rahmen unseres Portals, insbesondere zur Aufnahme einer Behandlung sowie zur regelmäßigen
-                                        Fragebogentestung mit unserer Plattform Psyscreen®;
+                                        im Rahmen unseres Portals, insbesondere zur Aufnahme einer Behandlung sowie zur
+                                        regelmäßigen Fragebogentestung mit unserer Plattform Psyscreen®;
                                     </Text>
                                 </div>
                                 <div className="flex gap-3">

@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { createMetadata } from "@rrfo/seo/nextjs";
+import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 import Link from "next/link";

@@ -11,7 +11,9 @@
       "@components/*": ["./components/*"],
       "@public/*": ["./public/*"],
       "@interfaces/*": ["./interfaces/*"],
-      "@utils/*": ["./utils/*"]
+      "@utils/*": ["./utils/*"],
+      "@repo/seo": ["../../packages/seo/src"],
+      "@repo/seo/*": ["../../packages/seo/src/*"],
     },
     "jsx": "preserve",
     "jsxImportSource": "react"

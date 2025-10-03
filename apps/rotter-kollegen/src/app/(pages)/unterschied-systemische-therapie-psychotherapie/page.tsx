@@ -4,7 +4,7 @@ import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import Content from "@/components/shared/content";
 import { Heading } from "@/components/ui/typography";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 const pageData = {

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { teamMembers } from "@/config/team-members";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import type { Metadata } from "next";
 import TeamMemberContent from "@/components/team/team-member-content";
