@@ -131,7 +131,7 @@ const pageData = {
 };
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = `${pageData.title} | Schnelle Termine | Rotter & Kollegen`;
+    const title = `${pageData.title} | Schnelle Termine`;
     const description =
         "Finden Sie eine Privatpraxis für Psychotherapie in Ihrer Nähe. Kürzere Wartezeiten, flexible Therapiegestaltung und umfassendes Leistungsspektrum in Ulm, Stuttgart und Karlsruhe.";
     const canonical = `${seoConfig.siteUrl}/privatpraxis-psychotherapie-in-der-naehe`;
@@ -156,7 +156,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 "@context": "https://schema.org",
                 "@type": "MedicalBusiness",
                 "@id": `${canonical}#medicalbusiness`,
-                name: "Rotter & Kollegen - Privatpraxis für Psychotherapie",
+                name: "Rotter & Kolleg:innen - Privatpraxis für Psychotherapie",
                 description: description,
                 url: canonical,
                 telephone: seoConfig.businessInfo.telephone,
@@ -176,7 +176,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                     },
                 ],
                 medicalSpecialty: ["Psychotherapy", "Clinical Psychology"],
-                serviceType: "Private Psychotherapy Practice",
+                serviceType: "Privatpraxis für Psychotherapie",
             },
             {
                 "@context": "https://schema.org",

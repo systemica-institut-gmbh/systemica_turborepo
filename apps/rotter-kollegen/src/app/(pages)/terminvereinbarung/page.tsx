@@ -9,8 +9,8 @@ interface Props {
 }
 
 export const generateMetadata = generateMetadataFactory(async ({ params, searchParams }: Props) => {
-    const title = `Terminvereinbarung - Psychotherapie Rotter & Kollegen`;
-    const description = `Vereinbaren Sie einen Termin für psychologische Beratung und Therapie bei Rotter & Kollegen. Standorte in Ulm, Stuttgart und Karlsruhe. Kontaktformular für Selbstzahler, Privatversicherte und Heilfürsorge.`;
+    const title = `Schnelle Terminvergabe Psychotherapie`;
+    const description = `Schnelle Terminvergabe für Psychotherapie, Beratung und Coaching in Stuttgart, Ulm und Karlsruhe.`;
     const canonical = `${seoConfig.siteUrl}/terminvereinbarung`;
 
     return {
@@ -21,11 +21,13 @@ export const generateMetadata = generateMetadataFactory(async ({ params, searchP
             title,
             description,
             type: "website",
+            url: canonical,
         },
         twitter: {
             card: "summary_large_image",
             title,
             description,
+            site: seoConfig.twitter.site,
         },
         structuredData: [
             {

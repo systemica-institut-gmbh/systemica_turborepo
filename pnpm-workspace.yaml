@@ -3,4 +3,3 @@ packages:
   - "apps/*/frontend"
   - "apps/*/backend"
   - "packages/*"
-  - "blueprint/*"

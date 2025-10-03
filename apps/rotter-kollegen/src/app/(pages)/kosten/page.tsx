@@ -17,9 +17,9 @@ interface Section {
 }
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Kosten für private Psychotherapie | Rotter & Kollegen";
+    const title = "Kosten für private Psychotherapie";
     const description =
-        "Transparente Kosten für private Psychotherapie, Beratung und Coaching. Erfahren Sie mehr über unsere Preise und Finanzierungsmöglichkeiten bei Rotter & Kollegen.";
+        "Transparente Kosten für private Psychotherapie, Beratung und Coaching. Erfahren Sie mehr über unsere Preise und Finanzierungsmöglichkeiten bei Rotter & Kolleg:innen.";
     const canonical = `${seoConfig.siteUrl}/kosten`;
 
     return {
@@ -36,7 +36,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                     url: `${seoConfig.siteUrl}/pages/kosten-page.webp`,
                     width: 800,
                     height: 600,
-                    alt: "Kosten für private Psychotherapie bei Rotter & Kollegen",
+                    alt: "Kosten für private Psychotherapie bei Rotter & Kolleg:innen",
                 },
             ],
         },
@@ -44,6 +44,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
             card: "summary_large_image",
             title,
             description,
+            site: seoConfig.twitter.site,
         },
         structuredData: [
             {
@@ -62,7 +63,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                         addressCountry: "DE",
                     },
                 },
-                serviceType: "Psychotherapy",
+                serviceType: "Psychotherapie",
                 areaServed: [
                     {
                         "@type": "City",

@@ -1,26 +1,23 @@
 export const seoConfig = {
-    defaultTitle: "Privatpraxis für Psychotherapie - Rotter & Kolleg:innen",
+    defaultTitle: "Rotter & Kolleg:innen",
     titleTemplate: "%s | Rotter & Kolleg:innen",
     defaultDescription:
-        "Private Psychotherapie als Einzel- oder Gruppentherapie. Wir unterstützten Sie bei Depression, Angst, Panik und Stress und Burnout, Schlaf- und Anpassungsstörungen sowie Trauer.",
+        "Private Psychotherapie als Einzel- oder Gruppentherapie. Wir unterstützen Sie bei Depressionen, Angst- und Panikstörungen, Stress und Burnout, Schlaf- und Anpassungsstörungen sowie Trauer.",
     siteUrl: "https://rotter-kollegen.de",
     siteName: "Rotter & Kolleg:innen",
     keywords: [
         "Psychotherapie",
         "Private Psychotherapie",
-        "Ulm",
-        "Stuttgart",
-        "Karlsruhe",
         "Psychologe",
         "Coaching",
         "Beratung",
         "Systemische Therapie",
-        "kognitive Verhaltenstherapie",
     ],
     openGraph: {
         type: "website",
         locale: "de_DE",
         siteName: "Rotter & Kolleg:innen",
+        url: "https://rotter-kollegen.de",
     },
     twitter: {
         card: "summary_large_image",

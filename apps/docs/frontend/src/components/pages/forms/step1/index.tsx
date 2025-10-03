@@ -87,6 +87,70 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                 payload: { step1: step },
             });
         }
+        if (state?.step1 === 6) {
+            reset();
+            dispatch({
+                type: "CONTROLLED_VALUES",
+                payload: {
+                    controlledValues: {
+                        startDate: null,
+                        endDate: null,
+                        salutation: null,
+                        emailAddress: null,
+                        specialistPsychotherapist: null,
+                        birthDate: null,
+                        address: null,
+                        type: null,
+                        cancellationTreatmentDate: null,
+                        iban: null,
+                        iAgree: false,
+                        start: null,
+                        end: null,
+                        reimbursementType: null,
+                        travelType: null,
+                        trainingCompleted: false,
+                        gotCredit: false,
+                        submissionDate: null,
+                        increasedMealAllowance: false,
+                        procedure: null,
+                        additionalQualificationOption: {
+                            emdr: false,
+                            childAndAdolescentPsychotherapy: false,
+                            groupPsychotherapy: false,
+                            pmrAutogenicTrainingAndHypnosis: false,
+                        },
+                    } as ControlledValues,
+                },
+            });
+            dispatch({
+                type: "UPLOADED_ATTACHMENTS",
+                payload: {
+                    uploadedAttachments: [],
+                },
+            });
+            dispatch({
+                type: "INDIVIDUAL_PARTICIPATION",
+                payload: {
+                    individualParticipation: [
+                        {
+                            eventTitle: "",
+                            startDate: null,
+                            endDate: null,
+                            teachingUnits: "",
+                            type: null,
+                            points: "",
+                            videoId: "",
+                            acknowledgeNumber: "",
+                            supervisor: "",
+                        },
+                    ] as IndividualParticipation[],
+                },
+            });
+            dispatch({
+                type: "STEP1",
+                payload: { step1: step },
+            });
+        }
     };
 
     return (
@@ -103,15 +167,15 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                             color: "#363F4A",
                             fontFamily: "Metropolis",
                             fontStyle: "normal",
-                        }}>
+                        }}
+                    >
                         Hinweis
                     </Typography>
                 </Grid>
             </Grid>
             <Grid container>
-                <Grid size={{ xs: 12, sm: 12, md: 8, xl: 8 }} >
+                <Grid size={{ xs: 12, sm: 12, md: 8, xl: 8 }}>
                     <Typography
-
                         sx={{
                             pl: 1,
                             pr: 1,
@@ -122,8 +186,10 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                             fontFamily: "Inter",
                             fontStyle: "normal",
                             lineHeight: 1.6,
-                        }}>
-                        Bitte wähle aus, ob du eine standardisierte Ausbildungsbescheinigung erhalten oder eine individuelle Formularanfrage stellen möchtest.
+                        }}
+                    >
+                        Bitte wähle aus, ob du eine standardisierte Ausbildungsbescheinigung erhalten oder eine
+                        individuelle Formularanfrage stellen möchtest.
                         <br />
                         Im weiteren Verlauf kannst du weitere Angaben und eigene Textvorschläge machen.
                     </Typography>
@@ -142,7 +208,8 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
                             color: "#363F4A",
                             fontFamily: "Metropolis",
                             fontStyle: "normal",
-                        }}>
+                        }}
+                    >
                         Optionen
                     </Typography>
                 </Grid>
@@ -284,4 +351,4 @@ const Step1: React.FC<Step1Props> = ({ setActiveStep }) => {
     );
 };
 
-export default Step1; 
+export default Step1;

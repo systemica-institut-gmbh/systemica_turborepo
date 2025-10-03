@@ -1,5 +1,5 @@
 import path from "path";
-import { addConfig, updateConfig, setConfig } from "@blueprint/shared/config/email/emailConfig";
+import { addConfig, updateConfig, setConfig } from "@repo/shared";
 
 // Centralized color configuration
 export const THEME_COLORS = {

@@ -1,7 +1,4 @@
-import { SmtpTemplate } from "@blueprint/shared/interfaces/email/smtpInterface";
-import { createTransporter } from "@blueprint/shared/processors/email/createTransporter";
-import { renderEmailTemplateProcessor } from "@blueprint/shared/processors/email/renderEmailTemplateProcessor";
-import { sendEmailProcessor } from "@blueprint/shared/processors/email/sendEmailProcessor";
+import { SmtpTemplate, createTransporter, renderEmailTemplateProcessor, sendEmailProcessor } from "@repo/shared";
 
 interface EmailAttachment {
     filename: string;

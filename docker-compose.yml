@@ -110,7 +110,7 @@ services:
             - "3001:3000"
         environment:
             - NODE_ENV=production
-            - NEXT_PUBLIC_API_URL=http://localhost:4001
+            - NEXT_PUBLIC_API_HOST=localhost:4001
         depends_on:
             - dia-backend
 

@@ -91,5 +91,5 @@ docker run -p 4000:4000 dia-backend
 ## 🔗 Related
 
 - [DIA Frontend](../frontend) - Frontend application
-- [Blueprint Shared](../../../blueprint/shared) - Shared utilities
+- [Package Shared](../../../packages/shared) - Shared utilities
 - [Main Repository](../../../) - Overall docs 

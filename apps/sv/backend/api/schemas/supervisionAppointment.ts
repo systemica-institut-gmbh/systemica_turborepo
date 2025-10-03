@@ -1,12 +1,14 @@
-import { z } from "@blueprint/shared/config/validation/zodConfig";
+import { z } from "zod";
 
 export const supervisionAppointmentSchema = z.object({
-    superviseeId: z.string({ required_error: "Supervisee ist erforderlich" }).nonempty("Supervisee ist erforderlich"),
-    date: z.string({ required_error: "Datum ist erforderlich" }).nonempty("Datum ist erforderlich"),
-    setting: z.string({ required_error: "Setting ist erforderlich" }).nonempty("Setting ist erforderlich"),
-    value: z.string({ required_error: "Wert ist erforderlich" }).nonempty("Wert ist erforderlich"),
+    superviseeId: z.string({ message: "Supervisee ist erforderlich" }).min(1, "Supervisee ist erforderlich"),
+    date: z.string({ message: "Datum ist erforderlich" }).min(1, "Datum ist erforderlich"),
+    setting: z.string({ message: "Setting ist erforderlich" }).min(1, "Setting ist erforderlich"),
+    value: z.string({ message: "Wert ist erforderlich" }).min(1, "Wert ist erforderlich"),
 });
 
-export const saveSupervisionAppointmentsSchema = z.array(supervisionAppointmentSchema).min(1, "Mindestens ein Termin ist erforderlich");
+export const saveSupervisionAppointmentsSchema = z
+    .array(supervisionAppointmentSchema)
+    .min(1, "Mindestens ein Termin ist erforderlich");
 
-export type SaveSupervisionAppointmentsSchema = z.infer<typeof saveSupervisionAppointmentsSchema>; 
+export type SaveSupervisionAppointmentsSchema = z.infer<typeof saveSupervisionAppointmentsSchema>;

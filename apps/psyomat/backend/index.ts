@@ -12,10 +12,7 @@ dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
 import express from "express";
 import cors, { CorsOptions } from "cors";
-import { apiLimiter } from "@blueprint/shared/middleware/security/rateLimiterMiddleware";
-import { connectToDatabase } from "@blueprint/shared/config/db/databaseConfig";
-import { notFoundHandler, globalErrorHandler } from "@blueprint/shared/middleware/error/errorMiddleware";
-import logger from "@blueprint/shared/utils/logging/logger";
+import { apiLimiter, connectToDatabase, notFoundHandler, globalErrorHandler, logger } from "@repo/shared";
 import router from "./api/routes/index";
 import { initializePsyomatConfig } from "./config/psyomatConfig";
 import { setupSwagger } from "./swagger";

@@ -14,12 +14,6 @@ FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 COPY .npmrc ./
 
-# Copy git files for submodules  
-COPY .gitmodules ./
-COPY .git ./.git/
-
-# Initialize submodules (cached if no changes)
-RUN git submodule init && git submodule update --depth 1
 
 # Copy only packages that are workspace dependencies
 COPY packages/ui-mui ./packages/ui-mui/
@@ -40,6 +34,7 @@ ENV PATH="/app/node_modules/.bin:$PATH"
 FROM deps AS builder
 
 # Copy source code
+WORKDIR /app
 COPY apps/sv/frontend/src ./apps/sv/frontend/src/
 COPY apps/sv/frontend/public ./apps/sv/frontend/public/
 COPY apps/sv/frontend/*.config.* ./apps/sv/frontend/

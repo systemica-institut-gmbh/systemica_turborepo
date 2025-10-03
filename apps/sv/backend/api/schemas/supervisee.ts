@@ -1,15 +1,17 @@
-import { z } from "@blueprint/shared/config/validation/zodConfig";
+import { z } from "zod";
 
 export const superviseeSchema = z.object({
     _id: z.string().optional(),
-    firstName: z.string({ required_error: "Vorname ist erforderlich" }).nonempty("Vorname ist erforderlich"),
-    lastName: z.string({ required_error: "Nachname ist erforderlich" }).nonempty("Nachname ist erforderlich"),
-    streetAndHouseNumber: z.string({ required_error: "Straße und Hausnummer sind erforderlich" }).nonempty("Straße und Hausnummer sind erforderlich"),
-    postalCode: z.string({ required_error: "PLZ ist erforderlich" }).nonempty("PLZ ist erforderlich"),
-    city: z.string({ required_error: "Ort ist erforderlich" }).nonempty("Ort ist erforderlich"),
-    country: z.string({ required_error: "Land ist erforderlich" }).nonempty("Land ist erforderlich"),
+    firstName: z.string({ message: "Vorname ist erforderlich" }).min(1, "Vorname ist erforderlich"),
+    lastName: z.string({ message: "Nachname ist erforderlich" }).min(1, "Nachname ist erforderlich"),
+    streetAndHouseNumber: z
+        .string({ message: "Straße und Hausnummer sind erforderlich" })
+        .min(1, "Straße und Hausnummer sind erforderlich"),
+    postalCode: z.string({ message: "PLZ ist erforderlich" }).min(1, "PLZ ist erforderlich"),
+    city: z.string({ message: "Ort ist erforderlich" }).min(1, "Ort ist erforderlich"),
+    country: z.string({ message: "Land ist erforderlich" }).min(1, "Land ist erforderlich"),
     email: z.string().email("Ungültige E-Mail").optional(),
-    costBearer: z.string({ required_error: "Kostenträger ist erforderlich" }).nonempty("Kostenträger ist erforderlich"),
+    costBearer: z.string({ message: "Kostenträger ist erforderlich" }).min(1, "Kostenträger ist erforderlich"),
 });
 
 export const saveSuperviseesSchema = z.object({
@@ -17,4 +19,4 @@ export const saveSuperviseesSchema = z.object({
     deletedIds: z.array(z.string()).optional(),
 });
 
-export type SaveSuperviseesSchema = z.infer<typeof saveSuperviseesSchema>; 
+export type SaveSuperviseesSchema = z.infer<typeof saveSuperviseesSchema>;
