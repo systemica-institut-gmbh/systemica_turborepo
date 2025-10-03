@@ -1,6 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
-import { createMetadata } from "@rrfo/seo/nextjs";
+import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import MainSection from "@/components/custom/MainSection";
 import { homeWhiteSections, homeShadedSections } from "./data";

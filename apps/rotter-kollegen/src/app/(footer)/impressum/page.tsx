@@ -4,7 +4,7 @@ import { Heading, Text } from "@/components/ui/typography";
 import { Mail, Phone } from "lucide-react";
 import IconLink from "@/components/ui/icon-link";
 import NavLink from "@/components/ui/nav-link";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 export const generateMetadata = generateMetadataFactory(async () => {

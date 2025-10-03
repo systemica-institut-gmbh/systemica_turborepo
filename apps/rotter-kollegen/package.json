@@ -29,6 +29,7 @@
     "@repo/tailwind-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@repo/utils": "workspace:*",
+    "@repo/seo": "workspace:*",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "^20",
     "@types/nodemailer": "^6.4.17",

@@ -2,7 +2,7 @@ import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
 import { Metadata } from "next";
-import { createMetadata } from "@rrfo/seo/nextjs";
+import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 export const unterschiedePsychologePsychotherapeutMetadata: Metadata = createMetadata({
     title: "Unterschiede Psychologe Psychotherapeut Psychiater - Überblick | Systemica Institut",

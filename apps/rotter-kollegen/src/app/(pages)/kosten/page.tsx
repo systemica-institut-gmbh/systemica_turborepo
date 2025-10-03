@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import Content from "@/components/shared/content";
 import { Heading } from "@/components/ui/typography";
 import { services } from "@/config/services";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 interface ContentItem {

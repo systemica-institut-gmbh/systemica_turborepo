@@ -11,7 +11,7 @@ import { openingHours } from "@/config/opening-hours";
 import { contactUs } from "@/config/contact-us";
 import { Heading, Text } from "@/components/ui/typography";
 import { teamMembers } from "@/config/team-members";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import { locationContent } from "@/config/location-content";
 
