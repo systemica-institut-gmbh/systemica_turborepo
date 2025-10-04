@@ -8,143 +8,83 @@ import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 const pageData = {
-    title: "Was ist der Unterschied zwischen systemischer Therapie und Psychotherapie?",
+    title: "Häufige Fragen: Beratung, Coaching und Psychotherapie",
     imageName: "haufige-fragen",
-    imageAlt: "Unterschied systemische Therapie und Psychotherapie",
-
-    description: "Unterschiede zwischen systemischer Therapie und Psychotherapie erklärt",
+    imageAlt: "Häufige Fragen zu Beratung, Coaching und Psychotherapie",
+    description: "Antworten auf häufige Fragen zu Beratung, Coaching und Psychotherapie – Unterschiede, Ablauf, Umfang und Dauer.",
     sections: [
         {
-            title: "Systemische Therapie und Psychotherapie: Ein Vergleich",
+            title: "Was ist der Unterschied zwischen Beratung, Coaching und Psychotherapie?",
             content: [
                 {
                     type: "text" as const,
-                    text: "Die Frage nach dem Unterschied zwischen systemischer Therapie und Psychotherapie führt zunächst zu einem Missverständnis: Systemische Therapie ist eine Form der Psychotherapie. Psychotherapie ist ein Oberbegriff für verschiedene wissenschaftlich anerkannte Verfahren zur Behandlung psychischer Erkrankungen. Zu diesen Verfahren gehören unter anderem die Verhaltenstherapie, die tiefenpsychologisch fundierte Psychotherapie, die analytische Psychotherapie und eben auch die systemische Therapie.",
-                },
-                {
-                    type: "text" as const,
-                    text: "Systemische Therapie ist somit ein spezifisches psychotherapeutisches Verfahren, das sich durch seinen besonderen Fokus auf soziale Beziehungen, Interaktionen und Kontexte auszeichnet. Im Gegensatz zu anderen Therapieformen, die sich primär auf das Individuum und dessen innere Prozesse konzentrieren, betrachtet die systemische Therapie den Menschen immer im Zusammenhang mit seinen sozialen Systemen, wie z. B. Familie, Partnerschaft, Arbeit oder Freundeskreis.",
-                },
-            ],
+                    text: "Beratung und Coaching sind psychologische Dienstleistungen außerhalb der Heilkunde, die sich mit der Lösung von unterschiedlichen Problemen, Herausforderungen und Konflikten beschäftigen. Während Coaching häufig die persönliche Weiterentwicklung des Coachees betrifft, fokussiert Beratung häufig den lebensweltlichen oder beruflichen Kontext. Beide Leistungen können nicht über die Krankenkasse abgerechnet werden."
+                }
+            ]
         },
         {
-            title: "Grundprinzipien der systemischen Therapie",
+            title: "Wie wirkt eine Psychotherapie?",
             content: [
                 {
                     type: "text" as const,
-                    text: "Die systemische Therapie basiert auf bestimmten theoretischen Grundannahmen, die sie von anderen psychotherapeutischen Verfahren unterscheiden:",
-                },
-                {
-                    type: "list" as const,
-                    listItems: [
-                        "Systemisches Denken: Probleme und Symptome werden nicht als individuelles Defizit, sondern als Ausdruck von Beziehungsmustern und Interaktionen innerhalb eines Systems verstanden.",
-                        "Ressourcenorientierung: Der Fokus liegt auf den Stärken, Fähigkeiten und Lösungspotenzialen der Klient:innen und ihres sozialen Umfelds.",
-                        "Zirkularität: Es wird davon ausgegangen, dass Verhalten und Erleben wechselseitig aufeinander einwirken und nicht linear-kausal zu erklären sind.",
-                        "Neutralität und Allparteilichkeit: Therapeut:innen nehmen eine neutrale Position ein und versuchen, die Perspektiven aller Beteiligten zu verstehen, ohne Partei zu ergreifen.",
-                        "Kontextbezogenheit: Symptome werden immer im Kontext der aktuellen Lebenssituation und der sozialen Beziehungen betrachtet.",
-                    ],
-                },
-            ],
+                    text: "Die Wirkung von Psychotherapie als wechselseitiges problem- und lösungsorientiertes Gespräch wurde in zahlreichen wissenschaftlichen Studien nachgewiesen. Psychotherapie steigert dabei evidenzbasiert insbesondere die Lebensqualität und das Wohlbefinden. Im persönlichen Gespräch klären wir zu Beginn mit Ihnen Erfolgschancen, die Prognose sowie mögliche Nebenwirkungen ab."
+                }
+            ]
         },
         {
-            title: "Unterschiede zu anderen psychotherapeutischen Verfahren",
+            title: "Was ist der Unterschied zwischen Psychologischen Psychotherapeut:innen, Psychiater:innen, Psycholog:innen und Heilpraktiker:innen für Psychotherapie?",
             content: [
                 {
                     type: "text" as const,
-                    text: "Während die systemische Therapie den Fokus auf soziale Beziehungen und Kontexte legt, konzentrieren sich andere Therapieverfahren auf unterschiedliche Aspekte:",
-                },
-                {
-                    type: "list" as const,
-                    listItems: [
-                        "Verhaltenstherapie: Fokussiert auf das Erlernen neuer Verhaltensweisen und die Veränderung dysfunktionaler Denkmuster. Sie arbeitet stark problem- und zielorientiert und nutzt konkrete Übungen und Techniken.",
-                        "Tiefenpsychologisch fundierte Psychotherapie: Richtet den Blick auf unbewusste Konflikte und frühe Beziehungserfahrungen, die das aktuelle Erleben und Verhalten prägen.",
-                        "Analytische Psychotherapie (Psychoanalyse): Untersucht tiefgreifend unbewusste Prozesse, Triebkonflikte und frühe Kindheitserfahrungen über einen längeren Zeitraum.",
-                    ],
+                    text: "Psychologische Psychotherapeut:innen sind Psycholog:innen, die nach ihrem grundständigen Studium eine mehrjährige Psychotherapieausbildung im Umfang zwischen drei und sechs Jahren absolviert haben und damit den Goldstandard für psychotherapeutische Leistungen in Deutschland darstellen."
                 },
                 {
                     type: "text" as const,
-                    text: 'Die systemische Therapie unterscheidet sich von diesen Verfahren vor allem durch ihren Fokus auf das "Hier und Jetzt" der Beziehungen und Interaktionen. Anstatt nach individuellen Ursachen in der Vergangenheit zu suchen, wird nach Mustern und Dynamiken in den aktuellen sozialen Systemen gefragt.',
+                    text: "Psychiater:innen sind Ärzt:innen, die nach dem Medizinstudium eine Weiterbildung in Psychiatrie und Psychotherapie absolviert haben. Als Fachärzt:innen sind sie primär für die medikamentöse Behandlung psychischer Erkrankungen zuständig, wobei einige Psychiater:innen auch Psychotherapie erbringen."
                 },
-            ],
+                {
+                    type: "text" as const,
+                    text: "Psycholog:innen haben ein Bachelor- und Masterstudium der Psychologie abgeschlossen. Sie dürfen nur unter Weisung und Anleitung von anderen Heilbehandler:innen tätig sein und haben keine zusätzliche postgraduale Ausbildung zur Psychologischen Psychotherapeut:in. Folglich dürfen sie keine Heilbehandlungen und damit keine Psychotherapie anbieten; sie dürfen lediglich beratend tätig sein."
+                },
+                {
+                    type: "text" as const,
+                    text: "Heilpraktiker:innen für Psychotherapie durchlaufen keine geregelte und standardisierte Aus- und Weiterbildung. Es erfolgt lediglich eine Prüfung beim örtlichen Gesundheitsamt. Während Ärzt:innen und Psychotherapeut:innen kammerrechtliche Vorgaben und Auflagen, wie bspw. Fortbildungspflichten, erfüllen müssen, ist das Heilpraktiker:innen freigestellt."
+                }
+            ]
         },
         {
-            title: "Anwendungsbereiche der systemischen Therapie",
+            title: "Wie viele Sitzungen benötige ich?",
             content: [
                 {
                     type: "text" as const,
-                    text: "Die systemische Therapie wird bei einer Vielzahl psychischer Störungen und Problemlagen eingesetzt, unter anderem bei:",
-                },
-                {
-                    type: "list" as const,
-                    listItems: [
-                        "Depressionen und Angststörungen",
-                        "Essstörungen",
-                        "Suchterkrankungen",
-                        "Persönlichkeitsstörungen",
-                        "Psychosomatischen Beschwerden",
-                        "Konflikten in Paarbeziehungen und Familien",
-                        "Krisen und Anpassungsstörungen",
-                    ],
-                },
-                {
-                    type: "text" as const,
-                    text: "Besonders bewährt hat sich die systemische Therapie bei Problemen, die in engem Zusammenhang mit Beziehungen stehen, wie z. B. Paarkonflikten, familiären Schwierigkeiten oder beruflichen Herausforderungen.",
-                },
-            ],
+                    text: "Da jeder Mensch und jedes Problem individuell ist, ist es nicht leicht, den Umfang beraterischer oder psychotherapeutischer Leistungen einzuschätzen. Standardmäßig absolvieren Klient:innen und Patient:innen bei uns jedoch zwischen 12 bis 18 Sitzungen. Je nach Problemstellung bedürfen einzelne Klient:innen und Patient:innen jedoch nur weniger Sitzungen oder bis zu maximal 48 beziehungsweise 80 Sitzungen."
+                }
+            ]
         },
         {
-            title: "Methoden und Techniken der systemischen Therapie",
+            title: "Wie lange dauert eine Sitzung?",
             content: [
                 {
                     type: "text" as const,
-                    text: "In der systemischen Therapie kommen verschiedene Methoden und Techniken zum Einsatz, die darauf abzielen, neue Perspektiven zu eröffnen und Veränderungen anzustoßen:",
-                },
-                {
-                    type: "list" as const,
-                    listItems: [
-                        "Zirkuläres Fragen: Fragen, die darauf abzielen, unterschiedliche Sichtweisen und Beziehungsmuster zu erkunden.",
-                        "Reframing: Umdeutung von Problemen, um neue Sichtweisen zu ermöglichen.",
-                        "Genogramm: Grafische Darstellung von Familienstrukturen und -beziehungen über mehrere Generationen.",
-                        "Skulpturarbeit: Räumliche Darstellung von Beziehungen und Dynamiken.",
-                        "Externalisierung: Trennung von Person und Problem, um neue Handlungsmöglichkeiten zu eröffnen.",
-                        "Reflecting Team: Therapeut:innen tauschen sich vor den Klient:innen über ihre Beobachtungen aus.",
-                    ],
-                },
-            ],
-        },
-        {
-            title: "Systemische Therapie bei Rotter & Kolleg:innen",
-            content: [
-                {
-                    type: "text" as const,
-                    text: "Bei Rotter & Kolleg:innen bieten wir systemische Therapie als eines der Kernverfahren an. Unser Team besteht aus approbierten Psychologischen Psychotherapeut:innen mit umfassender Ausbildung in systemischer Therapie. Wir behandeln Einzelpersonen, Paare und Familien und orientieren uns dabei an den individuellen Bedürfnissen und Zielen unserer Klient:innen.",
-                },
-                {
-                    type: "text" as const,
-                    text: "Neben der systemischen Therapie setzen wir in unserer Praxis auch andere wissenschaftlich anerkannte Verfahren wie kognitive Verhaltenstherapie, Hypnotherapie und Schematherapie ein. Je nach Problemstellung und individueller Situation kann auch eine Kombination verschiedener Methoden sinnvoll sein.",
-                },
-                {
-                    type: "text" as const,
-                    text: "Für weitere Informationen oder zur Terminvereinbarung stehen wir Ihnen gerne zur Verfügung.",
-                },
-            ],
-        },
+                    text: "Eine Beratungs- oder Psychotherapiesitzung dauert standardmäßig 50 Minuten und kann bei Bedarf auch ausgeweitet werden. Es sind ebenfalls halbe Sitzungen im Umfang von 25 Minuten sowie kürzer dauernde Gespräche und Begleitungen via Telefon oder E-Mail möglich. Selbstredend nehmen wir uns viel Zeit, Ihnen und Ihrem Anliegen angemessen zu begegnen."
+                }
+            ]
+        }
     ],
     banner: {
-        title: "Systemische Therapie bei Rotter & Kolleg:innen",
-        subtitle: "Professionelle psychotherapeutische Begleitung",
-        description:
-            "Wir bieten systemische Therapie und andere wissenschaftlich fundierte Verfahren in unseren Standorten Ulm, Stuttgart und Karlsruhe an.",
+        title: "Fragen zu Beratung, Coaching & Psychotherapie?",
+        subtitle: "Wir unterstützen Sie gerne persönlich",
+        description: "Ob Ablauf, Unterschiede oder Formalitäten – wir beraten Sie transparent und individuell in Ulm, Stuttgart und Karlsruhe.",
         buttonText: "Jetzt Termin vereinbaren",
-        buttonUrl: "/terminvereinbarung",
-    },
+        buttonUrl: "/terminvereinbarung"
+    }
 };
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = `${pageData.title} | Rotter & Kollegen`;
+    const title = pageData.title;
     const description =
-        "Systemische Therapie ist ein anerkanntes psychotherapeutisches Verfahren. Erfahren Sie die Unterschiede zu anderen Therapieformen und wann systemische Therapie besonders hilfreich ist.";
-    const canonical = `${seoConfig.siteUrl}/unterschied-systemische-therapie-psychotherapie`;
+        "Antworten auf häufige Fragen zu Beratung, Coaching und Psychotherapie: Unterschiede, Wirksamkeit, Berufsgruppen, Sitzungsanzahl und Dauer.";
+    const canonical = `${seoConfig.siteUrl}/faq-beratung-coaching-psychotherapie`;
 
     return {
         title,
@@ -155,72 +95,91 @@ export const generateMetadata = generateMetadataFactory(async () => {
             description,
             type: "website",
             url: canonical,
+            images: [
+                {
+                    url: `${seoConfig.siteUrl}/pages/${pageData.imageName}.webp`,
+                    width: 1200,
+                    height: 630,
+                    alt: pageData.imageAlt
+                }
+            ]
         },
         twitter: {
             card: "summary_large_image",
             title,
             description,
+            site: seoConfig.twitter.site
         },
         structuredData: [
             {
                 "@context": "https://schema.org",
-                "@type": "MedicalWebPage",
+                "@type": "FAQPage",
+                "@id": `${canonical}#faq`,
+                mainEntity: [
+                    {
+                        "@type": "Question",
+                        name: "Was ist der Unterschied zwischen Beratung, Coaching und Psychotherapie?",
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: "Beratung und Coaching sind psychologische Dienstleistungen außerhalb der Heilkunde. Coaching fokussiert häufig die persönliche Weiterentwicklung, Beratung eher den lebensweltlichen oder beruflichen Kontext. Beide Leistungen sind nicht über die Krankenkasse abrechenbar."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        name: "Wie wirkt eine Psychotherapie?",
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: "Die Wirksamkeit von Psychotherapie ist wissenschaftlich belegt und steigert insbesondere Lebensqualität und Wohlbefinden. Zu Beginn klären wir Erfolgschancen, Prognose sowie mögliche Nebenwirkungen."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        name: "Was ist der Unterschied zwischen Psychologischen Psychotherapeut:innen, Psychiater:innen, Psycholog:innen und Heilpraktiker:innen für Psychotherapie?",
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: "Psychologische Psychotherapeut:innen sind Psycholog:innen mit mehrjähriger postgradualer Psychotherapieausbildung. Psychiater:innen sind Ärzt:innen, primär für medikamentöse Behandlung zuständig, teils auch mit Psychotherapie. Psycholog:innen ohne Approbation dürfen nicht heilen, sondern nur beraten. Heilpraktiker:innen für Psychotherapie haben keine geregelte Ausbildung; es gibt lediglich eine Amtsarztprüfung."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        name: "Wie viele Sitzungen benötige ich?",
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: "Typischerweise 12–18 Sitzungen; je nach Problem können es weniger oder bis zu 48 bzw. 80 Sitzungen sein."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        name: "Wie lange dauert eine Sitzung?",
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: "Standardmäßig 50 Minuten; optional 25 Minuten (halbe Sitzung) oder kürzere Gespräche per Telefon/E-Mail."
+                        }
+                    }
+                ]
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
                 "@id": `${canonical}#webpage`,
                 url: canonical,
                 name: title,
                 description: description,
-                about: {
-                    "@type": "MedicalTherapy",
-                    name: "Systemische Therapie",
-                    alternateName: "Systemische Psychotherapie",
-                },
                 isPartOf: {
                     "@type": "WebSite",
                     url: seoConfig.siteUrl,
-                    name: seoConfig.businessInfo.name,
-                },
-            },
-            {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                mainEntity: [
-                    {
-                        "@type": "Question",
-                        name: "Was ist der Unterschied zwischen systemischer Therapie und Psychotherapie?",
-                        acceptedAnswer: {
-                            "@type": "Answer",
-                            text: "Systemische Therapie ist eine Form der Psychotherapie. Psychotherapie ist ein Oberbegriff für verschiedene wissenschaftlich anerkannte Verfahren zur Behandlung psychischer Erkrankungen, zu denen auch die systemische Therapie gehört.",
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        name: "Wann ist systemische Therapie besonders geeignet?",
-                        acceptedAnswer: {
-                            "@type": "Answer",
-                            text: "Systemische Therapie eignet sich besonders bei Problemen, die in engem Zusammenhang mit Beziehungen stehen, wie Paarkonflikten, familiären Schwierigkeiten oder beruflichen Herausforderungen.",
-                        },
-                    },
-                ],
+                    name: seoConfig.businessInfo.name
+                }
             },
             {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    {
-                        "@type": "ListItem",
-                        position: 1,
-                        name: "Home",
-                        item: seoConfig.siteUrl,
-                    },
-                    {
-                        "@type": "ListItem",
-                        position: 2,
-                        name: "Unterschied systemische Therapie und Psychotherapie",
-                        item: canonical,
-                    },
-                ],
-            },
-        ],
+                    { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
+                    { "@type": "ListItem", position: 2, name: "FAQ: Beratung, Coaching und Psychotherapie", item: canonical }
+                ]
+            }
+        ]
     };
 });
 
@@ -235,9 +194,7 @@ export default function UnterschiedSystemischeTherapiePsychotherapiePage() {
                 <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
                     <div className="space-y-8 lg:col-span-2 lg:pr-8">
                         <Heading level="h1" className="mb-4 hyphens-auto break-words text-left">
-                            Was ist der Unterschied zwischen
-                            <br /> systemischer Therapie und
-                            <br /> Psychotherapie?
+                            {pageData.title}
                         </Heading>
 
                         <div className={"space-y-10"}>

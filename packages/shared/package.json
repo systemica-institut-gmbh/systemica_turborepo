@@ -1,0 +1,46 @@
+{
+    "name": "@repo/shared",
+    "version": "0.0.0",
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
+    "sideEffects": false,
+    "license": "MIT",
+    "files": [
+        "dist/**"
+    ],
+    "scripts": {
+        "build": "tsup src/index.ts --format esm,cjs --dts --external winston,puppeteer,playwright-chromium",
+        "dev": "tsup src/index.ts --format esm,cjs --watch --dts --external winston,puppeteer,playwright-chromium",
+        "lint": "eslint \"src/**/*.ts*\"",
+        "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist"
+    },
+    "devDependencies": {
+        "@repo/eslint-config": "workspace:*",
+        "@repo/typescript-config": "workspace:*",
+        "@types/express": "^4.17.0",
+        "@types/node": "^20.0.0",
+        "@types/nodemailer": "^6.4.17",
+        "@types/qrcode": "^1.5.5",
+        "eslint": "^8",
+        "tsup": "^8.1.0",
+        "typescript": "^5.4.5"
+    },
+    "dependencies": {
+        "winston": "^3.11.0",
+        "winston-transport": "^4.9.0",
+        "mongoose": "^8.15.2",
+        "mongodb-memory-server": "^10.1.4",
+        "express": "^4.18.0",
+        "express-rate-limit": "^7.3.1",
+        "zod": "4.0.5",
+        "pdf-lib": "^1.17.1",
+        "playwright-chromium": "^1.51.1",
+        "fontkit": "^2.0.4",
+        "svelte": "^4.2.19",
+        "esbuild": "^0.19.0",
+        "nodemailer": "^6.10.0",
+        "qrcode": "^1.5.4",
+        "puppeteer": "^21.0.0"
+    }
+}

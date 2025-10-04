@@ -3,12 +3,14 @@ import jwt from "jsonwebtoken";
 import path from "path";
 import fs from "fs";
 import archiver from "archiver";
-import pdfGenerator from "@package/utils/pdf/pdfGenerator";
-import sendEmail from "@package/utils/email/sendEmail";
-import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
-import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
-import { formatDateToDDMMYYYY } from "@blueprint/shared/utils/datetime/formatDateToDDMMYYYY";
-import { formatDateToDDMMYY } from "@blueprint/shared/utils/datetime/formatDateToDDMMYY";
+import {
+    pdfGenerator,
+    sendEmail,
+    ensureDirectoryExists,
+    getConfig as getPdfConfig,
+    formatDateToDDMMYYYY,
+    formatDateToDDMMYY,
+} from "@repo/shared";
 import { SupervisionAppointmentSummary } from "../models/supervisionAppointmentSummaryModel";
 import { SupervisionAppointmentHistory } from "../models/supervisionAppointmentHistoryModel";
 import { SupervisionAppointment } from "../models/supervisionAppointmentModel";

@@ -1,6 +1,12 @@
-import path from 'path';
-import { addConfig, updateConfig, setConfig } from '@blueprint/shared/config/email/emailConfig';
-import { addConfig as addPdfConfig, updateConfig as updatePdfConfig, setConfig as setPdfConfig } from '@blueprint/shared/config/pdf/pdfConfig';
+import path from "path";
+import {
+    addEmailConfig,
+    updateEmailConfig,
+    setEmailConfig,
+    addConfig as addPdfConfig,
+    updateConfig as updatePdfConfig,
+    setConfig as setPdfConfig,
+} from "@repo/shared";
 
 // Centralized color configuration
 export const THEME_COLORS = {
@@ -19,10 +25,10 @@ export const THEME_COLORS = {
 export const configurePdfSettings = (): void => {
     try {
         // Add a new config for Systemica Institut PDF
-        addPdfConfig('systemica');
+        addPdfConfig("systemica");
 
         // Update the config with proper PDF settings
-        updatePdfConfig('systemica', {
+        updatePdfConfig("systemica", {
             templateFolderPath: path.resolve(__dirname, "..", "templates", "pdf", "contents"),
             cssVariables: {
                 // === PRIMARY BRAND COLORS ===
@@ -76,11 +82,11 @@ export const configurePdfSettings = (): void => {
         });
 
         // Set the active config to systemica
-        setPdfConfig('systemica');
+        setPdfConfig("systemica");
 
-        console.log('PDF configuration set successfully for Systemica Institut');
+        console.log("PDF configuration set successfully for Systemica Institut");
     } catch (error) {
-        console.error('Error configuring PDF settings:', error);
+        console.error("Error configuring PDF settings:", error);
         throw error;
     }
 };
@@ -92,10 +98,10 @@ export const configurePdfSettings = (): void => {
 export const configureEmailSettings = (): void => {
     try {
         // Add a new config for Systemica Institut
-        addConfig('systemica');
+        addEmailConfig("systemica");
 
         // Update the config with proper email settings from environment variables
-        updateConfig('systemica', {
+        updateEmailConfig("systemica", {
             templateFolderPath: path.resolve(__dirname, "..", "templates", "email"),
             // Use centralized CSS variables from THEME_COLORS
             cssVariables: {
@@ -107,7 +113,7 @@ export const configureEmailSettings = (): void => {
                 "--footer-name-color": THEME_COLORS.footerNameColor,
             },
             headerData: {
-                logoSrc: 'https://docs.systemica-institut.de/systemica.png',
+                logoSrc: "https://docs.systemica-institut.de/systemica.png",
                 logoHref: "https://systemica-institut.de",
                 logoAlt: "Systemica Institut",
             },
@@ -119,11 +125,11 @@ export const configureEmailSettings = (): void => {
         });
 
         // Set the active config to systemica
-        setConfig('systemica');
+        setEmailConfig("systemica");
 
-        console.log('Email configuration set successfully for Systemica Institut');
+        console.log("Email configuration set successfully for Systemica Institut");
     } catch (error) {
-        console.error('Error configuring email settings:', error);
+        console.error("Error configuring email settings:", error);
         throw error;
     }
 };
@@ -135,4 +141,4 @@ export const configureEmailSettings = (): void => {
 export const initializeSystemicaConfig = (): void => {
     configureEmailSettings();
     configurePdfSettings();
-}; 
+};

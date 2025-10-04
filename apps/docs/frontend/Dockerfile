@@ -2,8 +2,8 @@
 # ===== Base Stage =====
 FROM node:20.8.1-alpine AS base
 
-# Install git and pnpm
-RUN apk add --no-cache git && npm install -g pnpm
+# Install pnpm
+RUN npm install -g pnpm
 
 WORKDIR /app
 
@@ -14,12 +14,6 @@ FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 COPY .npmrc ./
 
-# Copy git files for submodules
-COPY .gitmodules ./
-COPY .git ./.git/
-
-# Initialize submodules (cached if no changes)  
-RUN git submodule init && git submodule update --depth 1
 
 # Copy only packages that are workspace dependencies
 COPY packages/ui-mui ./packages/ui-mui/
@@ -53,7 +47,7 @@ RUN pnpm run build
 FROM node:20.8.1-alpine AS runner
 
 # Install only runtime dependencies
-RUN apk add --no-cache git && npm install -g pnpm
+RUN npm install -g pnpm
 
 WORKDIR /app
 

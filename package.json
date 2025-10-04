@@ -1,5 +1,5 @@
 {
-  "name": "blueprint_turborepo",
+  "name": "systemica_turborepo",
   "private": true,
   "scripts": {
     "dev": "turbo run dev --parallel",

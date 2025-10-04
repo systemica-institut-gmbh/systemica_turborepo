@@ -1,8 +1,8 @@
-import { z } from '@blueprint/shared/config/validation/zodConfig';
+import { z } from 'zod';
 
 export const authCredentialsSchema = z.object({
     email: z.string().email("Ungültige E-Mail"),
-    password: z.string({ required_error: "Passwort ist erforderlich" }).nonempty("Passwort ist erforderlich"),
+    password: z.string().min(1, "Passwort ist erforderlich"),
 });
 
 export type AuthCredentialsSchema = z.infer<typeof authCredentialsSchema>;

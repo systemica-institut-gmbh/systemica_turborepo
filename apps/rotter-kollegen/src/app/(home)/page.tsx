@@ -9,28 +9,33 @@ import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import { Metadata } from "next";
 export const metadata: Metadata = createMetadata({
-    title: seoConfig.defaultTitle,
-    description: seoConfig.defaultDescription,
+    title: "Privatpraxis Psychotherapie in Ulm, Stuttgart & Karlsruhe",
+    description:
+        "Private Psychotherapie, Beratung & Coaching in Ulm, Stuttgart und Karlsruhe. Kurzfristige Termine, erfahrenes Team, individuelle Behandlung.",
     canonical: seoConfig.siteUrl,
     openGraph: {
-        title: seoConfig.defaultTitle,
-        description: seoConfig.defaultDescription,
+        title: "Privatpraxis Psychotherapie in Ulm, Stuttgart & Karlsruhe",
+        description:
+            "Private Psychotherapie, Beratung & Coaching in Ulm, Stuttgart und Karlsruhe. Kurzfristige Termine, erfahrenes Team, individuelle Behandlung.",
         type: "website",
         siteName: seoConfig.openGraph.siteName,
         locale: seoConfig.openGraph.locale,
+        url: seoConfig.siteUrl,
         images: [
             {
                 url: `${seoConfig.siteUrl}/home/rotter-kollegen-home.webp`,
                 width: 1200,
                 height: 630,
-                alt: "Rotter & Kollegen - Private Psychotherapie",
+                alt: "Rotter & Kolleg:innen – Private Psychotherapie in Ulm, Stuttgart und Karlsruhe",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: seoConfig.defaultTitle,
-        description: seoConfig.defaultDescription,
+        title: "Privatpraxis Psychotherapie in Ulm, Stuttgart & Karlsruhe",
+        description:
+            "Private Psychotherapie, Beratung & Coaching in Ulm, Stuttgart und Karlsruhe. Kurzfristige Termine, erfahrenes Team, individuelle Behandlung.",
+        site: seoConfig.twitter.site,
     },
     structuredData: [
         {
@@ -38,8 +43,9 @@ export const metadata: Metadata = createMetadata({
             "@type": "WebPage",
             "@id": `${seoConfig.siteUrl}#homepage`,
             url: seoConfig.siteUrl,
-            name: seoConfig.defaultTitle,
-            description: seoConfig.defaultDescription,
+            name: "Privatpraxis Psychotherapie in Ulm, Stuttgart & Karlsruhe",
+            description:
+                "Private Psychotherapie, Beratung & Coaching in Ulm, Stuttgart und Karlsruhe. Kurzfristige Termine, erfahrenes Team, individuelle Behandlung.",
             isPartOf: {
                 "@id": `${seoConfig.siteUrl}#website`,
             },
@@ -60,7 +66,7 @@ export const metadata: Metadata = createMetadata({
                     name: "Was kostet eine private Psychotherapie?",
                     acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Die Kosten für eine private Psychotherapie variieren je nach Behandlungsart und Dauer. Kontaktieren Sie uns für ein individuelles Angebot.",
+                        text: "Die Kosten für eine private Psychotherapie variieren je nach Behandlungsart und Dauer.",
                     },
                 },
                 {

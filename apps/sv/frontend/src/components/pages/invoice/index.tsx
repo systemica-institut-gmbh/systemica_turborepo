@@ -13,9 +13,9 @@ import {
     ApiResponseData,
     DownloadResponse,
     ErrorResponse,
-    ClickOption
+    ClickOption,
 } from "@app-types/invoice";
-import { formatDateToDDMMYY } from '@blueprint/shared/utils/datetime/formatDateToDDMMYY';
+import { formatDateToDDMMYY } from "@utils/formatDateToDDMMYY";
 
 const InvoicePage = (): React.JSX.Element => {
     const router = useRouter();
@@ -37,12 +37,13 @@ const InvoicePage = (): React.JSX.Element => {
                     router.push("/supervision");
                 } else {
                     setLoading(false);
-                    const modifiedList: InvoiceElement[] = responseData?.list?.map((item) => ({
-                        ...item,
-                        open: true,
-                        nameRef: createRef<HTMLInputElement>(),
-                        editRef: createRef<HTMLDivElement>(),
-                    })) || [];
+                    const modifiedList: InvoiceElement[] =
+                        responseData?.list?.map((item) => ({
+                            ...item,
+                            open: true,
+                            nameRef: createRef<HTMLInputElement>(),
+                            editRef: createRef<HTMLDivElement>(),
+                        })) || [];
 
                     setZipList(modifiedList);
                     setInvoiceDate({
@@ -168,7 +169,7 @@ const InvoicePage = (): React.JSX.Element => {
         }
 
         if (
-            typeof index === 'number' &&
+            typeof index === "number" &&
             zipList[index]?.nameRef?.current &&
             !zipList[index].nameRef.current!.contains(target) &&
             zipList[index]?.editRef?.current &&
@@ -194,10 +195,7 @@ const InvoicePage = (): React.JSX.Element => {
         document.body.addEventListener("click", globalClickHandler);
 
         indexSpecificHandlers.forEach((handler, index) => {
-            if (
-                zipList[index]?.nameRef?.current &&
-                zipList[index]?.editRef?.current
-            ) {
+            if (zipList[index]?.nameRef?.current && zipList[index]?.editRef?.current) {
                 document.body.addEventListener("click", handler);
             }
         });
@@ -216,7 +214,8 @@ const InvoicePage = (): React.JSX.Element => {
                 className={"admin-model-box"}
                 open={isOpen}
                 setOpen={setIsOpen}
-                confirmationText="Bitte bestätigen Sie diese Aktion.">
+                confirmationText="Bitte bestätigen Sie diese Aktion."
+            >
                 <Grid container>
                     <Grid size={12}>
                         <Box
@@ -225,7 +224,8 @@ const InvoicePage = (): React.JSX.Element => {
                                 display: "flex",
                                 flexDirection: "row",
                                 gap: 2,
-                            }}>
+                            }}
+                        >
                             <Button
                                 color="inherit"
                                 onClick={closeModal}
@@ -235,8 +235,9 @@ const InvoicePage = (): React.JSX.Element => {
                                     color: "var(--color-primary)",
                                     width: 111,
                                     height: 42,
-                                    "fontFamily": "Inter"
-                                }}>
+                                    fontFamily: "Inter",
+                                }}
+                            >
                                 Abbrechen
                             </Button>
                             <Button
@@ -246,19 +247,19 @@ const InvoicePage = (): React.JSX.Element => {
                                     "&:hover": {
                                         background: "var(--color-primary)",
                                     },
-                                    "background": "var(--color-primary)",
-                                    "borderRadius": 28,
-                                    "color": "#fff",
-                                    "width": 111,
-                                    "height": 42,
-                                    "fontFamily": "Inter"
-                                }}>
+                                    background: "var(--color-primary)",
+                                    borderRadius: 28,
+                                    color: "#fff",
+                                    width: 111,
+                                    height: 42,
+                                    fontFamily: "Inter",
+                                }}
+                            >
                                 Bestätigen
                             </Button>
                         </Box>
                     </Grid>
                 </Grid>
-
             </ModelDialogue>
             <Grid container>
                 <Grid size={{ xs: 12 }}>
@@ -295,14 +296,14 @@ const InvoicePage = (): React.JSX.Element => {
             </Grid>
 
             <div
-                className="flex flex-col sm:flex-row justify-between items-start sm:items-center w-full text-left p-[11px] sm:p-[7px]"
+                className="flex w-full flex-col items-start justify-between p-[11px] text-left sm:flex-row sm:items-center sm:p-[7px]"
                 style={{
                     marginTop: 25,
                     borderRadius: 4,
                     border: "1px solid #D6D8DC",
                 }}
             >
-                <div className="xs:w-full sm:w-[60%] md:w-[50%] lg:w-[60%] flex-row flex items-center">
+                <div className="xs:w-full flex flex-row items-center sm:w-[60%] md:w-[50%] lg:w-[60%]">
                     {invoiceDate?.open && (
                         <p
                             style={{
@@ -336,25 +337,17 @@ const InvoicePage = (): React.JSX.Element => {
                             }}
                             name="invoiceName"
                             value={invoiceDate?.name ? invoiceDate?.name : ""}
-                            onChange={(e) =>
-                                setInvoiceDate({ ...invoiceDate, name: e?.target?.value })
-                            }
+                            onChange={(e) => setInvoiceDate({ ...invoiceDate, name: e?.target?.value })}
                             onBlur={() => setInvoiceDate({ ...invoiceDate, open: true })}
                         />
                     )}
                     <div
                         ref={editButtonRef}
-                        className="grid place-items-center cursor-pointer pl-1 xs:pb-2 sm:pb-0"
+                        className="xs:pb-2 grid cursor-pointer place-items-center pl-1 sm:pb-0"
                         onClick={() => setInvoiceDate({ ...invoiceDate, open: false })}
                         style={{ display: invoiceDate?.open ? "block" : "none" }}
                     >
-                        <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 14 14"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M5.25 11.8129H2.625C2.50897 11.8129 2.39769 11.7668 2.31564 11.6848C2.23359 11.6027 2.1875 11.4915 2.1875 11.3754V8.93164C2.1875 8.87419 2.19882 8.8173 2.2208 8.76422C2.24279 8.71114 2.27502 8.66291 2.31564 8.62228L8.87814 2.05978C8.96019 1.97773 9.07147 1.93164 9.1875 1.93164C9.30353 1.93164 9.41481 1.97773 9.49686 2.05978L11.9406 4.50356C12.0227 4.58561 12.0688 4.69689 12.0688 4.81292C12.0688 4.92895 12.0227 5.04023 11.9406 5.12228L5.25 11.8129Z"
                                 stroke="#005859"
@@ -376,7 +369,7 @@ const InvoicePage = (): React.JSX.Element => {
                         </svg>
                     </div>
                 </div>
-                <div className="flex flex-col w-full gap-2 sm:flex-row sm:w-[40%] md:w-[50%] lg:w-[40%] mt-3 sm:mt-0">
+                <div className="mt-3 flex w-full flex-col gap-2 sm:mt-0 sm:w-[40%] sm:flex-row md:w-[50%] lg:w-[40%]">
                     <Button
                         color="inherit"
                         onClick={() => {
@@ -402,7 +395,8 @@ const InvoicePage = (): React.JSX.Element => {
                             whiteSpace: "nowrap",
                             overflow: "hidden",
                             textOverflow: "ellipsis",
-                        }}>
+                        }}
+                    >
                         Testlauf starten
                     </Button>
                     <Button
@@ -429,7 +423,8 @@ const InvoicePage = (): React.JSX.Element => {
                             whiteSpace: "nowrap",
                             overflow: "hidden",
                             textOverflow: "ellipsis",
-                        }}>
+                        }}
+                    >
                         Abrechnung starten
                     </Button>
                 </div>
@@ -458,14 +453,14 @@ const InvoicePage = (): React.JSX.Element => {
                 return (
                     <div
                         key={item._id}
-                        className="flex flex-col sm:flex-row justify-between items-start sm:items-center w-full text-left p-[11px] sm:p-[7px]"
+                        className="flex w-full flex-col items-start justify-between p-[11px] text-left sm:flex-row sm:items-center sm:p-[7px]"
                         style={{
                             marginTop: 25,
                             borderRadius: 4,
                             border: "1px solid #D6D8DC",
                         }}
                     >
-                        <div className="xs:w-full sm:w-[55%] md:w-[60%] lg:w-[70%] flex-row flex items-center justify-start">
+                        <div className="xs:w-full flex flex-row items-center justify-start sm:w-[55%] md:w-[60%] lg:w-[70%]">
                             {item?.open && (
                                 <p
                                     className="xs:pb-2 sm:pb-0"
@@ -522,7 +517,7 @@ const InvoicePage = (): React.JSX.Element => {
 
                             <div
                                 ref={item?.editRef}
-                                className="grid place-items-center pr-3 cursor-pointer pl-1 xs:pb-2 sm:pb-0"
+                                className="xs:pb-2 grid cursor-pointer place-items-center pl-1 pr-3 sm:pb-0"
                                 onClick={() => {
                                     const updatedFields = [...zipList];
                                     if (updatedFields[i]) {
@@ -560,7 +555,7 @@ const InvoicePage = (): React.JSX.Element => {
                                 </svg>
                             </div>
                         </div>
-                        <div className="flex flex-col justify-start sm:justify-end w-full gap-2 sm:flex-row sm:w-[45%] md:w-[auto] lg:w-[40%] mt-3 sm:mt-0">
+                        <div className="mt-3 flex w-full flex-col justify-start gap-2 sm:mt-0 sm:w-[45%] sm:flex-row sm:justify-end md:w-[auto] lg:w-[40%]">
                             <Button
                                 onClick={() => handleZipDownload(item)}
                                 sx={{
@@ -584,7 +579,8 @@ const InvoicePage = (): React.JSX.Element => {
                                     whiteSpace: "nowrap", // prevent text wrapping
                                     overflow: "hidden",
                                     textOverflow: "ellipsis",
-                                }}>
+                                }}
+                            >
                                 Zusammenfassung herunterladen
                             </Button>
                         </div>
@@ -606,8 +602,9 @@ const InvoicePage = (): React.JSX.Element => {
                             width: 87,
                             height: 42,
                             marginTop: 10,
-                            "fontFamily": "Inter"
-                        }}>
+                            fontFamily: "Inter",
+                        }}
+                    >
                         Zurück
                     </Button>
                 </Grid>
