@@ -176,9 +176,8 @@ export async function generateStaticParams() {
 }
 
 // Generate metadata dynamically with comprehensive SEO
-export const generateMetadata = generateMetadataFactory(async (props) => {
-    const resolvedParams = (await props.params) as { service: string; location: string };
-    const { service, location } = await resolvedParams;
+export async function generateMetadata({ params }: ServiceLocationPageProps) {
+    const { service, location } = await params;
 
     const serviceData = services[service];
     const locationData = getLocationById(location);
@@ -374,7 +373,7 @@ export const generateMetadata = generateMetadataFactory(async (props) => {
         },
         structuredData: sd,
     };
-});
+}
 
 export default async function ServiceLocationPage({ params }: ServiceLocationPageProps) {
     const { service, location } = await params;
