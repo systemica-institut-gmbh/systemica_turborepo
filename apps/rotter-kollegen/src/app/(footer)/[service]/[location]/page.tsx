@@ -10,7 +10,7 @@ import { services, getLocationSpecificSections } from "@/config/services";
 import { locationsData, getLocationById } from "@/config/location";
 import { processServiceData } from "@/lib/content-processor";
 import { contentSections } from "@/config/nav";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 interface ServiceLocationPageProps {
@@ -108,12 +108,12 @@ function getImageName(service: string, location: string): string {
         service === "psychotherapie-privat"
             ? "private-psychotherapie"
             : service === "psychologe"
-            ? "psychologe-stuttgart"
-            : service === "beratung"
-            ? "beratung-stuttgart"
-            : service === "coach"
-            ? "coach-stuttgart"
-            : "private-psychotherapie";
+              ? "psychologe-stuttgart"
+              : service === "beratung"
+                ? "beratung-stuttgart"
+                : service === "coach"
+                  ? "coach-stuttgart"
+                  : "private-psychotherapie";
 
     return availableImages.has(serviceFallback) ? serviceFallback : "private-psychotherapie";
 }
@@ -294,7 +294,9 @@ export const generateMetadata = generateMetadataFactory(async (props) => {
             },
             audience: {
                 "@type": "PeopleAudience",
-                audienceType: isMedical ? "Private patients seeking psychotherapy" : "Individuals seeking personal development",
+                audienceType: isMedical
+                    ? "Private patients seeking psychotherapy"
+                    : "Individuals seeking personal development",
             },
             offers: {
                 "@type": "Offer",
