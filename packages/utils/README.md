@@ -1,14 +1,14 @@
 # @repo/utils
 
-Shared utilities for the blueprint turborepo.
+Shared utilities for the systemica turborepo.
 
 ## PDF Generator
 
-A flexible PDF generation utility that supports both Blueprint processor-based generation and custom HTML templates using Puppeteer.
+A flexible PDF generation utility that supports both processor-based generation and custom HTML templates using Puppeteer.
 
 ### Features
 
-- **Blueprint Mode**: Uses existing Blueprint processors for PDF generation
+- **Processor Mode**: Uses existing processors for PDF generation
 - **Custom Template Mode**: Direct HTML-to-PDF conversion using Puppeteer
 - **Dynamic Viewport Configuration**: Customizable width, height, and device scale factor
 - **Flexible Margins**: Configurable margins with fallback defaults
@@ -17,7 +17,7 @@ A flexible PDF generation utility that supports both Blueprint processor-based g
 
 ### Usage
 
-#### Blueprint Mode (Default)
+#### Processor Mode (Default)
 
 ```typescript
 import { pdfGenerator } from "@repo/utils";
@@ -72,11 +72,11 @@ const pdfBuffer = await pdfGenerator({
 
 #### Top-level Parameters
 
-- `templatePath`: Path to the HTML template file (Blueprint mode)
+- `templatePath`: Path to the HTML template file (Processor mode)
 - `templateVariables`: Variables to inject into the template
 - `contentFileName`: Optional filename for the generated PDF
-- `header`: Custom header HTML (Blueprint mode)
-- `footer`: Custom footer HTML (Blueprint mode)
+- `header`: Custom header HTML (Processor mode)
+- `footer`: Custom footer HTML (Processor mode)
 - `margin`: PDF margins configuration
 - `landscape`: Page orientation (default: false)
 

@@ -14,13 +14,6 @@ FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 COPY .npmrc ./
 
-# Copy git files for submodules
-COPY .gitmodules ./
-COPY .git ./.git/
-
-# Initialize submodules (cached if no changes)
-RUN git submodule init && git submodule update --depth 1
-
 # Copy only packages that are workspace dependencies
 COPY packages/ui-mui ./packages/ui-mui/
 COPY packages/typescript-config ./packages/typescript-config/

@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import Content from "@/components/shared/content";
 import { Heading } from "@/components/ui/typography";
 import { services } from "@/config/services";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 interface ContentItem {
@@ -17,9 +17,9 @@ interface Section {
 }
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Häufige Fragen zur Psychotherapie | Rotter & Kollegen";
+    const title = "Häufige Fragen zur Psychotherapie";
     const description =
-        "Antworten auf häufig gestellte Fragen zur privaten Psychotherapie, Beratung und Coaching. Informationen zu Ablauf, Kosten und Terminen bei Rotter & Kollegen.";
+        "Antworten auf häufig gestellte Fragen zur privaten Psychotherapie, Beratung und Coaching. Informationen zu Ablauf, Kosten und Terminen bei Rotter & Kolleg:innen.";
     const canonical = `${seoConfig.siteUrl}/haufige-fragen`;
 
     return {
@@ -36,7 +36,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
                     url: `${seoConfig.siteUrl}/pages/haufige-fragen.webp`,
                     width: 800,
                     height: 600,
-                    alt: "Häufige Fragen zur Psychotherapie bei Rotter & Kollegen",
+                    alt: "Häufige Fragen zur Psychotherapie bei Rotter & Kolleg:innen",
                 },
             ],
         },
@@ -44,6 +44,7 @@ export const generateMetadata = generateMetadataFactory(async () => {
             card: "summary_large_image",
             title,
             description,
+            site: seoConfig.twitter.site,
         },
         structuredData: [
             {
@@ -120,18 +121,9 @@ export const generateMetadata = generateMetadataFactory(async () => {
                         addressCountry: "DE",
                     },
                     areaServed: [
-                        {
-                            "@type": "City",
-                            name: "Stuttgart",
-                        },
-                        {
-                            "@type": "City",
-                            name: "Karlsruhe",
-                        },
-                        {
-                            "@type": "City",
-                            name: "Ulm",
-                        },
+                        { "@type": "City", name: "Stuttgart" },
+                        { "@type": "City", name: "Karlsruhe" },
+                        { "@type": "City", name: "Ulm" },
                     ],
                 },
             },
@@ -139,18 +131,8 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    {
-                        "@type": "ListItem",
-                        position: 1,
-                        name: "Home",
-                        item: seoConfig.siteUrl,
-                    },
-                    {
-                        "@type": "ListItem",
-                        position: 2,
-                        name: "Häufige Fragen",
-                        item: canonical,
-                    },
+                    { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
+                    { "@type": "ListItem", position: 2, name: "Häufige Fragen", item: canonical },
                 ],
             },
         ],
@@ -168,6 +150,12 @@ export default function HaufigeFragen() {
                         <Heading level="h1" className="mb-4 text-left">
                             Häufige Fragen
                         </Heading>
+
+                        <p>
+                            Sie haben Fragen zu Psychotherapie, Beratung und Coaching? Im
+                            Folgenden erhalten Sie Antworten auf uns häufig gestellte Fragen.
+                        </p>
+
                         <div className="space-y-10">
                             {sections.map((section, idx) => (
                                 <Content key={idx} title={section.title} content={section.content} />

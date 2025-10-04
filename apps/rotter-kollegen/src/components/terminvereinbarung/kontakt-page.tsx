@@ -116,27 +116,27 @@ export default function KontaktPage() {
         // Create email body with form data
         const emailBody = `Terminanfrage - Neue Kontaktanfrage
 
-Persönliche Daten:
-- Vorname: ${formData.vorname}
-- Nachname: ${formData.nachname}
-- Telefon: ${formData.telefon}
-- E-Mail: ${formData.email}
+    Persönliche Daten:
+    - Vorname: ${formData.vorname}
+    - Nachname: ${formData.nachname}
+    - Telefon: ${formData.telefon}
+    - E-Mail: ${formData.email}
 
-Anfrage Details:
-- Kostenträger: ${formData.kostentraeger}
-- Gewünschter Standort: ${formData.standort}
+    Anfrage Details:
+    - Kostenträger: ${formData.kostentraeger}
+    - Gewünschter Standort: ${formData.standort}
 
-${
-    formData.nachricht
-        ? `Nachricht:
-${formData.nachricht}`
-        : ""
-}
+    ${
+        formData.nachricht
+            ? `Nachricht:
+    ${formData.nachricht}`
+            : ""
+    }
 
----`;
+    ---`;
 
-        // Create mailto URL
-        const subject = encodeURIComponent("Terminanfrage - Neue Kontaktanfrage");
+        // Create mailto URL with location-based subject
+        const subject = encodeURIComponent(`Kontaktanfrage für ${formData.standort}`);
         const body = encodeURIComponent(emailBody);
         const mailtoUrl = `mailto:kontakt@rotter-kollegen.de?subject=${subject}&body=${body}`;
 

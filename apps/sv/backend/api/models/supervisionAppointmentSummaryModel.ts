@@ -1,6 +1,6 @@
 import { Schema } from "mongoose";
 import encrypt from "mongoose-encryption";
-import { mongoose } from "@blueprint/shared/config/db/databaseConfig";
+import { mongoose } from "@repo/shared";
 
 const supervisionAppointmentSummarySchema = new Schema({
     supervisorId: { type: Schema.Types.ObjectId, ref: "Supervisor", required: true },
@@ -26,4 +26,7 @@ supervisionAppointmentSummarySchema.plugin(encrypt, {
     encryptedFields: ["supervisionAppointmentIds", "name"],
 });
 
-export const SupervisionAppointmentSummary = mongoose.model("SupervisionAppointmentSummary", supervisionAppointmentSummarySchema); 
+export const SupervisionAppointmentSummary = mongoose.model(
+    "SupervisionAppointmentSummary",
+    supervisionAppointmentSummarySchema
+);

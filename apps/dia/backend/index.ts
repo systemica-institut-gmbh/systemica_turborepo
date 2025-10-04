@@ -1,23 +1,20 @@
 // Load environment variables first
-import dotenv from 'dotenv';
-import path from 'path';
+import dotenv from "dotenv";
+import path from "path";
 
 // Load environment variables based on NODE_ENV
-const nodeEnv = process.env.NODE_ENV || 'development';
+const nodeEnv = process.env.NODE_ENV || "development";
 const envFile = `.env.${nodeEnv}`;
 
 // Try to load the environment-specific file first, then fallback to .env
 dotenv.config({ path: path.resolve(process.cwd(), envFile) });
-dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
 import express from "express";
 import cors, { CorsOptions } from "cors";
-import { apiLimiter } from "@blueprint/shared/middleware/security/rateLimiterMiddleware";
-import { connectToDatabase } from "@blueprint/shared/config/db/databaseConfig";
-import { notFoundHandler, globalErrorHandler } from "@blueprint/shared/middleware/error/errorMiddleware";
-import logger from "@blueprint/shared/utils/logging/logger";
+import { apiLimiter, connectToDatabase, notFoundHandler, globalErrorHandler, logger } from "@repo/shared";
 import router from "./api/routes/index";
-import { initializeSystemicaConfig } from './config/systemicaConfig';
+import { initializeSystemicaConfig } from "./config/systemicaConfig";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -27,28 +24,25 @@ const allowUrls = process.env.ALLOW_ORIGINS || "[]"; // Ensure allowUrls is alwa
 const allowedOrigins: string[] = JSON.parse(allowUrls);
 
 const corsOptions: CorsOptions = {
-  origin: (
-    origin: string | undefined,
-    callback: (err: Error | null, allow?: boolean) => void
-  ) => {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true); // Allow the request
-    } else {
-      callback(new Error("Not allowed by CORS")); // Reject the request
-    }
-  },
-  methods: "GET,HEAD,PUT,PATCH,POST,DELETE", // Allow these HTTP methods
-  credentials: true, // Enable passing cookies, authorization headers, etc.
-  allowedHeaders: ["Content-Type", "x-access-token", "Authorization"],
-  exposedHeaders: ["x-access-token"],
+    origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true); // Allow the request
+        } else {
+            callback(new Error("Not allowed by CORS")); // Reject the request
+        }
+    },
+    methods: "GET,HEAD,PUT,PATCH,POST,DELETE", // Allow these HTTP methods
+    credentials: true, // Enable passing cookies, authorization headers, etc.
+    allowedHeaders: ["Content-Type", "x-access-token", "Authorization"],
+    exposedHeaders: ["x-access-token"],
 };
 
 // Middleware
 app.use(cors(corsOptions));
 
 // Body parsing middleware - use only express built-in parsers
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 // Trust proxy setting to handle 'X-Forwarded-For' header correctly
 app.set("trust proxy", 1);
@@ -57,33 +51,31 @@ app.set("trust proxy", 1);
 app.use("/api/", apiLimiter);
 
 (async () => {
-  // Connect to the database
-  await connectToDatabase();
+    // Connect to the database
+    await connectToDatabase();
 
-  // Configure email and PDF settings once at startup
-  await initializeSystemicaConfig();
+    // Configure email and PDF settings once at startup
+    await initializeSystemicaConfig();
 
-  // Health check route - define before main router
-  app.get("/api/health", (req, res) => {
-    res.json({
-      status: "OK",
-      message: "Document API is working",
-      timestamp: new Date().toISOString()
+    // Health check route - define before main router
+    app.get("/api/health", (req, res) => {
+        res.json({
+            status: "OK",
+            message: "Document API is working",
+            timestamp: new Date().toISOString(),
+        });
     });
-  });
 
-  // Use the routes with the "/api" prefix
-  app.use("/api", router);
+    // Use the routes with the "/api" prefix
+    app.use("/api", router);
 
-  // Error handlers must be last
-  app.use(notFoundHandler);
-  app.use(globalErrorHandler);
+    // Error handlers must be last
+    app.use(notFoundHandler);
+    app.use(globalErrorHandler);
 
-  // Start the server
-  app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-    logger.info(`Listening on port ${PORT}`);
-  });
+    // Start the server
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+        logger.info(`Listening on port ${PORT}`);
+    });
 })();
-
-

@@ -12,6 +12,7 @@
     },
     "dependencies": {
         "@asteasolutions/zod-to-openapi": "^7.3.0",
+        "@repo/shared": "workspace:*",
         "@types/nodemailer": "^6.4.17",
         "archiver": "^7.0.1",
         "bcryptjs": "^2.4.3",

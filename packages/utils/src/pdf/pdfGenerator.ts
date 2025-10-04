@@ -1,10 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-import { renderSvelteComponent } from "@blueprint/shared/processors/pdf/renderPdfTemplateProcessor";
-import { RenderPdfResult } from "@blueprint/shared/interfaces/pdf/pdfInterface";
-import { generatePdfProcessor } from "@blueprint/shared/processors/pdf/generatePdfProcessor";
-import { getConfig } from "@blueprint/shared/config/pdf/pdfConfig";
+import { renderSvelteComponent, generatePdfProcessor, getConfig, RenderPdfResult } from "@repo/shared";
 import puppeteer from "puppeteer";
 
 export interface PdfGeneratorParams {

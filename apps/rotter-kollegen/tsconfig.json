@@ -15,7 +15,9 @@
       "@repo/ui-shadcnblocks/common": ["../../packages/ui-shadcnblocks/src/components/common"],
       "@repo/ui-shadcnblocks/*": ["../../packages/ui-shadcnblocks/src/*"],
       "@repo/utils": ["../../packages/utils/src"],
-      "@repo/utils/*": ["../../packages/utils/src/*"]
+      "@repo/utils/*": ["../../packages/utils/src/*"],
+      "@repo/seo": ["../../packages/seo/src"],
+      "@repo/seo/*": ["../../packages/seo/src/*"],
     }
   },
   "include": [

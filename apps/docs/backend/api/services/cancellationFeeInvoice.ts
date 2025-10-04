@@ -1,11 +1,15 @@
 import fs from "fs";
 import path from "path";
 import { CancellationFeeInvoiceSchema } from "../models/cancellationFeeModel";
-import sendEmail, { bccEmail } from "@package/utils/email/sendEmail";
-import pdfGenerator from "@package/utils/pdf/pdfGenerator";
-import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
-import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
-import { createQrCode } from "../../utils/epcQr";
+import { sendEmail, bccEmail, pdfGenerator, ensureDirectoryExists } from "@repo/shared";
+import { getConfig as getPdfConfig } from "@repo/shared";
+import {
+    createQrCode,
+    DOCS_DEFAULT_CREDITOR_NAME,
+    DOCS_DEFAULT_IBAN,
+    DOCS_ROTTER_CREDITOR_NAME,
+    DOCS_ROTTER_IBAN,
+} from "../../utils/epcQr";
 
 interface FormData {
     salutation?: string;
@@ -17,6 +21,8 @@ interface FormData {
     city?: string;
     cancellationTreatmentDate?: string;
     type?: string;
+    biller?: string;
+    amount?: number;
     clientFirstName?: string;
     clientLastName?: string;
     therapistFirstName?: string;
@@ -36,7 +42,15 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
         const endOfToday = new Date();
         endOfToday.setHours(23, 59, 59, 999);
 
+        const invoicePrefix = data?.biller === "RotterKollegen" ? "RKAH" : "AH";
+        const datePrefix =
+            date.getDate().toString().padStart(2, "0") +
+            (date.getMonth() + 1).toString().padStart(2, "0") +
+            date.getFullYear().toString().slice(-2);
+
+        // Find the latest invoice for this biller today
         const checkInvoiceNum = await CancellationFeeInvoiceSchema.findOne({
+            invoiceNumber: { $regex: `^${invoicePrefix}${datePrefix}` },
             createdAt: {
                 $gte: startOfToday,
                 $lt: endOfToday,
@@ -48,15 +62,12 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
             ? (parseInt(checkInvoiceNum.invoiceNumber.slice(-2), 10) + 1).toString().padStart(2, "0")
             : "01";
 
-        // delete all invoices record
-        await CancellationFeeInvoiceSchema.deleteMany({});
+        // Delete all invoice records for this specific biller only
+        await CancellationFeeInvoiceSchema.deleteMany({
+            invoiceNumber: { $regex: `^${invoicePrefix}` },
+        });
 
-        let invoiceNumber =
-            "AH" +
-            date.getDate().toString().padStart(2, "0") +
-            (date.getMonth() + 1).toString().padStart(2, "0") +
-            date.getFullYear().toString().slice(-2) +
-            newLastTwoDigits;
+        let invoiceNumber = invoicePrefix + datePrefix + newLastTwoDigits;
 
         const ausfallhonorarrechnungSchema = new CancellationFeeInvoiceSchema({
             invoiceNumber: invoiceNumber,
@@ -75,7 +86,9 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
         let lossOfCompensation =
             data?.type === "Probatorik"
                 ? parseFloat(process?.env?.PROBATORIK_AUSFALLHONORAR || "0").toFixed(2)
-                : parseFloat(process?.env?.THERAPIE_AUSFALLHONORAR || "0").toFixed(2);
+                : data?.type === "Therapie"
+                  ? parseFloat(process?.env?.THERAPIE_AUSFALLHONORAR || "0").toFixed(2)
+                  : parseFloat(String(data?.amount || "0")).toFixed(2);
         let salesTax = parseFloat(
             ((parseFloat(process?.env?.VAT || "0") * parseFloat(lossOfCompensation)) / 100).toString()
         ).toFixed(2);
@@ -88,7 +101,9 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
         let qrCode = await createQrCode({
             paymentAmount: total,
             invoiceNumber,
-            BIC: "QNTODEB2XXX",
+            CreditorName: data?.biller !== "RotterKollegen" ? DOCS_DEFAULT_CREDITOR_NAME : DOCS_ROTTER_CREDITOR_NAME,
+            IBAN: data?.biller !== "RotterKollegen" ? DOCS_DEFAULT_IBAN : DOCS_ROTTER_IBAN,
+            BIC: data?.biller !== "RotterKollegen" ? "QNTODEB2XXX" : "SOBKDEBBXXX",
         });
 
         const templateVariables = {
@@ -110,13 +125,19 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
 
         // Use custom template approach with automatic CSS loading
         const pdfConfig = getPdfConfig();
-        const templatePath = path.join(pdfConfig.templateFolderPath, "cancellationFeeInvoice.html");
+        const templatePath = path.join(
+            pdfConfig.templateFolderPath,
+            data?.biller !== "RotterKollegen" ? "cancellationFeeInvoice.html" : "cancellationFeeInvoiceRotter.html"
+        );
 
         if (!fs.existsSync(templatePath)) {
             throw new Error(`Custom template file not found: ${templatePath}`);
         }
 
-        const pdf_name = `${invoiceNumber}_Ausfallhonorar_${data?.type}_${data?.therapistFirstName}_${data?.therapistLastName}_${data?.clientFirstName}_${data?.clientLastName}.pdf`;
+        const pdf_name =
+            data?.biller !== "RotterKollegen"
+                ? `${invoiceNumber}_Ausfallhonorar_${data?.type}_${data?.therapistFirstName}_${data?.therapistLastName}_${data?.clientFirstName}_${data?.clientLastName}.pdf`
+                : `${invoiceNumber}_Ausfallhonorar_${data?.therapistFirstName}_${data?.therapistLastName}_${data?.clientFirstName}_${data?.clientLastName}.pdf`;
         const pdfFilePath = path.join(__dirname, "../../public/pdfs/", pdf_name);
 
         // Ensure the pdfs directory exists
@@ -127,7 +148,9 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
 
         const headerPath = path.join(
             __dirname,
-            "../../templates/pdf/components/header/cancellationFeeInvoiceHeader.html"
+            data?.biller !== "RotterKollegen"
+                ? "../../templates/pdf/components/header/cancellationFeeInvoiceHeader.html"
+                : "../../templates/pdf/components/header/cancellationFeeInvoiceRotterHeader.html"
         );
         let header = "<div></div>"; // Default empty header
         if (fs.existsSync(headerPath)) {

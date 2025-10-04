@@ -1,5 +1,5 @@
 import { Schema } from "mongoose";
-import { mongoose } from "@blueprint/shared/config/db/databaseConfig";
+import { mongoose } from "@repo/shared";
 import encrypt from "mongoose-encryption";
 
 const supervisorSchema = new Schema({
@@ -60,7 +60,7 @@ const supervisorSchema = new Schema({
 });
 
 // Update timestamp on save
-supervisorSchema.pre('save', function (next) {
+supervisorSchema.pre("save", function (next) {
     this.updatedAt = new Date();
     next();
 });
@@ -91,4 +91,4 @@ supervisorSchema.plugin(encrypt, {
 });
 
 const SupervisorSchema = mongoose.model("supervisor", supervisorSchema);
-export { SupervisorSchema }; 
+export { SupervisorSchema };

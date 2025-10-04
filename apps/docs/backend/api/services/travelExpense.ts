@@ -1,13 +1,9 @@
 import fs from "fs";
 import path from "path";
-import sendEmail, { teamEmail } from "@package/utils/email/sendEmail";
-import pdfGenerator from "@package/utils/pdf/pdfGenerator";
-import { ensureDirectoryExists } from "@package/utils/file/ensureDirectoryExists";
+import { sendEmail, teamEmail, pdfGenerator, ensureDirectoryExists } from "@repo/shared";
 import { createQrCode } from "../../utils/epcQr";
-import { mergePdfProcessor } from "@blueprint/shared/processors/pdf/mergePdfProcessor";
-import { renderSvelteComponent } from "@blueprint/shared/processors/pdf/renderPdfTemplateProcessor";
+import { mergePdfProcessor, renderSvelteComponent, getConfig as getPdfConfig } from "@repo/shared";
 import { TravelExpenseSchema } from "../models/travelExpenseModel";
-import { getConfig as getPdfConfig } from "@blueprint/shared/config/pdf/pdfConfig";
 
 interface CompanyVehicleItem {
     fuelReceipt?: string;
@@ -373,11 +369,14 @@ export const travelExpense = async (data: FormData): Promise<object> => {
 
         // Read header template
         const headerPath = path.join(__dirname, "../../templates/pdf/components/header/travelExpenseHeader.html");
+        console.log("headerPath", headerPath);
+
         let header = "<div></div>"; // Default empty header
         if (fs.existsSync(headerPath)) {
             const headerResult = await renderSvelteComponent(headerPath, { formData: templateVariables });
             header = headerResult.html;
         }
+        console.log("header", header);
 
         // Read footer template
         const footerPath = path.join(__dirname, "../../templates/pdf/components/footer.html");

@@ -10,4 +10,8 @@ export interface CancellationFeeInvoiceData {
     postalCode?: string; // PostalCode
     city?: string; // City
     email?: string; // Email
-} 
+    amount?: number | null; // Amount
+    vatAmount?: string; // VatAmount
+    invoiceAmount?: number | null; // InvoiceAmount
+    biller?: string; // Biller
+}

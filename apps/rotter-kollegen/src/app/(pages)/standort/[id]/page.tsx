@@ -11,7 +11,7 @@ import { openingHours } from "@/config/opening-hours";
 import { contactUs } from "@/config/contact-us";
 import { Heading, Text } from "@/components/ui/typography";
 import { teamMembers } from "@/config/team-members";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import { locationContent } from "@/config/location-content";
 
@@ -21,7 +21,6 @@ interface Props {
 }
 
 export const generateMetadata = generateMetadataFactory(async ({ params }) => {
-    // Await params before accessing properties
     const resolvedParams = await params;
     const id = Array.isArray(resolvedParams.id) ? resolvedParams.id[0] : resolvedParams.id;
     const location = getLocationById(id);
@@ -33,9 +32,9 @@ export const generateMetadata = generateMetadataFactory(async ({ params }) => {
         };
     }
 
-    const title = `Rotter & Kollegen Standort ${location.name}`;
-    const description = `Besuchen Sie Rotter & Kollegen in ${location.name}. Unser Standort befindet sich in zentraler Lage: ${location.address.join(", ")}. Professionelle private Psychotherapie, Beratung und Coaching in ${location.name}.`;
-    const canonical = `${seoConfig.siteUrl}/standort/${resolvedParams.id}`;
+    const title = `Privatpraxis für Psychotherapie in ${location.name}`;
+    const description = `Private Psychotherapie, Beratung & Coaching in ${location.name}. Zentrale Lage: ${location.address.join(", ")}. Kurzfristige Termine bei Rotter & Kolleg:innen.`;
+    const canonical = `${seoConfig.siteUrl}/standort/${String(id).toLowerCase()}`;
 
     return {
         title,
@@ -51,7 +50,7 @@ export const generateMetadata = generateMetadataFactory(async ({ params }) => {
                     url: `${seoConfig.siteUrl}${location.image}`,
                     width: 800,
                     height: 600,
-                    alt: `Rotter & Kollegen Standort ${location.name}`,
+                    alt: `Rotter & Kolleg:innen Standort ${location.name}`,
                 },
             ],
         },
@@ -59,13 +58,14 @@ export const generateMetadata = generateMetadataFactory(async ({ params }) => {
             card: "summary_large_image",
             title,
             description,
+            site: seoConfig.twitter.site,
         },
         structuredData: [
             {
                 "@context": "https://schema.org",
                 "@type": "Place",
                 "@id": `${canonical}#place`,
-                name: `Rotter & Kollegen ${location.name}`,
+                name: `Rotter & Kolleg:innen ${location.name}`,
                 description: description,
                 address: {
                     "@type": "PostalAddress",
@@ -78,7 +78,7 @@ export const generateMetadata = generateMetadataFactory(async ({ params }) => {
                 image: `${seoConfig.siteUrl}${location.image}`,
                 openingHours: ["Mo-Fr 08:00-18:00", "Sa 09:00-13:00"],
                 priceRange: "€€€",
-                paymentAccepted: ["private insurance", "self-pay"],
+                paymentAccepted: ["Private Krankenversicherung", "Selbstzahler:innen"],
             },
             {
                 "@context": "https://schema.org",
@@ -117,14 +117,12 @@ async function page({ params, searchParams }: Props) {
         notFound();
     }
 
-    // Find the team member - prioritize memberId from searchParams, then by location match
     const teamMember = memberId
         ? teamMembers.find((member) => member.id === memberId)
         : teamMembers.find((member) => member.location === location.name);
 
     const backHref = teamMember ? `/team/${teamMember.id}` : "/team";
 
-    // Get location-specific content
     const locationSpecificContent = locationContent[id.toLowerCase()];
 
     const LucideIcons = {
@@ -177,7 +175,6 @@ async function page({ params, searchParams }: Props) {
                             </Link>
                         </div>
 
-                        {/* Location-specific content */}
                         {locationSpecificContent && (
                             <>
                                 <div className={"md:text-paragraph flex flex-col gap-5"}>

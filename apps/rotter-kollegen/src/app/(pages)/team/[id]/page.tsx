@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { teamMembers } from "@/config/team-members";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import type { Metadata } from "next";
 import TeamMemberContent from "@/components/team/team-member-content";
@@ -14,15 +14,12 @@ interface TeamMember {
     location: string;
 }
 
-// Props for the new Next.js async format
 interface Props {
     params: Promise<{ id: string }>;
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-// Create the metadata generator using the factory
 export const generateMetadata = generateMetadataFactory(async ({ params, searchParams }) => {
-    // Await params before accessing properties
     const resolvedParams = await params;
     const member = teamMembers.find((m) => m.id === resolvedParams.id);
 
@@ -34,8 +31,8 @@ export const generateMetadata = generateMetadataFactory(async ({ params, searchP
     }
 
     const title = `${member.namen} - ${member.title} in ${member.location}`;
-    const description = `${member.namen} ist ${member.title} bei Rotter & Kollegen in ${member.location}. Professionelle Psychotherapie mit langjähriger Erfahrung.`;
-    const canonical = `${seoConfig.siteUrl}/team/${resolvedParams.id}`;
+    const description = `${member.namen} ist ${member.title} bei Rotter & Kolleg:innen in ${member.location}. Professionelle Psychotherapie mit langjähriger Erfahrung.`;
+    const canonical = `${seoConfig.siteUrl}/team/${String(resolvedParams.id).toLowerCase()}`;
 
     return {
         title,
@@ -45,13 +42,14 @@ export const generateMetadata = generateMetadataFactory(async ({ params, searchP
             title,
             description,
             type: "website",
+            url: canonical,
             ...(member.imageWebp && {
                 images: [
                     {
                         url: `${seoConfig.siteUrl}${member.imageWebp}`,
                         width: 400,
                         height: 400,
-                        alt: member.namen,
+                        alt: `${member.namen} – ${member.title}`,
                     },
                 ],
             }),
@@ -60,6 +58,7 @@ export const generateMetadata = generateMetadataFactory(async ({ params, searchP
             card: "summary_large_image",
             title,
             description,
+            site: seoConfig.twitter.site,
         },
         structuredData: [
             {
@@ -69,6 +68,7 @@ export const generateMetadata = generateMetadataFactory(async ({ params, searchP
                 name: member.namen,
                 jobTitle: member.title,
                 description: description,
+                url: canonical,
                 worksFor: {
                     "@id": `${seoConfig.siteUrl}#organization`,
                 },
@@ -87,7 +87,7 @@ export const generateMetadata = generateMetadataFactory(async ({ params, searchP
                 hasCredential: [
                     {
                         "@type": "EducationalOccupationalCredential",
-                        credentialCategory: "Approbierter Psychotherapeut",
+                        credentialCategory: "Approbation als Psychotherapeut:in",
                     },
                 ],
                 knowsAbout: ["Psychotherapie", "Beratung", "Coaching"],
