@@ -10,7 +10,7 @@ import { services, getLocationSpecificSections } from "@/config/services";
 import { locationsData, getLocationById } from "@/config/location";
 import { processServiceData } from "@/lib/content-processor";
 import { contentSections } from "@/config/nav";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 interface ServiceLocationPageProps {
