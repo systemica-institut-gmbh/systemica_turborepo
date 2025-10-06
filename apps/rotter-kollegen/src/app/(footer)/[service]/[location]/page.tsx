@@ -12,13 +12,13 @@ import { processServiceData } from "@/lib/content-processor";
 import { contentSections } from "@/config/nav";
 import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-
-interface ServiceLocationPageProps {
+type ServiceLocationPageProps = {
     params: Promise<{
         service: string;
         location: string;
     }>;
-}
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
 
 // Helper function to get H1 title from nav links
 function getPageTitle(service: string, location: string): string {
