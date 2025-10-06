@@ -24,7 +24,7 @@ before_script:
 build_rotter_kollegen:
   stage: build
   rules:
-    - if: '$CI_COMMIT_BRANCH == "pipeline-update" || $CI_COMMIT_BRANCH == "production"'
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
       changes:
         - apps/rotter-kollegen/**
         - apps/rotter-kollegen/**/*
@@ -37,7 +37,7 @@ build_rotter_kollegen:
 build_systemica_ambulanz:
   stage: build
   rules:
-    - if: '$CI_COMMIT_BRANCH == "pipeline-update" || $CI_COMMIT_BRANCH == "production"'
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
       changes:
         - apps/systemica-ambulanz/**
         - apps/systemica-ambulanz/**/*
@@ -50,7 +50,7 @@ deploy_rotter_kollegen_staging:
   stage: deploy
   image: ubuntu:22.04
   rules:
-    - if: '$CI_COMMIT_BRANCH == "pipeline-update"'
+    - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
         - apps/rotter-kollegen/**
         - apps/rotter-kollegen/**/*
@@ -101,7 +101,7 @@ deploy_systemica_ambulanz_staging:
   stage: deploy
   image: ubuntu:22.04
   rules:
-    - if: '$CI_COMMIT_BRANCH == "pipeline-update"'
+    - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
         - apps/systemica-ambulanz/**
         - apps/systemica-ambulanz/**/*
