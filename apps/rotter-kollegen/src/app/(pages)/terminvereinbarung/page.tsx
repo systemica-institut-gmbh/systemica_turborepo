@@ -4,11 +4,14 @@ import type { Metadata } from "next";
 import KontaktPage from "@/components/terminvereinbarung/kontakt-page";
 
 interface Props {
-    params: { [key: string]: string | string[] | undefined };
-    searchParams: { [key: string]: string | string[] | undefined };
+    params: Promise<{ [key: string]: string | string[] }>;
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 export const generateMetadata = generateMetadataFactory(async ({ params, searchParams }: Props) => {
+    const resolvedParams = await params;
+    const resolvedSearchParams = await searchParams;
+
     const title = `Schnelle Terminvergabe Psychotherapie`;
     const description = `Schnelle Terminvergabe für Psychotherapie, Beratung und Coaching in Stuttgart, Ulm und Karlsruhe.`;
     const canonical = `${seoConfig.siteUrl}/terminvereinbarung`;
