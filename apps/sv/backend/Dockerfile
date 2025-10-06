@@ -31,8 +31,6 @@ FROM base AS deps
 
 # Copy workspace configuration
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
-COPY .npmrc ./
-
 
 # Copy workspace packages
 COPY packages/shared ./packages/shared/

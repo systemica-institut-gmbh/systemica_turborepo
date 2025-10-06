@@ -12,13 +12,13 @@ import { processServiceData } from "@/lib/content-processor";
 import { contentSections } from "@/config/nav";
 import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-
-interface ServiceLocationPageProps {
+type ServiceLocationPageProps = {
     params: Promise<{
         service: string;
         location: string;
     }>;
-}
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
 
 // Helper function to get H1 title from nav links
 function getPageTitle(service: string, location: string): string {
@@ -108,12 +108,12 @@ function getImageName(service: string, location: string): string {
         service === "psychotherapie-privat"
             ? "private-psychotherapie"
             : service === "psychologe"
-            ? "psychologe-stuttgart"
-            : service === "beratung"
-            ? "beratung-stuttgart"
-            : service === "coach"
-            ? "coach-stuttgart"
-            : "private-psychotherapie";
+              ? "psychologe-stuttgart"
+              : service === "beratung"
+                ? "beratung-stuttgart"
+                : service === "coach"
+                  ? "coach-stuttgart"
+                  : "private-psychotherapie";
 
     return availableImages.has(serviceFallback) ? serviceFallback : "private-psychotherapie";
 }
@@ -176,9 +176,8 @@ export async function generateStaticParams() {
 }
 
 // Generate metadata dynamically with comprehensive SEO
-export const generateMetadata = generateMetadataFactory(async (props) => {
-    const resolvedParams = (await props.params) as { service: string; location: string };
-    const { service, location } = resolvedParams;
+export async function generateMetadata({ params }: ServiceLocationPageProps) {
+    const { service, location } = await params;
 
     const serviceData = services[service];
     const locationData = getLocationById(location);
@@ -294,7 +293,9 @@ export const generateMetadata = generateMetadataFactory(async (props) => {
             },
             audience: {
                 "@type": "PeopleAudience",
-                audienceType: isMedical ? "Private patients seeking psychotherapy" : "Individuals seeking personal development",
+                audienceType: isMedical
+                    ? "Private patients seeking psychotherapy"
+                    : "Individuals seeking personal development",
             },
             offers: {
                 "@type": "Offer",
@@ -372,7 +373,7 @@ export const generateMetadata = generateMetadataFactory(async (props) => {
         },
         structuredData: sd,
     };
-});
+}
 
 export default async function ServiceLocationPage({ params }: ServiceLocationPageProps) {
     const { service, location } = await params;

@@ -27,6 +27,7 @@ build_rotter_kollegen:
     - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
       changes:
         - apps/rotter-kollegen/**
+        - apps/rotter-kollegen/**/*
   script:
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
     - docker build -f apps/rotter-kollegen/Dockerfile -t "$CI_REGISTRY_IMAGE/rotter-kollegen:$TAG" .
@@ -39,6 +40,7 @@ build_systemica_ambulanz:
     - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
       changes:
         - apps/systemica-ambulanz/**
+        - apps/systemica-ambulanz/**/*
   script:
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
     - docker build -f apps/systemica-ambulanz/Dockerfile -t "$CI_REGISTRY_IMAGE/systemica-ambulanz:$TAG" .
@@ -51,6 +53,7 @@ deploy_rotter_kollegen_staging:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
         - apps/rotter-kollegen/**
+        - apps/rotter-kollegen/**/*
   before_script:
     - apt-get update && apt-get install -y git curl
     - git config --global user.email "${PIPELINE_EMAIL}"
@@ -75,6 +78,7 @@ deploy_rotter_kollegen_production:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
         - apps/rotter-kollegen/**
+        - apps/rotter-kollegen/**/*
   before_script:
     - apt-get update && apt-get install -y git curl
     - git config --global user.email "${PIPELINE_EMAIL}"
@@ -100,6 +104,7 @@ deploy_systemica_ambulanz_staging:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
         - apps/systemica-ambulanz/**
+        - apps/systemica-ambulanz/**/*
   before_script:
     - apt-get update && apt-get install -y git curl
     - git config --global user.email "${PIPELINE_EMAIL}"
@@ -124,6 +129,7 @@ deploy_systemica_ambulanz_production:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
         - apps/systemica-ambulanz/**
+        - apps/systemica-ambulanz/**/*
   before_script:
     - apt-get update && apt-get install -y git curl
     - git config --global user.email "${PIPELINE_EMAIL}"
