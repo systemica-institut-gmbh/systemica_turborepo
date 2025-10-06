@@ -20,7 +20,7 @@ interface ServiceLocationPageProps {
     }>;
 }
 
-// Helper function to get H1 title from nav links abc
+// Helper function to get H1 title from nav links
 function getPageTitle(service: string, location: string): string {
     const serviceMap: Record<string, string> = {
         beratung: "Beratung",
