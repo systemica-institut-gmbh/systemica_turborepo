@@ -12,7 +12,6 @@ FROM base AS deps
 
 # Copy only dependency files first (better caching)
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
-COPY .npmrc ./
 
 # Copy all packages that ui-shadcn depends on
 COPY packages/ui-shadcn ./packages/ui-shadcn/
