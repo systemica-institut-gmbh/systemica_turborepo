@@ -9,7 +9,7 @@ export const validateRequest = (schema: z.ZodSchema) => {
             next();
         } catch (error) {
             if (error instanceof z.ZodError) {
-                const err = (error as any).errors[0];
+                const err = error.issues[0]; // Use .issues instead of .errors
                 let message = "Validation Error!";
                 if (err) {
                     // Prefer custom message, otherwise show field and Zod's default message

@@ -1,0 +1,135 @@
+{
+    "step1": {
+        "stepName": "Ressourcen-Diagnostik",
+        "step": 1,
+        "step1": {
+            "data": "{\"resource1\":{\"resource\":\"Familie\",\"otherArray\":[{\"value\":\"5\"},{\"value\":\"7\"},{\"value\":\"3\"},{\"value\":\"8\"},{\"value\":\"2\"},{\"value\":\"6\"},{\"value\":\"4\"},{\"value\":\"9\"},{\"value\":\"1\"},{\"value\":\"10\"},{\"value\":\"0\"},{\"value\":\"R\"}]},\"resource2\":{\"resource\":\"Freunde\",\"otherArray\":[{\"value\":\"8\"},{\"value\":\"6\"},{\"value\":\"4\"},{\"value\":\"7\"},{\"value\":\"3\"},{\"value\":\"9\"},{\"value\":\"5\"},{\"value\":\"2\"},{\"value\":\"1\"},{\"value\":\"10\"},{\"value\":\"0\"},{\"value\":\"R\"}]}}"
+        }
+    },
+    "step2": {
+        "stepName": "Soziales Netzwerk",
+        "step": 2,
+        "step2": {
+            "data": "{\"mergedData\":[{\"relationshipQuality\":\"sehr gut\",\"name\":\"Anna Schmidt\",\"gender\":\"weiblich\",\"age\":\"35\",\"contactFrequency\":\"täglich\",\"relationshipType\":\"Familie\",\"relationshipDuration\":\"10 Jahre\",\"positive\":true,\"question1\":\"Sie unterstützt mich emotional und praktisch\",\"question2\":\"Sehr gut, wir können über alles sprechen\"},{\"relationshipQuality\":\"gut\",\"name\":\"Max Müller\",\"gender\":\"männlich\",\"age\":\"28\",\"contactFrequency\":\"wöchentlich\",\"relationshipType\":\"Freund\",\"relationshipDuration\":\"5 Jahre\",\"positive\":true,\"question1\":\"Er hilft mir bei technischen Problemen\",\"question2\":\"Gut, aber manchmal schwer zu erreichen\"},{\"relationshipQuality\":\"belastend\",\"name\":\"Lisa Weber\",\"gender\":\"weiblich\",\"age\":\"42\",\"contactFrequency\":\"monatlich\",\"relationshipType\":\"Kollegin\",\"relationshipDuration\":\"2 Jahre\",\"positive\":false,\"question1\":\"Sie kritisiert mich ständig\",\"question2\":\"Schwierig, ich vermeide den Kontakt\"}]}"
+        }
+    },
+    "step3": {
+        "stepName": "Biografische Lebenslinie",
+        "step": 3,
+        "step3": {
+            "data": "[{\"keyword\":\"Geburt\",\"yearOfLife\":\"0\",\"valence\":\"positiv\",\"intensity\":\"8\",\"description\":\"Geboren in einer liebevollen Familie\"},{\"keyword\":\"Schule\",\"yearOfLife\":\"6\",\"valence\":\"positiv\",\"intensity\":\"7\",\"description\":\"Erste Schultage, neue Freunde\"},{\"keyword\":\"Trennung\",\"yearOfLife\":\"15\",\"valence\":\"negativ\",\"intensity\":\"9\",\"description\":\"Eltern trennen sich, sehr belastend\"},{\"keyword\":\"Studium\",\"yearOfLife\":\"18\",\"valence\":\"positiv\",\"intensity\":\"8\",\"description\":\"Beginn des Studiums, neue Perspektiven\"},{\"keyword\":\"Beruf\",\"yearOfLife\":\"25\",\"valence\":\"positiv\",\"intensity\":\"7\",\"description\":\"Erster Job, finanzielle Unabhängigkeit\"},{\"keyword\":\"Heirat\",\"yearOfLife\":\"30\",\"valence\":\"positiv\",\"intensity\":\"9\",\"description\":\"Hochzeit mit dem Partner\"}]"
+        }
+    },
+    "step4": {
+        "stepName": "SPORL-Analyse",
+        "step": 4,
+        "step4": {
+            "data": "{\"situation\":\"Arbeitsplatzwechsel\",\"person\":\"Ich selbst\",\"object\":\"Neue Arbeitsstelle\",\"relationship\":\"Angestellter zu Arbeitgeber\",\"location\":\"Büro in der Innenstadt\"}"
+        }
+    },
+    "step5": {
+        "stepName": "System-Analyse",
+        "step": 5,
+        "step5": {
+            "data": "{\"system\":\"Familie\",\"elements\":\"Eltern, Geschwister, Partner\",\"relationships\":\"Liebevoll und unterstützend\",\"boundaries\":\"Offen für Kommunikation\",\"rules\":\"Respekt und Ehrlichkeit\",\"feedback\":\"Konstruktive Kritik wird geschätzt\"}"
+        }
+    },
+    "userData": {
+        "email": "test@example.com",
+        "password": "testpassword123",
+        "patientCode": "TEST001",
+        "passwordAcknowledged": true,
+        "privacyConsent": true
+    },
+    "invalidData": {
+        "missingPatientCode": {
+            "stepData": {
+                "stepName": "Test Step",
+                "step": 1
+            },
+            "userData": {
+                "email": "test@example.com",
+                "password": "testpassword123",
+                "passwordAcknowledged": true,
+                "privacyConsent": true
+            }
+        },
+        "missingStepName": {
+            "stepData": {
+                "step": 1
+            },
+            "userData": {
+                "email": "test@example.com",
+                "password": "testpassword123",
+                "patientCode": "TEST001",
+                "passwordAcknowledged": true,
+                "privacyConsent": true
+            }
+        },
+        "malformedJson": {
+            "stepData": {
+                "stepName": "Test Step",
+                "step": 1,
+                "step1": {
+                    "data": "invalid-json-data"
+                }
+            },
+            "userData": {
+                "email": "test@example.com",
+                "password": "testpassword123",
+                "patientCode": "TEST001",
+                "passwordAcknowledged": true,
+                "privacyConsent": true
+            }
+        }
+    },
+    "edgeCases": {
+        "emptyStepData": {
+            "stepData": {
+                "stepName": "Test Step",
+                "step": 1,
+                "step1": {
+                    "data": "{}"
+                }
+            },
+            "userData": {
+                "email": "test@example.com",
+                "password": "testpassword123",
+                "patientCode": "TEST001",
+                "passwordAcknowledged": true,
+                "privacyConsent": true
+            }
+        },
+        "noEmail": {
+            "stepData": {
+                "stepName": "Test Step",
+                "step": 1,
+                "step1": {
+                    "data": "{\"resource1\":{\"resource\":\"Test\",\"otherArray\":[{\"value\":\"5\"}]}}"
+                }
+            },
+            "userData": {
+                "password": "testpassword123",
+                "patientCode": "TEST001",
+                "passwordAcknowledged": true,
+                "privacyConsent": true
+            }
+        },
+        "specialCharacters": {
+            "stepData": {
+                "stepName": "Test Step with Ümläuts & Spëcial Chars",
+                "step": 1,
+                "step1": {
+                    "data": "{\"resource1\":{\"resource\":\"Fämiłie & Frëunde\",\"otherArray\":[{\"value\":\"5\"}]}}"
+                }
+            },
+            "userData": {
+                "email": "test@example.com",
+                "password": "testpassword123",
+                "patientCode": "TEST001",
+                "passwordAcknowledged": true,
+                "privacyConsent": true
+            }
+        }
+    }
+}
