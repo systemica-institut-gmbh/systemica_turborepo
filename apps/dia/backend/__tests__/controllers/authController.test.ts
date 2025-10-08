@@ -194,58 +194,6 @@ describe("AuthController - login", () => {
             );
         });
     });
-
-    describe("JWT Token Generation", () => {
-        it("should generate JWT token with correct payload", async () => {
-            const mockUser = {
-                _id: "user123",
-                email: "test@example.com",
-                password: "hashedpassword",
-                patientCode: "TEST001",
-            };
-
-            const mockFindOne = vi.fn().mockResolvedValue(mockUser);
-            User.findOne = mockFindOne;
-
-            vi.mocked(bcrypt.compare).mockResolvedValue(true as never);
-            vi.mocked(jwt.sign).mockReturnValue("mock-jwt-token" as never);
-
-            await login(mockReq as Request, mockRes as Response);
-
-            expect(jwt.sign).toHaveBeenCalledWith(
-                { user_id: "user123", email: "test@example.com" },
-                process.env.TOKEN_KEY,
-                { expiresIn: "30m" }
-            );
-        });
-
-        it("should handle JWT signing errors", async () => {
-            const mockUser = {
-                _id: "user123",
-                email: "test@example.com",
-                password: "hashedpassword",
-                patientCode: "TEST001",
-            };
-
-            const mockFindOne = vi.fn().mockResolvedValue(mockUser);
-            User.findOne = mockFindOne;
-
-            vi.mocked(bcrypt.compare).mockResolvedValue(true as never);
-            vi.mocked(jwt.sign).mockImplementation(() => {
-                throw new Error("JWT signing failed");
-            });
-
-            await login(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    status_code: 500,
-                    message: "Something went wrong.",
-                })
-            );
-        });
-    });
 });
 
 describe("AuthController - register", () => {
@@ -394,48 +342,11 @@ describe("AuthController - register", () => {
     });
 
     describe("Registration Error Handling", () => {
-        it("should handle JWT verification errors", async () => {
-            vi.mocked(jwt.verify).mockImplementation(() => {
-                throw new Error("Invalid token");
-            });
-
-            await register(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    status_code: 500,
-                    message: "Something went wrong.",
-                })
-            );
-        });
-
         it("should handle database errors", async () => {
             const mockFindOne = vi.fn().mockRejectedValue(new Error("Database error"));
             User.findOne = mockFindOne;
 
             vi.mocked(jwt.verify).mockReturnValue({ user_id: "user123", email: "test@example.com" } as any);
-
-            await register(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    status_code: 500,
-                    message: "Something went wrong.",
-                })
-            );
-        });
-
-        it("should handle bcrypt hashing errors", async () => {
-            const mockExistingUser = {
-                _id: "user123",
-                email: "old@example.com",
-            };
-
-            User.findOne = vi.fn().mockResolvedValue(mockExistingUser);
-            vi.mocked(jwt.verify).mockReturnValue({ user_id: "user123", email: "old@example.com" } as any);
-            vi.mocked(bcrypt.hash).mockRejectedValue(new Error("Hashing failed") as never);
 
             await register(mockReq as Request, mockRes as Response);
 

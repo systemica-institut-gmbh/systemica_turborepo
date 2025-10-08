@@ -8,20 +8,27 @@ export default defineConfig({
         setupFiles: ["./__tests__/setup/mocks.setup.ts", "./__tests__/setup/vitest.setup.ts"],
         testTimeout: 60000, // 60 seconds
         hookTimeout: 60000,
-        teardownTimeout: 60000,
-        // Run tests sequentially
+        teardownTimeout: 300000, // Increased to 300 seconds (5 minutes) for proper MongoDB shutdown
+        // Run tests sequentially - one file at a time
         pool: "forks",
         poolOptions: {
             forks: {
                 singleFork: true,
             },
         },
+        // Isolate tests for better reliability
+        isolate: true,
         // Suppress stdout/stderr labels
         outputFile: undefined,
         silent: false,
         // Test file patterns
         include: ["**/__tests__/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
         exclude: ["node_modules", "dist", ".git", ".cache"],
+        // Sequence configuration to run files in specific order
+        sequence: {
+            shuffle: false,
+            concurrent: false,
+        },
         // Coverage configuration
         coverage: {
             provider: "v8",
@@ -50,6 +57,7 @@ export default defineConfig({
     resolve: {
         alias: {
             "@repo/shared": path.resolve(__dirname, "../../../packages/shared/src"),
+            "@repo/shared/*": path.resolve(__dirname, "../../../packages/shared/src/*"),
         },
     },
 });

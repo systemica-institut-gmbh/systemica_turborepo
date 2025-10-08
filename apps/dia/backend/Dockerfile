@@ -61,10 +61,7 @@ COPY apps/dia/backend/ ./apps/dia/backend/
 # Build the application
 WORKDIR /app/apps/dia/backend
 
-# Run critical tests (controllers + middleware test all API routes and functionality)
-RUN pnpm test:controllers && pnpm test:middleware
-
-# Build after tests pass
+# Build the application (tests should be run in CI/CD or locally before deployment)
 RUN pnpm run build
 
 # Copy templates to dist

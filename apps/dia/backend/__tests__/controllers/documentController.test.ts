@@ -3,7 +3,7 @@ import { Request, Response, NextFunction } from "express";
 import { generatePdf } from "../../api/controllers/documentController";
 import { DocumentSchema } from "../../api/models/documentModel";
 import { DownloadSchema } from "../../api/models/downloadModel";
-import allStepsData from "../fixtures/all-steps-data.json";
+import allStepsData from "../fixtures/test-data.json";
 
 // Mock puppeteer to prevent browser launch errors
 vi.mock("puppeteer", () => ({

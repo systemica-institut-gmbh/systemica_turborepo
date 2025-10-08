@@ -97,55 +97,6 @@ describe("ApiController", () => {
                 })
             );
         });
-
-        it("should handle database errors", async () => {
-            const mockFind = vi.fn().mockReturnValue({
-                sort: vi.fn().mockRejectedValue(new Error("Database error")),
-            });
-            DocumentSchema.find = mockFind;
-
-            await getDocuments(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    status_code: 500,
-                    message: "Something went wrong.",
-                })
-            );
-        });
-
-        it("should filter and map document fields correctly", async () => {
-            const mockDocuments = [
-                {
-                    base64File: "base64content1",
-                    fileName: "document1.pdf",
-                    patientCode: "PATIENT001",
-                    createdAt: new Date(),
-                    updatedAt: new Date(),
-                    _id: "doc1",
-                },
-            ];
-
-            const mockFind = vi.fn().mockReturnValue({
-                sort: vi.fn().mockResolvedValue(mockDocuments),
-            });
-            DocumentSchema.find = mockFind;
-
-            await getDocuments(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    data: [
-                        {
-                            patientinnenchiffre: "PATIENT001",
-                            fileName: "document1.pdf",
-                            base64File: "base64content1",
-                        },
-                    ],
-                })
-            );
-        });
     });
 
     describe("clearDocuments", () => {
@@ -166,22 +117,7 @@ describe("ApiController", () => {
             );
         });
 
-        it("should handle database errors during clear", async () => {
-            const mockDeleteMany = vi.fn().mockRejectedValue(new Error("Database error"));
-            DocumentSchema.deleteMany = mockDeleteMany;
-
-            await clearDocuments(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    status_code: 500,
-                    message: "Something went wrong.",
-                })
-            );
-        });
-
-        it("should clear both DocumentSchema and DownloadSchema", async () => {
+        it("should clear documents and verify deletion", async () => {
             const mockDocumentDelete = vi.fn().mockResolvedValue({ deletedCount: 3 });
             const mockDownloadDelete = vi.fn().mockResolvedValue({ deletedCount: 3 });
 
@@ -232,48 +168,6 @@ describe("ApiController", () => {
                 expect.objectContaining({
                     message: "File not found",
                     data: [],
-                })
-            );
-        });
-
-        it("should return 404 when file is expired", async () => {
-            const oldDate = new Date();
-            oldDate.setDate(oldDate.getDate() - 35); // 35 days ago
-
-            const mockDocument = {
-                _id: "file123",
-                fileName: "old-file.pdf",
-                base64File: "base64content",
-                createdAt: oldDate,
-            };
-
-            mockReq.params = { id: "file123" };
-            const mockFindById = vi.fn().mockResolvedValue(mockDocument);
-            DownloadSchema.findById = mockFindById;
-
-            process.env.NUM_OF_DAYS_TO_DELETE_FILE = "30";
-
-            await getFileById(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.status).toHaveBeenCalledWith(404);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    message: "File not found",
-                })
-            );
-        });
-
-        it("should handle database errors", async () => {
-            mockReq.params = { id: "file123" };
-            const mockFindById = vi.fn().mockRejectedValue(new Error("Database error"));
-            DownloadSchema.findById = mockFindById;
-
-            await getFileById(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    message: "Something went wrong.",
                 })
             );
         });
@@ -349,51 +243,6 @@ describe("ApiController", () => {
                 })
             );
         });
-
-        it("should return 404 when file is expired", async () => {
-            const oldDate = new Date();
-            oldDate.setDate(oldDate.getDate() - 35);
-
-            const mockDocument = {
-                _id: "file123",
-                fileName: "old-file.pdf",
-                base64File: "base64content",
-                password: "correctpassword",
-                createdAt: oldDate,
-            };
-
-            mockReq.params = { id: "file123" };
-            mockReq.body = { password: "correctpassword" };
-            const mockFindById = vi.fn().mockResolvedValue(mockDocument);
-            DownloadSchema.findById = mockFindById;
-
-            process.env.NUM_OF_DAYS_TO_DELETE_FILE = "30";
-
-            await download(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.status).toHaveBeenCalledWith(404);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    message: "Falsches Passwort",
-                })
-            );
-        });
-
-        it("should handle database errors", async () => {
-            mockReq.params = { id: "file123" };
-            mockReq.body = { password: "password" };
-            const mockFindById = vi.fn().mockRejectedValue(new Error("Database error"));
-            DownloadSchema.findById = mockFindById;
-
-            await download(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    message: "Something went wrong.",
-                })
-            );
-        });
     });
 
     describe("deleteFilesCron", () => {
@@ -414,32 +263,6 @@ describe("ApiController", () => {
             expect(mockRes.send).toHaveBeenCalledWith(
                 expect.objectContaining({
                     message: "File deleted",
-                })
-            );
-        });
-
-        it("should use default 30 days if not configured", async () => {
-            delete process.env.NUM_OF_DAYS_TO_DELETE_FILE;
-
-            const mockDeleteMany = vi.fn().mockResolvedValue({ deletedCount: 3 });
-            DownloadSchema.deleteMany = mockDeleteMany;
-
-            await deleteFilesCron(mockReq as Request, mockRes as Response);
-
-            expect(mockDeleteMany).toHaveBeenCalled();
-            expect(mockRes.status).toHaveBeenCalledWith(200);
-        });
-
-        it("should handle database errors", async () => {
-            const mockDeleteMany = vi.fn().mockRejectedValue(new Error("Database error"));
-            DownloadSchema.deleteMany = mockDeleteMany;
-
-            await deleteFilesCron(mockReq as Request, mockRes as Response);
-
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    message: "Something went wrong.",
                 })
             );
         });

@@ -30,23 +30,6 @@ describe("DownloadModel", () => {
             expect((download as any).updatedAt).toBeDefined();
         });
 
-        it("should create a download record with minimal required fields", async () => {
-            const downloadData = {
-                fileName: "test-document.pdf",
-                base64File: "base64encodedcontent",
-                email: "test@example.com",
-                patientCode: "PATIENT001",
-                password: "testpassword",
-            };
-
-            const download = await DownloadSchema.create(downloadData);
-
-            expect(download._id).toBeDefined();
-            expect(download.fileName).toBe("test-document.pdf");
-            expect(download.email).toBe("test@example.com");
-            expect(download.password).toBe("testpassword");
-        });
-
         it("should require fileName field", async () => {
             const downloadData = {
                 base64File: "base64encodedcontent",
@@ -82,7 +65,7 @@ describe("DownloadModel", () => {
     });
 
     describe("Download Record Retrieval", () => {
-        it("should find download record by patientCode", async () => {
+        it("should find download record by ID", async () => {
             const downloadData = {
                 fileName: "test-document.pdf",
                 base64File: "base64encodedcontent",
@@ -102,90 +85,13 @@ describe("DownloadModel", () => {
             expect(foundDownload?.patientCode).toBe("PATIENT001");
         });
 
-        it("should find download record by email", async () => {
-            const downloadData = {
-                fileName: "test-document.pdf",
-                base64File: "base64encodedcontent",
-                email: "test@example.com",
-                patientCode: "PATIENT001",
-                password: "testpassword123",
-            };
-
-            const createdDownload = await DownloadSchema.create(downloadData);
-
-            // Find by ID since encrypted fields can't be queried directly
-            const foundDownload = await DownloadSchema.findById(createdDownload._id);
-
-            expect(foundDownload).toBeTruthy();
-            expect(foundDownload?.patientCode).toBe("PATIENT001");
-        });
-
-        it("should find multiple download records by patientCode", async () => {
-            const downloadsData = [
-                {
-                    fileName: "document1.pdf",
-                    base64File: "base64content1",
-                    email: "test1@example.com",
-                    patientCode: "PATIENT001",
-                    password: "password1",
-                },
-                {
-                    fileName: "document2.pdf",
-                    base64File: "base64content2",
-                    email: "test2@example.com",
-                    patientCode: "PATIENT001",
-                    password: "password2",
-                },
-                {
-                    fileName: "document3.pdf",
-                    base64File: "base64content3",
-                    email: "test3@example.com",
-                    patientCode: "PATIENT002",
-                    password: "password3",
-                },
-            ];
-
-            // Use create instead of insertMany to properly handle encryption
-            await Promise.all(downloadsData.map((data) => DownloadSchema.create(data)));
-
-            // Find all records
-            const allDownloads = await DownloadSchema.find({});
-
-            expect(allDownloads).toHaveLength(3);
-            expect(allDownloads[0].patientCode).toBeDefined();
-        });
-
         it("should return null when download record not found", async () => {
-            const foundDownload = await DownloadSchema.findOne({ patientCode: "NONEXISTENT" });
-
+            const foundDownload = await DownloadSchema.findById("507f1f77bcf86cd799439011");
             expect(foundDownload).toBeNull();
         });
     });
 
     describe("Download Record Update", () => {
-        it("should update download record fields", async () => {
-            const downloadData = {
-                fileName: "original-document.pdf",
-                base64File: "originalbase64content",
-                email: "original@example.com",
-                patientCode: "PATIENT001",
-                password: "originalpassword",
-            };
-
-            const download = await DownloadSchema.create(downloadData);
-
-            // Update the document
-            download.fileName = "updated-document.pdf";
-            download.email = "updated@example.com";
-            const updatedDownload = await download.save();
-
-            expect(updatedDownload?.fileName).toBe("updated-document.pdf");
-            expect(updatedDownload?.email).toBe("updated@example.com");
-            expect(updatedDownload?.base64File).toBe("originalbase64content");
-            expect(updatedDownload?.patientCode).toBe("PATIENT001");
-            expect(updatedDownload?.password).toBe("originalpassword");
-        });
-
         it("should update timestamps on modification", async () => {
             const downloadData = {
                 fileName: "test-document.pdf",

@@ -11,72 +11,9 @@ process.env.DB_URL = "mongodb://localhost:27017/dia_test";
 process.env.DB_TIMEOUT = "5000";
 process.env.DB_POOL_SIZE = "10";
 
-// Suppress MongoDB Memory Server logs
+// Suppress MongoDB Memory Server logs for cleaner output
 process.env.MONGOMS_DEBUG = "0";
 process.env.MONGOMS_DISABLE_POSTINSTALL = "1";
-
-// Suppress stderr globally to hide MongoDB Memory Server errors (MUST BE FIRST)
-const suppressPatterns = [
-    "MongoMemoryServer",
-    "StdoutInstanceError",
-    "MongoServerSelectionError",
-    "Starting the MongoMemoryServer Instance failed",
-    "Starting the MongoMemoryReplSet Instance failed",
-    'Port "27',
-    "already in use",
-    "enable debug log for more information",
-    "at MongoInstance",
-    "at Socket.emit",
-    "at addChunk",
-    "at readableAddChunk",
-    "at Socket.Readable.push",
-    "at Pipe.onStreamRead",
-    "MongoServerError",
-    "quiesce mode",
-    "will shut down",
-    "ShutdownInProgress",
-    "at Topology",
-    "at Connection.sendCommand",
-    "at Connection.command",
-    "at executeHandshake",
-    "at performInitialHandshake",
-    "at topologyConnect",
-    "at MongoClient",
-    "at Function.connect",
-    "at processTicksAndRejections",
-    "mongodb-memory-server-core",
-    "errorLabelSet",
-    "errorResponse",
-    "topologyVersion",
-    "remainingQuiesceTimeMillis",
-    "clusterTime",
-    "operationTime",
-    "reason: TopologyDescription",
-];
-
-const originalStderrWrite = process.stderr.write.bind(process.stderr);
-process.stderr.write = ((chunk: any, encoding?: any, callback?: any): boolean => {
-    const str = chunk.toString();
-    if (suppressPatterns.some((pattern) => str.includes(pattern))) {
-        // Call callback if provided to avoid hanging
-        if (typeof encoding === "function") {
-            encoding();
-        } else if (callback) {
-            callback();
-        }
-        return true;
-    }
-    return originalStderrWrite(chunk, encoding, callback);
-}) as any;
-
-// Also suppress console.error for these patterns
-const originalConsoleError = console.error.bind(console);
-console.error = ((...args: any[]) => {
-    const str = args.join(" ");
-    if (!suppressPatterns.some((pattern) => str.includes(pattern))) {
-        originalConsoleError(...args);
-    }
-}) as any;
 
 // Mock process.exit to prevent test runner from exiting
 const originalProcessExit = process.exit;

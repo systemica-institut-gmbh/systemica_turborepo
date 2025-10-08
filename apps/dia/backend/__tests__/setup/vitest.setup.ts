@@ -57,7 +57,7 @@ async function getMongoInstance() {
         mongoServer = await MongoMemoryReplSet.create({
             replSet: { count: 1 }, // Single instance for faster tests
             binary: {
-                version: "7.0.14", // Compatible with Debian 12+
+                version: "8.0.3", // Works on Mac (both Intel and Apple Silicon)
                 downloadDir: process.env.MONGOMS_DOWNLOAD_DIR || undefined,
             },
             // Don't specify port - let it use dynamic ports to avoid conflicts
@@ -80,113 +80,99 @@ async function getMongoInstance() {
 
 beforeAll(async () => {
     await getMongoInstance();
-});
+}, 120000); // 120 second timeout for setup
 
 afterAll(async () => {
-    // Only cleanup if we created the connection
+    // DON'T stop MongoDB between test files - keep it running!
+    // Only disconnect Mongoose connection
     if (isConnected && mongoServer) {
         // Import mongoose for cleanup
         const { mongoose } = await import("@repo/shared");
 
-        // Clean up database connection
+        // Just disconnect mongoose, but keep MongoDB running
         if (mongoose.connection.readyState !== 0) {
-            await mongoose.connection.close();
+            await mongoose.connection.close(false); // false = don't force
         }
 
-        // Stop in-memory MongoDB
-        await mongoServer.stop();
-        mongoServer = null as any;
-        isConnected = false;
+        // Wait for clean disconnect
+        await new Promise((resolve) => setTimeout(resolve, 1000));
 
-        console.log("✅ Test database disconnected");
+        console.log("✅ Test database disconnected (MongoDB still running)");
     }
-});
+}, 120000); // 120 second timeout for teardown
 
 beforeEach(async (context) => {
-    // Only clear if we have a connection
-    if (isConnected) {
-        // Import mongoose for cleanup
-        const { mongoose } = await import("@repo/shared");
+    // Import mongoose for cleanup
+    const { mongoose } = await import("@repo/shared");
 
-        // Check if connection is ready
-        if (mongoose.connection.readyState !== 1) {
-            await new Promise((resolve) => setTimeout(resolve, 500));
+    // Reconnect if disconnected (between test files)
+    if (mongoose.connection.readyState === 0 && mongoServer) {
+        const uri = mongoServer.getUri();
+        process.env.DB_URL = uri;
+
+        const { connectToDatabase } = await import("@repo/shared");
+        await connectToDatabase();
+        await new Promise((resolve) => setTimeout(resolve, 2000)); // Increased to 2 seconds
+    }
+
+    // Check if connection is ready - wait longer if needed
+    if (mongoose.connection.readyState !== 1) {
+        await new Promise((resolve) => setTimeout(resolve, 3000)); // Increased to 3 seconds
+    }
+
+    // Double-check connection is actually ready
+    let retries = 5;
+    while (mongoose.connection.readyState !== 1 && retries > 0) {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        retries--;
+    }
+
+    // Skip cleanup if still not connected
+    if (mongoose.connection.readyState !== 1) {
+        return;
+    }
+
+    // Check if we switched to a new test file
+    const currentFile = (context as any)?.task?.file?.filepath;
+    if (currentFile && currentFile !== lastTestFile) {
+        // Force garbage collection if available
+        if (global.gc) {
+            global.gc();
         }
+        await new Promise((resolve) => setTimeout(resolve, 3000)); // Increased to 3 seconds for better isolation
+        lastTestFile = currentFile;
+    }
 
-        // Skip cleanup if still not connected
-        if (mongoose.connection.readyState !== 1) {
-            return;
-        }
+    // Extra wait to ensure MongoDB is fully ready for operations
+    await new Promise((resolve) => setTimeout(resolve, 500));
 
-        // Check if we switched to a new test file - if so, wait longer
-        const currentFile = (context as any)?.task?.file?.filepath;
-        if (currentFile && currentFile !== lastTestFile) {
-            await new Promise((resolve) => setTimeout(resolve, 500));
-            lastTestFile = currentFile;
-        }
+    // Clear all collections before each test with retry logic
+    const collections = mongoose.connection.collections;
 
-        // Wait to ensure previous test cleanup is complete
-        await new Promise((resolve) => setTimeout(resolve, 100));
-
-        // Clear all collections before each test with retry logic
-        const collections = mongoose.connection.collections;
-
-        for (const key in collections) {
-            const collection = collections[key];
-            let retries = 3;
-            while (retries > 0) {
-                try {
-                    await collection.deleteMany({});
-                    break;
-                } catch (error: any) {
-                    retries--;
-                    if (retries === 0) {
-                        // Silently skip - collection will be cleared next time
-                    } else {
-                        await new Promise((resolve) => setTimeout(resolve, 50));
-                    }
+    for (const key in collections) {
+        const collection = collections[key];
+        let retries = 5; // Increased retries
+        while (retries > 0) {
+            try {
+                await collection.deleteMany({});
+                break;
+            } catch (error: any) {
+                retries--;
+                if (retries === 0) {
+                    // Silently skip - collection will be cleared next time
+                } else {
+                    await new Promise((resolve) => setTimeout(resolve, 100)); // Longer retry delay
                 }
             }
         }
-
-        // Wait after clearing to ensure consistency
-        await new Promise((resolve) => setTimeout(resolve, 100));
     }
-});
+
+    // Wait after clearing to ensure consistency
+    await new Promise((resolve) => setTimeout(resolve, 100));
+}, 120000); // 120 second timeout for beforeEach
 
 afterEach(async () => {
-    // Only clear if we have a connection
-    if (isConnected) {
-        // Import mongoose for cleanup
-        const { mongoose } = await import("@repo/shared");
-
-        // Skip cleanup if not connected
-        if (mongoose.connection.readyState !== 1) {
-            return;
-        }
-
-        // Clear all collections after each test as well with retry logic
-        const collections = mongoose.connection.collections;
-
-        for (const key in collections) {
-            const collection = collections[key];
-            let retries = 3;
-            while (retries > 0) {
-                try {
-                    await collection.deleteMany({});
-                    break;
-                } catch (error: any) {
-                    retries--;
-                    if (retries === 0) {
-                        // Silently skip - collection will be cleared next time
-                    } else {
-                        await new Promise((resolve) => setTimeout(resolve, 50));
-                    }
-                }
-            }
-        }
-
-        // Wait after each test to ensure cleanup is complete
-        await new Promise((resolve) => setTimeout(resolve, 100));
-    }
-});
+    // Only disconnect, don't clear data - that's done in beforeEach
+    // This prevents race conditions where afterEach clears data while next test is starting
+    await new Promise((resolve) => setTimeout(resolve, 100));
+}, 120000); // 120 second timeout for afterEach
