@@ -273,6 +273,7 @@ build_psyomat_frontend:
 deploy_rotter_kollegen_staging:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -298,6 +299,7 @@ deploy_rotter_kollegen_staging:
 deploy_rotter_kollegen_production:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
@@ -324,6 +326,7 @@ deploy_rotter_kollegen_production:
 deploy_systemica_ambulanz_staging:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -349,6 +352,7 @@ deploy_systemica_ambulanz_staging:
 deploy_systemica_ambulanz_production:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
@@ -374,6 +378,7 @@ deploy_systemica_ambulanz_production:
 deploy_dia_staging:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -401,6 +406,7 @@ deploy_dia_staging:
 deploy_dia_production:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
@@ -428,6 +434,7 @@ deploy_dia_production:
 deploy_sv_staging:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -455,6 +462,7 @@ deploy_sv_staging:
 deploy_sv_production:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
@@ -482,6 +490,7 @@ deploy_sv_production:
 deploy_psyomat_staging:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -509,6 +518,7 @@ deploy_psyomat_staging:
 deploy_psyomat_production:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
