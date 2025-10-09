@@ -110,7 +110,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
         <div data-cookie-banner className="bg-secondary fixed left-0 right-0 top-0 z-[60] text-white">
             <div className="container">
                 <div className="py-4 md:px-24">
-                    <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+                    <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                         <div className="flex-1">
                             <Text as="div" variant="body" className="text-white">
                                 <Text as="div" variant="medium" className="text-white">
