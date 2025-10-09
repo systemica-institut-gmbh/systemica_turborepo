@@ -4,8 +4,6 @@ import encrypt from "mongoose-encryption";
 
 export interface IFormData {
     resultData: any[];
-    createdAt?: Date;
-    updatedAt?: Date;
 }
 
 const formDataSchema = new Schema<IFormData>(

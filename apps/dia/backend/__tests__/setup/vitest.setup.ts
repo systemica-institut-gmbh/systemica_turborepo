@@ -1,13 +1,18 @@
 import { beforeAll, afterAll, beforeEach, afterEach } from "vitest";
 import { MongoMemoryReplSet } from "mongodb-memory-server";
-import dotenv from "dotenv";
-import path from "path";
 
 // Register tsconfig-paths for alias resolution
 import "tsconfig-paths/register";
 
-// Load test environment variables from .env.test
-dotenv.config({ path: path.resolve(__dirname, "../../.env.test") });
+// Set environment variables before any imports
+process.env.NODE_ENV = "test";
+process.env.ENCRYPTION_KEY = "xMK932z+CWjDD4hX6N6dwwEmCw5jrqUuhfSLHhUJI8s=";
+process.env.SIGNING_KEY = "okaEYQdU/ITj0vjNlgO47uM1gh+iFSD8xbNKy4/HF8g3Q/GcXhVE5YNKDqqvYxs1V66YvSVSLexYtaBehAPxpw==";
+process.env.FRONTEND_URL = "http://localhost:3000";
+process.env.JWT_SECRET = "test-jwt-secret-key-for-testing";
+process.env.DB_URL = "mongodb://localhost:27017/dia_test";
+process.env.DB_TIMEOUT = "5000";
+process.env.DB_POOL_SIZE = "10";
 
 // Global flag to prevent multiple MongoDB instances
 (global as any).__MONGO_INSTANCE_CREATED__ = false;

@@ -9,7 +9,6 @@ dist/
 .env.local
 .env.development
 .env.production
-.env.test
 
 # Debug logs
 npm-debug.log*
