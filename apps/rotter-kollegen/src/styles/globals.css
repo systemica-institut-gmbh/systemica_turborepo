@@ -213,3 +213,14 @@ p, h1, h2, h3, h4, h5, h6, span, div {
 .flex > *, .grid > * {
   min-width: 0;
 }
+
+:root {
+  --cookie-banner-height: 0px;
+  --content-padding-top: 128px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --content-padding-top: 160px; /* default desktop padding (pt-40) */
+  }
+}

@@ -14,7 +14,6 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
     const [showBanner, setShowBanner] = useState(false);
 
     useEffect(() => {
-        // Only show on production domain (add localhost for testing)
         if (
             typeof window !== "undefined" &&
             (window.location.hostname === "rotter-kollegen.de" || window.location.hostname === "localhost")
@@ -28,8 +27,57 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
         }
     }, []);
 
+    // Update CSS variable with responsive height
+    // Add CSS variable to control header position AND content padding
+    useEffect(() => {
+        const updateHeight = () => {
+            if (showBanner) {
+                // Measure actual banner height
+                const banner = document.querySelector("[data-cookie-banner]");
+                if (banner) {
+                    const height = banner.getBoundingClientRect().height;
+                    document.documentElement.style.setProperty("--cookie-banner-height", `${height}px`);
+
+                    // Add the banner height to the default content padding
+                    // Default padding: 128px (pt-32) mobile, 160px (pt-40) desktop
+                    const isMobile = window.innerWidth < 1024; // lg breakpoint
+                    const baseContentPadding = isMobile ? 128 : 160;
+                    const totalPadding = baseContentPadding + height;
+                    document.documentElement.style.setProperty("--content-padding-top", `${totalPadding}px`);
+                } else {
+                    // Fallback heights if banner not found
+                    const isMobile = window.innerWidth < 1024;
+                    const bannerHeight = isMobile ? 120 : 80;
+                    const baseContentPadding = isMobile ? 128 : 160;
+
+                    document.documentElement.style.setProperty("--cookie-banner-height", `${bannerHeight}px`);
+                    document.documentElement.style.setProperty(
+                        "--content-padding-top",
+                        `${baseContentPadding + bannerHeight}px`
+                    );
+                }
+            } else {
+                document.documentElement.style.setProperty("--cookie-banner-height", "0px");
+                // Reset to default padding when cookie banner is hidden
+                const isMobile = window.innerWidth < 1024;
+                const baseContentPadding = isMobile ? 128 : 160;
+                document.documentElement.style.setProperty("--content-padding-top", `${baseContentPadding}px`);
+            }
+        };
+
+        updateHeight();
+        window.addEventListener("resize", updateHeight);
+
+        return () => {
+            const isMobile = window.innerWidth < 1024;
+            const baseContentPadding = isMobile ? 128 : 160;
+            document.documentElement.style.setProperty("--cookie-banner-height", "0px");
+            document.documentElement.style.setProperty("--content-padding-top", `${baseContentPadding}px`);
+            window.removeEventListener("resize", updateHeight);
+        };
+    }, [showBanner]);
+
     const loadGoogleAnalytics = () => {
-        // Add gtag script to head
         const script1 = document.createElement("script");
         script1.async = true;
         script1.src = "https://www.googletagmanager.com/gtag/js?id=G-M311B5DWML";
@@ -59,15 +107,12 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
     if (!showBanner) return null;
 
     return (
-        <div className="bg-secondary fixed bottom-0 left-0 right-0 z-50 text-white shadow-lg">
+        <div data-cookie-banner className="bg-secondary fixed left-0 right-0 top-0 z-[60] text-white">
             <div className="container">
                 <div className="py-4 md:px-24">
                     <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
                         <div className="flex-1">
                             <Text as="div" variant="body" className="text-white">
-                                {/* <Text as="div" variant="paragraph" weight="bold" className="hidden text-white md:block">
-                                    {renderText("Wir schätzen Ihre Privatsphäre.", isGermany)}
-                                </Text> */}
                                 <Text as="div" variant="medium" className="text-white">
                                     {renderText(
                                         "Cookies ermöglichen uns beispielsweise zu merken, ob Sie bereits einmal hier waren oder Nutzungsstatistiken zu erheben.",
@@ -76,15 +121,14 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
                                 </Text>
                             </Text>
                         </div>
-                        <div className="flex gap-3">
+                        <div className="flex flex-col gap-3 md:flex-row">
                             <Button
                                 onClick={acceptCookies}
                                 size="custom"
                                 className={cn(
                                     "text-primary bg-white font-normal uppercase transition-colors hover:bg-gray-100",
-                                    "px-6 py-2 text-sm md:text-base"
+                                    "whitespace-nowrap px-6 py-2 text-sm md:text-base"
                                 )}
-                                style={{ textTransform: "uppercase" }}
                             >
                                 {renderText("Cookies akzeptieren", isGermany)}
                             </Button>
@@ -94,9 +138,8 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
                                 variant="outline"
                                 className={cn(
                                     "hover:text-primary border-white bg-transparent font-normal uppercase text-white transition-colors hover:bg-white",
-                                    "px-6 py-2 text-sm md:text-base"
+                                    "whitespace-nowrap px-6 py-2 text-sm md:text-base"
                                 )}
-                                style={{ textTransform: "uppercase" }}
                             >
                                 {renderText("Cookies ablehnen", isGermany)}
                             </Button>
