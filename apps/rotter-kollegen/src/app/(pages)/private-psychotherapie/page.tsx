@@ -203,10 +203,10 @@ export default function PrivatePsychotherapie() {
                             Private Psychotherapie
                         </Heading>
 
-                        <Text>
-                            Sie interessieren sich für eine private Psychotherapie in Stuttgart, Karlsruhe oder Ulm?
-                            Im Folgenden zeigen wir Ihnen in Kürze, was Sie bei Rotter & Kolleg:innen erwartet. Sollten
-                            Sie darüber hinaus noch weitere Fragen haben, können Sie uns gerne persönlich kontaktieren.
+                        <Text variant="body">
+                            Sie interessieren sich für eine private Psychotherapie in Stuttgart, Karlsruhe oder Ulm? Im
+                            Folgenden zeigen wir Ihnen in Kürze, was Sie bei Rotter & Kolleg:innen erwartet. Sollten Sie
+                            darüber hinaus noch weitere Fragen haben, können Sie uns gerne persönlich kontaktieren.
                         </Text>
 
                         <div className={"space-y-10"}>
