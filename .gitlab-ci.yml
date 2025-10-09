@@ -81,6 +81,69 @@ build_systemica_ambulanz:
     - docker push "$CI_REGISTRY_IMAGE/systemica-ambulanz:latest"
 
 
+build_docs_backend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/docs/backend/**
+        - apps/docs/backend/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - 'test -n "$DOCS_BACKEND_ENV_PRODUCTION" || (echo "DOCS_BACKEND_ENV_PRODUCTION variable is required" && exit 1)'
+    - printf "%s" "$DOCS_BACKEND_ENV_PRODUCTION" > apps/docs/backend/.env.production
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/docs-backend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/docs/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/docs-backend:latest" \
+          -t "$CI_REGISTRY_IMAGE/docs-backend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/docs-backend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/docs/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/docs-backend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/docs-backend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/docs-backend:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/docs-backend:latest"
+    - rm -f apps/docs/backend/.env.production
+
+
+build_docs_frontend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/docs/frontend/**
+        - apps/docs/frontend/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/docs-frontend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/docs/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/docs-frontend:latest" \
+          -t "$CI_REGISTRY_IMAGE/docs-frontend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/docs-frontend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/docs/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/docs-frontend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/docs-frontend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/docs-frontend:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/docs-frontend:latest"
+
+
 build_dia_backend:
   stage: build
   rules:
@@ -89,10 +152,9 @@ build_dia_backend:
         - apps/dia/backend/**
         - apps/dia/backend/**/*
   script:
-    - if [ -z "$DIA_BACKEND_ENV_PRODUCTION" ]; then echo "Missing DIA_BACKEND_ENV_PRODUCTION"; exit 1; fi
-    - printf "%s" "$DIA_BACKEND_ENV_PRODUCTION" > apps/dia/backend/.env.production
-    - trap 'rm -f apps/dia/backend/.env.production' EXIT
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - 'test -n "$DIA_BACKEND_ENV_PRODUCTION" || (echo "DIA_BACKEND_ENV_PRODUCTION variable is required" && exit 1)'
+    - printf "%s" "$DIA_BACKEND_ENV_PRODUCTION" > apps/dia/backend/.env.production
     - |
       if docker pull "$CI_REGISTRY_IMAGE/dia-backend:latest"; then
         echo "Latest image found. Using it as a cache source."
@@ -112,6 +174,7 @@ build_dia_backend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/dia-backend:$TAG"
     - docker push "$CI_REGISTRY_IMAGE/dia-backend:latest"
+    - rm -f apps/dia/backend/.env.production
 
 
 build_dia_frontend:
@@ -152,10 +215,9 @@ build_sv_backend:
         - apps/sv/backend/**
         - apps/sv/backend/**/*
   script:
-    - if [ -z "$SV_BACKEND_ENV_PRODUCTION" ]; then echo "Missing SV_BACKEND_ENV_PRODUCTION"; exit 1; fi
-    - printf "%s" "$SV_BACKEND_ENV_PRODUCTION" > apps/sv/backend/.env.production
-    - trap 'rm -f apps/sv/backend/.env.production' EXIT
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - 'test -n "$SV_BACKEND_ENV_PRODUCTION" || (echo "SV_BACKEND_ENV_PRODUCTION variable is required" && exit 1)'
+    - printf "%s" "$SV_BACKEND_ENV_PRODUCTION" > apps/sv/backend/.env.production
     - |
       if docker pull "$CI_REGISTRY_IMAGE/sv-backend:latest"; then
         echo "Latest image found. Using it as a cache source."
@@ -175,6 +237,7 @@ build_sv_backend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/sv-backend:$TAG"
     - docker push "$CI_REGISTRY_IMAGE/sv-backend:latest"
+    - rm -f apps/sv/backend/.env.production
 
 
 build_sv_frontend:
@@ -215,10 +278,9 @@ build_psyomat_backend:
         - apps/psyomat/backend/**
         - apps/psyomat/backend/**/*
   script:
-    - if [ -z "$PSYOMAT_BACKEND_ENV_PRODUCTION" ]; then echo "Missing PSYOMAT_BACKEND_ENV_PRODUCTION"; exit 1; fi
-    - printf "%s" "$PSYOMAT_BACKEND_ENV_PRODUCTION" > apps/psyomat/backend/.env.production
-    - trap 'rm -f apps/psyomat/backend/.env.production' EXIT
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - 'test -n "$PSYOMAT_BACKEND_ENV_PRODUCTION" || (echo "PSYOMAT_BACKEND_ENV_PRODUCTION variable is required" && exit 1)'
+    - printf "%s" "$PSYOMAT_BACKEND_ENV_PRODUCTION" > apps/psyomat/backend/.env.production
     - |
       if docker pull "$CI_REGISTRY_IMAGE/psyomat-backend:latest"; then
         echo "Latest image found. Using it as a cache source."
@@ -238,6 +300,7 @@ build_psyomat_backend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/psyomat-backend:$TAG"
     - docker push "$CI_REGISTRY_IMAGE/psyomat-backend:latest"
+    - rm -f apps/psyomat/backend/.env.production
 
 
 build_psyomat_frontend:
@@ -375,14 +438,118 @@ deploy_systemica_ambulanz_production:
     - git push origin main
 
 
-deploy_dia_staging:
+deploy_docs_backend_staging:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
-        - apps/dia/**
+        - apps/docs/backend/**
+        - apps/docs/backend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/docs/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/docs-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "staging deployment docs-backend"
+    - git push origin main
+
+
+deploy_docs_backend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/docs/backend/**
+        - apps/docs/backend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/docs/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/docs-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "production deployment docs-backend"
+    - git push origin main
+
+
+deploy_docs_frontend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/docs/frontend/**
+        - apps/docs/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/docs/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/docs-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "staging deployment docs-frontend"
+    - git push origin main
+
+
+deploy_docs_frontend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/docs/frontend/**
+        - apps/docs/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/docs/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/docs-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "production deployment docs-frontend"
+    - git push origin main
+
+deploy_dia_backend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/dia/backend/**
+        - apps/dia/backend/**/*
   before_script:
     - apt-get update && apt-get install -y git curl
     - git config --global user.email "${PIPELINE_EMAIL}"
@@ -394,23 +561,21 @@ deploy_dia_staging:
     - cd gitops
     - git checkout main
     - cd k8s/blueprint_turborepo/dia/overlays/staging
-    - BACKEND_IMAGE="${CI_REGISTRY_IMAGE}/dia-backend:${TAG}"
-    - FRONTEND_IMAGE="${CI_REGISTRY_IMAGE}/dia-frontend:${TAG}"
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"dia-backend\").image = \"${BACKEND_IMAGE}\"" -i backend-deployment-patch.yaml
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"dia-frontend\").image = \"${FRONTEND_IMAGE}\"" -i frontend-deployment-patch.yaml
-    - git add backend-deployment-patch.yaml frontend-deployment-patch.yaml
-    - git commit -m "staging deployment dia"
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/dia-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "staging deployment dia-backend"
     - git push origin main
 
 
-deploy_dia_production:
+deploy_dia_backend_production:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
-        - apps/dia/**
+        - apps/dia/backend/**
+        - apps/dia/backend/**/*
   before_script:
     - apt-get update && apt-get install -y git curl
     - git config --global user.email "${PIPELINE_EMAIL}"
@@ -422,23 +587,73 @@ deploy_dia_production:
     - cd gitops
     - git checkout main
     - cd k8s/blueprint_turborepo/dia/overlays/production
-    - BACKEND_IMAGE="${CI_REGISTRY_IMAGE}/dia-backend:${TAG}"
-    - FRONTEND_IMAGE="${CI_REGISTRY_IMAGE}/dia-frontend:${TAG}"
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"dia-backend\").image = \"${BACKEND_IMAGE}\"" -i backend-deployment-patch.yaml
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"dia-frontend\").image = \"${FRONTEND_IMAGE}\"" -i frontend-deployment-patch.yaml
-    - git add backend-deployment-patch.yaml frontend-deployment-patch.yaml
-    - git commit -m "production deployment dia"
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/dia-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "production deployment dia-backend"
     - git push origin main
 
 
-deploy_sv_staging:
+deploy_dia_frontend_staging:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
-        - apps/sv/**
+        - apps/dia/frontend/**
+        - apps/dia/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/dia/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/dia-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "staging deployment dia-frontend"
+    - git push origin main
+
+
+deploy_dia_frontend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/dia/frontend/**
+        - apps/dia/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/dia/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/dia-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "production deployment dia-frontend"
+    - git push origin main
+
+
+deploy_sv_backend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/sv/backend/**
+        - apps/sv/backend/**/*
   before_script:
     - apt-get update && apt-get install -y git curl
     - git config --global user.email "${PIPELINE_EMAIL}"
@@ -450,23 +665,21 @@ deploy_sv_staging:
     - cd gitops
     - git checkout main
     - cd k8s/blueprint_turborepo/sv/overlays/staging
-    - BACKEND_IMAGE="${CI_REGISTRY_IMAGE}/sv-backend:${TAG}"
-    - FRONTEND_IMAGE="${CI_REGISTRY_IMAGE}/sv-frontend:${TAG}"
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"sv-backend\").image = \"${BACKEND_IMAGE}\"" -i backend-deployment-patch.yaml
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"sv-frontend\").image = \"${FRONTEND_IMAGE}\"" -i frontend-deployment-patch.yaml
-    - git add backend-deployment-patch.yaml frontend-deployment-patch.yaml
-    - git commit -m "staging deployment sv"
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/sv-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "staging deployment sv-backend"
     - git push origin main
 
 
-deploy_sv_production:
+deploy_sv_backend_production:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
-        - apps/sv/**
+        - apps/sv/backend/**
+        - apps/sv/backend/**/*
   before_script:
     - apt-get update && apt-get install -y git curl
     - git config --global user.email "${PIPELINE_EMAIL}"
@@ -478,23 +691,73 @@ deploy_sv_production:
     - cd gitops
     - git checkout main
     - cd k8s/blueprint_turborepo/sv/overlays/production
-    - BACKEND_IMAGE="${CI_REGISTRY_IMAGE}/sv-backend:${TAG}"
-    - FRONTEND_IMAGE="${CI_REGISTRY_IMAGE}/sv-frontend:${TAG}"
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"sv-backend\").image = \"${BACKEND_IMAGE}\"" -i backend-deployment-patch.yaml
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"sv-frontend\").image = \"${FRONTEND_IMAGE}\"" -i frontend-deployment-patch.yaml
-    - git add backend-deployment-patch.yaml frontend-deployment-patch.yaml
-    - git commit -m "production deployment sv"
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/sv-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "production deployment sv-backend"
     - git push origin main
 
 
-deploy_psyomat_staging:
+deploy_sv_frontend_staging:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
-        - apps/psyomat/**
+        - apps/sv/frontend/**
+        - apps/sv/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/sv/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/sv-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "staging deployment sv-frontend"
+    - git push origin main
+
+
+deploy_sv_frontend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/sv/frontend/**
+        - apps/sv/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/sv/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/sv-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "production deployment sv-frontend"
+    - git push origin main
+
+
+deploy_psyomat_backend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/psyomat/backend/**
+        - apps/psyomat/backend/**/*
   before_script:
     - apt-get update && apt-get install -y git curl
     - git config --global user.email "${PIPELINE_EMAIL}"
@@ -506,23 +769,21 @@ deploy_psyomat_staging:
     - cd gitops
     - git checkout main
     - cd k8s/blueprint_turborepo/psyomat/overlays/staging
-    - BACKEND_IMAGE="${CI_REGISTRY_IMAGE}/psyomat-backend:${TAG}"
-    - FRONTEND_IMAGE="${CI_REGISTRY_IMAGE}/psyomat-frontend:${TAG}"
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"psyomat-backend\").image = \"${BACKEND_IMAGE}\"" -i backend-deployment-patch.yaml
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"psyomat-frontend\").image = \"${FRONTEND_IMAGE}\"" -i frontend-deployment-patch.yaml
-    - git add backend-deployment-patch.yaml frontend-deployment-patch.yaml
-    - git commit -m "staging deployment psyomat"
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/psyomat-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "staging deployment psyomat-backend"
     - git push origin main
 
 
-deploy_psyomat_production:
+deploy_psyomat_backend_production:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
-        - apps/psyomat/**
+        - apps/psyomat/backend/**
+        - apps/psyomat/backend/**/*
   before_script:
     - apt-get update && apt-get install -y git curl
     - git config --global user.email "${PIPELINE_EMAIL}"
@@ -534,10 +795,60 @@ deploy_psyomat_production:
     - cd gitops
     - git checkout main
     - cd k8s/blueprint_turborepo/psyomat/overlays/production
-    - BACKEND_IMAGE="${CI_REGISTRY_IMAGE}/psyomat-backend:${TAG}"
-    - FRONTEND_IMAGE="${CI_REGISTRY_IMAGE}/psyomat-frontend:${TAG}"
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"psyomat-backend\").image = \"${BACKEND_IMAGE}\"" -i backend-deployment-patch.yaml
-    - yq eval ".spec.template.spec.containers[] | select(.name == \"psyomat-frontend\").image = \"${FRONTEND_IMAGE}\"" -i frontend-deployment-patch.yaml
-    - git add backend-deployment-patch.yaml frontend-deployment-patch.yaml
-    - git commit -m "production deployment psyomat"
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/psyomat-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "production deployment psyomat-backend"
     - git push origin main
+
+
+deploy_psyomat_frontend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/psyomat/frontend/**
+        - apps/psyomat/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/psyomat/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/psyomat-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "staging deployment psyomat-frontend"
+    - git push origin main
+
+
+deploy_psyomat_frontend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/psyomat/frontend/**
+        - apps/psyomat/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/psyomat/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/psyomat-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "production deployment psyomat-frontend"
+    - git push origin main
+
