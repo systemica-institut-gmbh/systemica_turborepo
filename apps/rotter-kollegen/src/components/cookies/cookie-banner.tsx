@@ -126,7 +126,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
                                 onClick={acceptCookies}
                                 size="custom"
                                 className={cn(
-                                    "text-primary bg-white font-normal uppercase transition-colors hover:bg-gray-100",
+                                    "bg-primary text-primary-foreground hover:bg-primary/90 font-normal uppercase transition-colors",
                                     "whitespace-nowrap px-6 py-2 text-sm md:text-base"
                                 )}
                             >
@@ -137,7 +137,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
                                 size="custom"
                                 variant="outline"
                                 className={cn(
-                                    "hover:text-primary border-white bg-transparent font-normal uppercase text-white transition-colors hover:bg-white",
+                                    "border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary bg-transparent font-normal uppercase transition-colors",
                                     "whitespace-nowrap px-6 py-2 text-sm md:text-base"
                                 )}
                             >
