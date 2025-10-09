@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Button } from "@repo/ui-shadcn/button";
 import { Text } from "@/components/ui/typography";
 import { cn } from "@repo/utils";
 import { renderText } from "../render-text";
@@ -64,9 +65,9 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
                     <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
                         <div className="flex-1">
                             <Text as="div" variant="body" className="text-white">
-                                <Text as="div" variant="paragraph" weight="bold" className="hidden text-white md:block">
+                                {/* <Text as="div" variant="paragraph" weight="bold" className="hidden text-white md:block">
                                     {renderText("Wir schätzen Ihre Privatsphäre.", isGermany)}
-                                </Text>
+                                </Text> */}
                                 <Text as="div" variant="medium" className="text-white">
                                     {renderText(
                                         "Cookies ermöglichen uns beispielsweise zu merken, ob Sie bereits einmal hier waren oder Nutzungsstatistiken zu erheben.",
@@ -76,24 +77,29 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
                             </Text>
                         </div>
                         <div className="flex gap-3">
-                            <button
+                            <Button
                                 onClick={acceptCookies}
+                                size="custom"
                                 className={cn(
-                                    "text-primary rounded-full bg-white px-6 py-2 font-medium transition-colors hover:bg-gray-100",
-                                    "text-sm md:text-base"
+                                    "text-primary bg-white font-normal uppercase transition-colors hover:bg-gray-100",
+                                    "px-6 py-2 text-sm md:text-base"
                                 )}
+                                style={{ textTransform: "uppercase" }}
                             >
                                 {renderText("Cookies akzeptieren", isGermany)}
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                                 onClick={declineCookies}
+                                size="custom"
+                                variant="outline"
                                 className={cn(
-                                    "hover:text-primary rounded-full border border-white px-6 py-2 font-medium text-white transition-colors hover:bg-white",
-                                    "text-sm md:text-base"
+                                    "hover:text-primary border-white bg-transparent font-normal uppercase text-white transition-colors hover:bg-white",
+                                    "px-6 py-2 text-sm md:text-base"
                                 )}
+                                style={{ textTransform: "uppercase" }}
                             >
                                 {renderText("Cookies ablehnen", isGermany)}
-                            </button>
+                            </Button>
                         </div>
                     </div>
                 </div>
