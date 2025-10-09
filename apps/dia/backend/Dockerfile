@@ -60,6 +60,8 @@ COPY apps/dia/backend/ ./apps/dia/backend/
 
 # Build the application
 WORKDIR /app/apps/dia/backend
+
+# Build the application (tests should be run in CI/CD or locally before deployment)
 RUN pnpm run build
 
 # Copy templates to dist
