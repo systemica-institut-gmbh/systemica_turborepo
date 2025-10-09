@@ -4,12 +4,14 @@ import encrypt from "mongoose-encryption";
 
 export interface IContact {
     salutation: string;
-    title: string;
+    title?: string;
     firstName: string;
     lastName: string;
     email: string;
     message: string;
     attachment?: string;
+    createdAt?: Date;
+    updatedAt?: Date;
 }
 
 const contactSchema = new Schema<IContact>(
