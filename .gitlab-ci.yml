@@ -81,9 +81,73 @@ build_systemica_ambulanz:
     - docker push "$CI_REGISTRY_IMAGE/systemica-ambulanz:latest"
 
 
+build_docs_backend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/docs/backend/**
+        - apps/docs/backend/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - 'test -n "$DOCS_BACKEND_ENV_PRODUCTION" || (echo "DOCS_BACKEND_ENV_PRODUCTION variable is required" && exit 1)'
+    - printf "%s" "$DOCS_BACKEND_ENV_PRODUCTION" > apps/docs/backend/.env.production
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/docs-backend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/docs/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/docs-backend:latest" \
+          -t "$CI_REGISTRY_IMAGE/docs-backend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/docs-backend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/docs/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/docs-backend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/docs-backend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/docs-backend:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/docs-backend:latest"
+    - rm -f apps/docs/backend/.env.production
+
+
+build_docs_frontend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/docs/frontend/**
+        - apps/docs/frontend/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/docs-frontend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/docs/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/docs-frontend:latest" \
+          -t "$CI_REGISTRY_IMAGE/docs-frontend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/docs-frontend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/docs/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/docs-frontend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/docs-frontend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/docs-frontend:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/docs-frontend:latest"
+
+
 deploy_rotter_kollegen_staging:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -109,6 +173,7 @@ deploy_rotter_kollegen_staging:
 deploy_rotter_kollegen_production:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
@@ -135,6 +200,7 @@ deploy_rotter_kollegen_production:
 deploy_systemica_ambulanz_staging:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -160,6 +226,7 @@ deploy_systemica_ambulanz_staging:
 deploy_systemica_ambulanz_production:
   stage: deploy
   image: ubuntu:22.04
+  resource_group: gitops-main
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
@@ -179,4 +246,108 @@ deploy_systemica_ambulanz_production:
     - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/systemica-ambulanz:${TAG}\"" -i deployment-patch.yaml
     - git add deployment-patch.yaml
     - git commit -m "production deployment systemica-ambulanz"
+    - git push origin main
+
+
+deploy_docs_backend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/docs/backend/**
+        - apps/docs/backend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/docs/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/docs-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "staging deployment docs-backend"
+    - git push origin main
+
+
+deploy_docs_backend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/docs/backend/**
+        - apps/docs/backend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/docs/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/docs-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "production deployment docs-backend"
+    - git push origin main
+
+
+deploy_docs_frontend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/docs/frontend/**
+        - apps/docs/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/docs/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/docs-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "staging deployment docs-frontend"
+    - git push origin main
+
+
+deploy_docs_frontend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/docs/frontend/**
+        - apps/docs/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/docs/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/docs-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "production deployment docs-frontend"
     - git push origin main
