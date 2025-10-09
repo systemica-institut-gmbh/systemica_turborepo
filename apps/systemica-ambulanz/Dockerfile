@@ -47,7 +47,6 @@ COPY apps/systemica-ambulanz/declarations.d.ts ./apps/systemica-ambulanz/
 
 # Build the Next.js application
 WORKDIR /app/apps/systemica-ambulanz
-ENV NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
 RUN pnpm run build
 
 # ===== Production Runner =====

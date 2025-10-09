@@ -11,7 +11,7 @@ WORKDIR /app
 # ===== Dependencies Stage =====
 FROM base AS deps
 
-# Copy dependency - manifests first (better caching)
+# Copy dependency manifests first (better caching)
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 
 # Copy workspace packages required during build/runtime
