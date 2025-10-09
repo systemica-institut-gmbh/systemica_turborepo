@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import { Heading, Text } from "@/components/ui/typography";
+import { Heading, Text } from "@/components/ui/typography";
 import { services } from "@/config/services";
 import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
