@@ -76,58 +76,33 @@ describe("ExpenseReimbursement Model", () => {
     });
 
     describe("Invoice Number Format", () => {
-        it("should accept standard invoice number format", async () => {
-            const expenseReimbursement = await ExpenseReimbursementInvoiceSchema.create({
-                invoiceNumber: "ER30092508",
-            });
+        it("should handle various invoice number formats", async () => {
+            const er1 = await ExpenseReimbursementInvoiceSchema.create({ invoiceNumber: "ER30092508" });
+            expect(er1.invoiceNumber).toBe("ER30092508");
 
-            expect(expenseReimbursement.invoiceNumber).toBe("ER30092508");
-        });
+            const er2 = await ExpenseReimbursementInvoiceSchema.create({ invoiceNumber: "ER_30092509" });
+            expect(er2.invoiceNumber).toBe("ER_30092509");
 
-        it("should accept invoice numbers with underscores", async () => {
-            const expenseReimbursement = await ExpenseReimbursementInvoiceSchema.create({
-                invoiceNumber: "ER_30092509",
-            });
-
-            expect(expenseReimbursement.invoiceNumber).toBe("ER_30092509");
-        });
-
-        it("should handle long invoice numbers", async () => {
-            const longInvoiceNumber = "ER30092510_Extra_Long_Invoice_Number_12345";
-            const expenseReimbursement = await ExpenseReimbursementInvoiceSchema.create({
-                invoiceNumber: longInvoiceNumber,
-            });
-
-            expect(expenseReimbursement.invoiceNumber).toBe(longInvoiceNumber);
+            const longNumber = "ER30092510_Extra_Long_Invoice_Number_12345";
+            const er3 = await ExpenseReimbursementInvoiceSchema.create({ invoiceNumber: longNumber });
+            expect(er3.invoiceNumber).toBe(longNumber);
         });
     });
 
     describe("Edge Cases", () => {
-        it("should return null for non-existent ID", async () => {
-            const nonExistentId = "507f1f77bcf86cd799439011";
-            const found = await ExpenseReimbursementInvoiceSchema.findById(nonExistentId);
-
+        it("should handle non-existent ID and allow duplicates", async () => {
+            const found = await ExpenseReimbursementInvoiceSchema.findById("507f1f77bcf86cd799439011");
             expect(found).toBeNull();
-        });
 
-        it("should handle duplicate invoice numbers", async () => {
             await ExpenseReimbursementInvoiceSchema.create({ invoiceNumber: "ER30092511" });
-
-            // Should allow duplicates (no unique constraint)
-            const duplicate = await ExpenseReimbursementInvoiceSchema.create({
-                invoiceNumber: "ER30092511",
-            });
-
+            const duplicate = await ExpenseReimbursementInvoiceSchema.create({ invoiceNumber: "ER30092511" });
             expect(duplicate).toBeDefined();
         });
     });
 
     describe("Model Properties", () => {
-        it("should have correct model name", async () => {
+        it("should have correct model and collection names", async () => {
             expect(ExpenseReimbursementInvoiceSchema.modelName).toBe("expenseReimbursementInvoice");
-        });
-
-        it("should have correct collection name", async () => {
             expect(ExpenseReimbursementInvoiceSchema.collection.name).toBe("expensereimbursementinvoices");
         });
     });

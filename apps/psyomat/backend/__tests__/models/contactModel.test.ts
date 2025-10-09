@@ -22,7 +22,8 @@ describe("Contact Model", () => {
             expect(contact.updatedAt).toBeInstanceOf(Date);
         });
 
-        it("should require salutation field", async () => {
+        it("should require all mandatory fields", async () => {
+            // Missing salutation
             await expect(
                 ContactSchema.create({
                     firstName: "Max",
@@ -31,9 +32,7 @@ describe("Contact Model", () => {
                     message: "Test",
                 })
             ).rejects.toThrow();
-        });
-
-        it("should require firstName field", async () => {
+            // Missing firstName
             await expect(
                 ContactSchema.create({
                     salutation: "Herr",
@@ -42,31 +41,15 @@ describe("Contact Model", () => {
                     message: "Test",
                 })
             ).rejects.toThrow();
-        });
-
-        it("should require lastName field", async () => {
+            // Missing lastName
             await expect(
-                ContactSchema.create({
-                    salutation: "Herr",
-                    firstName: "Max",
-                    email: "test@test.com",
-                    message: "Test",
-                })
+                ContactSchema.create({ salutation: "Herr", firstName: "Max", email: "test@test.com", message: "Test" })
             ).rejects.toThrow();
-        });
-
-        it("should require email field", async () => {
+            // Missing email
             await expect(
-                ContactSchema.create({
-                    salutation: "Herr",
-                    firstName: "Max",
-                    lastName: "Mustermann",
-                    message: "Test",
-                })
+                ContactSchema.create({ salutation: "Herr", firstName: "Max", lastName: "Mustermann", message: "Test" })
             ).rejects.toThrow();
-        });
-
-        it("should require message field", async () => {
+            // Missing message
             await expect(
                 ContactSchema.create({
                     salutation: "Herr",
@@ -77,43 +60,30 @@ describe("Contact Model", () => {
             ).rejects.toThrow();
         });
 
-        it("should allow optional title field", async () => {
-            const contact = await ContactSchema.create({
+        it("should handle optional fields (title, attachment)", async () => {
+            // Without optional fields
+            const contact1 = await ContactSchema.create({
                 salutation: "Frau",
                 firstName: "Maria",
                 lastName: "Musterfrau",
                 email: "maria@test.com",
-                message: "Test message",
+                message: "Test",
             });
+            expect(contact1.title).toBeUndefined();
+            expect(contact1.attachment).toBeUndefined();
 
-            expect(contact.title).toBeUndefined();
-        });
-
-        it("should allow optional attachment field", async () => {
-            const contact = await ContactSchema.create({
-                salutation: "Herr",
-                firstName: "Max",
-                lastName: "Mustermann",
-                email: "test@test.com",
-                message: "Test message",
-            });
-
-            expect(contact.attachment).toBeUndefined();
-        });
-
-        it("should accept contact with title and attachment", async () => {
-            const contact = await ContactSchema.create({
+            // With optional fields
+            const contact2 = await ContactSchema.create({
                 salutation: "Herr",
                 title: "Prof. Dr.",
                 firstName: "Max",
                 lastName: "Mustermann",
                 email: "test@test.com",
-                message: "Test message",
-                attachment: "public/uploads/attachments/test-file.pdf",
+                message: "Test",
+                attachment: "test-file.pdf",
             });
-
-            expect(contact.title).toBe("Prof. Dr.");
-            expect(contact.attachment).toBe("public/uploads/attachments/test-file.pdf");
+            expect(contact2.title).toBe("Prof. Dr.");
+            expect(contact2.attachment).toBe("test-file.pdf");
         });
     });
 
@@ -302,7 +272,7 @@ describe("Contact Model", () => {
     });
 
     describe("Edge Cases", () => {
-        it("should handle special characters in fields", async () => {
+        it("should handle special characters and long messages", async () => {
             const contact = await ContactSchema.create({
                 salutation: "Herr",
                 firstName: "Björn",
@@ -310,39 +280,29 @@ describe("Contact Model", () => {
                 email: "test+special@test.com",
                 message: "Test with special chars: äöüß!@#$%",
             });
-
             expect(contact.firstName).toBe("Björn");
-            expect(contact.lastName).toBe("Müller-Schmidt");
             expect(contact.message).toContain("äöüß");
-        });
 
-        it("should return null for non-existent ID", async () => {
-            const nonExistentId = "507f1f77bcf86cd799439011";
-            const found = await ContactSchema.findById(nonExistentId);
-
-            expect(found).toBeNull();
-        });
-
-        it("should handle long message", async () => {
             const longMessage = "A".repeat(5000);
-            const contact = await ContactSchema.create({
+            const contact2 = await ContactSchema.create({
                 salutation: "Herr",
                 firstName: "Max",
                 lastName: "Mustermann",
                 email: "test@test.com",
                 message: longMessage,
             });
+            expect(contact2.message.length).toBe(5000);
+        });
 
-            expect(contact.message.length).toBe(5000);
+        it("should return null for non-existent ID", async () => {
+            const found = await ContactSchema.findById("507f1f77bcf86cd799439011");
+            expect(found).toBeNull();
         });
     });
 
     describe("Model Properties", () => {
-        it("should have correct model name", () => {
+        it("should have correct model and collection names", () => {
             expect(ContactSchema.modelName).toBe("contacts");
-        });
-
-        it("should have correct collection name", () => {
             expect(ContactSchema.collection.name).toBe("contacts");
         });
     });

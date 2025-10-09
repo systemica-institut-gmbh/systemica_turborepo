@@ -76,58 +76,33 @@ describe("TravelExpense Model", () => {
     });
 
     describe("Invoice Number Format", () => {
-        it("should accept standard invoice number format", async () => {
-            const travelExpense = await TravelExpenseSchema.create({
-                invoiceNumber: "TE30092508",
-            });
+        it("should handle various invoice number formats", async () => {
+            const te1 = await TravelExpenseSchema.create({ invoiceNumber: "TE30092508" });
+            expect(te1.invoiceNumber).toBe("TE30092508");
 
-            expect(travelExpense.invoiceNumber).toBe("TE30092508");
-        });
+            const te2 = await TravelExpenseSchema.create({ invoiceNumber: "TE_30092509" });
+            expect(te2.invoiceNumber).toBe("TE_30092509");
 
-        it("should accept invoice numbers with underscores", async () => {
-            const travelExpense = await TravelExpenseSchema.create({
-                invoiceNumber: "TE_30092509",
-            });
-
-            expect(travelExpense.invoiceNumber).toBe("TE_30092509");
-        });
-
-        it("should handle long invoice numbers", async () => {
-            const longInvoiceNumber = "TE30092510_Extra_Long_Invoice_Number_12345";
-            const travelExpense = await TravelExpenseSchema.create({
-                invoiceNumber: longInvoiceNumber,
-            });
-
-            expect(travelExpense.invoiceNumber).toBe(longInvoiceNumber);
+            const longNumber = "TE30092510_Extra_Long_Invoice_Number_12345";
+            const te3 = await TravelExpenseSchema.create({ invoiceNumber: longNumber });
+            expect(te3.invoiceNumber).toBe(longNumber);
         });
     });
 
     describe("Edge Cases", () => {
-        it("should return null for non-existent ID", async () => {
-            const nonExistentId = "507f1f77bcf86cd799439011";
-            const found = await TravelExpenseSchema.findById(nonExistentId);
-
+        it("should handle non-existent ID and allow duplicates", async () => {
+            const found = await TravelExpenseSchema.findById("507f1f77bcf86cd799439011");
             expect(found).toBeNull();
-        });
 
-        it("should handle duplicate invoice numbers", async () => {
             await TravelExpenseSchema.create({ invoiceNumber: "TE30092511" });
-
-            // Should allow duplicates (no unique constraint)
-            const duplicate = await TravelExpenseSchema.create({
-                invoiceNumber: "TE30092511",
-            });
-
+            const duplicate = await TravelExpenseSchema.create({ invoiceNumber: "TE30092511" });
             expect(duplicate).toBeDefined();
         });
     });
 
     describe("Model Properties", () => {
-        it("should have correct model name", async () => {
+        it("should have correct model and collection names", async () => {
             expect(TravelExpenseSchema.modelName).toBe("travelExpense");
-        });
-
-        it("should have correct collection name", async () => {
             expect(TravelExpenseSchema.collection.name).toBe("travelexpenses");
         });
     });

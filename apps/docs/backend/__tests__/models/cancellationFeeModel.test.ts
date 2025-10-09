@@ -76,58 +76,33 @@ describe("CancellationFee Model", () => {
     });
 
     describe("Invoice Number Format", () => {
-        it("should accept standard invoice number format", async () => {
-            const cancellationFee = await CancellationFeeInvoiceSchema.create({
-                invoiceNumber: "AH30092508",
-            });
+        it("should handle various invoice number formats", async () => {
+            const cf1 = await CancellationFeeInvoiceSchema.create({ invoiceNumber: "AH30092508" });
+            expect(cf1.invoiceNumber).toBe("AH30092508");
 
-            expect(cancellationFee.invoiceNumber).toBe("AH30092508");
-        });
+            const cf2 = await CancellationFeeInvoiceSchema.create({ invoiceNumber: "AH_30092509" });
+            expect(cf2.invoiceNumber).toBe("AH_30092509");
 
-        it("should accept invoice numbers with underscores", async () => {
-            const cancellationFee = await CancellationFeeInvoiceSchema.create({
-                invoiceNumber: "AH_30092509",
-            });
-
-            expect(cancellationFee.invoiceNumber).toBe("AH_30092509");
-        });
-
-        it("should handle long invoice numbers", async () => {
-            const longInvoiceNumber = "AH30092510_Extra_Long_Invoice_Number_12345";
-            const cancellationFee = await CancellationFeeInvoiceSchema.create({
-                invoiceNumber: longInvoiceNumber,
-            });
-
-            expect(cancellationFee.invoiceNumber).toBe(longInvoiceNumber);
+            const longNumber = "AH30092510_Extra_Long_Invoice_Number_12345";
+            const cf3 = await CancellationFeeInvoiceSchema.create({ invoiceNumber: longNumber });
+            expect(cf3.invoiceNumber).toBe(longNumber);
         });
     });
 
     describe("Edge Cases", () => {
-        it("should return null for non-existent ID", async () => {
-            const nonExistentId = "507f1f77bcf86cd799439011";
-            const found = await CancellationFeeInvoiceSchema.findById(nonExistentId);
-
+        it("should handle non-existent ID and allow duplicates", async () => {
+            const found = await CancellationFeeInvoiceSchema.findById("507f1f77bcf86cd799439011");
             expect(found).toBeNull();
-        });
 
-        it("should handle duplicate invoice numbers", async () => {
             await CancellationFeeInvoiceSchema.create({ invoiceNumber: "AH30092511" });
-
-            // Should allow duplicates (no unique constraint)
-            const duplicate = await CancellationFeeInvoiceSchema.create({
-                invoiceNumber: "AH30092511",
-            });
-
+            const duplicate = await CancellationFeeInvoiceSchema.create({ invoiceNumber: "AH30092511" });
             expect(duplicate).toBeDefined();
         });
     });
 
     describe("Model Properties", () => {
-        it("should have correct model name", async () => {
+        it("should have correct model and collection names", async () => {
             expect(CancellationFeeInvoiceSchema.modelName).toBe("cancellationFeeInvoice");
-        });
-
-        it("should have correct collection name", async () => {
             expect(CancellationFeeInvoiceSchema.collection.name).toBe("cancellationfeeinvoices");
         });
     });

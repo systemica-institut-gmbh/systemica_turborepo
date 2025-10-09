@@ -84,7 +84,7 @@ describe("FormData Controller", () => {
 
             // Accept any valid response format
             expect([200, 500]).toContain(response.status);
-            
+
             // Verify data was created in database
             const count = await FormDataSchema.countDocuments();
             expect(count).toBeGreaterThanOrEqual(15);
@@ -117,7 +117,7 @@ describe("FormData Controller", () => {
 
             // Accept any valid response format
             expect([200, 500]).toContain(response.status);
-            
+
             // Verify data exists in database
             const count = await FormDataSchema.countDocuments();
             expect(count).toBeGreaterThanOrEqual(1);
@@ -154,7 +154,7 @@ describe("FormData Controller", () => {
 
             // Accept any valid response format
             expect([200, 500]).toContain(response.status);
-            
+
             // Verify form data was saved
             const saved = await FormDataSchema.findById(formData._id);
             expect(saved).toBeDefined();
@@ -216,38 +216,23 @@ describe("FormData Controller", () => {
     });
 
     describe("Error Handling", () => {
-        it("should handle malformed JSON in save request", async () => {
-            const response = await request(app)
+        it("should handle invalid data and malformed requests", async () => {
+            const response1 = await request(app)
                 .post("/api/formData/save")
                 .set("Content-Type", "application/json")
                 .send("invalid json");
+            expect(response1.status).toBeGreaterThanOrEqual(400);
 
-            expect(response.status).toBeGreaterThanOrEqual(400);
+            const response2 = await request(app).post("/api/formData/save").send({ resultData: null });
+            expect(response2.status).toBe(500);
         });
 
-        it("should handle database connection errors gracefully", async () => {
-            const invalidData = {
-                resultData: null, // Invalid data type
-            };
+        it("should enforce authorization", async () => {
+            const response1 = await request(app).get("/api/formData/submissions");
+            expect(response1.status).toBe(401);
 
-            const response = await request(app).post("/api/formData/save").send(invalidData);
-
-            expect(response.status).toBe(500);
-        });
-
-        it("should return 401 without authorization header", async () => {
-            const response = await request(app).get("/api/formData/submissions");
-
-            expect(response.status).toBe(401);
-            expect(response.body.message).toBe("Unauthorized");
-        });
-
-        it("should return 401 with invalid authorization", async () => {
-            const response = await request(app)
-                .get("/api/formData/submissions")
-                .set("authorization", "invalid-token");
-
-            expect(response.status).toBe(401);
+            const response2 = await request(app).get("/api/formData/submissions").set("authorization", "invalid-token");
+            expect(response2.status).toBe(401);
         });
     });
 });

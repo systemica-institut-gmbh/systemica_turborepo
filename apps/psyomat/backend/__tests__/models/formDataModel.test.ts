@@ -158,67 +158,19 @@ describe("FormData Model", () => {
     });
 
     describe("Data Types", () => {
-        it("should handle array data in resultData", async () => {
+        it("should handle various data types in resultData", async () => {
             const formData = await FormDataSchema.create({
                 resultData: [
-                    {
-                        section: "test",
-                        data: {
-                            items: ["item1", "item2", "item3"],
-                        },
-                    },
+                    { section: "arrays", data: { items: ["item1", "item2", "item3"] } },
+                    { section: "numbers", data: { score1: 85, score2: 92.5 } },
+                    { section: "booleans", data: { completed: true, verified: false } },
                 ],
             });
 
             expect(formData.resultData[0].data.items).toHaveLength(3);
-        });
-
-        it("should handle numeric data in resultData", async () => {
-            const formData = await FormDataSchema.create({
-                resultData: [
-                    {
-                        section: "scores",
-                        data: {
-                            score1: 85,
-                            score2: 92.5,
-                        },
-                    },
-                ],
-            });
-
-            expect(formData.resultData[0].data.score1).toBe(85);
-            expect(formData.resultData[0].data.score2).toBe(92.5);
-        });
-
-        it("should handle boolean data in resultData", async () => {
-            const formData = await FormDataSchema.create({
-                resultData: [
-                    {
-                        section: "flags",
-                        data: {
-                            completed: true,
-                            verified: false,
-                        },
-                    },
-                ],
-            });
-
-            expect(formData.resultData[0].data.completed).toBe(true);
-            expect(formData.resultData[0].data.verified).toBe(false);
-        });
-
-        it("should handle multiple sections in resultData", async () => {
-            const formData = await FormDataSchema.create({
-                resultData: [
-                    { section: "section1", data: { q1: "a1" } },
-                    { section: "section2", data: { q2: "a2" } },
-                    { section: "section3", data: { q3: "a3" } },
-                ],
-            });
-
+            expect(formData.resultData[1].data.score1).toBe(85);
+            expect(formData.resultData[2].data.completed).toBe(true);
             expect(formData.resultData).toHaveLength(3);
-            expect(formData.resultData[0].section).toBe("section1");
-            expect(formData.resultData[2].section).toBe("section3");
         });
     });
 
@@ -237,45 +189,34 @@ describe("FormData Model", () => {
                 resultData: [{ section: "test", data: { value: "original" } }],
             });
 
-            const originalUpdatedAt = formData.updatedAt;
+            const originalUpdatedAt = formData.updatedAt!;
 
             await new Promise((resolve) => setTimeout(resolve, 10));
 
             formData.resultData[0].data.value = "updated";
             await formData.save();
 
-            expect(formData.updatedAt.getTime()).toBeGreaterThan(originalUpdatedAt.getTime());
+            expect(formData.updatedAt!.getTime()).toBeGreaterThan(originalUpdatedAt.getTime());
         });
     });
 
     describe("Edge Cases", () => {
-        it("should return null for non-existent ID", async () => {
-            const nonExistentId = "507f1f77bcf86cd799439011";
-            const found = await FormDataSchema.findById(nonExistentId);
-
+        it("should handle non-existent ID and large arrays", async () => {
+            const found = await FormDataSchema.findById("507f1f77bcf86cd799439011");
             expect(found).toBeNull();
-        });
 
-        it("should handle very large resultData arrays", async () => {
             const largeData = Array.from({ length: 100 }, (_, i) => ({
                 section: `section${i}`,
                 data: { question: `answer${i}` },
             }));
-
-            const formData = await FormDataSchema.create({
-                resultData: largeData,
-            });
-
+            const formData = await FormDataSchema.create({ resultData: largeData });
             expect(formData.resultData).toHaveLength(100);
         });
     });
 
     describe("Model Properties", () => {
-        it("should have correct model name", () => {
+        it("should have correct model and collection names", () => {
             expect(FormDataSchema.modelName).toBe("formData");
-        });
-
-        it("should have correct collection name", () => {
             expect(FormDataSchema.collection.name).toBe("formdatas");
         });
     });

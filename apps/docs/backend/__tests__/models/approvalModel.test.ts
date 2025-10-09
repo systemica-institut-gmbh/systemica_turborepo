@@ -121,56 +121,27 @@ describe("Approval Model", () => {
     });
 
     describe("Status Values", () => {
-        it("should accept status '0' (Pending)", async () => {
-            const approval = await ApprovalSchema.create({
-                allData: { step1: 1 },
-                status: "0",
-            });
+        it("should accept all status values (0=Pending, 1=Approved, 2=Rejected)", async () => {
+            const approval0 = await ApprovalSchema.create({ allData: { step1: 1 }, status: "0" });
+            expect(approval0.status).toBe("0");
 
-            expect(approval.status).toBe("0");
-        });
+            const approval1 = await ApprovalSchema.create({ allData: { step1: 1 }, status: "1" });
+            expect(approval1.status).toBe("1");
 
-        it("should accept status '1' (Approved)", async () => {
-            const approval = await ApprovalSchema.create({
-                allData: { step1: 1 },
-                status: "1",
-            });
-
-            expect(approval.status).toBe("1");
-        });
-
-        it("should accept status '2' (Rejected)", async () => {
-            const approval = await ApprovalSchema.create({
-                allData: { step1: 1 },
-                status: "2",
-            });
-
-            expect(approval.status).toBe("2");
+            const approval2 = await ApprovalSchema.create({ allData: { step1: 1 }, status: "2" });
+            expect(approval2.status).toBe("2");
         });
     });
 
     describe("Edge Cases", () => {
-        it("should handle empty allData object", async () => {
-            const approval = await ApprovalSchema.create({
-                allData: {},
-            });
+        it("should handle empty data, trimming, and non-existent ID", async () => {
+            const approval1 = await ApprovalSchema.create({ allData: {} });
+            expect(approval1.allData).toEqual({});
 
-            expect(approval.allData).toEqual({});
-        });
+            const approval2 = await ApprovalSchema.create({ allData: { step1: 1 }, file_name: "  test.pdf  " });
+            expect(approval2.file_name?.trim()).toBe("test.pdf");
 
-        it("should trim file_name", async () => {
-            const approval = await ApprovalSchema.create({
-                allData: { step1: 1 },
-                file_name: "  test.pdf  ",
-            });
-
-            expect(approval.file_name?.trim()).toBe("test.pdf");
-        });
-
-        it("should return null for non-existent ID", async () => {
-            const nonExistentId = "507f1f77bcf86cd799439011";
-            const found = await ApprovalSchema.findById(nonExistentId);
-
+            const found = await ApprovalSchema.findById("507f1f77bcf86cd799439011");
             expect(found).toBeNull();
         });
     });

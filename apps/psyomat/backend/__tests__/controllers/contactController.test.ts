@@ -67,60 +67,52 @@ describe("Contact Controller", () => {
             expect(response.body.statusCode).toBe(500);
         });
 
-        it("should handle salutation as Herr", async () => {
-            const contactData = {
-                salutation: "2", // Code for Herr
-                firstName: "Max",
-                lastName: "Mustermann",
-                email: "test@test.com",
-                message: "Test",
-            };
+        it("should handle different salutation codes", async () => {
+            const response1 = await request(app)
+                .post("/api/contacts/submit")
+                .field({
+                    salutation: "2",
+                    firstName: "Max",
+                    lastName: "Mustermann",
+                    email: "test@test.com",
+                    message: "Test",
+                });
+            expect(response1.status).toBe(200);
 
-            const response = await request(app).post("/api/contacts/submit").field(contactData);
-
-            expect(response.status).toBe(200);
+            const response2 = await request(app)
+                .post("/api/contacts/submit")
+                .field({
+                    salutation: "3",
+                    firstName: "Maria",
+                    lastName: "Musterfrau",
+                    email: "maria@test.com",
+                    message: "Test",
+                });
+            expect(response2.status).toBe(200);
         });
 
-        it("should handle salutation as Frau", async () => {
-            const contactData = {
-                salutation: "3", // Code for Frau
-                firstName: "Maria",
-                lastName: "Musterfrau",
-                email: "test@test.com",
-                message: "Test",
-            };
+        it("should handle special characters and long messages", async () => {
+            const response1 = await request(app)
+                .post("/api/contacts/submit")
+                .field({
+                    salutation: "Herr",
+                    firstName: "Max",
+                    lastName: "Mustermann",
+                    email: "test@test.com",
+                    message: "äöüß!@#$%",
+                });
+            expect(response1.status).toBe(200);
 
-            const response = await request(app).post("/api/contacts/submit").field(contactData);
-
-            expect(response.status).toBe(200);
-        });
-
-        it("should handle special characters in message", async () => {
-            const contactData = {
-                salutation: "Herr",
-                firstName: "Max",
-                lastName: "Mustermann",
-                email: "test@test.com",
-                message: "Test with special chars: äöüß!@#$%",
-            };
-
-            const response = await request(app).post("/api/contacts/submit").field(contactData);
-
-            expect(response.status).toBe(200);
-        });
-
-        it("should handle long message", async () => {
-            const contactData = {
-                salutation: "Herr",
-                firstName: "Max",
-                lastName: "Mustermann",
-                email: "test@test.com",
-                message: "A".repeat(1000),
-            };
-
-            const response = await request(app).post("/api/contacts/submit").field(contactData);
-
-            expect(response.status).toBe(200);
+            const response2 = await request(app)
+                .post("/api/contacts/submit")
+                .field({
+                    salutation: "Herr",
+                    firstName: "Max",
+                    lastName: "Mustermann",
+                    email: "test2@test.com",
+                    message: "A".repeat(1000),
+                });
+            expect(response2.status).toBe(200);
         });
     });
 
