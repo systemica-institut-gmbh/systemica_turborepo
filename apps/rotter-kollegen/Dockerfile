@@ -1,16 +1,24 @@
 FROM node:20-alpine AS base
 
-
 WORKDIR /app
 
+# Enable Corepack and pin pnpm so the layer stays cacheable ok
+RUN corepack enable && corepack prepare pnpm@9.12.2 --activate
 
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# Copy dependency manifests first to maximize Docker layer reuse
+COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
+COPY packages ./packages
+COPY apps/rotter-kollegen/package.json apps/rotter-kollegen/
 
+# Pre-fetch dependencies without copying the entire workspace yet
+RUN pnpm fetch --filter rotter-kollegen
 
+# Bring in the remaining project files
 COPY . .
 
-# Install dependencies with pnpm 
+# Install dependencies using the previously fetched store
 RUN pnpm install --filter rotter-kollegen
+
 #  Build the project
 #RUN pnpm build --filter rotter-kollegen
 ENV NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
