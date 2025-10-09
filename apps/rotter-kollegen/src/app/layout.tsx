@@ -58,7 +58,9 @@ export default function RootLayout({
                 - Desktop: lg:pt-32 (128px) - accounts for desktop header height
                 Using padding-top instead of margin-top for more reliable spacing
                 */}
-                <div className={"container pt-32 lg:pt-40"}>{children}</div>
+                <div className={"container"} style={{ paddingTop: "var(--content-padding-top, 128px)" }}>
+                    {children}
+                </div>
                 <div className={"mt-32 md:mt-40"}>
                     <Footer contentSections={contentSections} administrativeSection={administrativeSection} />
                     <LocationSheet />

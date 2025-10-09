@@ -33,7 +33,6 @@ FROM base AS deps
 
 # Copy workspace configuration
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
-COPY .npmrc ./
 
 # Copy workspace packages
 COPY packages/shared ./packages/shared/
@@ -61,6 +60,8 @@ COPY apps/dia/backend/ ./apps/dia/backend/
 
 # Build the application
 WORKDIR /app/apps/dia/backend
+
+# Build the application (tests should be run in CI/CD or locally before deployment)
 RUN pnpm run build
 
 # Copy templates to dist

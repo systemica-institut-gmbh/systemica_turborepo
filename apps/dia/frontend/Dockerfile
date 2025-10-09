@@ -12,8 +12,6 @@ FROM base AS deps
 
 # Copy only dependency files first (better caching)
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
-COPY .npmrc ./
-
 
 # Copy only packages that are workspace dependencies
 COPY packages/ui-mui ./packages/ui-mui/

@@ -298,7 +298,6 @@ export const generatePdf = async (
                 };
                 extractedValues.push(extractedObject);
             });
-            console.log("tableRows", tableRows);
             html = html
                 .replace("{{tableRows}}", tableRows)
                 .replace("{{yAxisVal}}", String(maxLifeYear))
