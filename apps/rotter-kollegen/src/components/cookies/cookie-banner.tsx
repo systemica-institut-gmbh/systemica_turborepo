@@ -10,6 +10,20 @@ interface CookieBannerProps {
     isGermany?: boolean;
 }
 
+// Cookie utility functions
+const setCookie = (name: string, value: string, days: number) => {
+    const expires = new Date();
+    expires.setTime(expires.getTime() + days * 24 * 60 * 60 * 1000);
+    document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/;SameSite=Lax`;
+};
+
+const getCookie = (name: string): string | null => {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop()?.split(";").shift() || null;
+    return null;
+};
+
 export function CookieBanner({ isGermany }: CookieBannerProps) {
     const [showBanner, setShowBanner] = useState(false);
 
@@ -18,7 +32,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
             typeof window !== "undefined" &&
             (window.location.hostname === "rotter-kollegen.de" || window.location.hostname === "localhost")
         ) {
-            const consent = localStorage.getItem("cookie-consent");
+            const consent = getCookie("cookie-consent");
             if (!consent) {
                 setShowBanner(true);
             } else if (consent === "accepted") {
@@ -94,13 +108,13 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
     };
 
     const acceptCookies = () => {
-        localStorage.setItem("cookie-consent", "accepted");
+        setCookie("cookie-consent", "accepted", 365); // 12 months expiration
         setShowBanner(false);
         loadGoogleAnalytics();
     };
 
     const declineCookies = () => {
-        localStorage.setItem("cookie-consent", "declined");
+        setCookie("cookie-consent", "declined", 365); // 12 months expiration
         setShowBanner(false);
     };
 
@@ -110,7 +124,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
         <div data-cookie-banner className="bg-secondary fixed left-0 right-0 top-0 z-[60] text-white">
             <div className="container">
                 <div className="py-4 md:px-24">
-                    <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+                    <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                         <div className="flex-1">
                             <Text as="div" variant="body" className="text-white">
                                 <Text as="div" variant="medium" className="text-white">
@@ -126,7 +140,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
                                 onClick={acceptCookies}
                                 size="custom"
                                 className={cn(
-                                    "text-primary bg-white font-normal uppercase transition-colors hover:bg-gray-100",
+                                    "bg-primary text-primary-foreground hover:bg-primary/90 font-normal uppercase transition-colors",
                                     "whitespace-nowrap px-6 py-2 text-sm md:text-base"
                                 )}
                             >
@@ -137,7 +151,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
                                 size="custom"
                                 variant="outline"
                                 className={cn(
-                                    "hover:text-primary border-white bg-transparent font-normal uppercase text-white transition-colors hover:bg-white",
+                                    "border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary bg-transparent font-normal uppercase transition-colors",
                                     "whitespace-nowrap px-6 py-2 text-sm md:text-base"
                                 )}
                             >
