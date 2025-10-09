@@ -10,6 +10,20 @@ interface CookieBannerProps {
     isGermany?: boolean;
 }
 
+// Cookie utility functions
+const setCookie = (name: string, value: string, days: number) => {
+    const expires = new Date();
+    expires.setTime(expires.getTime() + days * 24 * 60 * 60 * 1000);
+    document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/;SameSite=Lax`;
+};
+
+const getCookie = (name: string): string | null => {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop()?.split(";").shift() || null;
+    return null;
+};
+
 export function CookieBanner({ isGermany }: CookieBannerProps) {
     const [showBanner, setShowBanner] = useState(false);
 
@@ -18,7 +32,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
             typeof window !== "undefined" &&
             (window.location.hostname === "rotter-kollegen.de" || window.location.hostname === "localhost")
         ) {
-            const consent = localStorage.getItem("cookie-consent");
+            const consent = getCookie("cookie-consent");
             if (!consent) {
                 setShowBanner(true);
             } else if (consent === "accepted") {
@@ -94,13 +108,13 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
     };
 
     const acceptCookies = () => {
-        localStorage.setItem("cookie-consent", "accepted");
+        setCookie("cookie-consent", "accepted", 365); // 12 months expiration
         setShowBanner(false);
         loadGoogleAnalytics();
     };
 
     const declineCookies = () => {
-        localStorage.setItem("cookie-consent", "declined");
+        setCookie("cookie-consent", "declined", 365); // 12 months expiration
         setShowBanner(false);
     };
 
