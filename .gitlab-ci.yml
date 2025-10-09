@@ -30,8 +30,25 @@ build_rotter_kollegen:
         - apps/rotter-kollegen/**/*
   script:
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
-    - docker build -f apps/rotter-kollegen/Dockerfile -t "$CI_REGISTRY_IMAGE/rotter-kollegen:$TAG" .
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/rotter-kollegen:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/rotter-kollegen/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/rotter-kollegen:latest" \
+          -t "$CI_REGISTRY_IMAGE/rotter-kollegen:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/rotter-kollegen:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/rotter-kollegen/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/rotter-kollegen:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/rotter-kollegen:latest" \
+          .
+      fi
     - docker push "$CI_REGISTRY_IMAGE/rotter-kollegen:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/rotter-kollegen:latest"
 
 
 build_systemica_ambulanz:
@@ -43,8 +60,26 @@ build_systemica_ambulanz:
         - apps/systemica-ambulanz/**/*
   script:
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
-    - docker build -f apps/systemica-ambulanz/Dockerfile -t "$CI_REGISTRY_IMAGE/systemica-ambulanz:$TAG" .
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/systemica-ambulanz:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/systemica-ambulanz/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/systemica-ambulanz:latest" \
+          -t "$CI_REGISTRY_IMAGE/systemica-ambulanz:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/systemica-ambulanz:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/systemica-ambulanz/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/systemica-ambulanz:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/systemica-ambulanz:latest" \
+          .
+      fi
     - docker push "$CI_REGISTRY_IMAGE/systemica-ambulanz:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/systemica-ambulanz:latest"
+
 
 deploy_rotter_kollegen_staging:
   stage: deploy
