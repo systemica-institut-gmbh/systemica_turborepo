@@ -2,7 +2,7 @@ FROM node:20-alpine AS base
 
 WORKDIR /app
 
-# Enable Corepack and pin pnpm so the layer stays cacheable
+# Enable Corepack and pin pnpm so the layer stays cacheable ok
 RUN corepack enable && corepack prepare pnpm@9.12.2 --activate
 
 # Copy dependency manifests first to maximize Docker layer reuse
