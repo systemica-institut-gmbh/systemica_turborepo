@@ -59,7 +59,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
     if (!showBanner) return null;
 
     return (
-        <div className="bg-tertiary-foreground fixed bottom-0 left-0 right-0 z-50 text-white shadow-lg">
+        <div className="bg-secondary fixed bottom-0 left-0 right-0 z-50 text-white shadow-lg">
             <div className="container">
                 <div className="py-4 md:px-24">
                     <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
