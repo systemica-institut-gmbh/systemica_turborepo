@@ -94,6 +94,9 @@ COPY --from=builder /app/apps/sv/backend/package.json ./
 COPY --from=builder /app/apps/sv/backend/templates ./templates/
 COPY apps/sv/backend/.env.production ./.env.production
 
+# Ensure runtime NODE_ENV matches the env file selection logic
+ENV NODE_ENV=production
+
 # Set up path aliases and production environment
 RUN mkdir -p /app/node_modules/@repo && \
     ln -sf /app/packages/shared /app/node_modules/@repo/shared && \
