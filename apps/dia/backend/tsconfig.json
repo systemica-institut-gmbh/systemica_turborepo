@@ -13,8 +13,11 @@
     "strict": true,
     "resolveJsonModule": true,
     "outDir": "./dist",
-    "baseUrl": "../../../",
-    "paths": {}
+    "baseUrl": ".",
+    "paths": {
+      "@repo/shared": ["../../../packages/shared/src"],
+      "@repo/shared/*": ["../../../packages/shared/src/*"]
+    }
   },
   "include": [
     "**/*.ts",

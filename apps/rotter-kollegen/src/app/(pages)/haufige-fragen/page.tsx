@@ -1,7 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import Content from "@/components/shared/content";
-import { Heading } from "@/components/ui/typography";
+import { Heading, Text } from "@/components/ui/typography";
 import { services } from "@/config/services";
 import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
@@ -151,10 +151,10 @@ export default function HaufigeFragen() {
                             Häufige Fragen
                         </Heading>
 
-                        <p>
-                            Sie haben Fragen zu Psychotherapie, Beratung und Coaching? Im
-                            Folgenden erhalten Sie Antworten auf uns häufig gestellte Fragen.
-                        </p>
+                        <Text variant="body">
+                            Sie haben Fragen zu Psychotherapie, Beratung und Coaching? Im Folgenden erhalten Sie
+                            Antworten auf uns häufig gestellte Fragen.
+                        </Text>
 
                         <div className="space-y-10">
                             {sections.map((section, idx) => (
