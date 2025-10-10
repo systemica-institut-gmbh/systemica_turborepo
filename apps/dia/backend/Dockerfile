@@ -86,23 +86,18 @@ RUN pnpm install --production --ignore-scripts && \
 # Copy built application and shared package
 COPY --from=builder /app/apps/dia/backend/dist ./apps/dia/backend/dist/
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist/
-COPY --from=builder /app/apps/dia/backend/templates ./apps/dia/backend/dist/templates/
 
 # Set working directory to built application
 WORKDIR /app/apps/dia/backend/dist
 
 # Copy runtime configuration
 COPY --from=builder /app/apps/dia/backend/package.json ./
+COPY --from=builder /app/apps/dia/backend/templates ./templates/
 COPY apps/dia/backend/.env.production ./.env.production
 
 # Set up path aliases and production environment
-RUN mkdir -p /app/node_modules/@package && \
-    ln -sf /app/packages /app/node_modules/@package && \
-    mkdir -p /app/node_modules/@repo && \
+RUN mkdir -p /app/node_modules/@repo && \
     ln -sf /app/packages/shared /app/node_modules/@repo/shared
-
-# Install Playwright browsers (as root)
-RUN npx playwright install chromium
 
 # Create non-root user for security
 RUN addgroup --system --gid 1001 nodejs && \
@@ -111,6 +106,9 @@ RUN addgroup --system --gid 1001 nodejs && \
 
 # Switch to non-root user
 USER backend
+
+# Install Playwright browsers
+RUN npx playwright install chromium
 
 # Expose port
 EXPOSE 4001
