@@ -249,6 +249,8 @@ build_sv_frontend:
         - apps/sv/frontend/**/*
   script:
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - 'test -n "$SV_FRONTEND_ENV_PRODUCTION" || (echo "SV_FRONTEND_ENV_PRODUCTION variable is required" && exit 1)'
+    - printf "%s" "$SV_FRONTEND_ENV_PRODUCTION" > apps/sv/frontend/.env.production
     - |
       if docker pull "$CI_REGISTRY_IMAGE/sv-frontend:latest"; then
         echo "Latest image found. Using it as a cache source."
@@ -268,6 +270,7 @@ build_sv_frontend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/sv-frontend:$TAG"
     - docker push "$CI_REGISTRY_IMAGE/sv-frontend:latest"
+    - rm -f apps/sv/frontend/.env.production
 
 
 build_psyomat_backend:
@@ -851,4 +854,3 @@ deploy_psyomat_frontend_production:
     - git add frontend-deployment-patch.yaml
     - git commit -m "production deployment psyomat-frontend"
     - git push origin main
-
