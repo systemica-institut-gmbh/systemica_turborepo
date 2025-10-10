@@ -123,6 +123,8 @@ build_docs_frontend:
         - apps/docs/frontend/**/*
   script:
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - 'test -n "$DOCS_FRONTEND_ENV_PRODUCTION" || (echo "DOCS_FRONTEND_ENV_PRODUCTION variable is required" && exit 1)'
+    - printf "%s" "$DOCS_FRONTEND_ENV_PRODUCTION" > apps/docs/frontend/.env.production
     - |
       if docker pull "$CI_REGISTRY_IMAGE/docs-frontend:latest"; then
         echo "Latest image found. Using it as a cache source."
@@ -142,6 +144,7 @@ build_docs_frontend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/docs-frontend:$TAG"
     - docker push "$CI_REGISTRY_IMAGE/docs-frontend:latest"
+    - rm -f apps/docs/frontend/.env.production
 
 
 build_dia_backend:
@@ -186,6 +189,8 @@ build_dia_frontend:
         - apps/dia/frontend/**/*
   script:
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - 'test -n "$DIA_FRONTEND_ENV_PRODUCTION" || (echo "DIA_FRONTEND_ENV_PRODUCTION variable is required" && exit 1)'
+    - printf "%s" "$DIA_FRONTEND_ENV_PRODUCTION" > apps/dia/frontend/.env.production
     - |
       if docker pull "$CI_REGISTRY_IMAGE/dia-frontend:latest"; then
         echo "Latest image found. Using it as a cache source."
@@ -205,6 +210,7 @@ build_dia_frontend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/dia-frontend:$TAG"
     - docker push "$CI_REGISTRY_IMAGE/dia-frontend:latest"
+    - rm -f apps/dia/frontend/.env.production
 
 
 build_sv_backend:
@@ -315,6 +321,8 @@ build_psyomat_frontend:
         - apps/psyomat/frontend/**/*
   script:
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - 'test -n "$PSYOMAT_FRONTEND_ENV_PRODUCTION" || (echo "PSYOMAT_FRONTEND_ENV_PRODUCTION variable is required" && exit 1)'
+    - printf "%s" "$PSYOMAT_FRONTEND_ENV_PRODUCTION" > apps/psyomat/frontend/.env.production
     - |
       if docker pull "$CI_REGISTRY_IMAGE/psyomat-frontend:latest"; then
         echo "Latest image found. Using it as a cache source."
@@ -334,6 +342,7 @@ build_psyomat_frontend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/psyomat-frontend:$TAG"
     - docker push "$CI_REGISTRY_IMAGE/psyomat-frontend:latest"
+    - rm -f apps/psyomat/frontend/.env.production
 
 
 deploy_rotter_kollegen_staging:

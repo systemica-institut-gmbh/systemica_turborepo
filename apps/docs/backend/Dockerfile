@@ -94,6 +94,9 @@ COPY --from=builder /app/apps/docs/backend/package.json ./
 COPY --from=builder /app/apps/docs/backend/templates ./templates/
 COPY apps/docs/backend/.env.production ./.env.production
 
+# Ensure runtime NODE_ENV is production for environment resolution
+ENV NODE_ENV=production
+
 # Set up path aliases and production environment
 RUN mkdir -p /app/node_modules/@package && \
     ln -sf /app/packages /app/node_modules/@package && \
