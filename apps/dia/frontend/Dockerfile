@@ -50,14 +50,14 @@ RUN npm install -g pnpm
 WORKDIR /app
 
 # Copy only necessary files for production
-COPY --from=deps /app/package.json /app/pnpm-workspace.yaml ./
+COPY --from=deps /app/package.json /app/pnpm-workspace.yaml /app/pnpm-lock.yaml ./
 COPY --from=deps /app/packages/ui-mui ./packages/ui-mui/
 COPY --from=deps /app/packages/typescript-config ./packages/typescript-config/
 COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/
 COPY --from=deps /app/apps/dia/frontend/package.json ./apps/dia/frontend/
 
-# Install only production dependencies
-RUN pnpm install --production --ignore-scripts
+# Install only production dependencies for the frontend workspace
+RUN pnpm install --production --ignore-scripts --filter dia-frontend...
 
 # Copy built application
 COPY --from=builder /app/apps/dia/frontend/.next ./apps/dia/frontend/.next/
