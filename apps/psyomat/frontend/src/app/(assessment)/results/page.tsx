@@ -27,7 +27,7 @@ const Results = () => {
             link.setAttribute("download", finalPdf.fileName || "assessment.pdf");
             document.body.appendChild(link);
             link.click();
-            document.body.removeChild(link);
+            link.parentNode.removeChild(link);
         } catch (error) {
             console.log("Error downloading PDF. Please try again.");
         }

@@ -4,7 +4,6 @@
   "files": [
     "library.js",
     "next.js",
-    "next-js.js",
     "react-internal.js"
   ],
   "scripts": {
