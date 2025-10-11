@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.4
+# syntax=docker/dockerfile:1.40
 # ===== Base Stage =====
 FROM node:20.8.1-alpine AS base
 
