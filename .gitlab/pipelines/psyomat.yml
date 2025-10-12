@@ -1,0 +1,178 @@
+include:
+  - local: .gitlab/pipelines/_base.yml
+
+build_psyomat_backend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/psyomat/backend/**
+        - apps/psyomat/backend/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        test -n "$PSYOMAT_BACKEND_ENV_PRODUCTION" || (echo "PSYOMAT_BACKEND_ENV_PRODUCTION variable is required" && exit 1)
+        printf "%s" "$PSYOMAT_BACKEND_ENV_PRODUCTION" > apps/psyomat/backend/.env.production
+      else
+        test -n "$PSYOMAT_BACKEND_ENV_STAGING" || (echo "PSYOMAT_BACKEND_ENV_STAGING variable is required" && exit 1)
+        printf "%s" "$PSYOMAT_BACKEND_ENV_STAGING" > apps/psyomat/backend/.env.production
+      fi
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/psyomat-backend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/psyomat/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/psyomat-backend:latest" \
+          -t "$CI_REGISTRY_IMAGE/psyomat-backend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/psyomat-backend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/psyomat/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/psyomat-backend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/psyomat-backend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/psyomat-backend:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/psyomat-backend:latest"
+    - rm -f apps/psyomat/backend/.env.production
+
+build_psyomat_frontend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/psyomat/frontend/**
+        - apps/psyomat/frontend/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        test -n "$PSYOMAT_FRONTEND_ENV_PRODUCTION" || (echo "PSYOMAT_FRONTEND_ENV_PRODUCTION variable is required" && exit 1)
+        printf "%s" "$PSYOMAT_FRONTEND_ENV_PRODUCTION" > apps/psyomat/frontend/.env.production
+      else
+        test -n "$PSYOMAT_FRONTEND_ENV_STAGING" || (echo "PSYOMAT_FRONTEND_ENV_STAGING variable is required" && exit 1)
+        printf "%s" "$PSYOMAT_FRONTEND_ENV_STAGING" > apps/psyomat/frontend/.env.production
+      fi
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/psyomat-frontend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/psyomat/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/psyomat-frontend:latest" \
+          -t "$CI_REGISTRY_IMAGE/psyomat-frontend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/psyomat-frontend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/psyomat/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/psyomat-frontend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/psyomat-frontend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/psyomat-frontend:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/psyomat-frontend:latest"
+    - rm -f apps/psyomat/frontend/.env.production
+
+deploy_psyomat_backend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/psyomat/backend/**
+        - apps/psyomat/backend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/psyomat/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/psyomat-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "staging deployment psyomat-backend"
+    - git push origin main
+
+deploy_psyomat_backend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/psyomat/backend/**
+        - apps/psyomat/backend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/psyomat/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/psyomat-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "production deployment psyomat-backend"
+    - git push origin main
+
+deploy_psyomat_frontend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/psyomat/frontend/**
+        - apps/psyomat/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/psyomat/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/psyomat-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "staging deployment psyomat-frontend"
+    - git push origin main
+
+deploy_psyomat_frontend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/psyomat/frontend/**
+        - apps/psyomat/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/psyomat/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/psyomat-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "production deployment psyomat-frontend"
+    - git push origin main

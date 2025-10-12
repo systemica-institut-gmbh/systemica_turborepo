@@ -1,0 +1,178 @@
+include:
+  - local: .gitlab/pipelines/_base.yml
+
+build_sv_backend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/sv/backend/**
+        - apps/sv/backend/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        test -n "$SV_BACKEND_ENV_PRODUCTION" || (echo "SV_BACKEND_ENV_PRODUCTION variable is required" && exit 1)
+        printf "%s" "$SV_BACKEND_ENV_PRODUCTION" > apps/sv/backend/.env.production
+      else
+        test -n "$SV_BACKEND_ENV_STAGING" || (echo "SV_BACKEND_ENV_STAGING variable is required" && exit 1)
+        printf "%s" "$SV_BACKEND_ENV_STAGING" > apps/sv/backend/.env.production
+      fi
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/sv-backend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/sv/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/sv-backend:latest" \
+          -t "$CI_REGISTRY_IMAGE/sv-backend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/sv-backend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/sv/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/sv-backend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/sv-backend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/sv-backend:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/sv-backend:latest"
+    - rm -f apps/sv/backend/.env.production
+
+build_sv_frontend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/sv/frontend/**
+        - apps/sv/frontend/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        test -n "$SV_FRONTEND_ENV_PRODUCTION" || (echo "SV_FRONTEND_ENV_PRODUCTION variable is required" && exit 1)
+        printf "%s" "$SV_FRONTEND_ENV_PRODUCTION" > apps/sv/frontend/.env.production
+      else
+        test -n "$SV_FRONTEND_ENV_STAGING" || (echo "SV_FRONTEND_ENV_STAGING variable is required" && exit 1)
+        printf "%s" "$SV_FRONTEND_ENV_STAGING" > apps/sv/frontend/.env.production
+      fi
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/sv-frontend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/sv/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/sv-frontend:latest" \
+          -t "$CI_REGISTRY_IMAGE/sv-frontend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/sv-frontend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/sv/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/sv-frontend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/sv-frontend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/sv-frontend:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/sv-frontend:latest"
+    - rm -f apps/sv/frontend/.env.production
+
+deploy_sv_backend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/sv/backend/**
+        - apps/sv/backend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/sv/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/sv-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "staging deployment sv-backend"
+    - git push origin main
+
+deploy_sv_backend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/sv/backend/**
+        - apps/sv/backend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/sv/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/sv-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "production deployment sv-backend"
+    - git push origin main
+
+deploy_sv_frontend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/sv/frontend/**
+        - apps/sv/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/sv/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/sv-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "staging deployment sv-frontend"
+    - git push origin main
+
+deploy_sv_frontend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/sv/frontend/**
+        - apps/sv/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/sv/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/sv-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "production deployment sv-frontend"
+    - git push origin main
