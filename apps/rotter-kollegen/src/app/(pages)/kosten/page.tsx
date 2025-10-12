@@ -17,9 +17,9 @@ interface Section {
 }
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Kosten für private Psychotherapie";
+    const title = "Kosten einer psychotherapeutischen Behandlung";
     const description =
-        "Transparente Kosten für private Psychotherapie, Beratung und Coaching. Erfahren Sie mehr über unsere Preise und Finanzierungsmöglichkeiten bei Rotter & Kolleg:innen.";
+        "Kosten einer psychotherapeutischen Behandlung bei Rotter und Kolleg:innen für Privatversicherte, Beihilfe und Selbstzahler:innen.";
     const canonical = `${seoConfig.siteUrl}/kosten`;
 
     return {
