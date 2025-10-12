@@ -8,9 +8,9 @@ import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Impressum | Rechtliche Angaben";
+    const title = "Impressum von Rotter und Kolleg:innen";
     const description =
-        "Impressum und rechtliche Angaben zu Rotter & Kolleg:innen – Systemica Institut GmbH. Vollständige Geschäftsinformationen, Kontaktdaten und gesetzliche Pflichtangaben.";
+        "Impressum der Privatpraxis für Psychotherapie, Beratung und Coaching von Rotter und Kolleg:innen in Ulm, Stuttgart und Karlsruhe.";
     const canonical = `${seoConfig.siteUrl}/impressum`;
 
     return {
