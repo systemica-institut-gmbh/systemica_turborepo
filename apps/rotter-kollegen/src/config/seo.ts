@@ -1,6 +1,6 @@
 export const seoConfig = {
     defaultTitle: "Rotter & Kolleg:innen",
-    titleTemplate: "%s | Rotter & Kolleg:innen",
+    titleTemplate: "%s",
     defaultDescription:
         "Private Psychotherapie als Einzel- oder Gruppentherapie. Wir unterstützen Sie bei Depressionen, Angst- und Panikstörungen, Stress und Burnout, Schlaf- und Anpassungsstörungen sowie Trauer.",
     siteUrl: "https://rotter-kollegen.de",
