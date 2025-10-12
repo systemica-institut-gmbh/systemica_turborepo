@@ -9,9 +9,9 @@ import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import { Metadata } from "next";
 export const metadata: Metadata = createMetadata({
-    title: "Privatpraxis Psychotherapie in Ulm, Stuttgart & Karlsruhe",
+    title: "Private Praxis für Psychotherapie | Rotter & Kollegen",
     description:
-        "Private Psychotherapie, Beratung & Coaching in Ulm, Stuttgart und Karlsruhe. Kurzfristige Termine, erfahrenes Team, individuelle Behandlung.",
+        "Rotter und Kolleg:innen: Psychologische Privatpraxis ohne Wartezeit für Psychotherapie, Beratung und Coaching.",
     canonical: seoConfig.siteUrl,
     openGraph: {
         title: "Privatpraxis Psychotherapie in Ulm, Stuttgart & Karlsruhe",

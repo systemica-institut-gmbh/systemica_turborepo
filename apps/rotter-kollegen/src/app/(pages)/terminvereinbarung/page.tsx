@@ -12,8 +12,8 @@ export const generateMetadata = generateMetadataFactory(async ({ params, searchP
     const resolvedParams = await params;
     const resolvedSearchParams = await searchParams;
 
-    const title = `Schnelle Terminvergabe Psychotherapie`;
-    const description = `Schnelle Terminvergabe für Psychotherapie, Beratung und Coaching in Stuttgart, Ulm und Karlsruhe.`;
+    const title = `Terminvereinbarung ohne Wartezeit bei Rotter und Kollegen`;
+    const description = `Schnelle Terminvereinbarung ohne Wartezeit für Psychotherapie, Beratung und Coaching bei Rotter und Kollegen.`;
     const canonical = `${seoConfig.siteUrl}/terminvereinbarung`;
 
     return {
