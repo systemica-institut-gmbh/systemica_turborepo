@@ -17,9 +17,9 @@ interface Section {
 }
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Häufige Fragen zur Psychotherapie";
+    const title = "Häufige Fragen zu einer psychotherapeutischen Behandlung";
     const description =
-        "Antworten auf häufig gestellte Fragen zur privaten Psychotherapie, Beratung und Coaching. Informationen zu Ablauf, Kosten und Terminen bei Rotter & Kolleg:innen.";
+        "Häufige Fragen zu einer psychotherapeutischen Behandlung, einer Beratung oder eines Coachings bei Rotter und Kolleg:innen.";
     const canonical = `${seoConfig.siteUrl}/haufige-fragen`;
 
     return {
