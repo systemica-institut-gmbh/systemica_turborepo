@@ -710,9 +710,9 @@ const gridSectionsData = [
 ];
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Datenschutzerklärung | DSGVO-konforme Datenverarbeitung";
+    const title = "Datenschutz-Bestimmungen von Rotter und Kolleg:innen.";
     const description =
-        "Transparente Datenschutzerklärung nach DSGVO für Rotter & Kolleg:innen. Informationen über Datenverarbeitung, Cookies, Ihre Rechte und unseren verantwortlichen Umgang mit personenbezogenen Daten.";
+        "Datenschutz der Privatpraxis für Psychotherapie, Beratung und Coaching von Rotter und Kolleg:innen in Ulm, Stuttgart und Karlsruhe.";
     const canonical = `${seoConfig.siteUrl}/datenschutz`;
 
     return {
