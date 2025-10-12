@@ -20,7 +20,7 @@ type ServiceLocationPageProps = {
   searchParams?: { [key: string]: string | string[] | undefined };
 };
 
-// Helper function to get H1 title from nav links
+// Helper: H1 title from nav links
 function getPageTitle(service: string, location: string): string {
   const serviceMap: Record<string, string> = {
     beratung: "Beratung",
@@ -50,7 +50,7 @@ function getPageTitle(service: string, location: string): string {
   return `${serviceName} ${locationName}`;
 }
 
-// Helper function to generate service-location meta (titles/descriptions you requested)
+// Helper: exact titles/descriptions you requested
 function getServiceLocationMeta(
   service: string,
   location: string,
@@ -113,7 +113,7 @@ function getServiceLocationMeta(
   return null;
 }
 
-// Helper function to get image name based on service and location with fallback
+// Helper: image name with fallback
 function getImageName(service: string, location: string): string {
   const availableImages = new Set([
     "beratung-stuttgart",
@@ -138,16 +138,12 @@ function getImageName(service: string, location: string): string {
 
   const servicePrefix = serviceImageMap[service] || service;
 
-  let imageName: string;
-  if (service === "psychotherapie-privat") {
-    imageName = `${servicePrefix}-${location}-privat`;
-  } else {
-    imageName = `${servicePrefix}-${location}`;
-  }
+  const imageName =
+    service === "psychotherapie-privat"
+      ? `${servicePrefix}-${location}-privat`
+      : `${servicePrefix}-${location}`;
 
-  if (availableImages.has(imageName)) {
-    return imageName;
-  }
+  if (availableImages.has(imageName)) return imageName;
 
   const serviceFallback =
     service === "psychotherapie-privat"
@@ -163,37 +159,7 @@ function getImageName(service: string, location: string): string {
   return availableImages.has(serviceFallback) ? serviceFallback : "private-psychotherapie";
 }
 
-// Helper function to get service type for schema
-function getServiceType(service: string): string {
-  switch (service) {
-    case "psychotherapie-privat":
-    case "psychologe":
-      return "Psychotherapy";
-    case "beratung":
-      return "Psychological Counseling";
-    case "coach":
-      return "Life Coaching";
-    default:
-      return "Mental Health Services";
-  }
-}
-
-// Helper function to get medical specialty
-function getMedicalSpecialty(service: string): string[] {
-  switch (service) {
-    case "psychotherapie-privat":
-    case "psychologe":
-      return ["Psychotherapy", "Clinical Psychology"];
-    case "beratung":
-      return ["Counseling Psychology", "Clinical Psychology"];
-    case "coach":
-      return ["Life Coaching", "Personal Development"];
-    default:
-      return ["Mental Health Services"];
-  }
-}
-
-// Helper function to get coordinates for different cities
+// Helper: coordinates
 function getCityCoordinates(location: string): { lat: number; lng: number } {
   switch (location.toLowerCase()) {
     case "stuttgart":
@@ -207,7 +173,7 @@ function getCityCoordinates(location: string): { lat: number; lng: number } {
   }
 }
 
-// Build a single JSON-LD @graph for consistency
+// Build a single JSON-LD @graph
 function buildStructuredData(opts: {
   canonical: string;
   title: string;
@@ -335,12 +301,7 @@ function buildStructuredData(opts: {
         "@id": ids.crumbs,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Leistungen", // or use serviceData.title if you prefer
-            item: `${siteUrl}/${service}`,
-          },
+          { "@type": "ListItem", position: 2, name: "Leistungen", item: `${siteUrl}/${service}` },
           { "@type": "ListItem", position: 3, name: locationName, item: canonical },
         ],
       },
@@ -348,7 +309,7 @@ function buildStructuredData(opts: {
   };
 }
 
-// Generate static params for all valid service/location combinations
+// Prebuild all service/location combinations
 export async function generateStaticParams() {
   const serviceKeys = Object.keys(services);
   const locationKeys = locationsData.map((loc) => loc.id);
@@ -361,7 +322,7 @@ export async function generateStaticParams() {
   );
 }
 
-// Generate metadata dynamically with comprehensive SEO
+// Page metadata
 export async function generateMetadata({ params }: ServiceLocationPageProps) {
   const { service, location } = params;
 
@@ -375,7 +336,6 @@ export async function generateMetadata({ params }: ServiceLocationPageProps) {
   const pageTitle = getPageTitle(service, location);
   const processedData = processServiceData(serviceData, locationData);
 
-  // Use your requested titles/descriptions
   const override = getServiceLocationMeta(service, location, locationData.name);
 
   const title = override?.title ?? `${pageTitle} | Schnelle Termine ohne Wartezeit`;
@@ -386,31 +346,11 @@ export async function generateMetadata({ params }: ServiceLocationPageProps) {
       : undefined;
 
   const description =
-    override?.description ??
-    processedData.description ??
-    descFromService ??
-    `${serviceData.title} in ${locationData.name}`;
+    override?.description ?? processedData.description ?? descFromService ?? `${serviceData.title} in ${locationData.name}`;
 
   const canonical = `${seoConfig.siteUrl}/${service}/${location}`;
   const imageName = getImageName(service, location);
   const imageUrl = `${seoConfig.siteUrl}/pages/${imageName}.webp`;
-  const isMedical = service === "psychotherapie-privat" || service === "psychologe";
-  const coordinates = getCityCoordinates(location);
-
-  // Build JSON-LD graph
-  const structuredData = buildStructuredData({
-    canonical,
-    title,
-    description,
-    imageUrl,
-    service,
-    locationName: locationData.name,
-    isMedical,
-    telephone: seoConfig.businessInfo.telephone,
-    siteUrl: seoConfig.siteUrl,
-    orgName: seoConfig.businessInfo.name,
-    coordinates,
-  });
 
   return {
     title,
@@ -449,12 +389,10 @@ export async function generateMetadata({ params }: ServiceLocationPageProps) {
       description,
       site: seoConfig.twitter.site,
     },
-    // keep this if some custom SEO layer reads it; otherwise the page injects a <script> for JSON-LD
-    structuredData,
-  } as any;
+  };
 }
 
-// Helper function to get service location alt text
+// Helper: image alt
 function getServiceLocationAltText(service: string, locationName: string): string {
   switch (service) {
     case "psychotherapie-privat":
@@ -491,7 +429,7 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
 
   const imageName = getImageName(service, location);
 
-  // Build JSON-LD for injection (safe even in Server Components)
+  // Build JSON-LD for injection
   const canonical = `${seoConfig.siteUrl}/${service}/${location}`;
   const isMedical = service === "psychotherapie-privat" || service === "psychologe";
   const override = getServiceLocationMeta(service, location, locationData.name);
@@ -520,7 +458,6 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
     <div className="relative">
       <script
         type="application/ld+json"
-        // If a global SEO layer already renders JSON-LD from metadata, remove this tag to avoid duplicates.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
