@@ -1,0 +1,178 @@
+include:
+  - local: .gitlab/pipelines/_base.yml
+
+build_dia_backend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/dia/backend/**
+        - apps/dia/backend/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        test -n "$DIA_BACKEND_ENV_PRODUCTION" || (echo "DIA_BACKEND_ENV_PRODUCTION variable is required" && exit 1)
+        printf "%s" "$DIA_BACKEND_ENV_PRODUCTION" > apps/dia/backend/.env.production
+      else
+        test -n "$DIA_BACKEND_ENV_STAGING" || (echo "DIA_BACKEND_ENV_STAGING variable is required" && exit 1)
+        printf "%s" "$DIA_BACKEND_ENV_STAGING" > apps/dia/backend/.env.production
+      fi
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/dia-backend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/dia/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/dia-backend:latest" \
+          -t "$CI_REGISTRY_IMAGE/dia-backend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/dia-backend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/dia/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/dia-backend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/dia-backend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/dia-backend:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/dia-backend:latest"
+    - rm -f apps/dia/backend/.env.production
+
+build_dia_frontend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/dia/frontend/**
+        - apps/dia/frontend/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        test -n "$DIA_FRONTEND_ENV_PRODUCTION" || (echo "DIA_FRONTEND_ENV_PRODUCTION variable is required" && exit 1)
+        printf "%s" "$DIA_FRONTEND_ENV_PRODUCTION" > apps/dia/frontend/.env.production
+      else
+        test -n "$DIA_FRONTEND_ENV_STAGING" || (echo "DIA_FRONTEND_ENV_STAGING variable is required" && exit 1)
+        printf "%s" "$DIA_FRONTEND_ENV_STAGING" > apps/dia/frontend/.env.production
+      fi
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/dia-frontend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/dia/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/dia-frontend:latest" \
+          -t "$CI_REGISTRY_IMAGE/dia-frontend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/dia-frontend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/dia/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/dia-frontend:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/dia-frontend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/dia-frontend:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/dia-frontend:latest"
+    - rm -f apps/dia/frontend/.env.production
+
+deploy_dia_backend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/dia/backend/**
+        - apps/dia/backend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/dia/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/dia-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "staging deployment dia-backend"
+    - git push origin main
+
+deploy_dia_backend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/dia/backend/**
+        - apps/dia/backend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/dia/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/dia-backend:${TAG}\"" -i backend-deployment-patch.yaml
+    - git add backend-deployment-patch.yaml
+    - git commit -m "production deployment dia-backend"
+    - git push origin main
+
+deploy_dia_frontend_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/dia/frontend/**
+        - apps/dia/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/dia/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/dia-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "staging deployment dia-frontend"
+    - git push origin main
+
+deploy_dia_frontend_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/dia/frontend/**
+        - apps/dia/frontend/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/dia/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/dia-frontend:${TAG}\"" -i frontend-deployment-patch.yaml
+    - git add frontend-deployment-patch.yaml
+    - git commit -m "production deployment dia-frontend"
+    - git push origin main
