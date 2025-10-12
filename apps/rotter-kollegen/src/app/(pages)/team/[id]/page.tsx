@@ -30,8 +30,8 @@ export const generateMetadata = generateMetadataFactory(async ({ params, searchP
         };
     }
 
-    const title = `${member.namen} - ${member.title} in ${member.location}`;
-    const description = `${member.namen} ist ${member.title} bei Rotter & Kolleg:innen in ${member.location}. Professionelle Psychotherapie mit langjähriger Erfahrung.`;
+    const title = `Unser Team:  Psychotherapeut in Stuttgart, Karlsruhe, Ulm`;
+    const description = `${member.namen} | Psychotherapie, Beratung und Coaching ohne Wartezeit bei Rotter und Kolleg:innen in Stuttgart, Karlsruhe und Ulm.`;
     const canonical = `${seoConfig.siteUrl}/team/${String(resolvedParams.id).toLowerCase()}`;
 
     return {

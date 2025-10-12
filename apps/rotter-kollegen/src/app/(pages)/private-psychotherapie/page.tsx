@@ -9,9 +9,9 @@ import { seoConfig } from "@/config/seo";
 import Content from "@/components/shared/content";
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Private Psychotherapie";
+    const title = "Private Psychotherapie in Ulm, Stuttgart und Karlsruhe.";
     const description =
-        "Private Psychotherapie in Stuttgart, Karlsruhe und Ulm. Schnelle Termine ohne Wartezeit für Privatversicherte und Selbstzahler:innen.";
+        "Private Psychotherapie, Beratung oder Coaching ohne Wartezeit bei Rotter und Kolleg:innen in Stuttgart, Karlsruhe und Ulm.";
     const canonical = `${seoConfig.siteUrl}/private-psychotherapie`;
 
     return {

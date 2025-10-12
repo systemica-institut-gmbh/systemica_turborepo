@@ -19,5 +19,5 @@ RUN pnpm build:rotter-kollegen
 #  Expose the port used by rotter-kollegen
 EXPOSE 3000
 
-# Start the specific app
-CMD ["pnpm", "--filter", "rotter-kollegen", "start"]
+# Launch the application
+CMD ["pnpm", "start"]

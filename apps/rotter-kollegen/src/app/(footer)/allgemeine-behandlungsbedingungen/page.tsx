@@ -4,9 +4,9 @@ import { generateMetadataFactory } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Allgemeine Behandlungsbedingungen";
+    const title = "Allgemeine Behandlungsbedingungen von Rotter und Kollegen";
     const description =
-        "Allgemeine Behandlungsbedingungen für Psychotherapie bei Rotter & Kolleg:innen. Informationen zu Kosten, Terminen, Datenschutz und Schweigepflicht.";
+        "Allgemeine Behandlungsbedingungen der Privatpraxis für Psychotherapie, Beratung und Coaching von Rotter und Kollegen in Ulm, Stuttgart und Karlsruhe.";
     const canonical = `${seoConfig.siteUrl}/allgemeine-behandlungsbedingungen`;
 
     return {

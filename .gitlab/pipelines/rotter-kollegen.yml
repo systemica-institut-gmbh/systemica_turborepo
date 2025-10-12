@@ -1,0 +1,81 @@
+include:
+  - local: .gitlab/pipelines/_base.yml
+
+build_rotter_kollegen:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/rotter-kollegen/**
+        - apps/rotter-kollegen/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/rotter-kollegen:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/rotter-kollegen/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/rotter-kollegen:latest" \
+          -t "$CI_REGISTRY_IMAGE/rotter-kollegen:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/rotter-kollegen:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/rotter-kollegen/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/rotter-kollegen:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/rotter-kollegen:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/rotter-kollegen:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/rotter-kollegen:latest"
+
+deploy_rotter_kollegen_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/rotter-kollegen/**
+        - apps/rotter-kollegen/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/rotter-kollegen/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/rotter-kollegen:${TAG}\"" -i deployment-patch.yaml
+    - git add deployment-patch.yaml
+    - git commit -m "staging deployment rotter-kollegen"
+    - git push origin main
+
+deploy_rotter_kollegen_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/rotter-kollegen/**
+        - apps/rotter-kollegen/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/rotter-kollegen/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/rotter-kollegen:${TAG}\"" -i deployment-patch.yaml
+    - git add deployment-patch.yaml
+    - git commit -m "production deployment rotter-kollegen"
+    - git push origin main

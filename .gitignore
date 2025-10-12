@@ -40,3 +40,4 @@ yarn-error.log*
 
 # Project specific
 apps/psyomat-old/
+bun.lock
