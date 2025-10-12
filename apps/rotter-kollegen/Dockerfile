@@ -3,8 +3,8 @@
 # ===== Base Stage =====
 FROM node:20.8.1-alpine AS base
 
-# Install pnpm for all following stages
-RUN npm install -g pnpm
+# Install a deterministic pnpm version for all following stages
+RUN npm install -g pnpm@9.0.0
 
 WORKDIR /app
 
@@ -43,6 +43,15 @@ COPY apps/rotter-kollegen/*.config.* ./apps/rotter-kollegen/
 COPY apps/rotter-kollegen/tsconfig.json ./apps/rotter-kollegen/
 COPY apps/rotter-kollegen/next.config.* ./apps/rotter-kollegen/
 
+# Ensure workspace dependencies for the app are linked
+RUN pnpm install --filter ./apps/rotter-kollegen --prod=false --frozen-lockfile
+
+# Build shared packages consumed by the application
+RUN pnpm --filter @repo/shared run build && \
+    pnpm --filter @repo/utils run build && \
+    pnpm --filter @repo/ui-shadcn run build && \
+    pnpm --filter @repo/ui-shadcnblocks run build
+
 # Build the application
 WORKDIR /app/apps/rotter-kollegen
 RUN pnpm run build
@@ -51,12 +60,12 @@ RUN pnpm run build
 FROM node:20.8.1-alpine AS runner
 
 # Install pnpm for runtime dependency installation
-RUN npm install -g pnpm
+RUN npm install -g pnpm@9.0.0
 
 WORKDIR /app
 
 # Copy only required files for production runtime
-COPY --from=deps /app/package.json /app/pnpm-workspace.yaml ./
+COPY --from=deps /app/package.json /app/pnpm-workspace.yaml /app/pnpm-lock.yaml ./
 COPY --from=deps /app/packages/ui-shadcn ./packages/ui-shadcn/
 COPY --from=deps /app/packages/ui-shadcnblocks ./packages/ui-shadcnblocks/
 COPY --from=deps /app/packages/tailwind-config ./packages/tailwind-config/
