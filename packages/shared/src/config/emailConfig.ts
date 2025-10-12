@@ -51,11 +51,11 @@ export const configs: Record<string, any> = {
         closingData: {
             senderClosingName: "Ihr Systemica Team",
         },
-        emailFrom: process.env.EMAIL_FROM || `Systemica Support Desk <${process.env.EMAIL_USER}>`,
-        emailHost: process.env.EMAIL_HOST,
-        emailPort: process.env.EMAIL_PORT,
-        emailUser: process.env.EMAIL_USER,
-        emailPassword: process.env.EMAIL_PASSWORD,
+        emailFrom: `Systemica Support Desk <${process.env.SMTP_USER}>`,
+        emailHost: process.env.SMTP_HOST,
+        emailPort: process.env.SMTP_PORT,
+        emailUser: process.env.SMTP_USER,
+        emailPassword: process.env.SMTP_PASSWORD,
     },
     incidentManagement: {},
 };
