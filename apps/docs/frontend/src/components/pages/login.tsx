@@ -20,20 +20,17 @@ const Login: React.FC = () => {
     const router = useRouter();
 
     const checkPassword = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const defaultPassword = process.env.NEXT_PUBLIC_DEFAULT_PASSWORD || null;
-        if (defaultPassword) {
-            // If default password is set, validate against it
-            setPasswordError(e?.target?.value !== defaultPassword);
-        } else {
-            // If no default password is set, any non-empty password is valid
-            setPasswordError(!e?.target?.value || e?.target?.value.trim() === "");
-        }
+        const defaultPassword = process.env.NEXT_PUBLIC_DEFAULT_PASSWORD || "maturana";
+        setPasswordError(e?.target?.value !== defaultPassword);
     };
 
-    const onSubmit = () => {
-        if (!passwordError) {
+    const onSubmit = (data: LoginFormData) => {
+        const defaultPassword = process.env.NEXT_PUBLIC_DEFAULT_PASSWORD || "maturana";
+        if (data.password === defaultPassword) {
             localStorage.setItem("systemica-loggedin", "true");
             router.push("/forms");
+        } else {
+            setPasswordError(true);
         }
     };
 
@@ -51,6 +48,7 @@ const Login: React.FC = () => {
                                 variant="outlined"
                                 fullWidth
                                 focusColor="#44A6A7"
+                                error={passwordError || !!errors?.password}
                                 errorObject={errors?.password}
                                 errorText={passwordError ? "Falsches Passwort" : undefined}
                                 {...register("password", { required: "Dieses Feld ist ein Pflichtfeld" })}
