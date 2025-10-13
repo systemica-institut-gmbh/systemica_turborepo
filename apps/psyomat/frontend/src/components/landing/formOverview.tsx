@@ -48,7 +48,7 @@ const FormOverView = () => {
     const sliderRef = useRef<Slider>(null);
     const sliderRef1 = useRef<Slider>(null);
 
-    const handleSlideChange = (index) => {
+    const handleSlideChange = (index: number) => {
         setCurrentSlide({ currentSlide: index });
     };
 
@@ -71,17 +71,17 @@ const FormOverView = () => {
     };
 
     const goToNextSlide = () => {
-        sliderRef1.current.slickNext();
+        sliderRef1.current?.slickNext();
     };
 
-    const handleClick = (index) => {
-        sliderRef.current.slickGoTo(index);
+    const handleClick = (index: number) => {
+        sliderRef.current?.slickGoTo(index);
     };
 
     useEffect(() => {
         setActiveSlide(currentSlide.currentSlide + 1);
         const interval = setInterval(() => {
-            sliderRef.current.slickGoTo(currentSlide.currentSlide + 1);
+            sliderRef.current?.slickGoTo(currentSlide.currentSlide + 1);
         }, 2000);
         return () => clearInterval(interval);
     }, [currentSlide]);

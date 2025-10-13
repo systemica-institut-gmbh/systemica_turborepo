@@ -5,18 +5,20 @@ import Cookies from "js-cookie";
 import ReactGA from "react-ga";
 
 const CookieConsent = () => {
-    const [show, setShow] = useState(null);
+    const [show, setShow] = useState<string | null>(null);
 
     useEffect(() => {
         setShow(sessionStorage.getItem("psyomat"));
         if (Cookies.get("psyomat") === "") {
-            setShow(sessionStorage.clear());
+            sessionStorage.clear();
+            setShow(null);
         }
     }, []);
 
-    const setCookie = (value) => {
+    const setCookie = (value: string) => {
         Cookies.set("psyomat", value, { expires: 7 });
-        setShow(sessionStorage.setItem("psyomat", value));
+        sessionStorage.setItem("psyomat", value);
+        setShow(value);
         if (value === "accepted") {
             ReactGA.set({ dimension1: "Consented" }); // Update custom dimension in Google Analytics when user consents
         } else {

@@ -9,20 +9,20 @@ const PersonalInfoForm = () => {
         gender: "",
         age: "",
         placeOfDegree: "",
-        interest: [],
-        interest2: [],
-        ageGroup: [],
+        interest: [] as string[],
+        interest2: [] as string[],
+        ageGroup: [] as string[],
         training: "",
     });
 
     const [isShow, setIsShow] = useState(false);
     const [isValidData, setIsValidData] = useState(true);
 
-    const handleGenderClick = (value) => {
+    const handleGenderClick = (value: string) => {
         setFormData({ ...formData, gender: value });
     };
 
-    const handleAgeChange = (event) => {
+    const handleAgeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (event?.target?.value) {
             if (parseInt(event?.target?.value) > 0 && parseInt(event?.target?.value) <= 100) {
                 setIsValidData(true);
@@ -35,34 +35,34 @@ const PersonalInfoForm = () => {
         setFormData({ ...formData, age: event.target.value });
     };
 
-    const handlePlaceOfDegreeClick = (value) => {
+    const handlePlaceOfDegreeClick = (value: string) => {
         setFormData({ ...formData, placeOfDegree: value });
     };
 
-    const handleInterestClick = (value) => {
+    const handleInterestClick = (value: string) => {
         const updatedInterest = formData.interest.includes(value)
             ? formData.interest.filter((item) => item !== value)
-            : [...formData.interest, value];
+            : ([...formData.interest, value] as string[]);
 
         setFormData({ ...formData, interest: updatedInterest });
     };
-    const handleInterest2Click = (value) => {
+    const handleInterest2Click = (value: string) => {
         const updatedInterest = formData.interest2.includes(value)
             ? formData.interest2.filter((item) => item !== value)
-            : [...formData.interest2, value];
+            : ([...formData.interest2, value] as string[]);
 
         setFormData({ ...formData, interest2: updatedInterest });
     };
 
-    const handleAgeGroupClick = (value) => {
+    const handleAgeGroupClick = (value: string) => {
         const updatedAgeGroup = formData.ageGroup.includes(value)
             ? formData.ageGroup.filter((item) => item !== value)
-            : [...formData.ageGroup, value];
+            : ([...formData.ageGroup, value] as string[]);
 
         setFormData({ ...formData, ageGroup: updatedAgeGroup });
     };
 
-    const handleViewOnlyClick = (value) => {
+    const handleViewOnlyClick = (value: string) => {
         value === "ja" ? setIsShow(true) : setIsShow(false);
         setFormData({ ...formData, training: value });
     };
@@ -92,7 +92,7 @@ const PersonalInfoForm = () => {
             },
         };
 
-        addResultData(resultItem);
+        addResultData(resultItem as any);
 
         setFormData({
             gender: "",
@@ -264,7 +264,7 @@ const PersonalInfoForm = () => {
                             <div className="mt-[24px] grid grid-cols-1 items-center gap-[20px] sm:grid-cols-2 xl:grid-cols-3">
                                 <button
                                     className={`w-full rounded-[8px] border-[1px] border-[#D9D9D9] p-[16px_0px_16px_16px] text-left text-base font-semibold text-[#282828] focus:outline-none focus:ring-0 active:bg-[#F5F5F5] ${
-                                        formData.ageGroup.indexOf("Erwachsene") >= 0
+                                        formData.ageGroup.indexOf("Erwachsene" as string) >= 0
                                             ? "bg-[#FFF1DD]"
                                             : "hover:border-[#282828] hover:bg-[#F5F5F5]"
                                     }`}
@@ -274,7 +274,7 @@ const PersonalInfoForm = () => {
                                 </button>
                                 <button
                                     className={`w-full rounded-[8px] border-[1px] border-[#D9D9D9] p-[16px_0px_16px_16px] text-left text-base font-semibold text-[#282828] focus:outline-none focus:ring-0 active:bg-[#F5F5F5] ${
-                                        formData.ageGroup.indexOf("Kinder- und Jugendliche") >= 0
+                                        formData.ageGroup.indexOf("Kinder- und Jugendliche" as string) >= 0
                                             ? "bg-[#FFF1DD]"
                                             : "hover:border-[#282828] hover:bg-[#F5F5F5]"
                                     }`}

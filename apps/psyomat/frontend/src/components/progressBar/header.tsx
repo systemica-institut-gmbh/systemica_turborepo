@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const ProgressBarHeader = ({ percentage }) => {
+const ProgressBarHeader = ({ percentage }: { percentage: number }) => {
     return (
         <div className="border-b-[2px] border-b-[#D6D8DC]">
             <div className="m-auto grid max-w-[1440px] items-center p-[5px_28px_8px_28px] md:grid-cols-3 md:p-[5px_28px_14px_28px] lg:p-[5px_56px_14px_98px]">

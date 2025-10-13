@@ -54,12 +54,22 @@ const options = {
 };
 
 // Functional component to render the Radar chart
-const RadarChart = ({ color, backgroundColor, labels, data }) => {
+const RadarChart = ({
+    color,
+    backgroundColor,
+    labels,
+    data,
+}: {
+    color: string;
+    backgroundColor: string;
+    labels: string[][] | string[];
+    data: number[];
+}) => {
     return (
         <div className="w-[280px]">
             <Radar
                 data={{
-                    labels: labels,
+                    labels: labels as string[],
                     datasets: [
                         {
                             backgroundColor: backgroundColor,

@@ -13,7 +13,7 @@ const ConsentForm = () => {
         assessment1a2: "",
     });
 
-    const onSubmit = (event) => {
+    const onSubmit = (event: React.FormEvent) => {
         event.preventDefault();
 
         // Store form data in context

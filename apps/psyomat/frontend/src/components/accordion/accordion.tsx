@@ -3,13 +3,19 @@
 import { DropupBalckIcon, DropupIcon } from "@utils/svg";
 import React, { useRef, useState } from "react";
 
-function Accordion(props) {
-    const content = useRef(null);
+interface AccordionProps {
+    title: string;
+    content: string;
+    className?: string;
+}
+
+function Accordion(props: AccordionProps) {
+    const content = useRef<HTMLDivElement>(null);
     const [height, setHeight] = useState("0px");
     const [active, setActive] = useState(false);
     function toggleAccordion() {
         setActive(!active);
-        setHeight(active ? "0px" : `${content.current.scrollHeight}px`);
+        setHeight(active ? "0px" : `${content.current?.scrollHeight || 0}px`);
     }
 
     return (
@@ -25,7 +31,10 @@ function Accordion(props) {
                 </span>
             </div>
             <div ref={content} style={{ maxHeight: `${height}` }} className="accordion__content">
-                <div className="accordion__text" dangerouslySetInnerHTML={{ __html: props.content }} />
+                <div
+                    className={`accordion__text ${props.className || ""}`}
+                    dangerouslySetInnerHTML={{ __html: props.content }}
+                />
             </div>
         </div>
     );

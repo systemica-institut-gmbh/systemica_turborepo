@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import { useStepContext } from "@context/stepContext";
 import ProgressBarHeader from "@components/progressBar/header";
-import QuestionnaireForm from "@components/questionnaireForm/questionnaireForm";
+import QuestionnaireForm, { Question } from "@components/questionnaireForm/questionnaireForm";
 import { shuffle } from "@utils/shuffle";
 import { fromQuestions } from "../../../utils/formQuestions";
 import { formInitialValues } from "../../../utils/formInitialValues";
@@ -51,10 +51,10 @@ const QuestionnairePageWrapper: React.FC<QuestionnairePageWrapperProps> = ({
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [formValues, setFormValues] = useState(initialValues);
     const [formScore, setFormScore] = useState(initialScores);
-    const [shuffledQuestions, setShuffledQuestions] = useState([]);
+    const [shuffledQuestions, setShuffledQuestions] = useState<Question[]>([]);
 
     // Refs to keep track of question elements
-    const questionRefs = useRef({});
+    const questionRefs = useRef<Record<string, HTMLElement>>({});
 
     const handleRadioChange = (question: string, value: string, score: number) => {
         setFormValues((prevValues) => ({
@@ -90,7 +90,7 @@ const QuestionnairePageWrapper: React.FC<QuestionnairePageWrapperProps> = ({
 
             if (onDataTransform) {
                 // Use custom transform function if provided
-                newData = onDataTransform(formValues);
+                newData = onDataTransform(formValues as Record<string, string>);
             } else {
                 // Default transform based on questionTag
                 newData = Object.fromEntries(
@@ -111,7 +111,9 @@ const QuestionnairePageWrapper: React.FC<QuestionnairePageWrapperProps> = ({
             addResultData(resultItem);
         } else {
             // Scroll to the first invalid field
-            const firstInvalidKey = Object.keys(formValues).find((key) => formValues[key].trim() === "");
+            const firstInvalidKey = Object.keys(formValues).find(
+                (key) => formValues[key as keyof typeof formValues] === ("" as string)
+            ) as string | undefined;
             if (firstInvalidKey && questionRefs.current[firstInvalidKey]) {
                 questionRefs.current[firstInvalidKey].scrollIntoView({
                     behavior: "smooth",
@@ -153,7 +155,7 @@ const QuestionnairePageWrapper: React.FC<QuestionnairePageWrapperProps> = ({
                             questionsOptions={formQuestionsOptions}
                             questionTag={questionTag}
                             isSubmitted={isSubmitted}
-                            formValues={formValues}
+                            formValues={formValues as Record<string, string>}
                             onSubmit={onSubmit}
                             handleRadioChange={handleRadioChange}
                             questionRefs={questionRefs}

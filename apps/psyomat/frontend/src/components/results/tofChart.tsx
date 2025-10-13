@@ -59,7 +59,7 @@ const TofChart = () => {
                 enabled: false,
             },
             datalabels: {
-                formatter: (value) => {
+                formatter: (value: number) => {
                     return `${value}%`;
                 },
                 color: "white",
