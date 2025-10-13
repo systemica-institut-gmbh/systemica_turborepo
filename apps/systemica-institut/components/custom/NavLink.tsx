@@ -2,7 +2,6 @@ import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 
 import rightChevron from "@/public/images/icons/Path.svg";
-// import rightChevron from '@/public/images/icons/right-chevron.svg';
 
 const NavLink = ({
     text = "Navigation",

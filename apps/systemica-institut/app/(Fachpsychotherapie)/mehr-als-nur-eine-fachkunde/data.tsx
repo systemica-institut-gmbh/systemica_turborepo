@@ -9,7 +9,6 @@ import robotAidSmallImg from "@/public/images/photos/robot-aid-small.png";
 import systemicaTrioSmallImg from "@/public/images/people/systemica-trio-small.png";
 import phoneIcon from "@/public/images/icons/phone-green.svg";
 import mailIcon from "@/public/images/icons/mail-green.svg";
-import madlenRighiImg from "@/public/images/people/madlen-righi.png";
 import sabinaHaaseImg from "@/public/images/people/sabina-haase.png";
 import NavLink from "@components/custom/NavLink";
 

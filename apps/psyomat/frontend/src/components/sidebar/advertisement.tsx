@@ -18,7 +18,7 @@ const Advertisement = () => {
                     chvron={false}
                 />
             </Link>
-            <Image src="/public/Assets/Images/Woman.png" alt="woman" className="m-auto !mt-[32px]" />
+            <Image src="/Assets/Images/Woman.png" alt="woman" className="m-auto !mt-[32px]" />
         </div>
     );
 };
