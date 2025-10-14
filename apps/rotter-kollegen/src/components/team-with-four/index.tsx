@@ -90,7 +90,7 @@ const TeamWithFour = ({
                                                     className={"object-cover"}
                                                     sizes={"312px"}
                                                     quality={85}
-                                                    priority
+                                                    priority={false}
                                                 />
                                             </picture>
                                         </div>
