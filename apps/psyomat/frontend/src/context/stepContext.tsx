@@ -26,7 +26,7 @@ interface StepContextType {
     nextStep: () => void;
     prevStep: () => void;
     resetSteps: () => void;
-    assessmentData: AssessmentData;
+    assessmentData: AssessmentData | null;
     setAssessmentData: (data: AssessmentData) => void;
     clearAssessmentData: () => void;
     assessmentScoreData: AssessmentScoreData;

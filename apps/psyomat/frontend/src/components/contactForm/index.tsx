@@ -11,8 +11,8 @@ import { contactsService } from "@services/contactService";
 
 const ContactForm = () => {
     const [selectedAnrede, setSelectedAnrede] = useState("");
-    const [selectedFileName, setSelectedFileName] = useState(null);
-    const [selectedFile, setSelectedFile] = useState(null);
+    const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [checkBox, setCheckBox] = useState(false);
     const [show, setShow] = useState(false);
 
@@ -22,13 +22,12 @@ const ContactForm = () => {
         setValue,
         reset,
         trigger,
-        setError,
         clearErrors,
         formState: { errors },
     } = useForm();
 
-    const handleFileChange = (e) => {
-        const file = e.target.files[0];
+    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
         if (file) {
             setSelectedFileName(file.name);
             setSelectedFile(file);
@@ -38,7 +37,7 @@ const ContactForm = () => {
         }
     };
 
-    const onSubmit = async (data) => {
+    const onSubmit = async (data: any) => {
         // Trigger validation for all fields
         const isValid = await trigger();
         if (!isValid) {
@@ -52,7 +51,9 @@ const ContactForm = () => {
         formDataToSend.append("lastName", data.lastName);
         formDataToSend.append("email", data.email);
         formDataToSend.append("message", data.message);
-        formDataToSend.append("attachment", selectedFile);
+        if (selectedFile) {
+            formDataToSend.append("attachment", selectedFile);
+        }
 
         try {
             await contactsService.submit(formDataToSend);
@@ -168,7 +169,6 @@ const ContactForm = () => {
                     <div className={`flex flex-col gap-[6px] md:flex-row md:gap-[12px] ${show ? "mt-4" : "mt-0"}`}>
                         <div className="w-full">
                             <Select
-                                name="salutation"
                                 label="Anrede*"
                                 options={salutationOptions}
                                 value={selectedAnrede}

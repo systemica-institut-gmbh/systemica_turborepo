@@ -3,7 +3,6 @@ import systemicaTrioImg from "@/public/images/people/systemica-trio.png";
 import trioPuppetsImg from "@/public/images/photos/trio-puppets.png";
 import neuronRobotImg from "@/public/images/photos/neuron-robot.png";
 import greenBrownKnotImg from "@/public/images/photos/green-brown-note.png";
-import scaleHeadWoodImg from "@/public/images/photos/scale-head-wood.png";
 import robotOpenDoorImg from "@/public/images/photos/robot-open-door.png";
 import systemicaTrio2BorderedImg from "@/public/images/people/systemica-trio-2-bordered.png";
 

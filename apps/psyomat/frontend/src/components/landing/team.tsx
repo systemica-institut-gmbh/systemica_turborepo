@@ -34,7 +34,7 @@ const Team = () => {
                         <Image
                             width={184}
                             height={184}
-                            src="/public/Assets/Images/User.png"
+                            src="/Assets/Images/User.png"
                             alt="humanDominik"
                             className="w-[184px] !pb-0 sm:w-[227px]"
                         />

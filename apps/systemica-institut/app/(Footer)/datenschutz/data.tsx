@@ -1,6 +1,4 @@
 import Link from "next/link";
-import mailIcon from "@/public/images/icons/mail.svg";
-import phoneIcon from "@/public/images/icons/phone.svg";
 
 import { GridSectionsDataType } from "@interfaces/index";
 import NavLink from "@components/custom/NavLink";

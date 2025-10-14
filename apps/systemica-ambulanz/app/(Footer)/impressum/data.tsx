@@ -1,11 +1,7 @@
 import Link from "next/link";
-import mailIcon from "@/public/images/icons/mail.svg";
-import phoneIcon from "@/public/images/icons/phone.svg";
-import faxIcon from "@/public/images/icons/fax.svg";
 import externalLinkIcon from "@/public/images/icons/external-link.svg";
 
 import { SectionCardType, SectionInfoType, SectionParagraphType } from "@/interfaces";
-import IconLink from "@/app/(Standorte)/psychotherapie-ambulanz-ulm/IconLink";
 import NavLink from "@/components/custom/NavLink";
 
 export const gridSectionsData: (SectionParagraphType | SectionCardType | SectionInfoType)[] = [

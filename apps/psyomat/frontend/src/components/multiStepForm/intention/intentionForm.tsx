@@ -11,7 +11,7 @@ const IntentionForm = () => {
         newUser: "",
     });
 
-    const handleButtonClick = (buttonType, value) => {
+    const handleButtonClick = (buttonType: string, value: string) => {
         setFormData({
             ...formData,
             viewOnly: buttonType === "viewOnly" ? value : formData.viewOnly,
