@@ -10,7 +10,7 @@ import { services, getLocationSpecificSections } from "@/config/services";
 import { locationsData, getLocationById } from "@/config/location";
 import { processServiceData } from "@/lib/content-processor";
 import { contentSections } from "@/config/nav";
-import { generateMetadataFactory } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 type ServiceLocationPageProps = {
     params: Promise<{
@@ -175,17 +175,13 @@ export async function generateStaticParams() {
     );
 }
 
-// Generate metadata dynamically with comprehensive SEO
-export async function generateMetadata({ params }: ServiceLocationPageProps) {
-    const { service, location } = await params;
-
+// Helper function to generate SEO data
+function generateSEOData(service: string, location: string) {
     const serviceData = services[service];
     const locationData = getLocationById(location);
 
     if (!serviceData || !locationData) {
-        return {
-            title: "Not Found",
-        };
+        return null;
     }
 
     const pageTitle = getPageTitle(service, location);
@@ -347,7 +343,7 @@ export async function generateMetadata({ params }: ServiceLocationPageProps) {
         }
     );
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -372,7 +368,21 @@ export async function generateMetadata({ params }: ServiceLocationPageProps) {
             site: seoConfig.twitter.site,
         },
         structuredData: sd,
-    };
+    });
+}
+
+// Generate metadata dynamically
+export async function generateMetadata({ params }: ServiceLocationPageProps) {
+    const { service, location } = await params;
+    const seoData = generateSEOData(service, location);
+
+    if (!seoData) {
+        return {
+            title: "Not Found",
+        };
+    }
+
+    return seoData.metadata;
 }
 
 export default async function ServiceLocationPage({ params }: ServiceLocationPageProps) {
@@ -385,6 +395,7 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
         notFound();
     }
 
+    const seoData = generateSEOData(service, location);
     const processedData = processServiceData(serviceData, locationData);
 
     const locationSpecificSections = getLocationSpecificSections(location);
@@ -400,7 +411,9 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
     const imageName = getImageName(service, location);
 
     return (
-        <div className="relative">
+        <>
+            {seoData?.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="relative">
             <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
                 <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
                     <div className="space-y-8 lg:col-span-2 lg:pr-8">
@@ -456,6 +469,7 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
                     boosterKeywords={["Terminvereinbarung", "rufen"]}
                 />
             </div>
-        </div>
+            </div>
+        </>
     );
 }

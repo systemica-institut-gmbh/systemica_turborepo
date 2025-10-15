@@ -4,7 +4,7 @@ import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import Content from "@/components/shared/content";
 import { Heading } from "@/components/ui/typography";
-import { generateMetadataFactory } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 const pageData = {
@@ -82,13 +82,13 @@ const pageData = {
     },
 };
 
-export const generateMetadata = generateMetadataFactory(async () => {
+const getSEOData = () => {
     const title = pageData.title;
     const description =
         "Antworten auf häufige Fragen zu Beratung, Coaching und Psychotherapie: Unterschiede, Wirksamkeit, Berufsgruppen, Sitzungsanzahl und Dauer.";
     const canonical = `${seoConfig.siteUrl}/unterschied-systemische-therapie-psychotherapie`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -187,8 +187,11 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 ],
             },
         ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 export default function UnterschiedSystemischeTherapiePsychotherapiePage() {
     const midpoint = Math.ceil(pageData.sections.length / 2);
@@ -196,8 +199,10 @@ export default function UnterschiedSystemischeTherapiePsychotherapiePage() {
     const secondHalf = pageData.sections.slice(midpoint);
 
     return (
-        <div className="relative">
-            <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="relative">
+                <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
                 <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
                     <div className="space-y-8 lg:col-span-2 lg:pr-8">
                         <Heading level="h1" className="mb-4 hyphens-auto break-words text-left">
@@ -244,14 +249,15 @@ export default function UnterschiedSystemischeTherapiePsychotherapiePage() {
                         ))}
                     </div>
                 )}
-            </div>
+                </div>
 
-            <div className="-mb-32 mt-32 md:-mb-40 md:mt-56">
-                <FooterBanner
-                    title="Für einen Termin nutzen Sie unsere digitale Terminvereinbarung oder rufen Sie uns an."
-                    boosterKeywords={["Terminvereinbarung", "rufen"]}
-                />
+                <div className="-mb-32 mt-32 md:-mb-40 md:mt-56">
+                    <FooterBanner
+                        title="Für einen Termin nutzen Sie unsere digitale Terminvereinbarung oder rufen Sie uns an."
+                        boosterKeywords={["Terminvereinbarung", "rufen"]}
+                    />
+                </div>
             </div>
-        </div>
+        </>
     );
 }

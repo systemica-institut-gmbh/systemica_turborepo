@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { teamMembers } from "@/config/team-members";
-import { generateMetadataFactory } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import type { Metadata } from "next";
 import TeamMemberContent from "@/components/team/team-member-content";
@@ -19,22 +19,18 @@ interface Props {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export const generateMetadata = generateMetadataFactory(async ({ params, searchParams }) => {
-    const resolvedParams = await params;
-    const member = teamMembers.find((m) => m.id === resolvedParams.id);
+function generateSEOData(id: string) {
+    const member = teamMembers.find((m) => m.id === id);
 
     if (!member) {
-        return {
-            title: "Team Member Not Found",
-            description: "The requested team member could not be found.",
-        };
+        return null;
     }
 
     const title = `Unser Team:  Psychotherapeut in Stuttgart, Karlsruhe, Ulm`;
     const description = `${member.namen} | Psychotherapie, Beratung und Coaching ohne Wartezeit bei Rotter und Kolleg:innen in Stuttgart, Karlsruhe und Ulm.`;
-    const canonical = `${seoConfig.siteUrl}/team/${String(resolvedParams.id).toLowerCase()}`;
+    const canonical = `${seoConfig.siteUrl}/team/${String(id).toLowerCase()}`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -117,13 +113,35 @@ export const generateMetadata = generateMetadataFactory(async ({ params, searchP
                 ],
             },
         ],
-    };
-});
+    });
+}
+
+export async function generateMetadata({ params }: Props) {
+    const resolvedParams = await params;
+    const seoData = generateSEOData(resolvedParams.id);
+
+    if (!seoData) {
+        return {
+            title: "Team Member Not Found",
+            description: "The requested team member could not be found.",
+        };
+    }
+
+    return seoData.metadata;
+}
 
 interface ComponentProps {
     params: Promise<{ id: string }>;
 }
 
-export default function TeamIdPage({ params }: ComponentProps) {
-    return <TeamMemberContent params={params} />;
+export default async function TeamIdPage({ params }: ComponentProps) {
+    const { id } = await params;
+    const seoData = generateSEOData(id);
+
+    return (
+        <>
+            {seoData?.structuredData && <JsonLd data={seoData.structuredData} />}
+            <TeamMemberContent params={params} />
+        </>
+    );
 }

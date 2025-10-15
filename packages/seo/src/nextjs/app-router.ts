@@ -4,10 +4,16 @@ import { MetaManager } from "../core/meta-manager";
 import { EnvironmentManager } from "../core/environment";
 import Script from "next/script";
 import { StructuredDataItem } from "../types";
+import React from "react";
 
 export interface GenerateMetadataProps {
     params: Promise<{ [key: string]: string | string[] }>;
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+export interface SEOResult {
+    metadata: Metadata;
+    structuredData?: StructuredDataItem[];
 }
 
 export function createMetadata(config: SEOConfig): Metadata {
@@ -186,6 +192,33 @@ export function generateMetadataFactory(
 
 export function createStaticMetadata(config: SEOConfig): Metadata {
     return createMetadata(config);
+}
+
+// New function that returns both metadata and structured data
+export function createSEO(config: SEOConfig): SEOResult {
+    const metadata = createMetadata(config);
+    const structuredData = config.structuredData;
+
+    return {
+        metadata,
+        structuredData,
+    };
+}
+
+// Component to render JSON-LD structured data
+export function JsonLd({ data }: { data: StructuredDataItem | StructuredDataItem[] }) {
+    if (!data) return null;
+
+    const dataArray = Array.isArray(data) ? data : [data];
+    const jsonLdData = dataArray.length === 1 ? dataArray[0] : dataArray;
+
+    return React.createElement("script", {
+        type: "application/ld+json",
+        dangerouslySetInnerHTML: {
+            __html: JSON.stringify(jsonLdData),
+        },
+        key: "json-ld",
+    });
 }
 
 // Helper for dynamic OG images

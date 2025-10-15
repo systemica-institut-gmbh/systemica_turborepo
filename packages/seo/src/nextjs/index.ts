@@ -2,6 +2,8 @@ export {
     createMetadata,
     generateMetadataFactory,
     createStaticMetadata,
+    createSEO,
+    JsonLd,
     createOGImageMetadata,
     createLayoutMetadata,
     createArticleMetadata,
@@ -9,6 +11,8 @@ export {
     generateJsonLdScript,
     serializeJsonLd,
 } from "./app-router";
+
+export type { SEOResult } from "./app-router";
 
 // OG Image generation
 export { createOGRoute } from "./og-route";

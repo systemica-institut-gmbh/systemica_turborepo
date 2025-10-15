@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import Content from "@/components/shared/content";
 import { Heading } from "@/components/ui/typography";
 import { services } from "@/config/services";
-import { generateMetadataFactory } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 interface ContentItem {
@@ -16,13 +16,13 @@ interface Section {
     content: ContentItem[];
 }
 
-export const generateMetadata = generateMetadataFactory(async () => {
+const getSEOData = () => {
     const title = "Kosten einer psychotherapeutischen Behandlung";
     const description =
         "Kosten einer psychotherapeutischen Behandlung bei Rotter und Kolleg:innen für Privatversicherte, Beihilfe und Selbstzahler:innen.";
     const canonical = `${seoConfig.siteUrl}/kosten`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -159,13 +159,18 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 ],
             },
         ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 export default function Kosten() {
     const serviceData = services.kosten;
     return (
-        <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
             <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
                 <div className="space-y-8 lg:col-span-2 lg:pr-8">
                     <Heading level="h1" className="mb-4 text-left">

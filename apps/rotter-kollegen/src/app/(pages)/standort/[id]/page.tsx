@@ -11,7 +11,7 @@ import { openingHours } from "@/config/opening-hours";
 import { contactUs } from "@/config/contact-us";
 import { Heading, Text } from "@/components/ui/typography";
 import { teamMembers } from "@/config/team-members";
-import { generateMetadataFactory } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import { locationContent } from "@/config/location-content";
 
@@ -20,23 +20,18 @@ interface Props {
     searchParams: Promise<{ memberId?: string }>;
 }
 
-export const generateMetadata = generateMetadataFactory(async ({ params }) => {
-    const resolvedParams = await params;
-    const id = Array.isArray(resolvedParams.id) ? resolvedParams.id[0] : resolvedParams.id;
+function generateSEOData(id: string) {
     const location = getLocationById(id);
 
     if (!location) {
-        return {
-            title: "Location Not Found",
-            description: "The requested location could not be found.",
-        };
+        return null;
     }
 
     const title = `Privatpraxis für Psychotherapie in ${location.name}`;
     const description = `Private Psychotherapie, Beratung & Coaching in ${location.name}. Zentrale Lage: ${location.address.join(", ")}. Kurzfristige Termine bei Rotter & Kolleg:innen.`;
     const canonical = `${seoConfig.siteUrl}/standort/${String(id).toLowerCase()}`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -105,8 +100,23 @@ export const generateMetadata = generateMetadataFactory(async ({ params }) => {
                 ],
             },
         ],
-    };
-});
+    });
+}
+
+export async function generateMetadata({ params }: Props) {
+    const resolvedParams = await params;
+    const id = Array.isArray(resolvedParams.id) ? resolvedParams.id[0] : resolvedParams.id;
+    const seoData = generateSEOData(id);
+
+    if (!seoData) {
+        return {
+            title: "Location Not Found",
+            description: "The requested location could not be found.",
+        };
+    }
+
+    return seoData.metadata;
+}
 
 async function page({ params, searchParams }: Props) {
     const { id } = await params;
@@ -117,6 +127,7 @@ async function page({ params, searchParams }: Props) {
         notFound();
     }
 
+    const seoData = generateSEOData(id);
     const teamMember = memberId
         ? teamMembers.find((member) => member.id === memberId)
         : teamMembers.find((member) => member.location === location.name);
@@ -132,7 +143,9 @@ async function page({ params, searchParams }: Props) {
     };
 
     return (
-        <div className={"mt-4 md:mt-6 md:px-24"}>
+        <>
+            {seoData?.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className={"mt-4 md:mt-6 md:px-24"}>
             <Link href={backHref} className={"md:text-paragraph text-primary flex w-fit items-center font-medium"}>
                 <ChevronLeft />
                 Zurück
@@ -264,7 +277,8 @@ async function page({ params, searchParams }: Props) {
                     </div>
                 </div>
             </div>
-        </div>
+            </div>
+        </>
     );
 }
 
