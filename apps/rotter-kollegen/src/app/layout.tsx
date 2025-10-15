@@ -35,7 +35,7 @@ const sourceserif = Source_Serif_4({
 
 export const metadata: Metadata = {
     metadataBase: new URL(seoConfig.siteUrl),
-    title: { default: "Rotter & Kolleg:innen", template: "%s | Rotter & Kolleg:innen" },
+    title: "Rotter & Kolleg:innen",
     description: seoConfig.defaultDescription,
 };
 

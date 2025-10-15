@@ -116,6 +116,28 @@ export const generateMetadata = generateMetadataFactory(
     };
   }
 );
+
+// app/blog/[slug]/page.tsx
+import Script from 'next/script';
+import { generateJsonLdScript } from '@rrfo/seo/nextjs';
+
+export default function BlogPost({ article }) {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    datePublished: article.date,
+  };
+
+  return (
+    <>
+      <Script {...generateJsonLdScript(structuredData)} />
+      <article>
+        <h1>{article.title}</h1>
+      </article>
+    </>
+  );
+}
 ```
 
 ### Vue.js Integration

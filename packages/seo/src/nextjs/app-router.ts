@@ -2,6 +2,8 @@ import { Metadata, ResolvingMetadata } from "next";
 import { SEOConfig, OpenGraphImage } from "../types";
 import { MetaManager } from "../core/meta-manager";
 import { EnvironmentManager } from "../core/environment";
+import Script from "next/script";
+import { StructuredDataItem } from "../types";
 
 export interface GenerateMetadataProps {
     params: Promise<{ [key: string]: string | string[] }>;
@@ -14,7 +16,9 @@ export function createMetadata(config: SEOConfig): Metadata {
     const seo = metaManager.generateSEO(config);
 
     const metadata: Metadata = {
-        title: seo.title,
+        // Use the raw title from config, not the processed one with template
+        // Next.js App Router handles title templates automatically
+        title: config.title,
     };
 
     // Find description in meta tags
@@ -321,4 +325,21 @@ export function createProductMetadata(product: {
             images: product.images,
         },
     };
+}
+
+export function generateJsonLdScript(data: StructuredDataItem | StructuredDataItem[]) {
+    const dataArray = Array.isArray(data) ? data : [data];
+
+    return {
+        id: "json-ld",
+        type: "application/ld+json" as const,
+        dangerouslySetInnerHTML: {
+            __html: JSON.stringify(dataArray.length === 1 ? dataArray[0] : dataArray),
+        },
+    };
+}
+
+export function serializeJsonLd(data: StructuredDataItem | StructuredDataItem[]): string {
+    const dataArray = Array.isArray(data) ? data : [data];
+    return JSON.stringify(dataArray.length === 1 ? dataArray[0] : dataArray);
 }
