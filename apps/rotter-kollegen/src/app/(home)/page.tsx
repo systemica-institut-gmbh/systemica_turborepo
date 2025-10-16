@@ -5,10 +5,10 @@ import { TeamWithFour } from "@/components/team-with-four";
 import { bannerDetails } from "@/config/nav";
 import { teamMembers } from "@/config/team-members";
 import HeroSection from "@/components/home/hero-section";
-import { createMetadata } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-import { Metadata } from "next";
-export const metadata: Metadata = createMetadata({
+
+const seoData = createSEO({
     title: "Private Praxis für Psychotherapie | Rotter & Kollegen",
     description:
         "Rotter und Kolleg:innen: Psychologische Privatpraxis ohne Wartezeit für Psychotherapie, Beratung und Coaching.",
@@ -90,10 +90,14 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 export default function Home() {
     return (
-        <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
-            <HeroSection animatedText={"Privatpraxis für Psychotherapie, Beratung & Coaching."} />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
+                <HeroSection animatedText={"Privatpraxis für Psychotherapie, Beratung & Coaching."} />
 
             <Banner
                 title={bannerDetails.title}
@@ -102,7 +106,8 @@ export default function Home() {
                 buttonText={bannerDetails.buttonText}
                 buttonUrl={bannerDetails.buttonUrl}
             />
-            <TeamWithFour teamMembers={teamMembers} />
-        </div>
+                <TeamWithFour teamMembers={teamMembers} />
+            </div>
+        </>
     );
 }

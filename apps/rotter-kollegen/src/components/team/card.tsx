@@ -18,8 +18,8 @@ const Card = (iTeamMember: ITeamMember) => (
                     alt={iTeamMember.title}
                     fill
                     className={"object-cover"}
-                    sizes={"264px"}
-                    quality={85}
+                    sizes="(max-width: 768px) 50vw, 264px"
+                    quality={75}
                     loading={"lazy"}
                 />
             </div>

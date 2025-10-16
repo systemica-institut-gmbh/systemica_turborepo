@@ -1,93 +1,93 @@
 workflow:
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
-    - when: never
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+        - when: never
 
 stages:
-  - trigger
+    - trigger
 
 rotter_kollegen_pipeline:
-  stage: trigger
-  trigger:
-    include:
-      - local: .gitlab/pipelines/rotter-kollegen.yml
-    strategy: depend
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
-      changes:
-        - apps/rotter-kollegen/**
-        - apps/rotter-kollegen/**/*
-    - when: never
+    stage: trigger
+    trigger:
+        include:
+            - local: .gitlab/pipelines/rotter-kollegen.yml
+        strategy: depend
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+          changes:
+              - apps/rotter-kollegen/**
+              - apps/rotter-kollegen/**/*
+        - when: never
 
 systemica_ambulanz_pipeline:
-  stage: trigger
-  trigger:
-    include:
-      - local: .gitlab/pipelines/systemica-ambulanz.yml
-    strategy: depend
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
-      changes:
-        - apps/systemica-ambulanz/**
-        - apps/systemica-ambulanz/**/*
-    - when: never
+    stage: trigger
+    trigger:
+        include:
+            - local: .gitlab/pipelines/systemica-ambulanz.yml
+        strategy: depend
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+          changes:
+              - apps/systemica-ambulanz/**
+              - apps/systemica-ambulanz/**/*
+        - when: never
 
 docs_pipeline:
-  stage: trigger
-  trigger:
-    include:
-      - local: .gitlab/pipelines/docs.yml
-    strategy: depend
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
-      changes:
-        - apps/docs/backend/**
-        - apps/docs/backend/**/*
-        - apps/docs/frontend/**
-        - apps/docs/frontend/**/*
-    - when: never
+    stage: trigger
+    trigger:
+        include:
+            - local: .gitlab/pipelines/docs.yml
+        strategy: depend
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+          changes:
+              - apps/docs/backend/**
+              - apps/docs/backend/**/*
+              - apps/docs/frontend/**
+              - apps/docs/frontend/**/*
+        - when: never
 
 dia_pipeline:
-  stage: trigger
-  trigger:
-    include:
-      - local: .gitlab/pipelines/dia.yml
-    strategy: depend
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
-      changes:
-        - apps/dia/backend/**
-        - apps/dia/backend/**/*
-        - apps/dia/frontend/**
-        - apps/dia/frontend/**/*
-    - when: never
+    stage: trigger
+    trigger:
+        include:
+            - local: .gitlab/pipelines/dia.yml
+        strategy: depend
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+          changes:
+              - apps/dia/backend/**
+              - apps/dia/backend/**/*
+              - apps/dia/frontend/**
+              - apps/dia/frontend/**/*
+        - when: never
 
 sv_pipeline:
-  stage: trigger
-  trigger:
-    include:
-      - local: .gitlab/pipelines/sv.yml
-    strategy: depend
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
-      changes:
-        - apps/sv/backend/**
-        - apps/sv/backend/**/*
-        - apps/sv/frontend/**
-        - apps/sv/frontend/**/*
-    - when: never
+    stage: trigger
+    trigger:
+        include:
+            - local: .gitlab/pipelines/sv.yml
+        strategy: depend
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+          changes:
+              - apps/sv/backend/**
+              - apps/sv/backend/**/*
+              - apps/sv/frontend/**
+              - apps/sv/frontend/**/*
+        - when: never
 
 psyomat_pipeline:
-  stage: trigger
-  trigger:
-    include:
-      - local: .gitlab/pipelines/psyomat.yml
-    strategy: depend
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
-      changes:
-        - apps/psyomat/backend/**
-        - apps/psyomat/backend/**/*
-        - apps/psyomat/frontend/**
-        - apps/psyomat/frontend/**/*
-    - when: never
+    stage: trigger
+    trigger:
+        include:
+            - local: .gitlab/pipelines/psyomat.yml
+        strategy: depend
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+          changes:
+              - apps/psyomat/backend/**
+              - apps/psyomat/backend/**/*
+              - apps/psyomat/frontend/**
+              - apps/psyomat/frontend/**/*
+        - when: never

@@ -2,10 +2,18 @@ import { Metadata, ResolvingMetadata } from "next";
 import { SEOConfig, OpenGraphImage } from "../types";
 import { MetaManager } from "../core/meta-manager";
 import { EnvironmentManager } from "../core/environment";
+import Script from "next/script";
+import { StructuredDataItem } from "../types";
+import React from "react";
 
 export interface GenerateMetadataProps {
     params: Promise<{ [key: string]: string | string[] }>;
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+export interface SEOResult {
+    metadata: Metadata;
+    structuredData?: StructuredDataItem[];
 }
 
 export function createMetadata(config: SEOConfig): Metadata {
@@ -14,7 +22,9 @@ export function createMetadata(config: SEOConfig): Metadata {
     const seo = metaManager.generateSEO(config);
 
     const metadata: Metadata = {
-        title: seo.title,
+        // Use the raw title from config, not the processed one with template
+        // Next.js App Router handles title templates automatically
+        title: config.title,
     };
 
     // Find description in meta tags
@@ -184,6 +194,33 @@ export function createStaticMetadata(config: SEOConfig): Metadata {
     return createMetadata(config);
 }
 
+// New function that returns both metadata and structured data
+export function createSEO(config: SEOConfig): SEOResult {
+    const metadata = createMetadata(config);
+    const structuredData = config.structuredData;
+
+    return {
+        metadata,
+        structuredData,
+    };
+}
+
+// Component to render JSON-LD structured data
+export function JsonLd({ data }: { data: StructuredDataItem | StructuredDataItem[] }) {
+    if (!data) return null;
+
+    const dataArray = Array.isArray(data) ? data : [data];
+    const jsonLdData = dataArray.length === 1 ? dataArray[0] : dataArray;
+
+    return React.createElement("script", {
+        type: "application/ld+json",
+        dangerouslySetInnerHTML: {
+            __html: JSON.stringify(jsonLdData),
+        },
+        key: "json-ld",
+    });
+}
+
 // Helper for dynamic OG images
 export function createOGImageMetadata(
     title: string,
@@ -321,4 +358,21 @@ export function createProductMetadata(product: {
             images: product.images,
         },
     };
+}
+
+export function generateJsonLdScript(data: StructuredDataItem | StructuredDataItem[]) {
+    const dataArray = Array.isArray(data) ? data : [data];
+
+    return {
+        id: "json-ld",
+        type: "application/ld+json" as const,
+        dangerouslySetInnerHTML: {
+            __html: JSON.stringify(dataArray.length === 1 ? dataArray[0] : dataArray),
+        },
+    };
+}
+
+export function serializeJsonLd(data: StructuredDataItem | StructuredDataItem[]): string {
+    const dataArray = Array.isArray(data) ? data : [data];
+    return JSON.stringify(dataArray.length === 1 ? dataArray[0] : dataArray);
 }

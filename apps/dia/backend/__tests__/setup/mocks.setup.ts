@@ -1,9 +1,15 @@
 import { vi } from "vitest";
-import dotenv from "dotenv";
-import path from "path";
 
-// Load test environment variables from .env.test FIRST
-dotenv.config({ path: path.resolve(__dirname, "../../.env.test") });
+// Set environment variables FIRST before any imports
+process.env.NODE_ENV = "test";
+process.env.ENCRYPTION_KEY = "xMK932z+CWjDD4hX6N6dwwEmCw5jrqUuhfSLHhUJI8s=";
+process.env.SIGNING_KEY = "okaEYQdU/ITj0vjNlgO47uM1gh+iFSD8xbNKy4/HF8g3Q/GcXhVE5YNKDqqvYxs1V66YvSVSLexYtaBehAPxpw==";
+process.env.FRONTEND_URL = "http://localhost:3000";
+process.env.TOKEN_KEY = "09f26e402586e2faa8da5098a35f1b20d6b033c60";
+process.env.JWT_SECRET = "09f26e402586e2faa8da5098a35f1b20d6b033c60";
+process.env.DB_URL = "mongodb://localhost:27017/dia_test";
+process.env.DB_TIMEOUT = "5000";
+process.env.DB_POOL_SIZE = "10";
 
 // Suppress MongoDB Memory Server logs for cleaner output
 process.env.MONGOMS_DEBUG = "0";

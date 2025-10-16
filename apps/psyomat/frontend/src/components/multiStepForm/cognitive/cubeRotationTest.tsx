@@ -9,12 +9,14 @@ const CubeRotationTest = () => {
     const [currentImageIndex, setCurrentImageIndex] = useState(1);
     const [submissionCounter, setSubmissionCounter] = useState(0);
     const [cubeAnswer, setCubeAnswer] = useState(1);
-    const [questionsAns, setQuestionsAns] = useState({});
+    const [questionsAns, setQuestionsAns] = useState<Record<string, { value: string; actualTime: Date; TIME: number }>>(
+        {}
+    );
 
     const totalQuestions = 18;
 
     // Function to get image paths based on current index
-    const getImagePaths = (index) => {
+    const getImagePaths = (index: number) => {
         const imageMap = {
             1: { top: "/Assets/Images/cubes/ItemtestStamm_0b.png", bottom: "/Assets/Images/cubes/Itemtest_0b.png" },
             2: { top: "/Assets/Images/cubes/ItemtestStamm_0d.png", bottom: "/Assets/Images/cubes/Itemtest_0d.png" },
@@ -35,13 +37,13 @@ const CubeRotationTest = () => {
             17: { top: "/Assets/Images/cubes/ItemtestStamm_41.png", bottom: "/Assets/Images/cubes/Itemtest_41.png" },
             18: { top: "/Assets/Images/cubes/ItemtestStamm_42.png", bottom: "/Assets/Images/cubes/Itemtest_42_R.png" },
         };
-        return imageMap[index] || { top: "", bottom: "" };
+        return imageMap[index as keyof typeof imageMap] || { top: "", bottom: "" };
     };
 
-    const handleButtonClick = (value) => {
+    const handleButtonClick = (value: string) => {
         let prevTime = new Date().toISOString();
         if (currentImageIndex > 1) {
-            prevTime = questionsAns[`CAI_Q_${currentImageIndex - 1}`]?.actualTime;
+            prevTime = questionsAns[`CAI_Q_${currentImageIndex - 1}`]?.actualTime as unknown as string;
         }
 
         const updateQuestions = {
@@ -95,12 +97,16 @@ const CubeRotationTest = () => {
             nextStep();
 
             // Process and store result data
-            const newData = Object.entries(updateQuestions).reduce((acc, [key, value]) => {
-                const newKey = key.replace("CAI_Q_", "CAI ");
-                acc[newKey] = (value as any)?.value === "yes" ? "stimmt überein" : "stimmt nicht überein";
-                acc[`${newKey} TIME`] = (value as any)?.TIME;
-                return acc;
-            }, {});
+            const newData = Object.entries(updateQuestions).reduce(
+                (acc, [key, value]) => {
+                    const newKey = key.replace("CAI_Q_", "CAI ");
+                    acc[newKey as keyof typeof acc] =
+                        (value as any)?.value === "yes" ? "stimmt überein" : "stimmt nicht überein";
+                    acc[`${newKey} TIME` as keyof typeof acc] = (value as any)?.TIME;
+                    return acc;
+                },
+                {} as Record<string, string | number>
+            );
 
             const resultItem = {
                 DATETIME: new Date().toISOString(),
@@ -108,7 +114,7 @@ const CubeRotationTest = () => {
                 data: newData,
             };
 
-            addResultData(resultItem);
+            addResultData(resultItem as any);
         }
     };
 

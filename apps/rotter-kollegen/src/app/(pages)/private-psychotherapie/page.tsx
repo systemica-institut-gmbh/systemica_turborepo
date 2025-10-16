@@ -1,20 +1,21 @@
 import React from "react";
 import { Metadata } from "next";
+import Image from "next/image";
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import { Heading, Text } from "@/components/ui/typography";
 import { services } from "@/config/services";
-import { generateMetadataFactory } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Content from "@/components/shared/content";
 
-export const generateMetadata = generateMetadataFactory(async () => {
+const getSEOData = () => {
     const title = "Private Psychotherapie in Ulm, Stuttgart und Karlsruhe.";
     const description =
         "Private Psychotherapie, Beratung oder Coaching ohne Wartezeit bei Rotter und Kolleg:innen in Stuttgart, Karlsruhe und Ulm.";
     const canonical = `${seoConfig.siteUrl}/private-psychotherapie`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -185,8 +186,11 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 ],
             },
         ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 export default function PrivatePsychotherapie() {
     const serviceData = services["private-psychotherapie"];
@@ -195,7 +199,9 @@ export default function PrivatePsychotherapie() {
     const firstHalf = serviceData.sections.slice(0, midpoint);
     const secondHalf = serviceData.sections.slice(midpoint);
     return (
-        <div className="relative">
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="relative">
             <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
                 <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
                     <div className="space-y-8 lg:col-span-2 lg:pr-8">
@@ -217,16 +223,15 @@ export default function PrivatePsychotherapie() {
                     </div>
                     <div className="lg:col-span-1 lg:mt-0">
                         <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
-                            <picture>
-                                <source srcSet={`/pages/private-psychotherapie.avif`} type="image/avif" />
-                                <source srcSet={`/pages/private-psychotherapie.webp`} type="image/webp" />
-                                <img
-                                    src={`/pages/private-psychotherapie.webp`}
-                                    alt="Ausstattung einer privaten Psychotherapie Praxis."
-                                    className="h-full w-full object-cover"
-                                    loading="lazy"
-                                />
-                            </picture>
+                            <Image
+                                src="/pages/private-psychotherapie.webp"
+                                alt="Ausstattung einer privaten Psychotherapie Praxis."
+                                fill
+                                className="object-cover"
+                                sizes="(max-width: 1024px) 0vw, 33vw"
+                                quality={85}
+                                loading="lazy"
+                            />
                         </div>
                     </div>
                 </div>
@@ -255,6 +260,7 @@ export default function PrivatePsychotherapie() {
                     boosterKeywords={["Terminvereinbarung", "rufen"]}
                 />
             </div>
-        </div>
+            </div>
+        </>
     );
 }

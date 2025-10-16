@@ -20,6 +20,8 @@ const inter = Inter({
     variable: "--font-inter",
     weight: ["300", "400", "500", "600", "700"],
     display: "swap",
+    preload: true,
+    adjustFontFallback: true,
 });
 
 const sourceserif = Source_Serif_4({
@@ -27,11 +29,13 @@ const sourceserif = Source_Serif_4({
     variable: "--font-source-serif",
     weight: ["300", "400", "500", "600", "700"],
     display: "swap",
+    preload: true,
+    adjustFontFallback: true,
 });
 
 export const metadata: Metadata = {
     metadataBase: new URL(seoConfig.siteUrl),
-    title: { default: "Rotter & Kolleg:innen", template: "%s | Rotter & Kolleg:innen" },
+    title: "Rotter & Kolleg:innen",
     description: seoConfig.defaultDescription,
 };
 

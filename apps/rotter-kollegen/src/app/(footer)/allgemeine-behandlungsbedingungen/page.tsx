@@ -1,95 +1,97 @@
 import Link from "next/link";
 import { Heading, Text } from "@/components/ui/typography";
-import { generateMetadataFactory } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Allgemeine Behandlungsbedingungen von Rotter und Kollegen";
-    const description =
-        "Allgemeine Behandlungsbedingungen der Privatpraxis für Psychotherapie, Beratung und Coaching von Rotter und Kollegen in Ulm, Stuttgart und Karlsruhe.";
-    const canonical = `${seoConfig.siteUrl}/allgemeine-behandlungsbedingungen`;
+const title = "Allgemeine Behandlungsbedingungen von Rotter und Kollegen";
+const description =
+    "Allgemeine Behandlungsbedingungen der Privatpraxis für Psychotherapie, Beratung und Coaching von Rotter und Kollegen in Ulm, Stuttgart und Karlsruhe.";
+const canonical = `${seoConfig.siteUrl}/allgemeine-behandlungsbedingungen`;
 
-    return {
+const seoData = createSEO({
+    title,
+    description,
+    canonical,
+    robots: "index, follow",
+    openGraph: {
         title,
         description,
-        canonical,
-        robots: "index, follow",
-        openGraph: {
-            title,
-            description,
-            type: "website",
+        type: "website",
+        url: canonical,
+    },
+    twitter: {
+        card: "summary",
+        title,
+        description,
+        site: seoConfig.twitter.site,
+    },
+    structuredData: [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${canonical}#webpage`,
             url: canonical,
-        },
-        twitter: {
-            card: "summary",
-            title,
+            name: title,
             description,
-            site: seoConfig.twitter.site,
+            isPartOf: {
+                "@type": "WebSite",
+                url: seoConfig.siteUrl,
+                name: seoConfig.businessInfo.name,
+            },
+            inLanguage: "de-DE",
+            dateModified: "2025-08-01",
         },
-        structuredData: [
-            {
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                "@id": `${canonical}#webpage`,
-                url: canonical,
-                name: title,
-                description,
-                isPartOf: {
-                    "@type": "WebSite",
-                    url: seoConfig.siteUrl,
-                    name: seoConfig.businessInfo.name,
-                },
-                inLanguage: "de-DE",
-                dateModified: "2025-08-01",
-            },
-            {
-                "@context": "https://schema.org",
-                "@type": "TermsOfService",
-                "@id": `${canonical}#terms`,
-                url: canonical,
-                name: "Allgemeine Behandlungsbedingungen",
-                inLanguage: "de-DE",
-                publisher: {
-                    "@type": "Organization",
-                    name: seoConfig.businessInfo.name,
-                    url: seoConfig.siteUrl,
-                    telephone: seoConfig.businessInfo.telephone,
-                },
-            },
-            {
-                "@context": "https://schema.org",
+        {
+            "@context": "https://schema.org",
+            "@type": "TermsOfService",
+            "@id": `${canonical}#terms`,
+            url: canonical,
+            name: "Allgemeine Behandlungsbedingungen",
+            inLanguage: "de-DE",
+            publisher: {
                 "@type": "Organization",
-                "@id": `${seoConfig.siteUrl}#organization`,
-                name: "Systemica Institut GmbH",
-                alternateName: "Rotter & Kolleg:innen",
+                name: seoConfig.businessInfo.name,
                 url: seoConfig.siteUrl,
                 telephone: seoConfig.businessInfo.telephone,
-                address: {
-                    "@type": "PostalAddress",
-                    addressCountry: "DE",
-                    addressRegion: "Baden-Württemberg",
-                },
-                serviceType: "Private Psychotherapy",
-                hasPolicy: [
-                    { "@type": "PrivacyPolicy", url: `${seoConfig.siteUrl}/datenschutz` },
-                    { "@type": "TermsOfService", url: canonical },
-                ],
             },
-            {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
-                    { "@type": "ListItem", position: 2, name: "Allgemeine Behandlungsbedingungen", item: canonical },
-                ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": `${seoConfig.siteUrl}#organization`,
+            name: "Systemica Institut GmbH",
+            alternateName: "Rotter & Kolleg:innen",
+            url: seoConfig.siteUrl,
+            telephone: seoConfig.businessInfo.telephone,
+            address: {
+                "@type": "PostalAddress",
+                addressCountry: "DE",
+                addressRegion: "Baden-Württemberg",
             },
-        ],
-    };
+            serviceType: "Private Psychotherapy",
+            hasPolicy: [
+                { "@type": "PrivacyPolicy", url: `${seoConfig.siteUrl}/datenschutz` },
+                { "@type": "TermsOfService", url: canonical },
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
+                { "@type": "ListItem", position: 2, name: "Allgemeine Behandlungsbedingungen", item: canonical },
+            ],
+        },
+    ],
 });
+
+export const metadata = seoData.metadata;
 
 export default function AllgemeinBehandlungsbedingungenPage() {
     return (
-        <div>
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div>
             <div className="grid w-full max-w-4xl space-y-8 overflow-x-hidden md:space-y-12 md:px-24">
                 <div className="space-y-8">
                     <div className="mb-4">
@@ -712,5 +714,6 @@ export default function AllgemeinBehandlungsbedingungenPage() {
                 </section>
             </div>
         </div>
+        </>
     );
 }

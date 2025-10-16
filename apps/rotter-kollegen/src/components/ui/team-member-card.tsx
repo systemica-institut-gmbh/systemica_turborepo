@@ -32,6 +32,8 @@ export default function TeamMemberCard({
                             fill
                             className={"object-cover"}
                             sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                            loading="lazy"
+                            quality={75}
                         />
                     </picture>
                 ) : (
@@ -41,6 +43,8 @@ export default function TeamMemberCard({
                         fill
                         className={"object-cover"}
                         sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                        loading="lazy"
+                        quality={75}
                     />
                 )}
             </div>

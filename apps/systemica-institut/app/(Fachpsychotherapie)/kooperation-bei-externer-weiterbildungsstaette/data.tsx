@@ -5,7 +5,6 @@ import scaleHeadWoodImg from "@/public/images/photos/scale-head-wood.png";
 import notebookClockImg from "@/public/images/photos/notebook-clock.png";
 import phoneIcon from "@/public/images/icons/phone-green.svg";
 import mailIcon from "@/public/images/icons/mail-green.svg";
-import madlenRighiImg from "@/public/images/people/madlen-righi.png";
 import sabinaHaaseImg from "@/public/images/people/sabina-haase.png";
 import aboutIcon from "@/public/images/icons/about-blue.svg";
 

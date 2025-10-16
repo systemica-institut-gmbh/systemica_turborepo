@@ -1,7 +1,7 @@
 import { BFortfahren } from "@components/button/button";
 import React from "react";
 
-interface Question {
+export interface Question {
     id: number;
     question: string;
 }

@@ -20,7 +20,7 @@ const CompletionFeedbackForm = () => {
     const [formScore, setFormScore] = useState({ email: "" });
     const [open, setOpen] = useState(false);
 
-    const handleInputChange = (buttonType, value) => {
+    const handleInputChange = (buttonType: string, value: string) => {
         const updatedFormData = {
             ...formData,
             message: buttonType === "message" ? value : formData.message,
@@ -40,7 +40,7 @@ const CompletionFeedbackForm = () => {
         setAssessmentScoreData(updatedFormScore);
     };
 
-    const onSubmit = async (event) => {
+    const onSubmit = async (event: React.FormEvent) => {
         setOpen(true);
         event.preventDefault();
 
@@ -53,7 +53,7 @@ const CompletionFeedbackForm = () => {
                 MESSAGE: formData?.message,
                 EMAIL: formData?.email,
                 HELPFULLNESS: formData?.rating,
-                TOTALTIME: (new Date().getTime() - new Date(getDateTime?.DATETIME).getTime()).toString(),
+                TOTALTIME: (new Date().getTime() - new Date(getDateTime?.DATETIME as string).getTime()).toString(),
             },
         };
 
@@ -182,7 +182,7 @@ const CompletionFeedbackForm = () => {
                                         isValidData={isValidData}
                                         onClick={() => {
                                             setClicked(true);
-                                            onSubmit(new Event("submit"));
+                                            onSubmit(new Event("submit") as any);
                                         }}
                                     />
                                 )}

@@ -3,7 +3,7 @@ import { Mail, Phone } from "lucide-react";
 import { Heading, Text } from "@/components/ui/typography";
 import NavLink from "@/components/ui/nav-link";
 import IconLink from "@/components/ui/icon-link";
-import { generateMetadataFactory } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 const gridSectionsData = [
@@ -709,101 +709,73 @@ const gridSectionsData = [
     },
 ];
 
-export const generateMetadata = generateMetadataFactory(async () => {
-    const title = "Datenschutz-Bestimmungen von Rotter und Kolleg:innen.";
-    const description =
-        "Datenschutz der Privatpraxis für Psychotherapie, Beratung und Coaching von Rotter und Kolleg:innen in Ulm, Stuttgart und Karlsruhe.";
-    const canonical = `${seoConfig.siteUrl}/datenschutz`;
-
-    return {
-        title,
-        description,
-        canonical,
-        robots: "index, follow",
-        openGraph: {
-            title,
-            description,
-            type: "website",
-            url: canonical,
-        },
-        twitter: {
-            card: "summary",
-            title,
-            description,
-            site: seoConfig.twitter.site,
-        },
-        structuredData: [
-            {
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                "@id": `${canonical}#webpage`,
-                url: canonical,
-                name: title,
-                description: description,
-                isPartOf: {
-                    "@type": "WebSite",
-                    url: seoConfig.siteUrl,
-                    name: seoConfig.businessInfo.name,
-                },
-                about: {
-                    "@type": "Thing",
-                    name: "Privacy Policy",
-                    description: "Data protection declaration according to GDPR",
-                },
-                publisher: {
-                    "@type": "Organization",
-                    name: "Systemica Institut GmbH",
-                    alternateName: "Rotter & Kolleg:innen",
-                    url: seoConfig.siteUrl,
-                    telephone: seoConfig.businessInfo.telephone,
-                    address: {
-                        "@type": "PostalAddress",
-                        streetAddress: "Einsteinstraße 35",
-                        addressLocality: "Ulm",
-                        postalCode: "89077",
-                        addressCountry: "DE",
-                        addressRegion: "Baden-Württemberg",
-                    },
-                },
-                dateModified: new Date().toISOString(),
-                inLanguage: "de-DE",
-                genre: "Privacy Policy",
+const seoData = createSEO({
+    title: "Datenschutz-Bestimmungen von Rotter und Kolleg:innen.",
+    description:
+        "Datenschutz der Privatpraxis für Psychotherapie, Beratung und Coaching von Rotter und Kolleg:innen in Ulm, Stuttgart und Karlsruhe.",
+    canonical: `${seoConfig.siteUrl}/datenschutz`,
+    robots: "index, follow",
+    openGraph: {
+        title: "Datenschutz-Bestimmungen von Rotter und Kolleg:innen.",
+        description:
+            "Datenschutz der Privatpraxis für Psychotherapie, Beratung und Coaching von Rotter und Kolleg:innen in Ulm, Stuttgart und Karlsruhe.",
+        type: "website",
+        url: `${seoConfig.siteUrl}/datenschutz`,
+    },
+    twitter: {
+        card: "summary",
+        title: "Datenschutz-Bestimmungen von Rotter und Kolleg:innen.",
+        description:
+            "Datenschutz der Privatpraxis für Psychotherapie, Beratung und Coaching von Rotter und Kolleg:innen in Ulm, Stuttgart und Karlsruhe.",
+        site: seoConfig.twitter.site,
+    },
+    structuredData: [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${seoConfig.siteUrl}/datenschutz#webpage`,
+            url: `${seoConfig.siteUrl}/datenschutz`,
+            name: "Datenschutz-Bestimmungen von Rotter und Kolleg:innen.",
+            description:
+                "Datenschutz der Privatpraxis für Psychotherapie, Beratung und Coaching von Rotter und Kolleg:innen in Ulm, Stuttgart und Karlsruhe.",
+            isPartOf: {
+                "@type": "WebSite",
+                url: seoConfig.siteUrl,
+                name: seoConfig.businessInfo.name,
             },
-            {
-                "@context": "https://schema.org",
-                "@type": "PrivacyPolicy",
-                "@id": `${canonical}#privacypolicy`,
-                url: canonical,
-                name: "Datenschutzerklärung",
-                description: "Comprehensive privacy policy compliant with GDPR and German data protection laws",
-                publisher: {
-                    "@type": "MedicalBusiness",
-                    name: "Systemica Institut GmbH",
-                    alternateName: "Rotter & Kolleg:innen",
-                    url: seoConfig.siteUrl,
-                    telephone: "+49 731 718 862 50",
-                    email: "kontakt@rotter-kollegen.de",
-                    address: {
-                        "@type": "PostalAddress",
-                        streetAddress: "Einsteinstraße 35",
-                        addressLocality: "Ulm",
-                        postalCode: "89077",
-                        addressCountry: "DE",
-                    },
-                    areaServed: [
-                        { "@type": "City", name: "Stuttgart" },
-                        { "@type": "City", name: "Karlsruhe" },
-                        { "@type": "City", name: "Ulm" },
-                    ],
-                    serviceType: "Private Psychotherapy",
-                },
-                applicableJurisdiction: { "@type": "Country", name: "Germany" },
-                cookiePolicy: `${canonical}#cookies`,
+            about: {
+                "@type": "Thing",
+                name: "Privacy Policy",
+                description: "Data protection declaration according to GDPR",
             },
-            {
-                "@context": "https://schema.org",
+            publisher: {
                 "@type": "Organization",
-                "@id": `${seoConfig.siteUrl}#organization`,
+                name: "Systemica Institut GmbH",
+                alternateName: "Rotter & Kolleg:innen",
+                url: seoConfig.siteUrl,
+                telephone: seoConfig.businessInfo.telephone,
+                address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "Einsteinstraße 35",
+                    addressLocality: "Ulm",
+                    postalCode: "89077",
+                    addressCountry: "DE",
+                    addressRegion: "Baden-Württemberg",
+                },
+            },
+            dateModified: new Date().toISOString(),
+            inLanguage: "de-DE",
+            genre: "Privacy Policy",
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "PrivacyPolicy",
+            "@id": `${seoConfig.siteUrl}/datenschutz#privacypolicy`,
+            url: `${seoConfig.siteUrl}/datenschutz`,
+            name: "Datenschutzerklärung",
+            description: "Comprehensive privacy policy compliant with GDPR and German data protection laws",
+            publisher: {
+                "@type": "MedicalBusiness",
                 name: "Systemica Institut GmbH",
                 alternateName: "Rotter & Kolleg:innen",
                 url: seoConfig.siteUrl,
@@ -815,30 +787,59 @@ export const generateMetadata = generateMetadataFactory(async () => {
                     addressLocality: "Ulm",
                     postalCode: "89077",
                     addressCountry: "DE",
-                    addressRegion: "Baden-Württemberg",
                 },
+                areaServed: [
+                    { "@type": "City", name: "Stuttgart" },
+                    { "@type": "City", name: "Karlsruhe" },
+                    { "@type": "City", name: "Ulm" },
+                ],
                 serviceType: "Private Psychotherapy",
-                hasPolicy: [
-                    { "@type": "PrivacyPolicy", url: canonical },
-                    { "@type": "TermsOfService", url: `${seoConfig.siteUrl}/allgemeine-behandlungsbedingungen` },
-                ],
             },
-            {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
-                    { "@type": "ListItem", position: 2, name: "Datenschutzerklärung", item: canonical },
-                ],
+            applicableJurisdiction: { "@type": "Country", name: "Germany" },
+            cookiePolicy: `${seoConfig.siteUrl}/datenschutz#cookies`,
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": `${seoConfig.siteUrl}#organization`,
+            name: "Systemica Institut GmbH",
+            alternateName: "Rotter & Kolleg:innen",
+            url: seoConfig.siteUrl,
+            telephone: "+49 731 718 862 50",
+            email: "kontakt@rotter-kollegen.de",
+            address: {
+                "@type": "PostalAddress",
+                streetAddress: "Einsteinstraße 35",
+                addressLocality: "Ulm",
+                postalCode: "89077",
+                addressCountry: "DE",
+                addressRegion: "Baden-Württemberg",
             },
-        ],
-    };
+            serviceType: "Private Psychotherapy",
+            hasPolicy: [
+                { "@type": "PrivacyPolicy", url: `${seoConfig.siteUrl}/datenschutz` },
+                { "@type": "TermsOfService", url: `${seoConfig.siteUrl}/allgemeine-behandlungsbedingungen` },
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
+                { "@type": "ListItem", position: 2, name: "Datenschutzerklärung", item: `${seoConfig.siteUrl}/datenschutz` },
+            ],
+        },
+    ],
 });
+
+export const metadata = seoData.metadata;
 
 export default function DatenschutzerklaerungPage() {
     return (
-        <div className="grid w-full max-w-4xl space-y-14 overflow-x-hidden md:space-y-24 md:px-24">
-            <div className="space-y-8">
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="grid w-full max-w-4xl space-y-14 overflow-x-hidden md:space-y-24 md:px-24">
+                <div className="space-y-8">
                 <div className="mb-8">
                     <Heading level="h1" className="mb-4 hyphens-auto break-words">
                         Datenschutzerklärung
@@ -881,6 +882,7 @@ export default function DatenschutzerklaerungPage() {
                     })}
                 </div>
             </div>
-        </div>
+            </div>
+        </>
     );
 }

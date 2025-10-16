@@ -66,6 +66,8 @@ export function TeamMemberSidebar({ members, currentMemberId }: TeamMemberSideba
                                         fill
                                         className={"object-cover"}
                                         sizes={"48px"}
+                                        quality={70}
+                                        loading="lazy"
                                     />
                                 </picture>
                             </div>

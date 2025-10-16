@@ -90,6 +90,49 @@ function HomePage() {
 
 ### Next.js App Router
 
+#### With JSON-LD Structured Data (Recommended)
+
+```jsx
+// app/page.tsx
+import { createSEO, JsonLd } from '@repo/seo/nextjs';
+
+const seoData = createSEO({
+  title: 'My Next.js App',
+  description: 'Built with Next.js and @repo/seo',
+  canonical: 'https://mynextapp.com',
+  openGraph: {
+    type: 'website',
+    images: [{ url: 'https://mynextapp.com/og.jpg' }]
+  },
+  structuredData: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'My Next.js App',
+      url: 'https://mynextapp.com'
+    }
+  ]
+});
+
+// Export metadata for Next.js
+export const metadata = seoData.metadata;
+
+export default function Page() {
+  return (
+    <>
+      {/* Render JSON-LD structured data */}
+      {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+
+      <main>
+        <h1>Welcome to My App</h1>
+      </main>
+    </>
+  );
+}
+```
+
+#### Without Structured Data
+
 ```jsx
 // app/layout.tsx
 import { createLayoutMetadata } from '@repo/seo/nextjs';
@@ -99,23 +142,60 @@ export const metadata = createLayoutMetadata({
   description: 'Built with Next.js and @repo/seo',
   url: 'https://mynextapp.com'
 });
+```
 
+#### Dynamic Pages with Structured Data
+
+```jsx
 // app/blog/[slug]/page.tsx
-import { generateMetadataFactory } from '@repo/seo/nextjs';
+import { createSEO, JsonLd } from '@repo/seo/nextjs';
 
-export const generateMetadata = generateMetadataFactory(
-  async ({ params }) => {
-    const post = await getPost(params.slug);
-    return {
-      title: post.title,
-      description: post.excerpt,
-      openGraph: {
-        type: 'article',
-        images: [{ url: post.featuredImage }]
+async function getBlogSEO(slug: string) {
+  const post = await getPost(slug);
+
+  return createSEO({
+    title: post.title,
+    description: post.excerpt,
+    canonical: `https://mynextapp.com/blog/${slug}`,
+    openGraph: {
+      type: 'article',
+      images: [{ url: post.featuredImage }]
+    },
+    structuredData: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: post.title,
+        datePublished: post.publishedAt,
+        author: {
+          '@type': 'Person',
+          name: post.author.name
+        }
       }
-    };
-  }
-);
+    ]
+  });
+}
+
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const seoData = await getBlogSEO(params.slug);
+  return seoData.metadata;
+}
+
+export default async function BlogPost({ params }: { params: { slug: string } }) {
+  const seoData = await getBlogSEO(params.slug);
+  const post = await getPost(params.slug);
+
+  return (
+    <>
+      {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+
+      <article>
+        <h1>{post.title}</h1>
+        <p>{post.content}</p>
+      </article>
+    </>
+  );
+}
 ```
 
 ### Vue.js Integration

@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import type { Metadata } from "next";
 import KontaktPage from "@/components/terminvereinbarung/kontakt-page";
@@ -8,15 +8,12 @@ interface Props {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export const generateMetadata = generateMetadataFactory(async ({ params, searchParams }: Props) => {
-    const resolvedParams = await params;
-    const resolvedSearchParams = await searchParams;
-
+const getSEOData = () => {
     const title = `Terminvereinbarung ohne Wartezeit bei Rotter und Kollegen`;
     const description = `Schnelle Terminvereinbarung ohne Wartezeit für Psychotherapie, Beratung und Coaching bei Rotter und Kollegen.`;
     const canonical = `${seoConfig.siteUrl}/terminvereinbarung`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -59,9 +56,17 @@ export const generateMetadata = generateMetadataFactory(async ({ params, searchP
                 ],
             },
         ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 export default function TerminvereinbarungPage() {
-    return <KontaktPage />;
+    return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <KontaktPage />
+        </>
+    );
 }

@@ -1,9 +1,10 @@
 import React from "react";
 import { Metadata } from "next";
+import Image from "next/image";
 import Content from "@/components/shared/content";
 import { Heading } from "@/components/ui/typography";
 import { services } from "@/config/services";
-import { generateMetadataFactory } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 interface ContentItem {
@@ -16,13 +17,13 @@ interface Section {
     content: ContentItem[];
 }
 
-export const generateMetadata = generateMetadataFactory(async () => {
+const getSEOData = () => {
     const title = "Kosten einer psychotherapeutischen Behandlung";
     const description =
         "Kosten einer psychotherapeutischen Behandlung bei Rotter und Kolleg:innen für Privatversicherte, Beihilfe und Selbstzahler:innen.";
     const canonical = `${seoConfig.siteUrl}/kosten`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -159,39 +160,44 @@ export const generateMetadata = generateMetadataFactory(async () => {
                 ],
             },
         ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 export default function Kosten() {
     const serviceData = services.kosten;
     return (
-        <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
-            <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
-                <div className="space-y-8 lg:col-span-2 lg:pr-8">
-                    <Heading level="h1" className="mb-4 text-left">
-                        Kosten
-                    </Heading>
-                    <div className={"space-y-10"}>
-                        {serviceData.sections.map((section, idx) => (
-                            <Content key={idx} title={section.title} content={section.content} />
-                        ))}
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
+                <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
+                    <div className="space-y-8 lg:col-span-2 lg:pr-8">
+                        <Heading level="h1" className="mb-4 text-left">
+                            Kosten
+                        </Heading>
+                        <div className={"space-y-10"}>
+                            {serviceData.sections.map((section, idx) => (
+                                <Content key={idx} title={section.title} content={section.content} />
+                            ))}
+                        </div>
                     </div>
-                </div>
-                <div className="lg:col-span-1 lg:mt-0">
-                    <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
-                        <picture>
-                            <source srcSet={`/pages/kosten-page.avif`} type="image/avif" />
-                            <source srcSet={`/pages/kosten-page.webp`} type="image/webp" />
-                            <img
-                                src={`/pages/kosten-page.webp`}
+                    <div className="lg:col-span-1 lg:mt-0">
+                        <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
+                            <Image
+                                src="/pages/kosten-page.webp"
                                 alt="Kosten einer psychotherapeutischen Behandlung"
-                                className="h-full w-full object-cover"
+                                fill
+                                className="object-cover"
+                                sizes="(max-width: 1024px) 0vw, 33vw"
+                                quality={85}
                                 loading="lazy"
                             />
-                        </picture>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </>
     );
 }
