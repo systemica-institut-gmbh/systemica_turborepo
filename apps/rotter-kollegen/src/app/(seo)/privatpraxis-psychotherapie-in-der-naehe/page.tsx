@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import Image from "next/image";
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import Content from "@/components/shared/content";
@@ -240,16 +241,15 @@ export default function PrivatpraxisPsychotherapieInDerNaehePage() {
                         </div>
                         <div className="lg:col-span-1 lg:mt-0">
                             <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
-                                <picture>
-                                    <source srcSet={`/pages/${pageData.imageName}.avif`} type="image/avif" />
-                                    <source srcSet={`/pages/${pageData.imageName}.webp`} type="image/webp" />
-                                    <img
-                                        src={`/pages/${pageData.imageName}.webp`}
-                                        alt={pageData.imageAlt}
-                                        className="h-full w-full object-cover"
-                                        loading="lazy"
-                                    />
-                                </picture>
+                                <Image
+                                    src={`/pages/${pageData.imageName}.webp`}
+                                    alt={pageData.imageAlt}
+                                    fill
+                                    className="object-cover"
+                                    sizes="(max-width: 1024px) 0vw, 33vw"
+                                    quality={85}
+                                    loading="lazy"
+                                />
                             </div>
                         </div>
                     </div>

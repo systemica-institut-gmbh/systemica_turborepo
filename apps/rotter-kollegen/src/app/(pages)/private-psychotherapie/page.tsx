@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import Image from "next/image";
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import { Heading, Text } from "@/components/ui/typography";
@@ -222,16 +223,15 @@ export default function PrivatePsychotherapie() {
                     </div>
                     <div className="lg:col-span-1 lg:mt-0">
                         <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
-                            <picture>
-                                <source srcSet={`/pages/private-psychotherapie.avif`} type="image/avif" />
-                                <source srcSet={`/pages/private-psychotherapie.webp`} type="image/webp" />
-                                <img
-                                    src={`/pages/private-psychotherapie.webp`}
-                                    alt="Ausstattung einer privaten Psychotherapie Praxis."
-                                    className="h-full w-full object-cover"
-                                    loading="lazy"
-                                />
-                            </picture>
+                            <Image
+                                src="/pages/private-psychotherapie.webp"
+                                alt="Ausstattung einer privaten Psychotherapie Praxis."
+                                fill
+                                className="object-cover"
+                                sizes="(max-width: 1024px) 0vw, 33vw"
+                                quality={85}
+                                loading="lazy"
+                            />
                         </div>
                     </div>
                 </div>

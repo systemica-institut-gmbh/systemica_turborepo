@@ -88,9 +88,9 @@ const TeamWithFour = ({
                                                     alt={getMemberImageAltText(member)}
                                                     fill
                                                     className={"object-cover"}
-                                                    sizes={"312px"}
-                                                    quality={85}
-                                                    priority={false}
+                                                    sizes="(max-width: 768px) 312px, 312px"
+                                                    quality={75}
+                                                    loading="lazy"
                                                 />
                                             </picture>
                                         </div>

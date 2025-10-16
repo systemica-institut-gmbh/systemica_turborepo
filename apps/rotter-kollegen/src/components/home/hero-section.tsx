@@ -36,7 +36,9 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                             alt="Ausstattung der privaten Praxis für Psychotherapie, Beratung und Coaching."
                             fill
                             className={"h-full w-full object-cover object-top md:object-left-top"}
-                            priority={false}
+                            quality={75}
+                            priority={true}
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
                         />
                     </picture>
                 </div>

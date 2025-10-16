@@ -54,8 +54,8 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
                         fill
                         className="rounded-lg object-cover"
                         sizes="(max-width: 768px) 100vw, 437.5px"
-                        quality={85}
-                        priority={false}
+                        quality={75}
+                        priority={true}
                     />
                 </picture>
             </div>

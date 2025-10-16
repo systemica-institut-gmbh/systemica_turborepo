@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import Image from "next/image";
 import Content from "@/components/shared/content";
 import { Heading, Text } from "@/components/ui/typography";
 import { services } from "@/config/services";
@@ -165,16 +166,15 @@ export default function HaufigeFragen() {
                     </div>
                     <div className="lg:col-span-1 lg:mt-0">
                         <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
-                            <picture>
-                                <source srcSet={`/pages/haufige-fragen.avif`} type="image/avif" />
-                                <source srcSet={`/pages/haufige-fragen.webp`} type="image/webp" />
-                                <img
-                                    src={`/pages/haufige-fragen.webp`}
-                                    alt="Häufige Fragen zur Psychotherapie."
-                                    className="h-full w-full object-cover"
-                                    loading="lazy"
-                                />
-                            </picture>
+                            <Image
+                                src="/pages/haufige-fragen.webp"
+                                alt="Häufige Fragen zur Psychotherapie."
+                                fill
+                                className="object-cover"
+                                sizes="(max-width: 1024px) 0vw, 33vw"
+                                quality={85}
+                                loading="lazy"
+                            />
                         </div>
                     </div>
                 </div>

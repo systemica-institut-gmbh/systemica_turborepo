@@ -170,7 +170,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                                     className="object-cover"
                                     sizes="437.5px"
                                     quality={85}
-                                    priority
+                                    loading="lazy"
                                 />
                             </picture>
                         </div>

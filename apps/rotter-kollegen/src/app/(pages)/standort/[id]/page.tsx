@@ -157,9 +157,9 @@ async function page({ params, searchParams }: Props) {
                         alt={location.name}
                         fill
                         className={"object-cover"}
-                        sizes={"437.5px"}
-                        quality={85}
-                        loading={"lazy"}
+                        sizes="(max-width: 768px) 100vw, 437.5px"
+                        quality={75}
+                        priority
                     />
                 </div>
                 <div className={"lg:col-span-1"}>
@@ -220,9 +220,9 @@ async function page({ params, searchParams }: Props) {
                                 alt={location.name}
                                 fill
                                 className={"object-cover"}
-                                sizes={"478px"}
+                                sizes="520px"
                                 quality={85}
-                                loading={"lazy"}
+                                loading="lazy"
                             />
                         </div>
                         <div className={"md:text-paragraph flex flex-col gap-5"}>
@@ -270,9 +270,9 @@ async function page({ params, searchParams }: Props) {
                             alt={location.name}
                             fill
                             className={"object-cover"}
-                            sizes={"478px"}
+                            sizes="520px"
                             quality={85}
-                            loading={"lazy"}
+                            loading="lazy"
                         />
                     </div>
                 </div>

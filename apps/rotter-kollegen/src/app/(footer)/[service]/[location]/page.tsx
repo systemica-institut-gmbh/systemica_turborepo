@@ -1,5 +1,6 @@
 import React from "react";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
@@ -429,16 +430,15 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
                     </div>
                     <div className="lg:col-span-1 lg:mt-0">
                         <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
-                            <picture>
-                                <source srcSet={`/pages/${imageName}.avif`} type="image/avif" />
-                                <source srcSet={`/pages/${imageName}.webp`} type="image/webp" />
-                                <img
-                                    src={`/pages/${imageName}.webp`}
-                                    alt={getServiceLocationAltText(service, locationData.name)}
-                                    className="h-full w-full object-cover"
-                                    loading="lazy"
-                                />
-                            </picture>
+                            <Image
+                                src={`/pages/${imageName}.webp`}
+                                alt={getServiceLocationAltText(service, locationData.name)}
+                                fill
+                                className="object-cover"
+                                sizes="(max-width: 1024px) 0vw, 33vw"
+                                quality={85}
+                                loading="lazy"
+                            />
                         </div>
                     </div>
                 </div>
