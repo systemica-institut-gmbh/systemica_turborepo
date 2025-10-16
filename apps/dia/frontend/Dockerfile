@@ -36,6 +36,7 @@ COPY apps/dia/frontend/src ./apps/dia/frontend/src/
 COPY apps/dia/frontend/public ./apps/dia/frontend/public/
 COPY apps/dia/frontend/*.config.* ./apps/dia/frontend/
 COPY apps/dia/frontend/tsconfig.json ./apps/dia/frontend/
+COPY apps/dia/frontend/.env.production ./apps/dia/frontend/.env.production
 
 # Build the application
 WORKDIR /app/apps/dia/frontend

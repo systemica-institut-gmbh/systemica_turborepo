@@ -36,6 +36,7 @@ COPY apps/psyomat/frontend/src ./apps/psyomat/frontend/src/
 COPY apps/psyomat/frontend/public ./apps/psyomat/frontend/public/
 COPY apps/psyomat/frontend/*.config.* ./apps/psyomat/frontend/
 COPY apps/psyomat/frontend/tsconfig.json ./apps/psyomat/frontend/
+COPY apps/psyomat/frontend/.env.production ./apps/psyomat/frontend/.env.production
 
 # Build the application
 WORKDIR /app/apps/psyomat/frontend

@@ -37,6 +37,7 @@ COPY apps/sv/frontend/src ./apps/sv/frontend/src/
 COPY apps/sv/frontend/public ./apps/sv/frontend/public/
 COPY apps/sv/frontend/*.config.* ./apps/sv/frontend/
 COPY apps/sv/frontend/tsconfig.json ./apps/sv/frontend/
+COPY apps/sv/frontend/.env.production ./apps/sv/frontend/.env.production
 
 # Build the application
 WORKDIR /app/apps/sv/frontend
