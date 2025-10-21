@@ -129,7 +129,7 @@ export function CookieBanner({ isGermany }: CookieBannerProps) {
                             <Text as="div" variant="body" className="text-white">
                                 <Text as="div" variant="medium" className="text-white">
                                     {renderText(
-                                        "Cookies ermöglichen uns beispielsweise zu merken, ob Sie bereits einmal hier waren oder Nutzungsstatistiken zu erheben.",
+                                        "Um Ihnen eine angenehmere Nutzung unserer Website zu ermöglichen und diese zu verbessern, nutzen wir Cookies. Möchten Sie diese akzeptieren?",
                                         isGermany
                                     )}
                                 </Text>
