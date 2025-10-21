@@ -49,7 +49,7 @@ export default function LocationSheet() {
                 </Button>
             </SheetTrigger>
             {isMobile ? (
-                <SheetContent className={"flex w-full flex-col bg-white p-0 shadow-lg md:hidden"}>
+                <SheetContent className={"z-[70] flex w-full flex-col bg-white p-0 shadow-lg md:hidden"}>
                     <SheetContents
                         selectedLocationId={selectedLocationId}
                         setSelectedLocationId={setSelectedLocationId}
@@ -58,7 +58,7 @@ export default function LocationSheet() {
                     />
                 </SheetContent>
             ) : (
-                <SheetContent side={"floating"} className={"flex-col bg-white p-0 shadow-lg"}>
+                <SheetContent side={"floating"} className={"z-[70] flex-col bg-white p-0 shadow-lg"}>
                     <SheetContents
                         selectedLocationId={selectedLocationId}
                         setSelectedLocationId={setSelectedLocationId}
