@@ -27,13 +27,13 @@ export const seoConfig = {
         name: "Privatpraxis für Psychotherapie - Rotter & Kolleg:innen",
         legalName: "Systemica Institut GmbH",
         description: "Private Psychotherapie als Einzel- oder Gruppentherapie. Wir unterstützten Sie bei Depression, Angst, Panik und Stress und Burnout, Schlaf- und Anpassungsstörungen sowie Trauer.",
-        telephone: "+49-731-718-862-50",
+        telephone: "0731 718 862 50",
         email: "kontakt@rotter-kollegen.de",
         locations: [
             {
                 name: "Ulm",
                 address: "Münsterplatz 40, 89077 Ulm",
-                telephone: "+49-731-718-862-50",
+                telephone: "0731 718 862 50",
                 city: "Ulm",
                 postalCode: "89077",
                 streetAddress: "Münsterplatz 40",
@@ -43,7 +43,7 @@ export const seoConfig = {
             {
                 name: "Stuttgart",
                 address: "Martin-Luther-Straße 22, 70372 Stuttgart",
-                telephone: "+49-731-718-862-50",
+                telephone: "0731 718 862 50",
                 city: "Stuttgart",
                 postalCode: "70372",
                 streetAddress: "Martin-Luther-Straße 22",
@@ -53,7 +53,7 @@ export const seoConfig = {
             {
                 name: "Karlsruhe",
                 address: "Ettlinger Str. 59, 76137 Karlsruhe",
-                telephone: "+49-731-718-862-50",
+                telephone: "0731 718 862 50",
                 city: "Karlsruhe",
                 postalCode: "76137",
                 streetAddress: "Ettlinger Str. 59",

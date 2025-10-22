@@ -34,7 +34,7 @@ const contactInfo: ContactInfo[] = [
     {
         icon: <Phone className="size-6" />,
         title: "Telefon",
-        combinedText: "Sie erreichen uns von Mo – Mi von 13:00 – 14:00 Uhr unter der +49 731 718 862 50.",
+        combinedText: "Sie erreichen uns von Mo – Mi von 13:00 – 14:00 Uhr unter der 0731 718 862 50.",
         href: "tel:+4973171886250",
     },
 ];
@@ -179,7 +179,7 @@ export default function KontaktPage() {
                 <Text variant="body">
                     Mo – Mi, 13:00 – 14:00 Uhr unter{" "}
                     <Text as="span" weight="semibold">
-                        +49 731 718 862 50
+                        0731 718 862 50
                     </Text>
                 </Text>
             );

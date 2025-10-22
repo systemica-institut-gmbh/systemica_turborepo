@@ -137,7 +137,9 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack, 
                             <Separator className={"mt-6 2xl:mt-8"} />
 
                             <div className={"mt-6 grid 2xl:mt-8"}>
-                                <h3 className={"md:text-paragraph text-primary-text font-medium"}>Kontaktaufnahme</h3>
+                                <h3 className={"md:text-paragraph text-primary-text font-medium"}>
+                                    Zentrale Kontaktaufnahme
+                                </h3>
                                 <p className="md:text-paragraph text-secondary-text">
                                     Bitte kontaktieren Sie uns mittels der digitalen Terminvereinbarung oder rufen Sie
                                     uns an.
@@ -160,11 +162,11 @@ function SheetContents({ selectedLocationId, setSelectedLocationId, handleBack, 
                                     </span>
                                 </Link>
                                 <Link
-                                    href={"tel:+49 73171886250"}
+                                    href={"tel:+4973171886250"}
                                     className={"text-secondary mt-[6px] flex items-center gap-2 hover:opacity-75"}
                                 >
                                     <Phone className={"h-5 w-5"} />
-                                    <span className={"md:text-paragraph text-secondary"}>+49 731 718 862 50</span>
+                                    <span className={"md:text-paragraph text-secondary"}>0731 718 862 50</span>
                                 </Link>
                             </div>
                         </div>

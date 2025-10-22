@@ -63,7 +63,7 @@ const seoData = createSEO({
             alternateName: "Rotter & Kolleg:innen",
             legalName: "Systemica Institut GmbH",
             url: seoConfig.siteUrl,
-            telephone: "+49 731 718 862 50",
+            telephone: "0731 718 862 50",
             email: "kontakt@rotter-kollegen.de",
             address: {
                 "@type": "PostalAddress",
@@ -104,7 +104,7 @@ const seoData = createSEO({
             vatID: "DE328932264",
             contactPoint: {
                 "@type": "ContactPoint",
-                telephone: "+49 731 718 862 50",
+                telephone: "0731 718 862 50",
                 email: "kontakt@rotter-kollegen.de",
                 contactType: "customer service",
                 availableLanguage: ["de", "en"],
@@ -117,7 +117,7 @@ const seoData = createSEO({
             name: "Rotter & Kolleg:innen",
             description: "Privatpraxis für Psychotherapie, Beratung und Coaching",
             url: seoConfig.siteUrl,
-            telephone: "+49 731 718 862 50",
+            telephone: "0731 718 862 50",
             email: "kontakt@rotter-kollegen.de",
             address: {
                 "@type": "PostalAddress",
@@ -200,7 +200,7 @@ export default function ImpressumPage() {
                                         <IconLink
                                             href="tel:+4973171886250"
                                             icon={Phone}
-                                            text="+49 731 718 862 50"
+                                            text="0731 718 862 50"
                                             color="text-secondary"
                                         />
                                         <IconLink
@@ -281,7 +281,7 @@ export default function ImpressumPage() {
                                     <IconLink
                                         href="tel:+497116744700"
                                         icon={Phone}
-                                        text="+49 711 67 44 70 0"
+                                        text="0711 67 44 70 0"
                                         color="text-secondary-text"
                                     />
                                     <IconLink

@@ -2,7 +2,7 @@ export const contactUs = [
     {
         type: "phone",
         icon: "Phone",
-        text: "+49 731 718 862 50",
+        text: "0731 718 862 50",
         href: "tel:+4973171886250",
     },
     {

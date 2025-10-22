@@ -32,7 +32,7 @@ const gridSectionsData = [
                         <IconLink
                             href="tel:+4973171886250"
                             icon={Phone}
-                            text="+49 731 718 862 50"
+                            text="0731 718 862 50"
                             color="text-secondary"
                         />
                         <IconLink
@@ -779,7 +779,7 @@ const seoData = createSEO({
                 name: "Systemica Institut GmbH",
                 alternateName: "Rotter & Kolleg:innen",
                 url: seoConfig.siteUrl,
-                telephone: "+49 731 718 862 50",
+                telephone: "0731 718 862 50",
                 email: "kontakt@rotter-kollegen.de",
                 address: {
                     "@type": "PostalAddress",

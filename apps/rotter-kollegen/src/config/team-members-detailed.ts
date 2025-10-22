@@ -8,7 +8,7 @@ const teamMembers = [
         locationId: "ulm",
         locationNavigation: "https://www.google.com/maps/place/M%C3%BCnsterplatz+40%2C+89077+Ulm",
         image: "/providers/dominik-rotter.webp",
-        telephone: "+49 731 718 862 50",
+        telephone: "0731 718 862 50",
         mail: "d.rotter@rotter-kollegen.de",
         description:
             "Psychotherapie bedeutet für mich Anderen dabei zu helfen, heilsame Erfahrungen zu machen und individuelle Freiheiten und eigene Ressourcen zu gewinnen und (wieder-) zu entdecken.",
@@ -58,7 +58,7 @@ const teamMembers = [
         locationId: "stuttgart",
         locationNavigation: "https://www.google.com/maps/place/Martin-Luther-Stra%C3%9Fe+22%2C+70372+Stuttgart",
         image: "/providers/tonino-jahn.webp",
-        telephone: "+49 731 718 862 50",
+        telephone: "0731 718 862 50",
         mail: "t.jahn@rotter-kollegen.de",
         description:
             "Psychotherapie bedeutet für mich, Menschen wertschätzend zu begegnen, diese zu begleiten, um Herausforderungen aus einer anderen Perspektive zu sehen und dabei zu unterstützen neue Lösungswege zu finden. Gleichzeitig Halt und Stabilität zu geben, bei Bedarf aus alten Routinen auszubrechen und die Möglichkeit zu eröffnen, heilsame Erfahrungen zu machen. Vorrangig mit dem Ziel (wieder-)entdeckte Ressourcen eigenständig nutzbar zu machen, um gestärkt in die Gegenwart und Zukunft gehen zu können.",
@@ -106,7 +106,7 @@ const teamMembers = [
         locationId: "karlsruhe",
         locationNavigation: "https://www.google.com/maps/place/Ettlinger+Str.+59%2C+76137+Karlsruhe",
         image: "/providers/fabian-neuchel.webp",
-        telephone: "+49 731 718 862 50",
+        telephone: "0731 718 862 50",
         mail: "f.neuchel@rotter-kollegen.de",
         description:
             "Psychotherapie bedeutet für mich Menschen zu begleiten, alternative Möglichkeitsräume und Lösungsansätze zu explorieren, in welchem Sie neue und heilsame Fühl-, Denk-, und Verhaltensmuster erfahren dürfen. Als Hilfe zur Selbsthilfe, die so kurz wie möglich und so lange wie nötig, ganz im Sinne ihres Anliegens und Auftrages, andauern wird.",
