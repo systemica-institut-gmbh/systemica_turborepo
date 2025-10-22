@@ -75,7 +75,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             {/* Primary Nav */}
             <nav
                 className={cn(
-                    "fixed top-[var(--cookie-banner-height,0px)] z-50 hidden w-full lg:flex",
+                    "fixed top-0 z-50 hidden w-full lg:flex",
                     isScrolled ? "-translate-y-full opacity-0 transition-all duration-300" : "translate-y-0 opacity-100"
                 )}
             >
@@ -108,7 +108,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             {/* Secondary Colored Navbar */}
             <nav
                 className={cn(
-                    "bg-primary text-primary-foreground fixed top-[var(--cookie-banner-height,0px)] z-50 hidden w-full -translate-y-full py-4 lg:flex",
+                    "bg-primary text-primary-foreground fixed top-0 z-50 hidden w-full -translate-y-full py-4 lg:flex",
                     isScrolled && "translate-y-0 opacity-100 transition-all duration-300"
                 )}
             >
@@ -141,10 +141,9 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             {/* Mobile Menu */}
             <div
                 className={cn(
-                    "container fixed z-50 block w-full lg:hidden",
+                    "container fixed top-0 z-50 block w-full lg:hidden",
                     isScrolled ? "-translate-y-full opacity-0 transition-all duration-300" : "translate-y-0 opacity-100"
                 )}
-                style={{ top: "var(--cookie-banner-height, 0px)" }}
             >
                 <div className={"flex items-center justify-between md:px-24"}>
                     <Link className={"bg-primary group hidden flex-shrink-0 p-4 md:block"} href={"/"}>
@@ -178,10 +177,9 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             {/* Secondary Mobile Menu */}
             <div
                 className={cn(
-                    "bg-primary text-primary-foreground container fixed z-50 block w-full -translate-y-full lg:hidden",
+                    "bg-primary text-primary-foreground container fixed top-0 z-50 block w-full -translate-y-full lg:hidden",
                     isScrolled && "translate-y-0 opacity-100 transition-all duration-300"
                 )}
-                style={{ top: "var(--cookie-banner-height, 0px)" }}
             >
                 <div className={"flex items-center justify-between md:px-24"}>
                     <Link className={"bg-primary group flex-shrink-0 py-3"} href={"/"}>
