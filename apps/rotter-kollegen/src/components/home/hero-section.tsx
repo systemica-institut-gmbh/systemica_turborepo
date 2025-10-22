@@ -23,24 +23,28 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                 </Heading>
 
                 <div className={"relative w-full place-content-end lg:max-w-[50%]"}>
-                    <picture className="block h-[20rem] w-full overflow-hidden rounded-lg md:h-[24rem] lg:h-[32rem]">
-                        {/* AVIF format for modern browsers */}
-                        <source srcSet="/home/rotter-kollegen-home.avif" type="image/avif" />
+                    {/* Fixed height container with aspect ratio to prevent CLS */}
+                    <div className="relative h-[20rem] w-full overflow-hidden rounded-lg md:h-[24rem] lg:h-[32rem]">
+                        <picture className="absolute inset-0 h-full w-full">
+                            {/* AVIF format for modern browsers */}
+                            <source srcSet="/home/rotter-kollegen-home.avif" type="image/avif" />
 
-                        {/* WebP format as fallback */}
-                        <source srcSet="/home/rotter-kollegen-home.webp" type="image/webp" />
+                            {/* WebP format as fallback */}
+                            <source srcSet="/home/rotter-kollegen-home.webp" type="image/webp" />
 
-                        {/* Next.js Image component for optimization */}
-                        <Image
-                            src="/home/rotter-kollegen-home.webp"
-                            alt="Ausstattung der privaten Praxis für Psychotherapie, Beratung und Coaching."
-                            fill
-                            className={"h-full w-full object-cover object-top md:object-left-top"}
-                            quality={75}
-                            priority={true}
-                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
-                        />
-                    </picture>
+                            {/* Next.js Image component for optimization */}
+                            <Image
+                                src="/home/rotter-kollegen-home.webp"
+                                alt="Ausstattung der privaten Praxis für Psychotherapie, Beratung und Coaching."
+                                fill
+                                className={"h-full w-full object-cover object-center"}
+                                quality={75}
+                                priority={true}
+                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
+                                fetchPriority="high"
+                            />
+                        </picture>
+                    </div>
                 </div>
             </div>
             <div className={"text-secondary-text hidden lg:block"}>

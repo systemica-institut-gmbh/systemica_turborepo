@@ -45,6 +45,20 @@ export default function RootLayout({
 }>) {
     return (
         <html lang={"de-DE"}>
+            <head>
+                {/* Critical resource hints for performance */}
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
+                {/* Preload LCP image for faster load */}
+                <link
+                    rel="preload"
+                    as="image"
+                    href="/home/rotter-kollegen-home.webp"
+                    type="image/webp"
+                    fetchPriority="high"
+                />
+            </head>
             <body
                 className={cn(
                     "bg-background antialiased",

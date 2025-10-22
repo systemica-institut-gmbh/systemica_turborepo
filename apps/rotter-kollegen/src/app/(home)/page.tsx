@@ -97,16 +97,23 @@ export default function Home() {
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
             <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
+                {/* Above the fold - loads immediately */}
                 <HeroSection animatedText={"Privatpraxis für Psychotherapie, Beratung & Coaching."} />
 
-            <Banner
-                title={bannerDetails.title}
-                description={bannerDetails.description}
-                isGermany={true}
-                buttonText={bannerDetails.buttonText}
-                buttonUrl={bannerDetails.buttonUrl}
-            />
-                <TeamWithFour teamMembers={teamMembers} />
+                {/* Below the fold - deferred rendering for better initial load */}
+                <div className="below-fold">
+                    <Banner
+                        title={bannerDetails.title}
+                        description={bannerDetails.description}
+                        isGermany={true}
+                        buttonText={bannerDetails.buttonText}
+                        buttonUrl={bannerDetails.buttonUrl}
+                    />
+                </div>
+
+                <div className="below-fold">
+                    <TeamWithFour teamMembers={teamMembers} />
+                </div>
             </div>
         </>
     );

@@ -73,8 +73,9 @@ const TeamWithFour = ({
                             <CarouselItem key={index} className={"ml-2 basis-[312px] lg:ml-0"}>
                                 <div className={"group flex flex-col"}>
                                     <Link href={`team/${member.id}`}>
-                                        <div className={"relative h-[320px] w-[312px]"}>
-                                            <picture>
+                                        {/* Fixed aspect ratio to prevent CLS */}
+                                        <div className={"relative w-[312px] overflow-hidden"} style={{ aspectRatio: "312/320" }}>
+                                            <picture className="absolute inset-0 h-full w-full">
                                                 <source
                                                     srcSet={`${getOptimizedImageSrc(member.id)}.avif`}
                                                     type="image/avif"
