@@ -436,7 +436,7 @@ export default function KontaktPage() {
                         <div className="space-y-6 text-left">
                             <div className="space-y-4">
                                 {contactInfo.map((info, index) => (
-                                    <Card key={index} className="border-0 shadow-none">
+                                    <Card key={index} className="border-0 shadow-none bg-[#F8F9FA]">
                                         <CardContent className="p-6">
                                             <div className="flex items-start gap-4">
                                                 <a
@@ -466,7 +466,7 @@ export default function KontaktPage() {
                                 ))}
 
                                 {/* Emergency Section */}
-                                <Card className="border-0 shadow-none">
+                                <Card className="border-0 shadow-none bg-[#F8F9FA]">
                                     <CardContent className="p-6">
                                         <div className="flex items-start gap-4">
                                             <div className="flex flex-shrink-0 items-start justify-start pt-1 text-[#EF3A57]">

@@ -5,8 +5,10 @@
 @layer base {
   :root {
     /* Light Mode Colors */
-    --background: 0 0% 98%; /* Very light neutral background */
+    --background: 0 0% 100%; /* White background */
     --foreground: 0 2% 15%; /* Dark neutral for text */
+
+    --footer-background: 180 3% 96%; /* #F4F5F5 - Footer grey background */
 
     --muted: 180 38% 92%; /* #E2F2F2 */
     --muted-foreground: 215 7% 47%; /* #6F7680 */
@@ -78,6 +80,8 @@
     /* Dark Mode Colors */
     --background: 0 2% 8%; /* Very dark background */
     --foreground: 331 15% 92%; /* Light pink-white text */
+
+    --footer-background: 0 2% 10%; /* Dark footer background */
 
     --muted: 0 2% 12%; /* Dark muted background */
     --muted-foreground: 0 0% 65%; /* Medium gray text */
