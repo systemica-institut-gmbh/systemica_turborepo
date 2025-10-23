@@ -415,60 +415,60 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
         <>
             {seoData?.structuredData && <JsonLd data={seoData.structuredData} />}
             <div className="relative">
-            <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
-                <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
-                    <div className="space-y-8 lg:col-span-2 lg:pr-8">
-                        <Heading level="h1" className="mb-4 text-left">
-                            {pageTitle}
-                        </Heading>
+                <div className={"grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24"}>
+                    <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
+                        <div className="space-y-8 lg:col-span-2 lg:pr-8">
+                            <Heading level="h1" className="mb-4 text-left">
+                                {pageTitle}
+                            </Heading>
 
+                            <div className={"space-y-10"}>
+                                {firstHalf.map((section, idx) => (
+                                    <Content key={idx} title={section.title} content={section.content} />
+                                ))}
+                            </div>
+                        </div>
+                        <div className="lg:col-span-1 lg:mt-0">
+                            <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
+                                <Image
+                                    src={`/pages/${imageName}.webp`}
+                                    alt={getServiceLocationAltText(service, locationData.name)}
+                                    fill
+                                    className="object-cover"
+                                    sizes="(max-width: 1024px) 0vw, 33vw"
+                                    quality={85}
+                                    loading="lazy"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    {processedData.banner && (
+                        <Banner
+                            title={processedData.banner.title}
+                            subtitle={processedData.banner.subtitle}
+                            description={processedData.banner.description}
+                            buttonText={processedData.banner.buttonText}
+                            buttonUrl={processedData.banner.buttonUrl}
+                            isGermany={false}
+                        />
+                    )}
+
+                    {secondHalf.length > 0 && (
                         <div className={"space-y-10"}>
-                            {firstHalf.map((section, idx) => (
-                                <Content key={idx} title={section.title} content={section.content} />
+                            {secondHalf.map((section, idx) => (
+                                <Content key={idx + firstHalf.length} title={section.title} content={section.content} />
                             ))}
                         </div>
-                    </div>
-                    <div className="lg:col-span-1 lg:mt-0">
-                        <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
-                            <Image
-                                src={`/pages/${imageName}.webp`}
-                                alt={getServiceLocationAltText(service, locationData.name)}
-                                fill
-                                className="object-cover"
-                                sizes="(max-width: 1024px) 0vw, 33vw"
-                                quality={85}
-                                loading="lazy"
-                            />
-                        </div>
-                    </div>
+                    )}
                 </div>
 
-                {processedData.banner && (
-                    <Banner
-                        title={processedData.banner.title}
-                        subtitle={processedData.banner.subtitle}
-                        description={processedData.banner.description}
-                        buttonText={processedData.banner.buttonText}
-                        buttonUrl={processedData.banner.buttonUrl}
-                        isGermany={true}
+                <div className="-mb-32 mt-32 md:-mb-40 md:mt-56">
+                    <FooterBanner
+                        title="Für einen Termin nutzen Sie unsere digitale Terminvereinbarung oder rufen Sie uns an."
+                        boosterKeywords={["Terminvereinbarung", "rufen"]}
                     />
-                )}
-
-                {secondHalf.length > 0 && (
-                    <div className={"space-y-10"}>
-                        {secondHalf.map((section, idx) => (
-                            <Content key={idx + firstHalf.length} title={section.title} content={section.content} />
-                        ))}
-                    </div>
-                )}
-            </div>
-
-            <div className="-mb-32 mt-32 md:-mb-40 md:mt-56">
-                <FooterBanner
-                    title="Für einen Termin nutzen Sie unsere digitale Terminvereinbarung oder rufen Sie uns an."
-                    boosterKeywords={["Terminvereinbarung", "rufen"]}
-                />
-            </div>
+                </div>
             </div>
         </>
     );

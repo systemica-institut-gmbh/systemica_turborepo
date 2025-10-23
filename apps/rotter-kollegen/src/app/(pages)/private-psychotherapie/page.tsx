@@ -244,7 +244,7 @@ export default function PrivatePsychotherapie() {
                     subtitle={"Psychotherapie, Beratung und Coaching gemeinsam gestalten"}
                     buttonText={"Zur Terminvereinbarung"}
                     buttonUrl={"/terminvereinbarung"}
-                    isGermany={true}
+                    isGermany={false}
                 />
 
                 <div className={"space-y-10"}>

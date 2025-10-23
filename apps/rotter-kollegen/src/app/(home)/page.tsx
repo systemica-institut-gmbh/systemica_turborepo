@@ -9,7 +9,7 @@ import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 const seoData = createSEO({
-    title: "Private Praxis für Psychotherapie | Rotter & Kollegen",
+    title: "Praxis für Psychotherapie - Rotter & Kolleg:innen",
     description:
         "Rotter und Kolleg:innen: Psychologische Privatpraxis ohne Wartezeit für Psychotherapie, Beratung und Coaching.",
     canonical: seoConfig.siteUrl,
