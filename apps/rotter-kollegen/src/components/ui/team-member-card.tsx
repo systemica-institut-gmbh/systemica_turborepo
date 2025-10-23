@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { Text } from "./typography";
 
 export default function TeamMemberCard({
@@ -24,27 +23,35 @@ export default function TeamMemberCard({
             <div className={"relative aspect-[3/4] overflow-hidden bg-black"}>
                 {memberId ? (
                     <picture>
-                        <source srcSet={`${getOptimizedImageSrc(memberId)}.avif`} type="image/avif" />
-                        <source srcSet={`${getOptimizedImageSrc(memberId)}.webp`} type="image/webp" />
-                        <Image
-                            src={`${getOptimizedImageSrc(memberId)}.webp`}
-                            alt={name}
-                            fill
-                            className={"object-cover"}
+                        <source
+                            type="image/avif"
+                            srcSet={`${getOptimizedImageSrc(memberId)}-w320.avif 320w,
+                                    ${getOptimizedImageSrc(memberId)}-w384.avif 384w,
+                                    ${getOptimizedImageSrc(memberId)}-w480.avif 480w,
+                                    ${getOptimizedImageSrc(memberId)}-w640.avif 640w`}
                             sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                        />
+                        <source
+                            type="image/webp"
+                            srcSet={`${getOptimizedImageSrc(memberId)}-w320.webp 320w,
+                                    ${getOptimizedImageSrc(memberId)}-w384.webp 384w,
+                                    ${getOptimizedImageSrc(memberId)}-w480.webp 480w,
+                                    ${getOptimizedImageSrc(memberId)}-w640.webp 640w`}
+                            sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                        />
+                        <img
+                            src={`${getOptimizedImageSrc(memberId)}-w384.webp`}
+                            alt={name}
+                            className="absolute inset-0 h-full w-full object-cover"
                             loading="lazy"
-                            quality={75}
                         />
                     </picture>
                 ) : (
-                    <Image
+                    <img
                         src={image}
                         alt={name}
-                        fill
-                        className={"object-cover"}
-                        sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                        className="absolute inset-0 h-full w-full object-cover"
                         loading="lazy"
-                        quality={75}
                     />
                 )}
             </div>

@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import React from "react";
 import Link from "next/link";
 
@@ -75,22 +74,30 @@ const TeamWithFour = ({
                                     <Link href={`team/${member.id}`}>
                                         {/* Fixed aspect ratio to prevent CLS */}
                                         <div className={"relative w-[312px] overflow-hidden"} style={{ aspectRatio: "312/320" }}>
-                                            <picture className="absolute inset-0 h-full w-full">
+                                            <picture>
+                                                {/* AVIF format with responsive sizes */}
                                                 <source
-                                                    srcSet={`${getOptimizedImageSrc(member.id)}.avif`}
                                                     type="image/avif"
+                                                    srcSet={`${getOptimizedImageSrc(member.id)}-w320.avif 320w,
+                                                            ${getOptimizedImageSrc(member.id)}-w384.avif 384w,
+                                                            ${getOptimizedImageSrc(member.id)}-w480.avif 480w,
+                                                            ${getOptimizedImageSrc(member.id)}-w640.avif 640w`}
+                                                    sizes="312px"
                                                 />
+                                                {/* WebP format with responsive sizes */}
                                                 <source
-                                                    srcSet={`${getOptimizedImageSrc(member.id)}.webp`}
                                                     type="image/webp"
+                                                    srcSet={`${getOptimizedImageSrc(member.id)}-w320.webp 320w,
+                                                            ${getOptimizedImageSrc(member.id)}-w384.webp 384w,
+                                                            ${getOptimizedImageSrc(member.id)}-w480.webp 480w,
+                                                            ${getOptimizedImageSrc(member.id)}-w640.webp 640w`}
+                                                    sizes="312px"
                                                 />
-                                                <Image
-                                                    src={`${getOptimizedImageSrc(member.id)}.webp`}
+                                                {/* Fallback image */}
+                                                <img
+                                                    src={`${getOptimizedImageSrc(member.id)}-w384.webp`}
                                                     alt={getMemberImageAltText(member)}
-                                                    fill
-                                                    className={"object-cover"}
-                                                    sizes="(max-width: 768px) 312px, 312px"
-                                                    quality={75}
+                                                    className="absolute inset-0 h-full w-full object-cover"
                                                     loading="lazy"
                                                 />
                                             </picture>

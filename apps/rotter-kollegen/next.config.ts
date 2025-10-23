@@ -5,7 +5,7 @@ const nextConfig = {
     images: {
         formats: ["image/avif", "image/webp"], // Modern formats
         deviceSizes: [640, 750, 828, 1080, 1200],
-        domains: ["images.unsplash.com", "picsum.photos", "www.bratschi.ch"],
+        domains: ["images.unsplash.com", "picsum.photos"],
     },
 
     // Cache static assets

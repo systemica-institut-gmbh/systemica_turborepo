@@ -2,7 +2,6 @@
 import * as React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { useState, use } from "react";
 import { ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 import { getTeamMemberById } from "@/config/team-members-detailed";
@@ -156,20 +155,28 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                                 </Link>
                             </div>
                         </div>
-                        <div
-                            className="relative hidden h-[437.5px] w-[332px] md:block xl:hidden"
-                            style={{ position: "relative" }}
-                        >
+                        <div className="relative hidden h-[437.5px] w-[332px] md:block xl:hidden">
                             <picture>
-                                <source srcSet={`${getOptimizedImageSrc(member.id)}.avif`} type="image/avif" />
-                                <source srcSet={`${getOptimizedImageSrc(member.id)}.webp`} type="image/webp" />
-                                <Image
-                                    src={`${getOptimizedImageSrc(member.id)}.webp`}
-                                    alt={getMemberImageAltText(member)}
-                                    fill
-                                    className="object-cover"
+                                <source
+                                    type="image/avif"
+                                    srcSet={`${getOptimizedImageSrc(member.id)}-w320.avif 320w,
+                                            ${getOptimizedImageSrc(member.id)}-w384.avif 384w,
+                                            ${getOptimizedImageSrc(member.id)}-w480.avif 480w,
+                                            ${getOptimizedImageSrc(member.id)}-w640.avif 640w`}
                                     sizes="437.5px"
-                                    quality={85}
+                                />
+                                <source
+                                    type="image/webp"
+                                    srcSet={`${getOptimizedImageSrc(member.id)}-w320.webp 320w,
+                                            ${getOptimizedImageSrc(member.id)}-w384.webp 384w,
+                                            ${getOptimizedImageSrc(member.id)}-w480.webp 480w,
+                                            ${getOptimizedImageSrc(member.id)}-w640.webp 640w`}
+                                    sizes="437.5px"
+                                />
+                                <img
+                                    src={`${getOptimizedImageSrc(member.id)}-w480.webp`}
+                                    alt={getMemberImageAltText(member)}
+                                    className="absolute inset-0 h-full w-full object-cover"
                                     loading="lazy"
                                 />
                             </picture>
@@ -231,18 +238,30 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                     </div>
                 </div>
                 <div className="ml-auto hidden px-4 xl:col-span-3 xl:block">
-                    <div className="relative h-[437.5px] w-[332px]" style={{ position: "relative" }}>
+                    <div className="relative h-[437.5px] w-[332px]">
                         <picture>
-                            <source srcSet={`${getOptimizedImageSrc(member.id)}.avif`} type="image/avif" />
-                            <source srcSet={`${getOptimizedImageSrc(member.id)}.webp`} type="image/webp" />
-                            <Image
-                                src={`${getOptimizedImageSrc(member.id)}.webp`}
-                                alt={getMemberImageAltText(member)}
-                                fill
-                                className="object-cover"
+                            <source
+                                type="image/avif"
+                                srcSet={`${getOptimizedImageSrc(member.id)}-w320.avif 320w,
+                                        ${getOptimizedImageSrc(member.id)}-w384.avif 384w,
+                                        ${getOptimizedImageSrc(member.id)}-w480.avif 480w,
+                                        ${getOptimizedImageSrc(member.id)}-w640.avif 640w`}
                                 sizes="437.5px"
-                                quality={85}
-                                priority
+                            />
+                            <source
+                                type="image/webp"
+                                srcSet={`${getOptimizedImageSrc(member.id)}-w320.webp 320w,
+                                        ${getOptimizedImageSrc(member.id)}-w384.webp 384w,
+                                        ${getOptimizedImageSrc(member.id)}-w480.webp 480w,
+                                        ${getOptimizedImageSrc(member.id)}-w640.webp 640w`}
+                                sizes="437.5px"
+                            />
+                            <img
+                                src={`${getOptimizedImageSrc(member.id)}-w480.webp`}
+                                alt={getMemberImageAltText(member)}
+                                className="absolute inset-0 h-full w-full object-cover"
+                                loading="eager"
+                                fetchPriority="high"
                             />
                         </picture>
                     </div>

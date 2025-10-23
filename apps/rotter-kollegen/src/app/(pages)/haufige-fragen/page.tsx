@@ -1,6 +1,5 @@
 import React from "react";
 import { Metadata } from "next";
-import Image from "next/image";
 import Content from "@/components/shared/content";
 import { Heading, Text } from "@/components/ui/typography";
 import { services } from "@/config/services";
@@ -166,15 +165,30 @@ export default function HaufigeFragen() {
                     </div>
                     <div className="lg:col-span-1 lg:mt-0">
                         <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
-                            <Image
-                                src="/pages/haufige-fragen.webp"
-                                alt="Häufige Fragen zur Psychotherapie."
-                                fill
-                                className="object-cover"
-                                sizes="(max-width: 1024px) 0vw, 33vw"
-                                quality={85}
-                                loading="lazy"
-                            />
+                            <picture>
+                                <source
+                                    type="image/avif"
+                                    srcSet="/pages/haufige-fragen-w640.avif 640w,
+                                            /pages/haufige-fragen-w768.avif 768w,
+                                            /pages/haufige-fragen-w960.avif 960w,
+                                            /pages/haufige-fragen-w1200.avif 1200w"
+                                    sizes="33vw"
+                                />
+                                <source
+                                    type="image/webp"
+                                    srcSet="/pages/haufige-fragen-w640.webp 640w,
+                                            /pages/haufige-fragen-w768.webp 768w,
+                                            /pages/haufige-fragen-w960.webp 960w,
+                                            /pages/haufige-fragen-w1200.webp 1200w"
+                                    sizes="33vw"
+                                />
+                                <img
+                                    src="/pages/haufige-fragen-w768.webp"
+                                    alt="Häufige Fragen zur Psychotherapie."
+                                    className="absolute inset-0 h-full w-full object-cover"
+                                    loading="lazy"
+                                />
+                            </picture>
                         </div>
                     </div>
                 </div>

@@ -6,8 +6,8 @@ export const teamMembers = [
         title: "Psychologischer Psychotherapeut",
         location: "Ulm",
         image: "/providers/dominik-rotter",
-        imageAvif: "/providers/dominik-rotter.avif",
-        imageWebp: "/providers/dominik-rotter.webp",
+        imageAvif: "/providers/dominik-rotter-w640.avif",
+        imageWebp: "/providers/dominik-rotter-w640.webp",
     },
     {
         id: "tonino-jahn",
@@ -16,8 +16,8 @@ export const teamMembers = [
         title: "Psychologische Psychotherapeut",
         location: "Stuttgart",
         image: "/providers/tonino-jahn",
-        imageAvif: "/providers/tonino-jahn.avif",
-        imageWebp: "/providers/tonino-jahn.webp",
+        imageAvif: "/providers/tonino-jahn-w640.avif",
+        imageWebp: "/providers/tonino-jahn-w640.webp",
     },
     {
         id: "fabian-neuchel",
@@ -26,7 +26,7 @@ export const teamMembers = [
         title: "Systemischer Experte",
         location: "Karlsruhe",
         image: "/providers/fabian-neuchel",
-        imageAvif: "/providers/fabian-neuchel.avif",
-        imageWebp: "/providers/fabian-neuchel.webp",
+        imageAvif: "/providers/fabian-neuchel-w640.avif",
+        imageWebp: "/providers/fabian-neuchel-w640.webp",
     },
 ];

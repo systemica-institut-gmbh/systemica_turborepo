@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { cn } from "@repo/utils";
 import { Heading, Text } from "../ui/typography";
 import TypewriterText from "./TypewriterText";
@@ -25,22 +24,41 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                 <div className={"relative w-full place-content-end lg:max-w-[50%]"}>
                     {/* Fixed height container with aspect ratio to prevent CLS */}
                     <div className="relative h-[20rem] w-full overflow-hidden rounded-lg md:h-[24rem] lg:h-[32rem]">
-                        <picture className="absolute inset-0 h-full w-full">
-                            {/* AVIF format for modern browsers */}
-                            <source srcSet="/home/rotter-kollegen-home.avif" type="image/avif" />
-
-                            {/* WebP format as fallback */}
-                            <source srcSet="/home/rotter-kollegen-home.webp" type="image/webp" />
-
-                            {/* Next.js Image component for optimization */}
-                            <Image
-                                src="/home/rotter-kollegen-home.webp"
-                                alt="Ausstattung der privaten Praxis für Psychotherapie, Beratung und Coaching."
-                                fill
-                                className={"h-full w-full object-cover object-center"}
-                                quality={75}
-                                priority={true}
+                        <picture>
+                            {/* AVIF format with responsive sizes for modern browsers */}
+                            <source
+                                type="image/avif"
+                                srcSet="/home/rotter-kollegen-home-w320.avif 320w,
+                                        /home/rotter-kollegen-home-w384.avif 384w,
+                                        /home/rotter-kollegen-home-w480.avif 480w,
+                                        /home/rotter-kollegen-home-w640.avif 640w,
+                                        /home/rotter-kollegen-home-w768.avif 768w,
+                                        /home/rotter-kollegen-home-w960.avif 960w,
+                                        /home/rotter-kollegen-home-w1200.avif 1200w,
+                                        /home/rotter-kollegen-home-w1600.avif 1600w"
                                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
+                            />
+
+                            {/* WebP format with responsive sizes as fallback */}
+                            <source
+                                type="image/webp"
+                                srcSet="/home/rotter-kollegen-home-w320.webp 320w,
+                                        /home/rotter-kollegen-home-w384.webp 384w,
+                                        /home/rotter-kollegen-home-w480.webp 480w,
+                                        /home/rotter-kollegen-home-w640.webp 640w,
+                                        /home/rotter-kollegen-home-w768.webp 768w,
+                                        /home/rotter-kollegen-home-w960.webp 960w,
+                                        /home/rotter-kollegen-home-w1200.webp 1200w,
+                                        /home/rotter-kollegen-home-w1600.webp 1600w"
+                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
+                            />
+
+                            {/* Fallback image */}
+                            <img
+                                src="/home/rotter-kollegen-home-w768.webp"
+                                alt="Ausstattung der privaten Praxis für Psychotherapie, Beratung und Coaching."
+                                className="absolute inset-0 h-full w-full object-cover object-center"
+                                loading="eager"
                                 fetchPriority="high"
                             />
                         </picture>

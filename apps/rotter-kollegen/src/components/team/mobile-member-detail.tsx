@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 import { Header } from "@/components/header";
 import { Logo } from "@/components/logo";
@@ -44,18 +43,32 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
                 Zurück
             </button>
 
-            <div className="relative aspect-[3/2.5] w-full" style={{ position: "relative" }}>
+            <div className="relative aspect-[3/2.5] w-full">
                 <picture>
-                    <source srcSet={`${getOptimizedImageSrc(member.id)}.avif`} type="image/avif" />
-                    <source srcSet={`${getOptimizedImageSrc(member.id)}.webp`} type="image/webp" />
-                    <Image
-                        src={`${getOptimizedImageSrc(member.id)}.webp`}
+                    <source
+                        type="image/avif"
+                        srcSet={`${getOptimizedImageSrc(member.id)}-w320.avif 320w,
+                                ${getOptimizedImageSrc(member.id)}-w384.avif 384w,
+                                ${getOptimizedImageSrc(member.id)}-w480.avif 480w,
+                                ${getOptimizedImageSrc(member.id)}-w640.avif 640w,
+                                ${getOptimizedImageSrc(member.id)}-w768.avif 768w`}
+                        sizes="100vw"
+                    />
+                    <source
+                        type="image/webp"
+                        srcSet={`${getOptimizedImageSrc(member.id)}-w320.webp 320w,
+                                ${getOptimizedImageSrc(member.id)}-w384.webp 384w,
+                                ${getOptimizedImageSrc(member.id)}-w480.webp 480w,
+                                ${getOptimizedImageSrc(member.id)}-w640.webp 640w,
+                                ${getOptimizedImageSrc(member.id)}-w768.webp 768w`}
+                        sizes="100vw"
+                    />
+                    <img
+                        src={`${getOptimizedImageSrc(member.id)}-w640.webp`}
                         alt={getMemberImageAltText(member)}
-                        fill
-                        className="rounded-lg object-cover"
-                        sizes="(max-width: 768px) 100vw, 437.5px"
-                        quality={75}
-                        priority={true}
+                        className="absolute inset-0 h-full w-full rounded-lg object-cover"
+                        loading="eager"
+                        fetchPriority="high"
                     />
                 </picture>
             </div>

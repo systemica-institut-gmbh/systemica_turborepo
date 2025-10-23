@@ -1,6 +1,5 @@
 import React from "react";
 import { Metadata } from "next";
-import Image from "next/image";
 import { Banner } from "@/components/banner";
 import { FooterBanner } from "@repo/ui-shadcnblocks/common";
 import { Heading, Text } from "@/components/ui/typography";
@@ -223,15 +222,30 @@ export default function PrivatePsychotherapie() {
                     </div>
                     <div className="lg:col-span-1 lg:mt-0">
                         <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
-                            <Image
-                                src="/pages/private-psychotherapie.webp"
-                                alt="Ausstattung einer privaten Psychotherapie Praxis."
-                                fill
-                                className="object-cover"
-                                sizes="(max-width: 1024px) 0vw, 33vw"
-                                quality={85}
-                                loading="lazy"
-                            />
+                            <picture>
+                                <source
+                                    type="image/avif"
+                                    srcSet="/pages/private-psychotherapie-w640.avif 640w,
+                                            /pages/private-psychotherapie-w768.avif 768w,
+                                            /pages/private-psychotherapie-w960.avif 960w,
+                                            /pages/private-psychotherapie-w1200.avif 1200w"
+                                    sizes="33vw"
+                                />
+                                <source
+                                    type="image/webp"
+                                    srcSet="/pages/private-psychotherapie-w640.webp 640w,
+                                            /pages/private-psychotherapie-w768.webp 768w,
+                                            /pages/private-psychotherapie-w960.webp 960w,
+                                            /pages/private-psychotherapie-w1200.webp 1200w"
+                                    sizes="33vw"
+                                />
+                                <img
+                                    src="/pages/private-psychotherapie-w768.webp"
+                                    alt="Ausstattung einer privaten Psychotherapie Praxis."
+                                    className="absolute inset-0 h-full w-full object-cover"
+                                    loading="lazy"
+                                />
+                            </picture>
                         </div>
                     </div>
                 </div>

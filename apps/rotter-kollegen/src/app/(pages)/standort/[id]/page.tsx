@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import React from "react";
 
 import { Calendar, ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
@@ -152,15 +151,33 @@ async function page({ params, searchParams }: Props) {
             </Link>
             <div className={"mt-10 grid lg:grid-cols-2"}>
                 <div className={"relative mb-8 aspect-[3/2.5] w-full md:hidden"}>
-                    <Image
-                        src={location.image}
-                        alt={location.name}
-                        fill
-                        className={"object-cover"}
-                        sizes="(max-width: 768px) 100vw, 437.5px"
-                        quality={75}
-                        priority
-                    />
+                    <picture>
+                        <source
+                            type="image/avif"
+                            srcSet={`/locations/${id}-w320.avif 320w,
+                                    /locations/${id}-w384.avif 384w,
+                                    /locations/${id}-w480.avif 480w,
+                                    /locations/${id}-w640.avif 640w,
+                                    /locations/${id}-w768.avif 768w`}
+                            sizes="100vw"
+                        />
+                        <source
+                            type="image/webp"
+                            srcSet={`/locations/${id}-w320.webp 320w,
+                                    /locations/${id}-w384.webp 384w,
+                                    /locations/${id}-w480.webp 480w,
+                                    /locations/${id}-w640.webp 640w,
+                                    /locations/${id}-w768.webp 768w`}
+                            sizes="100vw"
+                        />
+                        <img
+                            src={`/locations/${id}-w640.webp`}
+                            alt={location.name}
+                            className="absolute inset-0 h-full w-full object-cover"
+                            loading="eager"
+                            fetchPriority="high"
+                        />
+                    </picture>
                 </div>
                 <div className={"lg:col-span-1"}>
                     <Heading as="h1" level="h1">
@@ -215,15 +232,30 @@ async function page({ params, searchParams }: Props) {
                         )}
 
                         <div className={"relative hidden h-[478px] w-[520px] md:block lg:hidden"}>
-                            <Image
-                                src={location.image}
-                                alt={location.name}
-                                fill
-                                className={"object-cover"}
-                                sizes="520px"
-                                quality={85}
-                                loading="lazy"
-                            />
+                            <picture>
+                                <source
+                                    type="image/avif"
+                                    srcSet={`/locations/${id}-w480.avif 480w,
+                                            /locations/${id}-w640.avif 640w,
+                                            /locations/${id}-w768.avif 768w,
+                                            /locations/${id}-w960.avif 960w`}
+                                    sizes="520px"
+                                />
+                                <source
+                                    type="image/webp"
+                                    srcSet={`/locations/${id}-w480.webp 480w,
+                                            /locations/${id}-w640.webp 640w,
+                                            /locations/${id}-w768.webp 768w,
+                                            /locations/${id}-w960.webp 960w`}
+                                    sizes="520px"
+                                />
+                                <img
+                                    src={`/locations/${id}-w640.webp`}
+                                    alt={location.name}
+                                    className="absolute inset-0 h-full w-full object-cover"
+                                    loading="lazy"
+                                />
+                            </picture>
                         </div>
                         <div className={"md:text-paragraph flex flex-col gap-5"}>
                             <Heading level="h2">Öffnungszeiten:</Heading>
@@ -265,15 +297,30 @@ async function page({ params, searchParams }: Props) {
                 </div>
                 <div className={"ml-auto hidden px-4 lg:col-span-1 lg:block"}>
                     <div className={"relative h-[478px] w-[520px]"}>
-                        <Image
-                            src={location.image}
-                            alt={location.name}
-                            fill
-                            className={"object-cover"}
-                            sizes="520px"
-                            quality={85}
-                            loading="lazy"
-                        />
+                        <picture>
+                            <source
+                                type="image/avif"
+                                srcSet={`/locations/${id}-w480.avif 480w,
+                                        /locations/${id}-w640.avif 640w,
+                                        /locations/${id}-w768.avif 768w,
+                                        /locations/${id}-w960.avif 960w`}
+                                sizes="520px"
+                            />
+                            <source
+                                type="image/webp"
+                                srcSet={`/locations/${id}-w480.webp 480w,
+                                        /locations/${id}-w640.webp 640w,
+                                        /locations/${id}-w768.webp 768w,
+                                        /locations/${id}-w960.webp 960w`}
+                                sizes="520px"
+                            />
+                            <img
+                                src={`/locations/${id}-w640.webp`}
+                                alt={location.name}
+                                className="absolute inset-0 h-full w-full object-cover"
+                                loading="lazy"
+                            />
+                        </picture>
                     </div>
                 </div>
             </div>

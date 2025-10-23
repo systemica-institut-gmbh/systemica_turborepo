@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { cn } from "@repo/utils";
 
 interface TeamMember {
@@ -55,20 +54,24 @@ function MobileTeamSidebar({
                     )}
                 >
                     <div className="flex items-center gap-3">
-                        <div
-                            className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full"
-                            style={{ position: "relative" }}
-                        >
+                        <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full">
                             <picture>
-                                <source srcSet={`${getOptimizedImageSrc(member.id)}.avif`} type="image/avif" />
-                                <source srcSet={`${getOptimizedImageSrc(member.id)}.webp`} type="image/webp" />
-                                <Image
-                                    src={`${getOptimizedImageSrc(member.id)}.webp`}
-                                    alt={getMemberImageAltText(member)}
-                                    fill
-                                    className="object-cover"
+                                <source
+                                    type="image/avif"
+                                    srcSet={`${getOptimizedImageSrc(member.id)}-w320.avif 320w,
+                                            ${getOptimizedImageSrc(member.id)}-w384.avif 384w`}
                                     sizes="48px"
-                                    quality={70}
+                                />
+                                <source
+                                    type="image/webp"
+                                    srcSet={`${getOptimizedImageSrc(member.id)}-w320.webp 320w,
+                                            ${getOptimizedImageSrc(member.id)}-w384.webp 384w`}
+                                    sizes="48px"
+                                />
+                                <img
+                                    src={`${getOptimizedImageSrc(member.id)}-w320.webp`}
+                                    alt={getMemberImageAltText(member)}
+                                    className="absolute inset-0 h-full w-full object-cover"
                                     loading="lazy"
                                 />
                             </picture>
