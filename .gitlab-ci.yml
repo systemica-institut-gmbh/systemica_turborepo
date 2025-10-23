@@ -91,3 +91,30 @@ psyomat_pipeline:
               - apps/psyomat/frontend/**
               - apps/psyomat/frontend/**/*
         - when: never
+
+sysbehave_pipeline:
+    stage: trigger
+    trigger:
+        include:
+            - local: .gitlab/pipelines/sysbehave.yml
+        strategy: depend
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+          changes:
+              - apps/sysbehave/**
+              - apps/sysbehave/**/*
+        - when: never
+
+systemica_institut_pipeline:
+    stage: trigger
+    trigger:
+        include:
+            - local: .gitlab/pipelines/systemica-institut.yml
+        strategy: depend
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+          changes:
+              - apps/systemica-institut/**
+              - apps/systemica-institut/**/*
+        - when: never
+
