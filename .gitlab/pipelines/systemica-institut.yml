@@ -1,0 +1,81 @@
+include:
+  - local: .gitlab/pipelines/_base.yml
+
+build_systemica_institut:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/systemica-institut/**
+        - apps/systemica-institut/**/*
+  script:
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/systemica-institut:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/systemica-institut/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/systemica-institut:latest" \
+          -t "$CI_REGISTRY_IMAGE/systemica-institut:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/systemica-institut:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/systemica-institut/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/systemica-institut:$TAG" \
+          -t "$CI_REGISTRY_IMAGE/systemica-institut:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/systemica-institut:$TAG"
+    - docker push "$CI_REGISTRY_IMAGE/systemica-institut:latest"
+
+deploy_systemica_institut_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/systemica-institut/**
+        - apps/systemica-institut/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/systemica-institut/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/systemica-institut:${TAG}\"" -i deployment-patch.yaml
+    - git add deployment-patch.yaml
+    - git commit -m "staging deployment systemica-institut"
+    - git push origin main
+
+deploy_systemica_institut_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/systemica-institut/**
+        - apps/systemica-institut/**/*
+  before_script:
+    - apt-get update && apt-get install -y git curl
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/systemica-institut/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/systemica-institut:${TAG}\"" -i deployment-patch.yaml
+    - git add deployment-patch.yaml
+    - git commit -m "production deployment systemica-institut"
+    - git push origin main
