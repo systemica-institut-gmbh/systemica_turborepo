@@ -292,7 +292,7 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
             <NavigationMenuLink asChild>
                 <UnderlineLink
                     href={linkUrl}
-                    glowing={item.title == "Kontakt"}
+                    glowing={item.title == "Kontakt" || item.title === "Terminvereinbarung"}
                     underlined={isItemActive(linkUrl, currentPath)}
                 >
                     <span className={"uppercase"}>{item.title}</span>
@@ -376,7 +376,7 @@ const renderMobileMenuItem = (
         <div className={"text-paragraph uppercase"} key={item.title}>
             <UnderlineLink
                 href={item.url}
-                glowing={item.title == "Kontakt"}
+                glowing={item.title == "Kontakt" || item.title === "Terminvereinbarung"}
                 underlined={isItemActive(item.url, currentPath)}
                 onClick={onNavigate}
             >
@@ -404,7 +404,7 @@ const SubMenuLink = ({ item, onClick }: { item: MenuItem; onClick?: () => void }
     );
 };
 
-function isItemActive(itemUrl, currentPath) {
+function isItemActive(itemUrl: string, currentPath: string) {
     if (currentPath === itemUrl) return true;
 
     if (itemUrl === "/team" && currentPath.startsWith("/team/")) {
