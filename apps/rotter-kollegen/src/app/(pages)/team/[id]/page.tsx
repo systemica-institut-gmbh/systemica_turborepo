@@ -26,7 +26,7 @@ function generateSEOData(id: string) {
         return null;
     }
 
-    const title = `Unser Team:  Psychotherapeut in Stuttgart, Karlsruhe, Ulm`;
+    const title = `${member.namen} - ${member.title} in ${member.location}`;
     const description = `${member.namen} | Psychotherapie, Beratung und Coaching ohne Wartezeit bei Rotter und Kolleg:innen in Stuttgart, Karlsruhe und Ulm.`;
     const canonical = `${seoConfig.siteUrl}/team/${String(id).toLowerCase()}`;
 
