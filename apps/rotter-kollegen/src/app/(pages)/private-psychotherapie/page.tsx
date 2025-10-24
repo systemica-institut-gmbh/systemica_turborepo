@@ -229,7 +229,7 @@ export default function PrivatePsychotherapie() {
                                             /pages/private-psychotherapie-w768.avif 768w,
                                             /pages/private-psychotherapie-w960.avif 960w,
                                             /pages/private-psychotherapie-w1200.avif 1200w"
-                                    sizes="33vw"
+                                    sizes="(max-width: 1024px) 0vw, 33vw"
                                 />
                                 <source
                                     type="image/webp"
@@ -237,7 +237,7 @@ export default function PrivatePsychotherapie() {
                                             /pages/private-psychotherapie-w768.webp 768w,
                                             /pages/private-psychotherapie-w960.webp 960w,
                                             /pages/private-psychotherapie-w1200.webp 1200w"
-                                    sizes="33vw"
+                                    sizes="(max-width: 1024px) 0vw, 33vw"
                                 />
                                 <img
                                     src="/pages/private-psychotherapie-w768.webp"

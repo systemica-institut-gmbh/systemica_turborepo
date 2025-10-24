@@ -436,7 +436,7 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
                                                 /pages/${imageName}-w768.avif 768w,
                                                 /pages/${imageName}-w960.avif 960w,
                                                 /pages/${imageName}-w1200.avif 1200w`}
-                                        sizes="33vw"
+                                        sizes="(max-width: 1024px) 0vw, 33vw"
                                     />
                                     <source
                                         type="image/webp"
@@ -444,7 +444,7 @@ export default async function ServiceLocationPage({ params }: ServiceLocationPag
                                                 /pages/${imageName}-w768.webp 768w,
                                                 /pages/${imageName}-w960.webp 960w,
                                                 /pages/${imageName}-w1200.webp 1200w`}
-                                        sizes="33vw"
+                                        sizes="(max-width: 1024px) 0vw, 33vw"
                                     />
                                     <img
                                         src={`/pages/${imageName}-w768.webp`}

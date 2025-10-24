@@ -50,12 +50,18 @@ export default function RootLayout({
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
-                {/* Preload LCP image for faster load */}
+                {/* Preload LCP image for faster load - prioritize AVIF for mobile */}
                 <link
                     rel="preload"
                     as="image"
-                    href="/home/rotter-kollegen-home.webp"
-                    type="image/webp"
+                    href="/home/rotter-kollegen-home-w640.avif"
+                    type="image/avif"
+                    imageSrcSet="/home/rotter-kollegen-home-w320.avif 320w,
+                                 /home/rotter-kollegen-home-w384.avif 384w,
+                                 /home/rotter-kollegen-home-w480.avif 480w,
+                                 /home/rotter-kollegen-home-w640.avif 640w,
+                                 /home/rotter-kollegen-home-w768.avif 768w"
+                    imageSizes="(max-width: 768px) 100vw, 50vw"
                     fetchPriority="high"
                 />
             </head>

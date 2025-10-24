@@ -20,7 +20,7 @@ export class PublicAffiliationsClient implements IPublicAffiliationsClient {
 
     constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
         this.http = http ? http : window as any;
-        this.baseUrl = baseUrl ?? "https://stagingapi.systemica-institut.de";
+        this.baseUrl = baseUrl ?? "https://api.systemica-institut.de";
     }
 
     getAffiliations(pageNumber?: number | undefined, pageSize?: number | undefined, sortProperty?: string | null | undefined, sortDirection?: SortDirection | undefined, search?: string | null | undefined, ids?: number[] | null | undefined, signal?: AbortSignal): Promise<PaginatedListOfAffiliationDto> {

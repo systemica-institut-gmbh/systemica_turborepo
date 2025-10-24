@@ -53,9 +53,9 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
                             />
 
-                            {/* Fallback image */}
+                            {/* Fallback image - use smaller size for mobile-first approach */}
                             <img
-                                src="/home/rotter-kollegen-home-w768.webp"
+                                src="/home/rotter-kollegen-home-w320.webp"
                                 alt="Ausstattung der privaten Praxis für Psychotherapie, Beratung und Coaching."
                                 className="absolute inset-0 h-full w-full object-cover object-center"
                                 loading="eager"

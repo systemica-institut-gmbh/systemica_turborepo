@@ -172,7 +172,7 @@ export default function HaufigeFragen() {
                                             /pages/haufige-fragen-w768.avif 768w,
                                             /pages/haufige-fragen-w960.avif 960w,
                                             /pages/haufige-fragen-w1200.avif 1200w"
-                                    sizes="33vw"
+                                    sizes="(max-width: 1024px) 0vw, 33vw"
                                 />
                                 <source
                                     type="image/webp"
@@ -180,7 +180,7 @@ export default function HaufigeFragen() {
                                             /pages/haufige-fragen-w768.webp 768w,
                                             /pages/haufige-fragen-w960.webp 960w,
                                             /pages/haufige-fragen-w1200.webp 1200w"
-                                    sizes="33vw"
+                                    sizes="(max-width: 1024px) 0vw, 33vw"
                                 />
                                 <img
                                     src="/pages/haufige-fragen-w768.webp"
