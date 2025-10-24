@@ -158,6 +158,7 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeSpeed; /* Faster text rendering on mobile */
   }
 }
 
@@ -240,6 +241,28 @@ img {
   height: auto;
 }
 
+/* GPU acceleration for transforms and animations */
+[class*="translate"],
+[class*="scale"],
+[class*="rotate"],
+header,
+.animate-ping {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Optimize header animations for mobile */
+header nav {
+  contain: layout style;
+}
+
+/* Optimize typewriter animation */
+[class*="TypewriterText"],
+h1 span {
+  contain: layout style paint;
+}
+
 /* Reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -249,5 +272,20 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Critical mobile optimizations */
+@media (max-width: 320px) {
+  /* Reduce shadows on mobile for better performance */
+  * {
+    --shadow-2xs: none;
+    --shadow-xs: none;
+    --shadow-sm: 0px 2px 4px hsl(0 0% 0% / 0.1);
+  }
+
+  /* Simplify animations on mobile */
+  .animate-ping {
+    animation-duration: 2s;
   }
 }

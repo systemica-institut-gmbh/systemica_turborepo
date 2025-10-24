@@ -57,6 +57,8 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                             <img
                                 src="/home/rotter-kollegen-home-w320.webp"
                                 alt="Ausstattung der privaten Praxis für Psychotherapie, Beratung und Coaching."
+                                width="640"
+                                height="427"
                                 className="absolute inset-0 h-full w-full object-cover object-center"
                                 loading="eager"
                                 fetchPriority="high"

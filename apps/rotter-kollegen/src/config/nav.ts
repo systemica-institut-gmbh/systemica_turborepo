@@ -78,6 +78,7 @@ export const administrativeSection = {
         { name: "Impressum", href: "/impressum" },
         { name: "Allgemeine Behandlungsbedingungen", href: "/allgemeine-behandlungsbedingungen" },
         { name: "Datenschutz", href: "/datenschutz" },
+        { name: "Häufige Fragen", href: "/haufige-fragen" },
     ],
 };
 
@@ -86,5 +87,5 @@ export const navigationLinks = [
     { title: "Private Psychotherapie", url: "/private-psychotherapie" },
     { title: "Terminvereinbarung", url: "/terminvereinbarung" },
     { title: "Kosten", url: "/kosten" },
-    { title: "Häufige Fragen", url: "/haufige-fragen" },
+    { title: "Standorte", url: "/standorte" },
 ];
