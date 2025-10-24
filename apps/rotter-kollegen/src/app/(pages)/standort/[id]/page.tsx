@@ -205,6 +205,43 @@ async function page({ params, searchParams }: Props) {
                             </Link>
                         </div>
 
+                        <div className={"md:text-paragraph flex flex-col gap-5"}>
+                            <Heading level="h2">Kontaktdaten</Heading>
+                            <ul className={"space-y-3"}>
+                                {contactUs.map((item, index) => {
+                                    const IconComponent = LucideIcons[item.icon];
+                                    return (
+                                        <li key={index} className={"text-secondary flex items-center space-x-2"}>
+                                            <IconComponent className={"h-5 w-5"} />
+
+                                            <Link
+                                                href={item.href}
+                                                className={"text-secondary text-md md:text-paragraph hover:opacity-75"}
+                                            >
+                                                <Text variant="body" className="text-secondary">
+                                                    {item.text}
+                                                </Text>
+                                            </Link>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+
+                        <div className={"md:text-paragraph flex flex-col gap-5"}>
+                            <Heading level="h2">Öffnungszeiten:</Heading>
+                            <ul className={"text-secondary-text grid gap-x-7 sm:w-1/2"}>
+                                {openingHours.map((item, index) => (
+                                    <li key={index} className={"flex items-center justify-between py-2"}>
+                                        <Text variant="body" weight="medium" className={"text-primary-text"}>
+                                            {item.day}
+                                        </Text>
+                                        <Text variant="body">{item.hours}</Text>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
                         {locationSpecificContent && (
                             <>
                                 <div className={"md:text-paragraph flex flex-col gap-5"}>
@@ -256,42 +293,6 @@ async function page({ params, searchParams }: Props) {
                                     loading="lazy"
                                 />
                             </picture>
-                        </div>
-                        <div className={"md:text-paragraph flex flex-col gap-5"}>
-                            <Heading level="h2">Öffnungszeiten:</Heading>
-                            <ul className={"text-secondary-text grid gap-x-7 sm:w-1/2"}>
-                                {openingHours.map((item, index) => (
-                                    <li key={index} className={"flex items-center justify-between py-2"}>
-                                        <Text variant="body" weight="medium" className={"text-primary-text"}>
-                                            {item.day}
-                                        </Text>
-                                        <Text variant="body">{item.hours}</Text>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        <div className={"md:text-paragraph flex flex-col gap-5"}>
-                            <Heading level="h2">Kontaktdaten</Heading>
-                            <ul className={"space-y-3"}>
-                                {contactUs.map((item, index) => {
-                                    const IconComponent = LucideIcons[item.icon];
-                                    return (
-                                        <li key={index} className={"text-secondary flex items-center space-x-2"}>
-                                            <IconComponent className={"h-5 w-5"} />
-
-                                            <Link
-                                                href={item.href}
-                                                className={"text-secondary text-md md:text-paragraph hover:opacity-75"}
-                                            >
-                                                <Text variant="body" className="text-secondary">
-                                                    {item.text}
-                                                </Text>
-                                            </Link>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
                         </div>
                     </div>
                 </div>

@@ -100,7 +100,7 @@ const SectionContent = ({
 }) => {
     return (
         <div className={cn("mb-8 last:mb-0", className)}>
-            <h3 className={"mb-4 font-semibold tracking-[-0.32px]"}>{renderText(section.title, isGermany)}</h3>{" "}
+            <h3 className={"mb-4 font-semibold tracking-[-0.32px] text-primary-text"}>{renderText(section.title, isGermany)}</h3>{" "}
             {/* Wrap title */}
             <ul className={"space-y-4 tracking-[-0.32px] md:space-y-3"}>
                 {section.links.map((link, i) => (
@@ -127,7 +127,7 @@ const UnderlineLink = ({
     isGermany?: boolean;
 }) => {
     return (
-        <Link href={href} className={"underline-offset-4 transition-all duration-300 hover:underline"}>
+        <Link href={href} className={"underline-offset-4 transition-all duration-300 hover:underline text-muted-foreground"}>
             {renderText(children, isGermany)}
         </Link>
     );
