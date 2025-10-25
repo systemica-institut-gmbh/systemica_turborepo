@@ -36,7 +36,7 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                                         /home/rotter-kollegen-home-w960.avif 960w,
                                         /home/rotter-kollegen-home-w1200.avif 1200w,
                                         /home/rotter-kollegen-home-w1600.avif 1600w"
-                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"
                             />
 
                             {/* WebP format with responsive sizes as fallback */}
@@ -50,12 +50,18 @@ export default function HeroSection({ animatedText }: { animatedText: string }) 
                                         /home/rotter-kollegen-home-w960.webp 960w,
                                         /home/rotter-kollegen-home-w1200.webp 1200w,
                                         /home/rotter-kollegen-home-w1600.webp 1600w"
-                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"
                             />
 
                             {/* Fallback image - use smaller size for mobile-first approach */}
                             <img
-                                src="/home/rotter-kollegen-home-w320.webp"
+                                src="/home/rotter-kollegen-home-w640.webp"
+                                srcSet="/home/rotter-kollegen-home-w320.webp 320w,
+                                        /home/rotter-kollegen-home-w384.webp 384w,
+                                        /home/rotter-kollegen-home-w480.webp 480w,
+                                        /home/rotter-kollegen-home-w640.webp 640w,
+                                        /home/rotter-kollegen-home-w768.webp 768w"
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"
                                 alt="Ausstattung der privaten Praxis für Psychotherapie, Beratung und Coaching."
                                 width="640"
                                 height="427"

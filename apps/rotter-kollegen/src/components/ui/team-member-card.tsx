@@ -41,7 +41,14 @@ export default function TeamMemberCard({
                         />
                         <img
                             src={`${getOptimizedImageSrc(memberId)}-w384.webp`}
+                            srcSet={`${getOptimizedImageSrc(memberId)}-w320.webp 320w,
+                                    ${getOptimizedImageSrc(memberId)}-w384.webp 384w,
+                                    ${getOptimizedImageSrc(memberId)}-w480.webp 480w,
+                                    ${getOptimizedImageSrc(memberId)}-w640.webp 640w`}
+                            sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
                             alt={name}
+                            width="384"
+                            height="512"
                             className="absolute inset-0 h-full w-full object-cover"
                             loading="lazy"
                         />

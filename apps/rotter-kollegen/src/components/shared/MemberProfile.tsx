@@ -105,6 +105,10 @@ const TeamMemberProfile: React.FC<TeamMemberProfileProps> = ({
                         <Image
                             src={imageUrl}
                             alt={name}
+                            width={320}
+                            height={384}
+                            sizes="(max-width: 768px) 100vw, 320px"
+                            quality={85}
                             className={"h-96 w-80 rounded-lg border border-gray-300 object-cover shadow-md"}
                         />
                     )}

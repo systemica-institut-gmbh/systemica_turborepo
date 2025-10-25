@@ -65,7 +65,15 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
                     />
                     <img
                         src={`${getOptimizedImageSrc(member.id)}-w640.webp`}
+                        srcSet={`${getOptimizedImageSrc(member.id)}-w320.webp 320w,
+                                ${getOptimizedImageSrc(member.id)}-w384.webp 384w,
+                                ${getOptimizedImageSrc(member.id)}-w480.webp 480w,
+                                ${getOptimizedImageSrc(member.id)}-w640.webp 640w,
+                                ${getOptimizedImageSrc(member.id)}-w768.webp 768w`}
+                        sizes="100vw"
                         alt={getMemberImageAltText(member)}
+                        width="640"
+                        height="533"
                         className="absolute inset-0 h-full w-full rounded-lg object-cover"
                         loading="eager"
                         fetchPriority="high"
