@@ -12,6 +12,7 @@ export default function NotFound() {
                 <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
                     <div className="space-y-8 lg:col-span-2 lg:pr-8">
                         {/* Error Heading */}
+                        {/* add the 404 page  */}
                         <Heading level="h1" className="mb-6">
                             Fehler
                         </Heading>
