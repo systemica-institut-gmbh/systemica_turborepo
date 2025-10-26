@@ -26,10 +26,12 @@ build_docs_backend:
         echo "OP_CONNECT_HOST, OP_CONNECT_TOKEN, SYSTEMICA_VAULT_ID, and docs backend item ID must be set."
         exit 1
       fi
-    - curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
+    - |
+      curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
         "${OP_CONNECT_HOST}/v1/vaults/${SYSTEMICA_VAULT_ID}/items/${BACKEND_ITEM_ID}" \
         -o secret.json
-    - jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/docs/backend/.env.production
+    - |
+      jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/docs/backend/.env.production
     - |
       if [ ! -s apps/docs/backend/.env.production ]; then
         echo "Failed to populate Docs backend env from item ${BACKEND_ITEM_ID}"
@@ -84,10 +86,12 @@ build_docs_frontend:
         echo "OP_CONNECT_HOST, OP_CONNECT_TOKEN, SYSTEMICA_VAULT_ID, and docs frontend item ID must be set."
         exit 1
       fi
-    - curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
+    - |
+      curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
         "${OP_CONNECT_HOST}/v1/vaults/${SYSTEMICA_VAULT_ID}/items/${FRONTEND_ITEM_ID}" \
         -o secret.json
-    - jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/docs/frontend/.env.production
+    - |
+      jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/docs/frontend/.env.production
     - |
       if [ ! -s apps/docs/frontend/.env.production ]; then
         echo "Failed to populate Docs frontend env from item ${FRONTEND_ITEM_ID}"
