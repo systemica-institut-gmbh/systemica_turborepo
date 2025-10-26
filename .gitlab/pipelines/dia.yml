@@ -26,10 +26,12 @@ build_dia_backend:
         echo "OP_CONNECT_HOST, OP_CONNECT_TOKEN, SYSTEMICA_VAULT_ID, and dia backend item ID must be set."
         exit 1
       fi
-    - curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
+    - |
+      curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
         "${OP_CONNECT_HOST}/v1/vaults/${SYSTEMICA_VAULT_ID}/items/${BACKEND_ITEM_ID}" \
         -o secret.json
-    - jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/dia/backend/.env.production
+    - |
+      jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/dia/backend/.env.production
     - |
       if [ ! -s apps/dia/backend/.env.production ]; then
         echo "Failed to populate Dia backend env from item ${BACKEND_ITEM_ID}"
@@ -84,16 +86,17 @@ build_dia_frontend:
         echo "OP_CONNECT_HOST, OP_CONNECT_TOKEN, SYSTEMICA_VAULT_ID, and dia frontend item ID must be set."
         exit 1
       fi
-    - curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
+    - |
+      curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
         "${OP_CONNECT_HOST}/v1/vaults/${SYSTEMICA_VAULT_ID}/items/${FRONTEND_ITEM_ID}" \
         -o secret.json
-    - jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/dia/frontend/.env.production
+    - |
+      jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/dia/frontend/.env.production
     - |
       if [ ! -s apps/dia/frontend/.env.production ]; then
         echo "Failed to populate Dia frontend env from item ${FRONTEND_ITEM_ID}"
         exit 1
       fi
-    - apk add --no-cache jq
     - APP_VERSION=$(jq -r '.version' apps/dia/frontend/package.json)
     - echo "Building dia-frontend v${APP_VERSION}"
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
