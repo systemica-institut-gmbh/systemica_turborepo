@@ -8,18 +8,36 @@ build_psyomat_backend:
       changes:
         - apps/psyomat/backend/package.json
   script:
-    - apk add --no-cache jq
+    - |
+      case "$CI_COMMIT_BRANCH" in
+        staging)
+          BACKEND_ITEM_ID="$PSYOMAT_BACKEND_STAGING_ITEM_ID"
+          ;;
+        production)
+          BACKEND_ITEM_ID="$PSYOMAT_BACKEND_PRODUCTION_ITEM_ID"
+          ;;
+        *)
+          echo "Unsupported branch '$CI_COMMIT_BRANCH' for psyomat-backend"
+          exit 1
+          ;;
+      esac
+    - |
+      if [ -z "$OP_CONNECT_HOST" ] || [ -z "$OP_CONNECT_TOKEN" ] || [ -z "$SYSTEMICA_VAULT_ID" ] || [ -z "$BACKEND_ITEM_ID" ]; then
+        echo "OP_CONNECT_HOST, OP_CONNECT_TOKEN, SYSTEMICA_VAULT_ID, and psyomat backend item ID must be set."
+        exit 1
+      fi
+    - curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
+        "${OP_CONNECT_HOST}/v1/vaults/${SYSTEMICA_VAULT_ID}/items/${BACKEND_ITEM_ID}" \
+        -o secret.json
+    - jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/psyomat/backend/.env.production
+    - |
+      if [ ! -s apps/psyomat/backend/.env.production ]; then
+        echo "Failed to populate Psyomat backend env from item ${BACKEND_ITEM_ID}"
+        exit 1
+      fi
     - APP_VERSION=$(jq -r '.version' apps/psyomat/backend/package.json)
     - echo "Building psyomat-backend v${APP_VERSION}"
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
-    - |
-      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
-        test -n "$PSYOMAT_BACKEND_ENV_PRODUCTION" || (echo "PSYOMAT_BACKEND_ENV_PRODUCTION variable is required" && exit 1)
-        printf "%s" "$PSYOMAT_BACKEND_ENV_PRODUCTION" > apps/psyomat/backend/.env.production
-      else
-        test -n "$PSYOMAT_BACKEND_ENV_STAGING" || (echo "PSYOMAT_BACKEND_ENV_STAGING variable is required" && exit 1)
-        printf "%s" "$PSYOMAT_BACKEND_ENV_STAGING" > apps/psyomat/backend/.env.production
-      fi
     - |
       if docker pull "$CI_REGISTRY_IMAGE/psyomat-backend:latest"; then
         echo "Latest image found. Using it as a cache source."
@@ -39,7 +57,7 @@ build_psyomat_backend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/psyomat-backend:${APP_VERSION}"
     - docker push "$CI_REGISTRY_IMAGE/psyomat-backend:latest"
-    - rm -f apps/psyomat/backend/.env.production
+    - rm -f apps/psyomat/backend/.env.production secret.json
 
 build_psyomat_frontend:
   stage: build
@@ -48,18 +66,36 @@ build_psyomat_frontend:
       changes:
         - apps/psyomat/frontend/package.json
   script:
-    - apk add --no-cache jq
+    - |
+      case "$CI_COMMIT_BRANCH" in
+        staging)
+          FRONTEND_ITEM_ID="$PSYOMAT_FRONTEND_STAGING_ITEM_ID"
+          ;;
+        production)
+          FRONTEND_ITEM_ID="$PSYOMAT_FRONTEND_PRODUCTION_ITEM_ID"
+          ;;
+        *)
+          echo "Unsupported branch '$CI_COMMIT_BRANCH' for psyomat-frontend"
+          exit 1
+          ;;
+      esac
+    - |
+      if [ -z "$OP_CONNECT_HOST" ] || [ -z "$OP_CONNECT_TOKEN" ] || [ -z "$SYSTEMICA_VAULT_ID" ] || [ -z "$FRONTEND_ITEM_ID" ]; then
+        echo "OP_CONNECT_HOST, OP_CONNECT_TOKEN, SYSTEMICA_VAULT_ID, and psyomat frontend item ID must be set."
+        exit 1
+      fi
+    - curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
+        "${OP_CONNECT_HOST}/v1/vaults/${SYSTEMICA_VAULT_ID}/items/${FRONTEND_ITEM_ID}" \
+        -o secret.json
+    - jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/psyomat/frontend/.env.production
+    - |
+      if [ ! -s apps/psyomat/frontend/.env.production ]; then
+        echo "Failed to populate Psyomat frontend env from item ${FRONTEND_ITEM_ID}"
+        exit 1
+      fi
     - APP_VERSION=$(jq -r '.version' apps/psyomat/frontend/package.json)
     - echo "Building psyomat-frontend v${APP_VERSION}"
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
-    - |
-      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
-        test -n "$PSYOMAT_FRONTEND_ENV_PRODUCTION" || (echo "PSYOMAT_FRONTEND_ENV_PRODUCTION variable is required" && exit 1)
-        printf "%s" "$PSYOMAT_FRONTEND_ENV_PRODUCTION" > apps/psyomat/frontend/.env.production
-      else
-        test -n "$PSYOMAT_FRONTEND_ENV_STAGING" || (echo "PSYOMAT_FRONTEND_ENV_STAGING variable is required" && exit 1)
-        printf "%s" "$PSYOMAT_FRONTEND_ENV_STAGING" > apps/psyomat/frontend/.env.production
-      fi
     - |
       if docker pull "$CI_REGISTRY_IMAGE/psyomat-frontend:latest"; then
         echo "Latest image found. Using it as a cache source."
@@ -79,7 +115,7 @@ build_psyomat_frontend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/psyomat-frontend:${APP_VERSION}"
     - docker push "$CI_REGISTRY_IMAGE/psyomat-frontend:latest"
-    - rm -f apps/psyomat/frontend/.env.production
+    - rm -f apps/psyomat/frontend/.env.production secret.json
 
 deploy_psyomat_backend_staging:
   stage: deploy
