@@ -56,69 +56,81 @@ export default function StandortePage() {
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
             <div className="grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24">
                 {/* Hero Section */}
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-                    <div className="space-y-8">
-                        <Heading level="h1" className="mb-4 text-left">
-                            Standorte
-                        </Heading>
+                <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
+                    <div className="space-y-8 lg:col-span-2 lg:pr-8">
+                        <div className="grid grid-cols-1 lg:grid-cols-2">
+                            <div className="lg:col-span-1">
+                                <Heading level="h1" className="mb-4 text-left">
+                                    Standorte
+                                </Heading>
 
-                        <div className="space-y-6">
-                            <Text variant="body">
-                                Unsere Standorte sind modern, ruhig und auf Diskretion ausgelegt. Alle Praxen liegen
-                                zentral und sind sehr gut mit dem ÖPNV erreichbar. Bei Anreise mit dem PKW empfehlen wir
-                                Ihnen die umliegenden Parkhäuser.
-                            </Text>
+                                <div className="space-y-6">
+                                    <Text variant="body">
+                                        Unsere Standorte sind modern, ruhig und auf Diskretion ausgelegt. Alle Praxen liegen
+                                        zentral und sind sehr gut mit dem ÖPNV erreichbar. Bei Anreise mit dem PKW empfehlen wir
+                                        Ihnen die umliegenden Parkhäuser.
+                                    </Text>
 
-                            <Text variant="body">
-                                Für die erste Kontaktaufnahme nutzen Sie bitte unsere{" "}
-                                <Link href="/terminvereinbarung" className="text-primary hover:underline">
-                                    Terminvereinbarung
-                                </Link>
-                                . Die Terminvergabe erfolgt standortübergreifend – so erhalten Sie zeitnah den passenden
-                                Termin an Ihrem Wunschstandort.
-                            </Text>
+                                    <Text variant="body">
+                                        Für die erste Kontaktaufnahme nutzen Sie bitte unsere{" "}
+                                        <Link href="/terminvereinbarung" className="text-primary hover:underline">
+                                            Terminvereinbarung
+                                        </Link>
+                                        . Die Terminvergabe erfolgt standortübergreifend – so erhalten Sie zeitnah den passenden
+                                        Termin an Ihrem Wunschstandort.
+                                    </Text>
 
-                            <Text variant="body">
-                                Auf Wunsch bieten wir auch die Möglichkeit zu Videosprechstunden an.
-                            </Text>
+                                    <Text variant="body">
+                                        Auf Wunsch bieten wir auch die Möglichkeit zu Videosprechstunden an.
+                                    </Text>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
-                        <picture>
-                            <source
-                                type="image/avif"
-                                srcSet="/pages/standorte-w640.avif 640w,
-                                        /pages/standorte-w768.avif 768w,
-                                        /pages/standorte-w960.avif 960w,
-                                        /pages/standorte-w1200.avif 1200w"
-                                sizes="(max-width: 1024px) 0vw, 50vw"
-                            />
-                            <source
-                                type="image/webp"
-                                srcSet="/pages/standorte-w640.webp 640w,
-                                        /pages/standorte-w768.webp 768w,
-                                        /pages/standorte-w960.webp 960w,
-                                        /pages/standorte-w1200.webp 1200w"
-                                sizes="(max-width: 1024px) 0vw, 50vw"
-                            />
-                            <img
-                                src="/pages/standorte-w768.webp"
-                                alt="Standorte von Rotter & Kolleg:innen"
-                                className="absolute inset-0 h-full w-full object-cover"
-                                loading="lazy"
-                            />
-                        </picture>
+                    <div className="lg:col-span-1 lg:mt-0">
+                        <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
+                            <picture>
+                                <source
+                                    type="image/avif"
+                                    srcSet="/pages/standorte-w640.avif 640w,
+                                            /pages/standorte-w768.avif 768w,
+                                            /pages/standorte-w960.avif 960w,
+                                            /pages/standorte-w1200.avif 1200w"
+                                    sizes="(max-width: 1024px) 0vw, 33vw"
+                                />
+                                <source
+                                    type="image/webp"
+                                    srcSet="/pages/standorte-w640.webp 640w,
+                                            /pages/standorte-w768.webp 768w,
+                                            /pages/standorte-w960.webp 960w,
+                                            /pages/standorte-w1200.webp 1200w"
+                                    sizes="(max-width: 1024px) 0vw, 33vw"
+                                />
+                                <img
+                                    src="/pages/standorte-w768.webp"
+                                    alt="Standorte von Rotter & Kolleg:innen"
+                                    className="absolute inset-0 h-full w-full object-cover"
+                                    loading="lazy"
+                                />
+                            </picture>
+                        </div>
                     </div>
                 </div>
 
                 {/* Locations Section */}
                 <div className="space-y-10">
-                    <Heading level="h2">Zu den Standorten</Heading>
-                    <Text variant="body" className="text-secondary-text">
-                        Entdecken Sie Details zur Anfahrt, sowie standortbezogenenen Angeboten, Behandlungsschwerpunkte
-                        und Öffnungszeiten.
-                    </Text>
+                    <div className="grid grid-cols-1 lg:grid-cols-3">
+                        <div className="lg:col-span-1">
+                            <Heading level="h2" className="mb-4">
+                                Zu den Standorten
+                            </Heading>
+                            <Text variant="body" className="text-secondary-text">
+                                Entdecken Sie Details zur Anfahrt, sowie standortbezogenenen Angeboten,
+                                Behandlungsschwerpunkte und Öffnungszeiten.
+                            </Text>
+                        </div>
+                    </div>
 
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                         {locationsData.map((location) => (
@@ -147,13 +159,19 @@ export default function StandortePage() {
 
                 {/* General Information Section */}
                 <div className="space-y-10">
-                    <Heading level="h2">Allgemeine Informationen</Heading>
-                    <Text variant="body" className="text-secondary-text">
-                        Rotter & Kolleg:innen, eine Marke der Systemica Institut GmbH, steht als Privatambulanz für
-                        Psychotherapie, Beratung und Coaching zur Verfügung.
-                    </Text>
+                    <div className="grid grid-cols-1 lg:grid-cols-3">
+                        <div className="lg:col-span-1">
+                            <Heading level="h2" className="mb-4">
+                                Allgemeine Informationen
+                            </Heading>
+                            <Text variant="body" className="text-secondary-text">
+                                Rotter & Kolleg:innen, eine Marke der Systemica Institut GmbH, steht als Privatambulanz
+                                für Psychotherapie, Beratung und Coaching zur Verfügung.
+                            </Text>
+                        </div>
+                    </div>
 
-                    <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                         {/* Zentrale Postanschrift */}
                         <div className="space-y-6">
                             <Heading level="h3">Zentrale Postanschrift</Heading>

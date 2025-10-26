@@ -72,6 +72,7 @@ export default function RootLayout({
                     inter.variable,
                     "font-sans font-normal"
                 )}
+                suppressHydrationWarning
             >
                 <Header menu={navigationLinks} logo={<Logo />} logo2={<Logo2 />} logo3={<Logo3 />} />
                 {/* 

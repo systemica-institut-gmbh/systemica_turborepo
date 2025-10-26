@@ -3,7 +3,6 @@ const nextConfig = {
     compress: true, // Enable compression
 
     // Performance optimizations
-    optimizeFonts: true,
     poweredByHeader: false,
 
     // Compiler optimizations

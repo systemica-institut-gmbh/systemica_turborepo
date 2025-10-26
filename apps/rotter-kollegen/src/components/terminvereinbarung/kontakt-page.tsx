@@ -112,56 +112,59 @@ export default function KontaktPage() {
             return;
         }
         setIsSubmitting(true);
-
-        // Create email body with form data
-        const emailBody = `Terminanfrage - Neue Kontaktanfrage
-
-    Persönliche Daten:
-    - Vorname: ${formData.vorname}
-    - Nachname: ${formData.nachname}
-    - Telefon: ${formData.telefon}
-    - E-Mail: ${formData.email}
-
-    Anfrage Details:
-    - Kostenträger: ${formData.kostentraeger}
-    - Gewünschter Standort: ${formData.standort}
-
-    ${
-        formData.nachricht
-            ? `Nachricht:
-    ${formData.nachricht}`
-            : ""
-    }
-
-    ---`;
-
-        // Create mailto URL with location-based subject
-        const subject = encodeURIComponent(`Kontaktanfrage für ${formData.standort}`);
-        const body = encodeURIComponent(emailBody);
-        const mailtoUrl = `mailto:kontakt@rotter-kollegen.de?subject=${subject}&body=${body}`;
+        setSubmitStatus("idle");
 
         try {
-            // Open default email client
-            window.location.href = mailtoUrl;
-        } catch (error) {
-            console.error("Error opening mailto link:", error);
-        }
-
-        // Clear form after a short delay to allow mailto to trigger
-        setTimeout(() => {
-            setFormData({
-                vorname: "",
-                nachname: "",
-                telefon: "",
-                email: "",
-                kostentraeger: "",
-                standort: "",
-                leistung: "",
-                nachricht: "",
+            // Send email via API
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData),
             });
-            setErrors({});
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                setSubmitStatus("success");
+                // Clear form on success
+                setFormData({
+                    vorname: "",
+                    nachname: "",
+                    telefon: "",
+                    email: "",
+                    kostentraeger: "",
+                    standort: "",
+                    leistung: "",
+                    nachricht: "",
+                });
+                setErrors({});
+
+                // Reset success message after 5 seconds
+                setTimeout(() => {
+                    setSubmitStatus("idle");
+                }, 5000);
+            } else {
+                setSubmitStatus("error");
+                console.error("Error sending email:", data.message);
+
+                // Reset error message after 5 seconds
+                setTimeout(() => {
+                    setSubmitStatus("idle");
+                }, 5000);
+            }
+        } catch (error) {
+            setSubmitStatus("error");
+            console.error("Error sending email:", error);
+
+            // Reset error message after 5 seconds
+            setTimeout(() => {
+                setSubmitStatus("idle");
+            }, 5000);
+        } finally {
             setIsSubmitting(false);
-        }, 1000);
+        }
     };
 
     const renderContactText = (info: ContactInfo) => {
@@ -403,18 +406,49 @@ export default function KontaktPage() {
                                     >
                                         {isSubmitting ? (
                                             <div className="flex items-center gap-4">
-                                                <div className="h-4 w-4 animate-spin border-2 border-current border-t-transparent" />
-                                                <span>E-MAIL WIRD GEÖFFNET...</span>
+                                                <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                                                <span>WIRD GESENDET...</span>
                                             </div>
                                         ) : (
                                             "JETZT KONTAKT AUFNEHMEN"
                                         )}
                                     </Button>
 
+                                    {/* Success/Error Messages */}
+                                    {submitStatus === "success" && (
+                                        <div
+                                            className="rounded-md bg-green-50 p-4 text-green-800"
+                                            role="alert"
+                                            aria-live="polite"
+                                        >
+                                            <Text variant="body" className="text-green-800">
+                                                Vielen Dank für Ihre Nachricht! Wir haben Ihre Terminanfrage erhalten und
+                                                werden uns zeitnah bei Ihnen melden.
+                                            </Text>
+                                        </div>
+                                    )}
+
+                                    {submitStatus === "error" && (
+                                        <div
+                                            className="rounded-md bg-red-50 p-4 text-red-800"
+                                            role="alert"
+                                            aria-live="polite"
+                                        >
+                                            <Text variant="body" className="text-red-800">
+                                                Es gab ein Problem beim Versenden Ihrer Nachricht. Bitte versuchen Sie es
+                                                erneut oder kontaktieren Sie uns direkt per E-Mail oder Telefon.
+                                            </Text>
+                                        </div>
+                                    )}
+
                                     <div id="submit-status" className="sr-only" aria-live="polite">
                                         {isSubmitting
-                                            ? "E-Mail Programm wird geöffnet"
-                                            : "Formular bereit zum Absenden"}
+                                            ? "E-Mail wird versendet"
+                                            : submitStatus === "success"
+                                              ? "E-Mail erfolgreich versendet"
+                                              : submitStatus === "error"
+                                                ? "Fehler beim Versenden der E-Mail"
+                                                : "Formular bereit zum Absenden"}
                                     </div>
 
                                     {/* Additional Content Section */}
