@@ -63,6 +63,7 @@ RUN pnpm install --production --ignore-scripts --filter dia-frontend...
 # Copy built application
 COPY --from=builder /app/apps/dia/frontend/.next ./apps/dia/frontend/.next/
 COPY --from=builder /app/apps/dia/frontend/public ./apps/dia/frontend/public/
+COPY --from=builder /app/apps/dia/frontend/.env.production ./apps/dia/frontend/.env.production
 
 # Set working directory
 WORKDIR /app/apps/dia/frontend

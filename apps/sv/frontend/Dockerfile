@@ -64,6 +64,7 @@ RUN pnpm install --production --ignore-scripts --filter sv-frontend...
 # Copy built application
 COPY --from=builder /app/apps/sv/frontend/.next ./apps/sv/frontend/.next/
 COPY --from=builder /app/apps/sv/frontend/public ./apps/sv/frontend/public/
+COPY --from=builder /app/apps/sv/frontend/.env.production ./apps/sv/frontend/.env.production
 
 # Set working directory
 WORKDIR /app/apps/sv/frontend
