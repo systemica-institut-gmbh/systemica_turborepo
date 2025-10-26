@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Source_Serif_4 } from "next/font/google";
+import PlausibleProvider from "next-plausible";
 
 import { cn } from "@repo/utils";
 
@@ -74,20 +75,28 @@ export default function RootLayout({
                 )}
                 suppressHydrationWarning
             >
-                <Header menu={navigationLinks} logo={<Logo />} logo2={<Logo2 />} logo3={<Logo3 />} />
-                {/* 
-                Updated spacing to account for fixed header:
-                - Mobile: pt-24 (96px) - accounts for mobile header height
-                - Desktop: lg:pt-32 (128px) - accounts for desktop header height
-                Using padding-top instead of margin-top for more reliable spacing
-                */}
-                <div className={"container"} style={{ paddingTop: "var(--content-padding-top, 128px)" }}>
-                    {children}
-                </div>
-                <div className={"mt-32 md:mt-40"}>
-                    <Footer contentSections={contentSections} administrativeSection={administrativeSection} />
-                    <LocationSheet />
-                </div>
+                <PlausibleProvider
+                    domain="rotter-kollegen.de"
+                    customDomain="https://plausible.rrfo.de"
+                    scriptProps={{
+                        src: "https://plausible.rrfo.de/js/script.file-downloads.hash.outbound-links.pageview-props.tagged-events.js",
+                    }}
+                >
+                    <Header menu={navigationLinks} logo={<Logo />} logo2={<Logo2 />} logo3={<Logo3 />} />
+                    {/*
+                    Updated spacing to account for fixed header:
+                    - Mobile: pt-24 (96px) - accounts for mobile header height
+                    - Desktop: lg:pt-32 (128px) - accounts for desktop header height
+                    Using padding-top instead of margin-top for more reliable spacing
+                    */}
+                    <div className={"container"} style={{ paddingTop: "var(--content-padding-top, 128px)" }}>
+                        {children}
+                    </div>
+                    <div className={"mt-32 md:mt-40"}>
+                        <Footer contentSections={contentSections} administrativeSection={administrativeSection} />
+                        <LocationSheet />
+                    </div>
+                </PlausibleProvider>
             </body>
         </html>
     );
