@@ -5,7 +5,6 @@ variables:
   DOCKER_TLS_CERTDIR: ""
   DOCKER_DRIVER: overlay2
   DOCKER_BUILDKIT: 1
-  TAG: "$CI_COMMIT_SHORT_SHA"
 
 services:
   - name: docker:dind
