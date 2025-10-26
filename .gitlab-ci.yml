@@ -15,8 +15,7 @@ rotter_kollegen_pipeline:
     rules:
         - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
           changes:
-              - apps/rotter-kollegen/**
-              - apps/rotter-kollegen/**/*
+              - apps/rotter-kollegen/package.json
         - when: never
 
 systemica_ambulanz_pipeline:
@@ -28,8 +27,7 @@ systemica_ambulanz_pipeline:
     rules:
         - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
           changes:
-              - apps/systemica-ambulanz/**
-              - apps/systemica-ambulanz/**/*
+              - apps/systemica-ambulanz/package.json
         - when: never
 
 docs_pipeline:
@@ -41,10 +39,8 @@ docs_pipeline:
     rules:
         - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
           changes:
-              - apps/docs/backend/**
-              - apps/docs/backend/**/*
-              - apps/docs/frontend/**
-              - apps/docs/frontend/**/*
+              - apps/docs/backend/package.json
+              - apps/docs/frontend/package.json
         - when: never
 
 dia_pipeline:
@@ -56,10 +52,8 @@ dia_pipeline:
     rules:
         - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
           changes:
-              - apps/dia/backend/**
-              - apps/dia/backend/**/*
-              - apps/dia/frontend/**
-              - apps/dia/frontend/**/*
+              - apps/dia/backend/package.json
+              - apps/dia/frontend/package.json
         - when: never
 
 sv_pipeline:
@@ -71,10 +65,8 @@ sv_pipeline:
     rules:
         - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
           changes:
-              - apps/sv/backend/**
-              - apps/sv/backend/**/*
-              - apps/sv/frontend/**
-              - apps/sv/frontend/**/*
+              - apps/sv/backend/package.json
+              - apps/sv/frontend/package.json
         - when: never
 
 psyomat_pipeline:
@@ -86,10 +78,8 @@ psyomat_pipeline:
     rules:
         - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
           changes:
-              - apps/psyomat/backend/**
-              - apps/psyomat/backend/**/*
-              - apps/psyomat/frontend/**
-              - apps/psyomat/frontend/**/*
+              - apps/psyomat/backend/package.json
+              - apps/psyomat/frontend/package.json
         - when: never
 
 sysbehave_pipeline:
@@ -101,8 +91,7 @@ sysbehave_pipeline:
     rules:
         - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
           changes:
-              - apps/sysbehave/**
-              - apps/sysbehave/**/*
+              - apps/sysbehave/package.json
         - when: never
 
 systemica_institut_pipeline:
@@ -114,7 +103,5 @@ systemica_institut_pipeline:
     rules:
         - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
           changes:
-              - apps/systemica-institut/**
-              - apps/systemica-institut/**/*
+              - apps/systemica-institut/package.json
         - when: never
-
