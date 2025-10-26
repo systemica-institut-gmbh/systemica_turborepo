@@ -49,6 +49,7 @@ const seoData = createSEO({
 });
 
 export const metadata = seoData.metadata;
+// this is the Standorte page
 
 export default function StandortePage() {
     return (
