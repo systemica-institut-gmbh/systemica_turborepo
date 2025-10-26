@@ -66,18 +66,18 @@ export default function StandortePage() {
 
                                 <div className="space-y-6">
                                     <Text variant="body">
-                                        Unsere Standorte sind modern, ruhig und auf Diskretion ausgelegt. Alle Praxen liegen
-                                        zentral und sind sehr gut mit dem ÖPNV erreichbar. Bei Anreise mit dem PKW empfehlen wir
-                                        Ihnen die umliegenden Parkhäuser.
+                                        Unsere Standorte sind modern, ruhig und auf Diskretion ausgelegt. Alle Praxen
+                                        liegen zentral und sind sehr gut mit dem ÖPNV erreichbar. Bei Anreise mit dem
+                                        PKW empfehlen wir Ihnen die umliegenden Parkhäuser.
                                     </Text>
 
                                     <Text variant="body">
                                         Für die erste Kontaktaufnahme nutzen Sie bitte unsere{" "}
-                                        <Link href="/terminvereinbarung" className="text-primary hover:underline">
+                                        <Link href="/terminvereinbarung" className="text-secondary hover:underline">
                                             Terminvereinbarung
                                         </Link>
-                                        . Die Terminvergabe erfolgt standortübergreifend – so erhalten Sie zeitnah den passenden
-                                        Termin an Ihrem Wunschstandort.
+                                        . Die Terminvergabe erfolgt standortübergreifend – so erhalten Sie zeitnah den
+                                        passenden Termin an Ihrem Wunschstandort.
                                     </Text>
 
                                     <Text variant="body">
@@ -208,7 +208,7 @@ export default function StandortePage() {
                                     className="text-primary flex items-center gap-2 hover:opacity-70"
                                 >
                                     <Calendar className="h-5 w-5" />
-                                    <Text variant="body" className="text-primary">
+                                    <Text variant="body" className="text-secondary">
                                         Termin anfragen
                                     </Text>
                                 </Link>
@@ -217,7 +217,7 @@ export default function StandortePage() {
                                     className="text-primary flex items-center gap-2 hover:opacity-70"
                                 >
                                     <Mail className="h-5 w-5" />
-                                    <Text variant="body" className="text-primary">
+                                    <Text variant="body" className="text-secondary">
                                         kontakt@rotter-kollegen.de
                                     </Text>
                                 </Link>
@@ -226,7 +226,7 @@ export default function StandortePage() {
                                     className="text-primary flex items-center gap-2 hover:opacity-70"
                                 >
                                     <Phone className="h-5 w-5" />
-                                    <Text variant="body" className="text-primary">
+                                    <Text variant="body" className="text-secondary">
                                         0731 718 862 50
                                     </Text>
                                 </Link>
