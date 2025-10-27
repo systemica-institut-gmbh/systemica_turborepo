@@ -139,7 +139,7 @@ export default function StandortePage() {
                                 <Heading level="h3" className="text-primary-text">
                                     Rotter & Kolleg:innen in {location.name}
                                 </Heading>
-                                <div className="space-y-2">
+                                <div className="space-y-1">
                                     {location.address.map((line, index) => (
                                         <Text key={index} variant="body" className="text-secondary-text">
                                             {line}
@@ -176,7 +176,7 @@ export default function StandortePage() {
                         {/* Zentrale Postanschrift */}
                         <div className="space-y-6">
                             <Heading level="h3">Zentrale Postanschrift</Heading>
-                            <div className="space-y-2">
+                            <div className="space-y-1">
                                 <Text variant="body" className="text-secondary-text">
                                     Rotter & Kollegen
                                 </Text>
@@ -208,7 +208,7 @@ export default function StandortePage() {
                                     href="/terminvereinbarung"
                                     className="text-primary flex items-center gap-2 hover:opacity-70"
                                 >
-                                    <Calendar className="h-5 w-5" />
+                                    <Calendar className="text-secondary h-5 w-5" />
                                     <Text variant="body" className="text-secondary">
                                         Termin anfragen
                                     </Text>
@@ -217,7 +217,7 @@ export default function StandortePage() {
                                     href="mailto:kontakt@rotter-kollegen.de"
                                     className="text-primary flex items-center gap-2 hover:opacity-70"
                                 >
-                                    <Mail className="h-5 w-5" />
+                                    <Mail className="text-secondary h-5 w-5" />
                                     <Text variant="body" className="text-secondary">
                                         kontakt@rotter-kollegen.de
                                     </Text>
@@ -226,7 +226,7 @@ export default function StandortePage() {
                                     href="tel:+4973171886250"
                                     className="text-primary flex items-center gap-2 hover:opacity-70"
                                 >
-                                    <Phone className="h-5 w-5" />
+                                    <Phone className="text-secondary h-5 w-5" />
                                     <Text variant="body" className="text-secondary">
                                         0731 718 862 50
                                     </Text>

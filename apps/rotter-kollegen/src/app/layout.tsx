@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Source_Serif_4 } from "next/font/google";
 import PlausibleProvider from "next-plausible";
 
 import { cn } from "@repo/utils";
@@ -14,6 +13,7 @@ import "../styles/globals.css";
 import LocationSheet from "@/components/widget/location-sheet";
 import { Logo3 } from "@/components/logo3";
 import { seoConfig } from "@/config/seo";
+import { sourceSerif } from "@/fonts/sourceserif";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -24,14 +24,6 @@ const inter = Inter({
     adjustFontFallback: true,
 });
 
-const sourceserif = Source_Serif_4({
-    subsets: ["latin"],
-    variable: "--font-source-serif",
-    weight: ["300", "400", "500", "600", "700"],
-    display: "swap",
-    preload: true,
-    adjustFontFallback: true,
-});
 
 export const metadata: Metadata = {
     metadataBase: new URL(seoConfig.siteUrl),
@@ -47,10 +39,6 @@ export default function RootLayout({
     return (
         <html lang={"de-DE"}>
             <head>
-                {/* Critical resource hints for performance */}
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
                 {/* Preload LCP image for faster load - prioritize AVIF for mobile */}
                 <link
                     rel="preload"
@@ -69,7 +57,7 @@ export default function RootLayout({
             <body
                 className={cn(
                     "bg-background antialiased",
-                    sourceserif.variable,
+                    sourceSerif.variable,
                     inter.variable,
                     "font-sans font-normal"
                 )}
