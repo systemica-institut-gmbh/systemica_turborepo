@@ -1,6 +1,6 @@
 {
   "name": "psyomat-backend",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",

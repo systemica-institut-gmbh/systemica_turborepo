@@ -27,6 +27,7 @@ RUN pnpm install
 
 # Set PATH globally for all subsequent stages
 ENV PATH="/app/node_modules/.bin:$PATH"
+COPY apps/sv/frontend/.env.production ./apps/sv/frontend/.env.production
 
 # ===== Builder Stage =====
 FROM deps AS builder
@@ -37,7 +38,6 @@ COPY apps/sv/frontend/src ./apps/sv/frontend/src/
 COPY apps/sv/frontend/public ./apps/sv/frontend/public/
 COPY apps/sv/frontend/*.config.* ./apps/sv/frontend/
 COPY apps/sv/frontend/tsconfig.json ./apps/sv/frontend/
-COPY apps/sv/frontend/.env.production ./apps/sv/frontend/.env.production
 
 # Build the application
 WORKDIR /app/apps/sv/frontend
@@ -64,7 +64,7 @@ RUN pnpm install --production --ignore-scripts --filter sv-frontend...
 # Copy built application
 COPY --from=builder /app/apps/sv/frontend/.next ./apps/sv/frontend/.next/
 COPY --from=builder /app/apps/sv/frontend/public ./apps/sv/frontend/public/
-COPY --from=builder /app/apps/sv/frontend/.env.production ./apps/sv/frontend/.env.production
+COPY --from=deps /app/apps/sv/frontend/.env.production ./apps/sv/frontend/.env.production
 
 # Set working directory
 WORKDIR /app/apps/sv/frontend
