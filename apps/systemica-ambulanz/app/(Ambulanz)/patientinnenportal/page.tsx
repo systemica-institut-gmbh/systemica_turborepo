@@ -11,7 +11,9 @@ export const metadata: Metadata = {
 const Patientinnenportal = () => {
   return (
     <div className='bg-[#fff] grid gap-2'>
-      <systemica-patient-onboarding />
+      <section className='max-w-6xl w-full py-14 mx-auto'>
+        <systemica-patient-onboarding className='w-full' />
+      </section>
     </div>
   );
 };
