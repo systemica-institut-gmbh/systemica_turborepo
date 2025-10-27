@@ -1,7 +1,12 @@
 /* FullCalendar CSS imports removed - will be loaded via CDN or local files */
 
-:host {
+.systemica-availability-picker {
   display: block;
+
+  table tr td,
+  table tr th {
+    width: unset;
+  }
 
   .fc {
     --fc-border-color: transparent;

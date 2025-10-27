@@ -27,6 +27,7 @@ RUN pnpm install
 
 # Set PATH globally for all subsequent stages
 ENV PATH="/app/node_modules/.bin:$PATH"
+COPY apps/docs/frontend/.env.production ./apps/docs/frontend/.env.production
 
 # ===== Builder Stage =====
 FROM deps AS builder
@@ -36,7 +37,6 @@ COPY apps/docs/frontend/src ./apps/docs/frontend/src/
 COPY apps/docs/frontend/public ./apps/docs/frontend/public/
 COPY apps/docs/frontend/*.config.* ./apps/docs/frontend/
 COPY apps/docs/frontend/tsconfig.json ./apps/docs/frontend/
-COPY apps/docs/frontend/.env.production ./apps/docs/frontend/.env.production
 
 # Build the application
 WORKDIR /app/apps/docs/frontend
@@ -63,7 +63,7 @@ RUN pnpm install --production --ignore-scripts --filter docs-frontend...
 # Copy built application
 COPY --from=builder /app/apps/docs/frontend/.next ./apps/docs/frontend/.next/
 COPY --from=builder /app/apps/docs/frontend/public ./apps/docs/frontend/public/
-COPY --from=builder /app/apps/docs/frontend/.env.production ./apps/docs/frontend/.env.production
+COPY --from=deps /app/apps/docs/frontend/.env.production ./apps/docs/frontend/.env.production
 
 # Set working directory
 WORKDIR /app/apps/docs/frontend
