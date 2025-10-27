@@ -97,7 +97,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         else if (filePath.startsWith("collection/assets/")) {
             packagePath = path.join(basePath, "packages/systemica-components/dist", filePath);
         } else if (filePath.startsWith("assets/")) {
-            packagePath = path.join(basePath, "packages/systemica-components/dist/collection", filePath);
+            packagePath = path.join(basePath, "packages/systemica-components/dist/components", filePath);
         }
 
         if (!fs.existsSync(packagePath)) {

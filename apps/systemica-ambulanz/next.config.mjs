@@ -13,8 +13,8 @@ const nextConfig = {
                 destination: "/api/systemica-components/:path*",
             },
             {
-                source: "/assets/icons/:path*",
-                destination: "/api/systemica-components/assets/icons/:path*",
+                source: "/assets/:path*",
+                destination: "/api/systemica-components/assets/:path*",
             },
         ];
     },
