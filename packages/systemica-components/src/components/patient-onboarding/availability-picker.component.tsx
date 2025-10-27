@@ -9,7 +9,7 @@ import { getWeekDates } from '../../utils/utils';
 @Component({
   tag: 'systemica-availability-picker',
   styleUrl: 'availability-picker.styles.scss',
-  shadow: true
+  shadow: false
 })
 export class AvailabilityPicker {
 
