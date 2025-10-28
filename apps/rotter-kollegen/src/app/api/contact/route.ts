@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-// SMTP Configuration
+// SMTP Configuration - read from environment variables at runtime
 const SMTP_CONFIG = {
-    host: "stalwart.rrfo.de",
-    port: 465,
-    secure: true, // true for 465, false for other ports
+    host: process.env.SMTP_HOST || "stalwart.rrfo.de",
+    port: parseInt(process.env.SMTP_PORT || "465", 10),
+    secure: process.env.SMTP_SECURE === "true", // true for 465, false for other ports
     auth: {
-        user: "email-configuration@psyomat.de",
-        pass: "LBi@Jue9_8-NjFvexmuJ@PpBR",
+        user: process.env.SMTP_USER || "email-configuration@psyomat.de",
+        pass: process.env.SMTP_PASSWORD || "",
     },
 };
 
@@ -45,8 +45,8 @@ ${nachricht}`
 
         // Send email
         await transporter.sendMail({
-            from: "email-configuration@psyomat.de",
-            to: "kontakt@rotter-kollegen.de",
+            from: process.env.SMTP_FROM_EMAIL || "email-configuration@psyomat.de",
+            to: process.env.SMTP_TO_EMAIL || "kontakt@rotter-kollegen.de",
             subject: emailSubject,
             text: emailBody,
         });

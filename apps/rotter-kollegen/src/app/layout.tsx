@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import PlausibleProvider from "next-plausible";
+import Script from "next/script";
 
 import { cn } from "@repo/utils";
 
@@ -14,6 +14,7 @@ import LocationSheet from "@/components/widget/location-sheet";
 import { Logo3 } from "@/components/logo3";
 import { seoConfig } from "@/config/seo";
 import { sourceSerif } from "@/fonts/sourceserif";
+import { AnalyticsProvider } from "@/components/providers/analytics-provider";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -53,6 +54,7 @@ export default function RootLayout({
                     imageSizes="(max-width: 768px) 100vw, 50vw"
                     fetchPriority="high"
                 />
+                <Script src="/env" strategy="beforeInteractive" />
             </head>
             <body
                 className={cn(
@@ -63,13 +65,7 @@ export default function RootLayout({
                 )}
                 suppressHydrationWarning
             >
-                <PlausibleProvider
-                    domain="rotter-kollegen.de"
-                    customDomain="https://plausible.rrfo.de"
-                    scriptProps={{
-                        src: "https://plausible.rrfo.de/js/script.file-downloads.hash.outbound-links.pageview-props.tagged-events.js",
-                    }}
-                >
+                <AnalyticsProvider>
                     <Header menu={navigationLinks} logo={<Logo />} logo2={<Logo2 />} logo3={<Logo3 />} />
                     {/*
                     Updated spacing to account for fixed header:
@@ -84,7 +80,7 @@ export default function RootLayout({
                         <Footer contentSections={contentSections} administrativeSection={administrativeSection} />
                         <LocationSheet />
                     </div>
-                </PlausibleProvider>
+                </AnalyticsProvider>
             </body>
         </html>
     );

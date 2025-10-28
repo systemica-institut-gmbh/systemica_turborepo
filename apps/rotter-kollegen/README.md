@@ -47,6 +47,23 @@ src/
 - Node.js ^20+ (or v22.1.0+)
 - pnpm 9.0.0+
 
+### Environment Setup
+
+1. **Copy the example environment file**:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Configure environment variables**:
+   - Open `.env` and update values as needed
+   - **IMPORTANT**: Never commit `.env` file to git (already in .gitignore)
+   - For production, set environment variables in your deployment platform
+
+3. **Environment variables are loaded at runtime** (not build-time):
+   - Server-side: Variables read from `process.env` at request time
+   - Client-side: Variables exposed via `/env` endpoint (loaded before app initialization)
+   - This allows the same Docker image to be promoted from staging to production
+
 ### Commands
 ```bash
 pnpm dev              # Start dev server (port 3000)
