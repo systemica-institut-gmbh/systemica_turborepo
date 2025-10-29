@@ -32,7 +32,7 @@ const HeroSection = ({
                     <div
                         className={`${
                             page === "about" ? "items-end" : "items-center"
-                        } bg-image-bg h-30 flex w-full items-center justify-center`}
+                        } bg-image-bg-dark h-30 flex w-full items-center justify-center`}
                     >
                         <Image
                             src={imageSrc}
@@ -49,7 +49,7 @@ const HeroSection = ({
                 <div
                     className={`${
                         page === "about" ? "items-end" : "items-center"
-                    } bg-image-bg xs:h-20 2xl:h-45 hidden w-full sm:flex sm:h-20 md:h-32`}
+                    } bg-image-bg-dark xs:h-20 2xl:h-45 hidden w-full sm:flex sm:h-20 md:h-32`}
                 >
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="flex justify-center">

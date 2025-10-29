@@ -247,11 +247,8 @@ export default function PsychotherapyPage() {
                     Symptomatik, sowie Ihrem persönlichen Anliegen und Ihrer Zielsetzungen.
                 </Paragraph>
                 <Paragraph>
-                    Alle psychotherapeutischen Sitzungen dauern ca. 50min und unterliegen selbstredend der{" "}
-                    <StyledLink href="/familientherapie" className="underline">
-                        therapeutischen
-                    </StyledLink>{" "}
-                    Schweigepflicht.
+                    Alle psychotherapeutischen Sitzungen dauern ca. 50min und unterliegen selbstredend der
+                    therapeutischen Schweigepflicht.
                 </Paragraph>
                 <Paragraph>
                     Bitte nehmen Sie zur Kenntnis, dass ich gesetzlich krankenversicherte Patient:innen nicht zu Lasten
