@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const psychotherapieausbildungStuttgartMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Psychotherapieausbildung Stuttgart - Systemisch-integrative Ausbildung | Systemica Institut",
     description:
         "Sie möchten in Stuttgart eine systemisch-integrative Psychotherapieausbildung beginnen? Systemica bietet die Ausbildung in Psychologischer Psychotherapie für Erwachsene und Kinder- und Jugendlichenpsychotherapie an.",

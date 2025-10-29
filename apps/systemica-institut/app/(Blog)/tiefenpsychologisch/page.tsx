@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const tiefenpsychologischMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Tiefenpsychologisch - Bedeutung & therapeutische Ansätze | Systemica Institut",
     description:
         "Was bedeutet tiefenpsychologisch? Erfahren Sie alles über tiefenpsychologische Arbeitsweisen, Interventionen und die historische Entwicklung von Freud bis heute.",

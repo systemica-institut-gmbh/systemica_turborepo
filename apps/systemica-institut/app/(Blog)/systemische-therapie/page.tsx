@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const systemischeTherapieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemische Therapie - Ressourcenorientierte Psychotherapie | Systemica Institut",
     description:
         "Systemische Therapie ist ein konsequent ressourcenorientiert- und lösungsorientiertes wissenschaftlich anerkanntes psychotherapeutisches Verfahren. Erfahren Sie alles über Methoden, Menschenbild und Unterschiede zu anderen Verfahren.",

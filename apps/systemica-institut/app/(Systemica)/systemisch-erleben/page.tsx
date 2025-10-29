@@ -13,7 +13,7 @@ import SectionFooter from "@/components/custom/SectionFooter";
 import CarouselCustomCard from "@/components/custom/carousel/CarouselCustomCard";
 import Link from "next/link";
 
-export const systemischErlebenMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemisch Erleben - Videobeiträge und Einblicke | Systemica Institut",
     description:
         "Videobeiträge geben Einblicke in unsere systemische Denk- und Arbeitsweise. Infoveranstaltungen, Fachvorträge und Praktikumsmöglichkeiten am Systemica Institut.",

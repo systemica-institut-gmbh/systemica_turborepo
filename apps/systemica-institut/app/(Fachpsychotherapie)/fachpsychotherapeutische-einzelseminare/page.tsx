@@ -7,7 +7,7 @@ import { gridSectionsData, heroSection } from "./data";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 import Patientinnenportal from "@/app/veranstaltungen/page";
 
-export const fachpsychotherapeutischeEinzelseminareMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Fachpsychotherapeutische Einzelseminare - Externe Teilnehmer | Systemica Institut",
     description:
         "Theorie und Selbsterfahrung für externe Teilnehmer:innen anderer und kooperierender Weiterbildungsstätten. Systemisch-integrative Seminare bei Systemica.",

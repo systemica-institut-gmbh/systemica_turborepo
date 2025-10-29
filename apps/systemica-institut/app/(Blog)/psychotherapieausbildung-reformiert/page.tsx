@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const psychotherapieausbildungReformiertMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Psychotherapieausbildung Reformiert - Neues Psychotherapeutengesetz | Systemica Institut",
     description:
         "Am 26.09.2019 hat der Bundestag die Reform des Psychotherapeut:innengesetzes verabschiedet. Erfahren Sie alles über die Reform der Psychotherapieausbildung und was sich ändert.",

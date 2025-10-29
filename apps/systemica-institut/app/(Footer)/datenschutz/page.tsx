@@ -6,7 +6,7 @@ import Heading from "@/components/custom/Heading";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 import { gridSectionsData } from "./data";
 
-export const datenschutzMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Datenschutzerklärung | Systemica Institut - DSGVO konform",
     description:
         "Datenschutzerklärung der Systemica Institut GmbH. Umgang mit personenbezogenen Daten bei psychotherapeutischer Aus- und Weiterbildung, SysApp, Docs und Meta Plattformen.",

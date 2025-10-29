@@ -18,7 +18,7 @@ import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import PagePopup from "./PagePopup";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const fachpsychotherapieFuerKinderUndJugendlicheMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Fachpsychotherapie für Kinder und Jugendliche | Systemica Institut",
     description:
         "Systemisch-integrative fachpsychotherapeutische Weiterbildung für Kinder und Jugendliche. Geplante Weiterbildung in Voll- und Teilzeit bei Systemica.",

@@ -13,7 +13,7 @@ import PositionCard from "./PositionCard";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import CustomCarousel from "@/components/custom/carousel";
 
-export const karriereMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Karriere bei Systemica | Jobs Psychotherapie Ulm Stuttgart Karlsruhe",
     description:
         "Arbeiten bei Systemica Institut: Offene Stellen für Psychotherapeuten, psychotherapeutischen Fachdienst und Initiativbewerbungen in Ulm, Stuttgart & Karlsruhe. Flexible Arbeitszeiten, flache Hierarchien, Home-Office.",

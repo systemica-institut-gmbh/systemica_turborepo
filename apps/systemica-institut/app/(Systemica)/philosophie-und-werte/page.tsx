@@ -10,7 +10,7 @@ import Heading from "@/components/custom/Heading";
 import ContactForm from "@/components/custom/ContactForm";
 import CustomCarousel from "@/components/custom/carousel";
 
-export const philosophieUndWerteMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Philosophie und Werte - Systemica Institut",
     description:
         "Werte formen Menschen. Bei Systemica richten wir unser Handeln an Kernwerten aus: Offenheit, dialogorientierte Lehre, Diversität, Transparenz und Fairness.",

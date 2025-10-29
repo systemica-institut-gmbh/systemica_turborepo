@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const psychotherapieausbildungKarlsruheMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Psychotherapieausbildung Karlsruhe - Systemisch-integrative Ausbildung | Systemica Institut",
     description:
         "Sie möchten in Karlsruhe eine systemisch-integrative Psychotherapieausbildung machen? Systemica ist ein staatlich anerkanntes Ausbildungsinstitut für Psychologische Psychotherapie und Kinder- und Jugendlichenpsychotherapie.",

@@ -9,7 +9,7 @@ import MainBlueSection from "@/components/custom/MainBlueSection";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const kooperationBeiExternerWeiterbildungsstaetteMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Kooperation bei externer Weiterbildungsstätte - Systemica Institut",
     description:
         "Kooperation mit Systemica als koordinierendes Weiterbildungsinstitut. Alle Bestandteile der fachpsychotherapeutischen Weiterbildung aus einer Hand.",

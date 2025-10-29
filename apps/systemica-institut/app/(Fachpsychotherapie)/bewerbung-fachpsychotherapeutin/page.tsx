@@ -9,7 +9,7 @@ import checkmarkIcon from "@/public/images/icons/checkmark.svg";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const bewerbungFachpsychotherapeutinMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Bewerbung Fachpsychotherapeut:in - Systemica Institut",
     description:
         "Ihre Bewerbung zur Fachpsychotherapeut:in ist ganzjährig möglich. Systemisch-integrative Weiterbildung mit fairer Vergütung und unterstützendem Team bei Systemica.",

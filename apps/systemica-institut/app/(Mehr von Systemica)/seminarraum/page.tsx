@@ -10,7 +10,7 @@ import seminarRoomImg from "@/public/images/photos/seminar-room.png";
 import checkmarkIcon from "@/public/images/icons/checkmark.svg";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 
-export const seminarraumMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Seminarraum Ulm mieten | Tagungsraum Söflingen mit moderner Technik",
     description:
         "Seminarraum Ulm in Söflingen mieten: 95 qm Tagungsraum mit Beamer, WLAN, Küche. Flexible Bestuhlung für 8-24 Personen. Nähe Fluss Blau, kostenfreie Parkplätze. Ab 100€ für 5 Stunden.",

@@ -10,7 +10,7 @@ import Heading from "@/components/custom/Heading";
 import therapyDuoChairsImg from "@/public/images/photos/therapy-duo-chairs.png";
 import MenuCTA from "@/components/header/menuCta";
 
-export const systemischePsychotherapieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemische Psychotherapie - Ausbildung und Weiterbildung | Systemica",
     description:
         "Systemische Psychotherapie Ausbildung: Approbationsausbildung und Fachpsychotherapeutische Weiterbildung in Psychologischer Psychotherapie sowie Kinder- und Jugendlichentherapie.",

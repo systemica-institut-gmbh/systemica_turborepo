@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const einheitlicheGebuehrenordnungMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Einheitliche Gebührenordnung - Modernes Vergütungssystem | Systemica Institut",
     description:
         "Die Wissenschaftliche Kommission für ein modernes Vergütungssystem (KOMV) entwickelt Reformvorschläge für die ärztlichen Vergütungssysteme EBM und GOÄ. Erfahren Sie mehr über die geplanten Änderungen.",

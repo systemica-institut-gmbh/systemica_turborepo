@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const weiterbildungPsychotherapieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Weiterbildung Psychotherapie - Für alle Berufsgruppen | Systemica Institut",
     description:
         "Weiterbildung Psychotherapie für Psychologen, Pädagogen und Ärzte. Systemica bietet qualifizierte Aus- und Weiterbildung in systemischer Therapie für verschiedene Berufsgruppen.",

@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const fachpsychotherapieWeiterbildungMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Fachpsychotherapie Weiterbildung - Was ist Fachpsychotherapie? | Systemica Institut",
     description:
         "Fachpsychotherapie bezeichnet die Erbringung psychotherapeutischer Leistungen nach bestandener fachpsychotherapeutischer Weiterbildung. Erfahren Sie alles über Gebiete, Bereiche und Ablauf der Weiterbildung.",

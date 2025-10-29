@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const analytischePsychotherapieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Analytische Psychotherapie - Unterschiede zur Tiefenpsychologie | Systemica Institut",
     description:
         "Analytische Psychotherapie ist eine Anwendungsform der Psychoanalyse mit eigenen Zielkriterien. Erfahren Sie die Unterschiede zur tiefenpsychologisch fundierten Therapie, Krankheitsbilder und Ablauf.",

@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const weiterbildungAlsPsychotherapeutMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Weiterbildung als Psychotherapeut - Altes vs. Neues Recht | Systemica Institut",
     description:
         "Weiterbildung als Psychotherapeut: Unterschiede zwischen altem und neuem Recht. Ausbildung zur Psychologischen Psychotherapie vs. Fachpsychotherapie Weiterbildung.",

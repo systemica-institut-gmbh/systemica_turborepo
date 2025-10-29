@@ -6,7 +6,7 @@ import MainSection from "@/components/custom/MainSection";
 import { heroSection } from "./data";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 
-export const kontaktMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Kontakt | Systemica Institut - Nehmen Sie mit uns Kontakt auf",
     description:
         "Kontaktieren Sie das Systemica Institut für Fragen zu Psychotherapie Ausbildung, Weiterbildung und Approbation. Kontaktformular und direkte Kontaktdaten.",

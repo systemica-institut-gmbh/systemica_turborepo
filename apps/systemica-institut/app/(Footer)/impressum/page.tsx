@@ -6,7 +6,7 @@ import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 import { gridSectionsData } from "./data";
 import Heading from "@/components/custom/Heading";
 
-export const impressumMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Impressum | Systemica Institut GmbH - Kontakt & Rechtliches",
     description:
         "Impressum der Systemica Institut GmbH, staatlich anerkannte Ausbildungsstätte für Psychotherapie in Ulm. Kontaktdaten, Geschäftsführung, Aufsichtsbehörden und Berufsrechtliches.",
