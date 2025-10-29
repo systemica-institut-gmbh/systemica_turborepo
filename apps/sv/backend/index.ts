@@ -15,12 +15,12 @@ import cors, { CorsOptions } from "cors";
 import { connectToDatabase, logger, apiLimiter, notFoundHandler, globalErrorHandler } from "@repo/shared";
 import router from "./api/routes/index";
 import { initializeSystemicaConfig } from "./config/systemicaConfig";
+import { initializeAdmin } from "./utils/initAdmin";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
 
 const allowUrls = process.env.ALLOW_ORIGINS || "[]"; // Ensure allowUrls is always a string
-console.log("allowUrls", allowUrls);
 // Parse the ALLOW_ORIGINS string from the .env file
 const allowedOrigins: string[] = JSON.parse(allowUrls);
 
@@ -57,6 +57,9 @@ app.use("/api/", apiLimiter);
 
     // Configure email and PDF settings once at startup
     await initializeSystemicaConfig();
+
+    // Initialize admin user from environment variables (ADMIN_EMAIL, ADMIN_PASSWORD)
+    await initializeAdmin();
 
     // Health check route - define before main router
     app.get("/api/health", (req, res) => {

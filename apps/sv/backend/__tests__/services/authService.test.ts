@@ -11,40 +11,6 @@ describe("Auth Service", () => {
         await ForgotPassword.deleteMany({});
     });
 
-    describe("registerAdmin", () => {
-        it("should register first admin successfully", async () => {
-            const result = await authService.registerAdmin({
-                email: "admin@test.com",
-                password: "AdminPass123!",
-            });
-
-            expect(result.status_code).toBe(200);
-            expect(result.message).toContain("erfolgreich");
-
-            const admin = await SupervisorSchema.findOne({ email: "admin@test.com" });
-            expect(admin).toBeDefined();
-            expect(admin?.isAdmin).toBe(1);
-        });
-
-        it("should update existing admin", async () => {
-            await SupervisorSchema.create({
-                email: "existing@admin.com",
-                password: await hashPassword("oldpass"),
-                isAdmin: 1,
-            });
-
-            const result = await authService.registerAdmin({
-                email: "newadmin@test.com",
-                password: "NewPass123!",
-            });
-
-            expect(result.status_code).toBe(200);
-
-            const admin = await SupervisorSchema.findOne({ isAdmin: 1 });
-            expect(admin?.email).toBe("newadmin@test.com");
-        });
-    });
-
     describe("register", () => {
         it("should register new user successfully", async () => {
             const result = await authService.register({

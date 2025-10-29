@@ -9,47 +9,6 @@ import { SupervisionAppointmentHistory } from "../models/supervisionAppointmentH
 import { SupervisionAppointment } from "../models/supervisionAppointmentModel";
 import { SupervisionAppointmentSummary } from "../models/supervisionAppointmentSummaryModel";
 
-export const registerAdmin = async (data: AuthCredentials): Promise<ApiResponse> => {
-    try {
-        const { email, password } = data;
-
-        // Check if admin already exists
-        const checkExist = await SupervisorSchema.findOne({
-            isAdmin: 1,
-        });
-
-        const encryptedPassword = await bcrypt.hash(password, 10);
-
-        if (checkExist) {
-            // Update existing admin
-            checkExist.email = email.toLowerCase();
-            checkExist.password = encryptedPassword;
-            checkExist.status = 1;
-            await checkExist.save();
-        } else {
-            // Create new admin
-            const supervisor = new SupervisorSchema({
-                email: email.toLowerCase(),
-                password: encryptedPassword,
-                isAdmin: 1,
-                isFirst: 0,
-            });
-            await supervisor.save();
-        }
-
-        return {
-            status_code: 200,
-            message: "Registrierung erfolgreich.",
-        };
-    } catch (error) {
-        return {
-            status_code: 500,
-            message: "Etwas ist schief gelaufen.",
-            data: error,
-        };
-    }
-};
-
 export const register = async (data: AuthCredentials): Promise<ApiResponse> => {
     try {
         const { email, password } = data;

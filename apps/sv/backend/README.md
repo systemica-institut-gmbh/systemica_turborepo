@@ -95,7 +95,6 @@ pnpm test:integration # Run integration tests only
 ## 📊 API Endpoints
 
 ### Authentication
-- `POST /api/register/admin` - Register admin user
 - `POST /api/register` - Register regular user
 - `POST /api/login` - User login
 - `POST /api/forgotPassword` - Initiate password reset

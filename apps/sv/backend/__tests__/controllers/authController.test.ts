@@ -2,7 +2,6 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import request from "supertest";
 import express, { Express } from "express";
 import {
-    registerAdminController,
     registerController,
     loginController,
     forgotPasswordController,
@@ -27,75 +26,11 @@ describe("Auth Controller", () => {
         app.use(express.json());
 
         // Setup routes
-        app.post("/register/admin", registerAdminController);
         app.post("/register", registerController);
         app.post("/login", loginController);
         app.post("/forgotPassword", forgotPasswordController);
         app.post("/changePassword", changePasswordController);
         app.post("/changeStatus/:id", changeStatusController);
-    });
-
-    describe("POST /register/admin", () => {
-        it("should register first admin successfully", async () => {
-            const response = await request(app).post("/register/admin").send({
-                email: "admin@test.com",
-                password: "AdminPassword123!",
-            });
-
-            expect(response.status).toBe(200);
-            expect(response.body.status_code).toBe(200);
-            expect(response.body.message).toContain("erfolgreich");
-        });
-
-        it("should update existing admin if one already exists", async () => {
-            // Create first admin
-            await SupervisorSchema.create({
-                email: "existing@admin.com",
-                password: await hashPassword("password"),
-                isAdmin: 1,
-            });
-
-            const response = await request(app).post("/register/admin").send({
-                email: "second@admin.com",
-                password: "AdminPassword123!",
-            });
-
-            // Auth service updates existing admin instead of rejecting
-            expect(response.status).toBe(200);
-            expect(response.body.status_code).toBe(200);
-        });
-
-        it("should handle duplicate email error", async () => {
-            await SupervisorSchema.create({
-                email: "admin@test.com",
-                password: await hashPassword("password"),
-                isAdmin: 0, // Regular user, not admin
-            });
-
-            const response = await request(app).post("/register/admin").send({
-                email: "admin@test.com",
-                password: "AdminPassword123!",
-            });
-
-            // Mongoose throws duplicate key error (E11000), returns 500
-            expect(response.status).toBe(500);
-        });
-
-        it("should return error for missing email", async () => {
-            const response = await request(app).post("/register/admin").send({
-                password: "AdminPassword123!",
-            });
-
-            expect(response.status).toBe(500);
-        });
-
-        it("should return error for missing password", async () => {
-            const response = await request(app).post("/register/admin").send({
-                email: "admin@test.com",
-            });
-
-            expect(response.status).toBe(500);
-        });
     });
 
     describe("POST /register", () => {
