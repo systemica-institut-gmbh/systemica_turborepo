@@ -3,10 +3,11 @@
   "version": "0.1.5",
   "private": true,
   "scripts": {
-    "test": "pnpm test:models && sleep 5 && pnpm test:controllers && sleep 5 && pnpm test:utils && sleep 5 && echo '✅ All test suites completed'",
+    "test": "pnpm test:config && sleep 5 && pnpm test:models && sleep 5 && pnpm test:controllers && sleep 5 && pnpm test:utils && sleep 5 && echo '✅ All test suites completed'",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:ui": "vitest --ui",
+    "test:config": "NODE_OPTIONS='--require tsconfig-paths/register' vitest run __tests__/config",
     "test:models": "NODE_OPTIONS='--require tsconfig-paths/register' vitest run __tests__/models",
     "test:controllers": "NODE_OPTIONS='--require tsconfig-paths/register' vitest run __tests__/controllers",
     "test:utils": "NODE_OPTIONS='--require tsconfig-paths/register' vitest run __tests__/utils",
