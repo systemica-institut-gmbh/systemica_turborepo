@@ -1,6 +1,6 @@
 {
   "name": "docs-backend",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "scripts": {
     "test": "pnpm test:models && sleep 5 && pnpm test:controllers && sleep 5 && echo '✅ All test suites completed'",
