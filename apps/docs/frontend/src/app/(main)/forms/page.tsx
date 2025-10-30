@@ -497,7 +497,7 @@ export default function FormPage() {
     return (
         <>
             <div className="main-content">
-                <div className="user-main-content bg-f8f8f8 flex w-full flex-col items-center px-44 py-14">
+                <div className="user-main-content bg-f8f8f8 flex w-full flex-col items-center px-44 py-24">
                     <div className="form-middle">
                         <Box sx={{ width: "100%" }} className="stepperstopNav">
                             <Steppers activeStep={activeStep} steps={steps} />

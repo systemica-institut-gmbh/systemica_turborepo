@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const psychotherapieRichtlinieGeaendertMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Psychotherapie-Richtlinie Geändert - Systemische Therapie anerkannt | Systemica Institut",
     description:
         "Am 22.11.2019 hat der Gemeinsame Bundesausschuss die Änderung der Psychotherapie-Richtlinie beschlossen. Die Systemische Psychotherapie wurde für Erwachsene als eigenständiges Psychotherapieverfahren anerkannt.",

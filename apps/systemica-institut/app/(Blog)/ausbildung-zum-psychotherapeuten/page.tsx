@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const ausbildungPsychotherapeutMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Ausbildung zum Psychotherapeuten - Erwachsene & Kinder/Jugendliche | Systemica Institut",
     description:
         "Wer in Deutschland die Ausbildung zum Psychotherapeuten absolvieren möchte, muss ein psychologisches oder pädagogisches Studium haben. Erfahren Sie alles über die Ausbildung für Erwachsene und Kinder/Jugendliche.",

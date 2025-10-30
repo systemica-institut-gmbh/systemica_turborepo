@@ -9,7 +9,7 @@ import Heading from "@/components/custom/Heading";
 import SectionFooter from "@/components/custom/SectionFooter";
 import sabinaHaaseImg from "@/public/images/people/sabina-haase-bigger.png";
 
-export const standorteMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Standorte Ulm, Stuttgart, Karlsruhe - Systemica Institut",
     description:
         "Systemica Institut mit Standorten in Ulm, Stuttgart und Karlsruhe. Gute Erreichbarkeit mit öffentlichen Verkehrsmitteln. Zentrale Kontaktdaten und Adressen.",

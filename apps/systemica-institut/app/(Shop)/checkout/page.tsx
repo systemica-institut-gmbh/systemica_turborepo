@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const checkoutMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Curriculum Checkout - Systemica Institut",
     description:
         "Checkout für Systemica Institut Curricula und Ausbildungsmaterialien. Sichere Abwicklung Ihrer Bestellung für systemische Therapie Ausbildungsunterlagen.",

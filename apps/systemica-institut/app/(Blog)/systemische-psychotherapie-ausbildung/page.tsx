@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const systemischePsychotherapieAusbildungMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemische Psychotherapie Ausbildung - Für Erwachsene, Kinder und Jugendliche | Systemica Institut",
     description:
         "Mit der Anerkennung der Systemischen Therapie als weiteres Richtlinienverfahren durch den Gemeinsamen Bundesausschuss wurden Ende 2019 die ersten systemisch fundierten Psychotherapieausbildungen möglich.",

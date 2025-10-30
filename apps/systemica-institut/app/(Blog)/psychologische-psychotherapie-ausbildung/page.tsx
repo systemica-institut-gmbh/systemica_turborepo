@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const psychologischePsychotherapieAusbildungMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Psychologische Psychotherapie Ausbildung - Aufbau und Inhalte | Systemica Institut",
     description:
         "Das Psychotherapeutengesetz (PsychThG) regelt die sogenannte postgraduale Psychologische Psychotherapie Ausbildung. Erfahren Sie alles über Aufbau, Inhalte und Voraussetzungen.",

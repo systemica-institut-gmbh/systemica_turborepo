@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const systemischeMethodenMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemische Methoden - Techniken in Therapie und Beratung | Systemica Institut",
     description:
         "Systemische Methoden in der Therapie und Beratung sind sehr vielschichtig, reich und kreativ. Erfahren Sie alles über strukturelle, strategische, erlebnisbasierte und lösungsorientierte Ansätze.",

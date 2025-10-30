@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const systemischeTherapieUlmMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemische Therapie Ulm - Staatlich anerkannte Ausbildung | Systemica Institut",
     description:
         "Systemische Therapie Ulm: Staatlich anerkannte Ausbildung und Weiterbildung vom Regierungspräsidium Stuttgart. Integrativ, praxisnah und theoretisch fundiert. Kassenärztliche und private Behandlungen verfügbar.",

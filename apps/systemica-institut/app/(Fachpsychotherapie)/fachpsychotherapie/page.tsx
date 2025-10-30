@@ -5,7 +5,7 @@ import { seoConfig } from "@/config/seo";
 import MainSection from "@/components/custom/MainSection";
 import { homeShadedSection, homeWhiteSections } from "./data";
 
-export const fachpsychotherapieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Fachpsychotherapie - Systemisch-integrative Weiterbildung | Systemica Institut",
     description:
         "Systemisch-integrative Fachpsychotherapeutische Weiterbildung bei Systemica. Programme für Erwachsene, Kinder & Jugendliche und Neuropsychologie.",

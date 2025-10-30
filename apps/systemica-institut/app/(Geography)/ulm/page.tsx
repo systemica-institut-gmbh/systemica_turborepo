@@ -13,7 +13,7 @@ import systemicaUlmImg from "@/public/images/photos/systemica-ulm.webp";
 import SectionFooter from "@/components/custom/SectionFooter";
 import sabinaHaaseImg from "@/public/images/people/sabina-haase-bigger.png";
 
-export const ulmMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemica Institut Ulm | Psychotherapie Ausbildung & Ambulanz - 2 Standorte",
     description:
         "Systemica Institut Ulm mit 2 Standorten: Institut Einsteinstraße 35 (Söflingen) und Ambulanz Münsterplatz 40. Systemisch-integrative Psychotherapie Ausbildung, moderne Technik, kostenfreie Parkplätze.",

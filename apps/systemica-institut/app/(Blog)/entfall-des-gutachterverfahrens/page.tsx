@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const entfallGutachterverfahrenMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Entfall des Gutachterverfahrens - Reform Psychotherapeutengesetz | Systemica Institut",
     description:
         "Mit der Reform des Psychotherapeutengesetzes entfällt ab dem 23. November 2019 zur weiteren Förderung der Gruppentherapie die Gutachterpflicht. Erfahren Sie mehr über die Änderungen.",

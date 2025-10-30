@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const unsereWerteMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Unsere Werte - Kernwerte des Systemica Instituts | Systemica Institut",
     description:
         "Die Kernwerte des Systemica Instituts: Offenheit, Diversität, dialogorientierte Lehre, Transparenz und Fairness. Erfahren Sie, was uns als Bildungseinrichtung ausmacht.",

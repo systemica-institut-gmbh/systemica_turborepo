@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const psychoanalyseMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Psychoanalyse - Freud und psychoanalytische Therapie | Systemica Institut",
     description:
         "Begründer der Psychoanalyse ist der Wiener Nervenarzt Sigmund Freud. Erfahren Sie alles über psychoanalytische Theorie, Therapie und Wirkweise der Psychoanalyse.",

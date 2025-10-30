@@ -29,7 +29,7 @@ import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import NavLink from "@/components/custom/NavLink";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const fachpsychotherapeutischeWeiterbildungMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Fachpsychotherapeutische Weiterbildung - Systemisch-integrativ | Systemica Institut",
     description:
         "Systemisch-integrative fachpsychotherapeutische Weiterbildung bei Systemica. Erwachsene, Kinder & Jugendliche oder Neuropsychologie. Voll- oder Teilzeit möglich.",

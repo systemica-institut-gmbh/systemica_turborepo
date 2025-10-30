@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const psychologischePsychotherapieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Psychologische Psychotherapie - Definition und Abgrenzung | Systemica Institut",
     description:
         "Psychologische Psychotherapie bezeichnet jede Handlung, die mittels wissenschaftlich geprüfter und anerkannter psychotherapeutischer Verfahren zur Feststellung, Heilung oder Linderung von psychischen Störungen vorgenommen wird.",

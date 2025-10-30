@@ -9,7 +9,7 @@ import singleMirrorLadyImg from "@/public/images/photos/single-mirror-lady.png";
 import MenuCTA from "@/components/header/menuCta";
 import { formatDate } from "@/utils/lib";
 
-export const aktuellesMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Aktuelles von Systemica | News & Blog zu Psychotherapie Ausbildung",
     description:
         "Alle Neuigkeiten von Systemica Institut: Aktuelle Entwicklungen in der Psychotherapie Ausbildung, systemischen Therapie, Fachpsychotherapie und Weiterbildung. Blog mit Fachartikeln und News.",

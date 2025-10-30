@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const verhaltenstherapieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Verhaltenstherapie - Psychotherapeutisches Richtlinienverfahren | Systemica Institut",
     description:
         "Verhaltenstherapie ist ein wissenschaftlich fundiertes psychotherapeutisches Verfahren. Erfahren Sie alles über Methoden, dritte Welle, Menschenbild und verhaltenstherapeutische Übungen.",

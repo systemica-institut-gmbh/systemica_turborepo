@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const systemischeBeratungMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemische Beratung - Definition, Methoden und Arbeitsfelder | Systemica Institut",
     description:
         "Systemische Beratung umfasst ein breites Spektrum an zu bearbeitenden Anliegen mittels systemischer Methoden und Techniken. Erfahren Sie alles über Grundhaltungen, Menschenbild und Arbeitsfelder.",

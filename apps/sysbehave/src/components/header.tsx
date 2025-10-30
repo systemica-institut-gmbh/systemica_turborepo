@@ -118,7 +118,7 @@ const Header = () => {
                         {/* Mobile menu button - Right side */}
                         <button
                             onClick={toggleMobileMenu}
-                            className="text-black transition-colors duration-200"
+                            className="text-heading-text transition-colors duration-200"
                             aria-label="Toggle mobile menu"
                         >
                             <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
