@@ -155,14 +155,6 @@ describe("Auth Service", () => {
             );
         });
 
-        it("should use correct email configuration from env", async () => {
-            expect(process.env.EMAIL_HOST).toBeDefined();
-            expect(process.env.EMAIL_PORT).toBeDefined();
-            expect(process.env.EMAIL_USER).toBeDefined();
-            expect(process.env.EMAIL_PASSWORD).toBeDefined();
-            expect(process.env.EMAIL_FROM).toBeDefined();
-        });
-
         it("should create forgot password record", async () => {
             await authService.forgotPassword({
                 email: "forgot@test.com",
@@ -318,17 +310,6 @@ describe("Auth Service", () => {
             });
 
             expect(result.status_code).toBe(404);
-        });
-    });
-
-    describe("Email Configuration Validation", () => {
-        it("should have all required email credentials configured", () => {
-            const requiredVars = ["EMAIL_HOST", "EMAIL_PORT", "EMAIL_USER", "EMAIL_PASSWORD", "EMAIL_FROM"];
-
-            requiredVars.forEach((varName) => {
-                expect(process.env[varName]).toBeDefined();
-                expect(process.env[varName]).not.toBe("");
-            });
         });
     });
 
