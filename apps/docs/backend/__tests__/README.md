@@ -174,7 +174,6 @@ cp .env.example .env.test
 Ensure the following variables are set in `.env.test`:
 
 ```
-NODE_ENV=test
 DB_URL=mongodb://localhost:27017/docs_test
 TOKEN_KEY=test-secret-key-for-jwt-tokens-123456789
 ENCRYPTION_KEY=your-32-byte-base64-encryption-key

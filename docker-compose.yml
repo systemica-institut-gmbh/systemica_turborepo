@@ -49,6 +49,7 @@ services:
             - "4001:4001"
         environment:
             - NODE_ENV=production
+            - PORT=4001
         depends_on:
             - dia-mongodb
 
@@ -64,6 +65,7 @@ services:
             - "4002:4002"
         environment:
             - NODE_ENV=production
+            - PORT=4002
         depends_on:
             - sv-mongodb
 
@@ -79,6 +81,7 @@ services:
             - "4003:4003"
         environment:
             - NODE_ENV=production
+            - PORT=4003
         depends_on:
             - docs-mongodb
 
@@ -94,6 +97,7 @@ services:
             - "4006:4006"
         environment:
             - NODE_ENV=production
+            - PORT=4006
         depends_on:
             - psyomat-mongodb
 
