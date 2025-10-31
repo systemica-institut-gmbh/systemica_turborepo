@@ -1,6 +1,6 @@
 {
   "name": "dia-backend",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "scripts": {
     "test": "pnpm test:config && sleep 10 && pnpm test:database && sleep 10 && pnpm test:helpers && sleep 10 && pnpm test:controllers && sleep 10 && pnpm test:middleware && sleep 10 && pnpm test:models && echo '✅ All test suites completed'",

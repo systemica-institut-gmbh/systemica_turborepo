@@ -177,7 +177,6 @@ cp .env.example .env.test
 Ensure the following variables are set in `.env.test`:
 
 ```
-NODE_ENV=test
 DB_URL=mongodb://localhost:27017/psyomat_test
 ENCRYPTION_KEY=your-32-byte-base64-encryption-key
 SIGNING_KEY=your-64-byte-base64-signing-key
