@@ -19,12 +19,15 @@ Express.js backend API for SV (Supervision) application. Part of the Systemica e
 ## 🏗️ Tech Stack
 
 - **Express.js** + **TypeScript** + **Node.js**
-- **MongoDB** + **Mongoose** for database
+- **MongoDB** + **Mongoose** for database with encryption
 - **JWT** for authentication
 - **Zod** for validation
 - **Winston** for logging
-- **Puppeteer** for PDF generation
+- **Puppeteer** + **Playwright** for PDF generation
+- **pdf-lib** for PDF manipulation
+- **Nodemailer** for email
 - **Vitest** for testing
+- **Archiver** for ZIP file creation
 
 ## 🔧 Key Features
 
@@ -71,6 +74,15 @@ __tests__/                # Test files
 - Node.js ^20+ (or v22.1.0+)
 - pnpm 9.0.0+
 - MongoDB instance
+
+### Environment Setup
+Create `.env.development` and `.env.test` files based on your environment:
+- `MONGODB_URI` - MongoDB connection string
+- `JWT_SECRET` - Secret for JWT token generation
+- `ALLOW_ORIGINS` - JSON array of allowed CORS origins
+- `PORT` - Server port (default: 4001)
+- `ADMIN_EMAIL` - Admin user email (for initialization)
+- `ADMIN_PASSWORD` - Admin user password (for initialization)
 
 ### Commands
 ```bash
@@ -210,11 +222,9 @@ docker run -p 4001:4001 sv-backend
 
 ## 🔗 Related
 
-- [Docs Backend](../docs/backend) - Documentation backend
-- [DIA Backend](../dia/backend) - DIA backend
-- [Psyomat Backend](../psyomat/backend) - Psyomat backend
-- [Package Shared](../../../packages/shared) - Shared utilities
-- [Main Repository](../../../) - Overall documentation
+- [SV Frontend](../frontend) - Frontend application
+- [Shared Package](../../../packages/shared) - Shared utilities, logger, and middleware
+- [Main Repository](../../../) - Turborepo root
 
 ## 📝 Notes
 
