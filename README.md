@@ -195,10 +195,12 @@ docker-compose up -d
 - Loads `.env.development` files from each backend app
 - Mirrors Kubernetes ConfigMap structure
 - Environment variables required in backend `.env.development`:
-  - `MONGODB_URI`
-  - `JWT_SECRET`
-  - `ALLOW_ORIGINS`
-  - Additional app-specific variables
+  - `DB_URL` - MongoDB connection string
+  - `TOKEN_KEY` - JWT secret (where applicable)
+  - `ENCRYPTION_KEY` & `SIGNING_KEY` - Mongoose encryption keys
+  - `ALLOW_ORIGINS` - CORS origins array
+  - `EMAIL_*` - Email configuration
+  - Additional app-specific variables (see each backend's `.env.example`)
 
 #### Production (`docker-compose.yml`)
 - No environment files mounted

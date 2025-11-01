@@ -98,11 +98,23 @@ public/                  # Static files and generated PDFs
 - MongoDB instance
 
 ### Environment Setup
-Create `.env.development` and `.env.test` files based on your environment:
-- `MONGODB_URI` - MongoDB connection string
-- `JWT_SECRET` - Secret for JWT token generation
-- `ALLOW_ORIGINS` - JSON array of allowed CORS origins
-- `PORT` - Server port (default: 4000)
+Create `.env.development` and `.env.test` files (see `.env.example` for template):
+
+**Required Variables:**
+- `DB_URL` - MongoDB connection string (e.g., `mongodb://dia-mongodb:27017/dia`)
+- `TOKEN_KEY` - Secret for JWT token generation
+- `ENCRYPTION_KEY` - Key for mongoose-encryption
+- `SIGNING_KEY` - Signing key for encryption
+- `ALLOW_ORIGINS` - JSON array of allowed CORS origins (e.g., `["http://localhost:3001"]`)
+- `FRONTEND_URL` - Frontend URL for emails/redirects
+- `NUM_OF_DAYS_TO_DELETE_FILE` - Days to keep generated PDFs (default: 30)
+
+**Email Configuration:**
+- `EMAIL_FROM` - From address for emails
+- `EMAIL_HOST` - SMTP server host
+- `EMAIL_PORT` - SMTP server port
+- `EMAIL_USER` - SMTP username
+- `EMAIL_PASSWORD` - SMTP password
 
 ### Commands
 ```bash
@@ -139,11 +151,12 @@ Test Coverage Targets: 70% (branches, functions, lines, statements)
 
 ## 🔍 Common Issues
 
-1. **Database connection**: Ensure MongoDB is running and `MONGODB_URI` is set
-2. **Environment variables**: Check `.env.development` or `.env.test` files
+1. **Database connection**: Ensure MongoDB is running and `DB_URL` is set correctly
+2. **Environment variables**: Check `.env.development` or `.env.test` files (use `.env.example` as template)
 3. **Port conflicts**: App runs on port 4000 by default
 4. **TypeScript errors**: Run `pnpm check-types` to verify
 5. **Test failures**: Tests run sequentially with proper cleanup between runs
+6. **Missing encryption keys**: Generate `ENCRYPTION_KEY` and `SIGNING_KEY` for mongoose-encryption
 
 ## 📊 Performance & Security
 
