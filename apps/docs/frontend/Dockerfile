@@ -62,7 +62,6 @@ RUN pnpm install --production --ignore-scripts --filter docs-frontend...
 # Copy built application
 COPY --from=builder /app/apps/docs/frontend/.next ./apps/docs/frontend/.next/
 COPY --from=builder /app/apps/docs/frontend/public ./apps/docs/frontend/public/
-COPY --from=deps /app/apps/docs/frontend/.env.production ./apps/docs/frontend/.env.production
 
 # Set working directory
 WORKDIR /app/apps/docs/frontend
