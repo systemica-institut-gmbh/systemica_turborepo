@@ -76,13 +76,26 @@ __tests__/                # Test files
 - MongoDB instance
 
 ### Environment Setup
-Create `.env.development` and `.env.test` files based on your environment:
-- `MONGODB_URI` - MongoDB connection string
-- `JWT_SECRET` - Secret for JWT token generation
-- `ALLOW_ORIGINS` - JSON array of allowed CORS origins
-- `PORT` - Server port (default: 4001)
+Create `.env.development` and `.env.test` files (see `.env.example` for template):
+
+**Required Variables:**
+- `DB_URL` - MongoDB connection string (e.g., `mongodb://sv-mongodb:27017/sv`)
+- `TOKEN_KEY` - Secret for JWT token generation
+- `ENCRYPTION_KEY` - Key for mongoose-encryption
+- `SIGNING_KEY` - Signing key for encryption
+- `ALLOW_ORIGINS` - JSON array of allowed CORS origins (e.g., `["http://localhost:3002"]`)
+- `FRONTEND_URL` - Frontend URL for emails/redirects
+
+**Admin Configuration:**
 - `ADMIN_EMAIL` - Admin user email (for initialization)
 - `ADMIN_PASSWORD` - Admin user password (for initialization)
+
+**Email Configuration:**
+- `EMAIL_FROM` - From address for emails
+- `EMAIL_HOST` - SMTP server host
+- `EMAIL_PORT` - SMTP server port
+- `EMAIL_USER` - SMTP username
+- `EMAIL_PASSWORD` - SMTP password
 
 ### Commands
 ```bash

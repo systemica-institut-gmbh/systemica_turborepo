@@ -103,11 +103,31 @@ public/                  # Static files and generated documents
 - MongoDB instance
 
 ### Environment Setup
-Create `.env.development` and `.env.test` files based on your environment:
-- `MONGODB_URI` - MongoDB connection string
-- `JWT_SECRET` - Secret for JWT token generation
-- `ALLOW_ORIGINS` - JSON array of allowed CORS origins
-- `PORT` - Server port (default: 4000)
+Create `.env.development` and `.env.test` files (see `.env.example` for template):
+
+**Required Variables:**
+- `DB_URL` - MongoDB connection string (e.g., `mongodb://docs-mongodb:27017/docs`)
+- `TOKEN_KEY` - Secret for JWT token generation
+- `ENCRYPTION_KEY` - Key for mongoose-encryption
+- `SIGNING_KEY` - Signing key for encryption
+- `ALLOW_ORIGINS` - JSON array of allowed CORS origins (e.g., `["http://localhost:3003"]`)
+- `FRONTEND_URL` - Frontend URL for emails/redirects
+- `VAT` - VAT rate (e.g., 19)
+
+**Fee Configuration:**
+- `PROBATORIK_GESAMTBETRAG` - Total amount for probation
+- `THERAPIE_GESAMTBETRAG` - Total amount for therapy
+- `PROBATORIK_UMSATZSTEUERBETRAG` - VAT amount for probation
+- `THERAPIE_UMSATZSTEUERBETRAG` - VAT amount for therapy
+- `PROBATORIK_AUSFALLHONORAR` - Cancellation fee for probation
+- `THERAPIE_AUSFALLHONORAR` - Cancellation fee for therapy
+
+**Email Configuration:**
+- `EMAIL_FROM` - From address for emails
+- `EMAIL_HOST` - SMTP server host
+- `EMAIL_PORT` - SMTP server port
+- `EMAIL_USER` - SMTP username
+- `EMAIL_PASSWORD` - SMTP password
 
 ### Commands
 ```bash
@@ -160,11 +180,12 @@ The backend generates various certificates and documents:
 
 ## 🔍 Common Issues
 
-1. **Database connection**: Ensure MongoDB is running and `MONGODB_URI` is set
-2. **Environment variables**: Check `.env.development` or `.env.test` files
+1. **Database connection**: Ensure MongoDB is running and `DB_URL` is set correctly
+2. **Environment variables**: Check `.env.development` or `.env.test` files (use `.env.example` as template)
 3. **Port conflicts**: App runs on port 4000 by default
 4. **File uploads**: Check Multer configuration and storage paths
 5. **PDF generation**: Ensure Puppeteer dependencies are installed
+6. **Missing fee configuration**: Set all `PROBATORIK_*` and `THERAPIE_*` variables
 
 ## 📊 Performance & Security
 

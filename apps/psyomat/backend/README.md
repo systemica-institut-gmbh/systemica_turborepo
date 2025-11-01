@@ -83,11 +83,22 @@ temp/                    # Temporary file storage
 - MongoDB instance
 
 ### Environment Setup
-Create `.env.development` and `.env.test` files based on your environment:
-- `MONGODB_URI` - MongoDB connection string
-- `JWT_SECRET` - Secret for JWT token generation
+Create `.env.development` and `.env.test` files (see `.env.example` for template):
+
+**Required Variables:**
+- `DB_URL` - MongoDB connection string (e.g., `mongodb://psyomat-mongodb:27017/psyomat`)
+- `ENCRYPTION_KEY` - Key for mongoose-encryption
+- `SIGNING_KEY` - Signing key for encryption
 - `ALLOW_ORIGINS` - JSON array of allowed CORS origins (flexible in development)
-- `PORT` - Server port (default: 4006)
+- `FRONTEND_URL` - Frontend URL for emails/redirects
+- `STATIC_TOKEN` - Static token for API access
+
+**Email Configuration:**
+- `EMAIL_FROM` - From address for emails
+- `EMAIL_HOST` - SMTP server host
+- `EMAIL_PORT` - SMTP server port
+- `EMAIL_USER` - SMTP username
+- `EMAIL_PASSWORD` - SMTP password
 
 ### Commands
 ```bash
@@ -126,12 +137,13 @@ Access the interactive Swagger UI documentation at `/api-docs` when the server i
 
 ## 🔍 Common Issues
 
-1. **Database connection**: Ensure MongoDB is running and `MONGODB_URI` is set
-2. **Environment variables**: Check `.env.development` or `.env.test` files
+1. **Database connection**: Ensure MongoDB is running and `DB_URL` is set correctly
+2. **Environment variables**: Check `.env.development` or `.env.test` files (use `.env.example` as template)
 3. **Port conflicts**: App runs on port 4006 by default
 4. **Swagger docs**: Access at `http://localhost:4006/api-docs` endpoint
 5. **PDF generation**: Ensure Puppeteer/Playwright dependencies are installed
 6. **CORS in development**: All origins are allowed automatically in dev mode
+7. **Static token**: Set `STATIC_TOKEN` for API access authentication
 
 ## 📊 Performance & Security
 
