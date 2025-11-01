@@ -172,11 +172,11 @@ export default function StandortePage() {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
                         {/* Zentrale Postanschrift */}
-                        <div className="space-y-6">
+                        <div className="space-y-6 lg:col-span-2">
                             <Heading level="h3">Zentrale Postanschrift</Heading>
-                            <div className="space-y-1">
+                            <div className="space-y-0.5">
                                 <Text variant="body" className="text-secondary-text">
                                     Rotter & Kollegen
                                 </Text>
@@ -196,8 +196,11 @@ export default function StandortePage() {
                             </Text>
                         </div>
 
+                        {/* Empty column for white space */}
+                        <div className="hidden lg:block"></div>
+
                         {/* Zentrale Kontaktaufnahme */}
-                        <div className="space-y-6">
+                        <div className="space-y-6 lg:col-span-2">
                             <Heading level="h3">Zentrale Kontaktaufnahme</Heading>
                             <Text variant="body" className="text-secondary-text">
                                 Bitte kontaktieren Sie uns mittels der digitalen Terminvereinbarung oder rufen Sie uns
