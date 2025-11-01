@@ -27,7 +27,6 @@ RUN pnpm install
 
 # Set PATH globally for all subsequent stages
 ENV PATH="/app/node_modules/.bin:$PATH"
-COPY apps/sv/frontend/.env.production ./apps/sv/frontend/.env.production
 
 # ===== Builder Stage =====
 FROM deps AS builder
