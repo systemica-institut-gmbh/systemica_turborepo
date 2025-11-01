@@ -27,7 +27,6 @@ RUN pnpm install
 
 # Set PATH globally for all subsequent stages
 ENV PATH="/app/node_modules/.bin:$PATH"
-COPY apps/dia/frontend/.env.production ./apps/dia/frontend/.env.production
 
 # ===== Builder Stage =====
 FROM deps AS builder
@@ -63,7 +62,6 @@ RUN pnpm install --production --ignore-scripts --filter dia-frontend...
 # Copy built application
 COPY --from=builder /app/apps/dia/frontend/.next ./apps/dia/frontend/.next/
 COPY --from=builder /app/apps/dia/frontend/public ./apps/dia/frontend/public/
-COPY --from=deps /app/apps/dia/frontend/.env.production ./apps/dia/frontend/.env.production
 
 # Set working directory
 WORKDIR /app/apps/dia/frontend

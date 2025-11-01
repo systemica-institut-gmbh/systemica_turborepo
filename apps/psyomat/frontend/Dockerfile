@@ -27,7 +27,6 @@ RUN pnpm install
 
 # Set PATH globally for all subsequent stages
 ENV PATH="/app/node_modules/.bin:$PATH"
-COPY apps/psyomat/frontend/.env.production ./apps/psyomat/frontend/.env.production
 
 # ===== Builder Stage =====
 FROM deps AS builder
@@ -63,7 +62,6 @@ RUN pnpm install --production --ignore-scripts --filter psyomat-frontend...
 # Copy built application
 COPY --from=builder /app/apps/psyomat/frontend/.next ./apps/psyomat/frontend/.next/
 COPY --from=builder /app/apps/psyomat/frontend/public ./apps/psyomat/frontend/public/
-COPY --from=deps /app/apps/psyomat/frontend/.env.production ./apps/psyomat/frontend/.env.production
 
 # Set working directory
 WORKDIR /app/apps/psyomat/frontend
