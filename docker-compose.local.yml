@@ -37,7 +37,7 @@ services:
       - psyomat_mongodb_data:/data/db
 
   # Backend services
-  # NOTE: For local testing - loads from .env.production files (same structure as K8s ConfigMaps)
+  # NOTE: For local testing - loads from .env.development files (same structure as K8s ConfigMaps)
   # In K8s, ALL environment variables are injected from 1Password Vault via envFrom
 
   dia-backend:
@@ -51,7 +51,7 @@ services:
     ports:
       - "4001:4001"
     env_file:
-      - apps/dia/backend/.env.production # Mirrors K8s ConfigMap structure
+      - apps/dia/backend/.env.development # Mirrors K8s ConfigMap structure
     environment:
       - NODE_ENV=development # Must set explicitly (not in .env file)
       - PORT=4001
@@ -69,7 +69,7 @@ services:
     ports:
       - "4002:4002"
     env_file:
-      - apps/sv/backend/.env.production # Mirrors K8s ConfigMap structure
+      - apps/sv/backend/.env.development # Mirrors K8s ConfigMap structure
     environment:
       - NODE_ENV=development
       - PORT=4002
@@ -87,7 +87,7 @@ services:
     ports:
       - "4003:4003"
     env_file:
-      - apps/docs/backend/.env.production # Mirrors K8s ConfigMap structure
+      - apps/docs/backend/.env.development # Mirrors K8s ConfigMap structure
     environment:
       - NODE_ENV=development
       - PORT=4003
@@ -105,7 +105,7 @@ services:
     ports:
       - "4006:4006"
     env_file:
-      - apps/psyomat/backend/.env.production # Mirrors K8s ConfigMap structure
+      - apps/psyomat/backend/.env.development # Mirrors K8s ConfigMap structure
     environment:
       - NODE_ENV=development
       - PORT=4006
