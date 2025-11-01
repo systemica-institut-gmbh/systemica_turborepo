@@ -91,15 +91,14 @@ WORKDIR /app/apps/psyomat/backend/dist/apps/psyomat/backend
 # Copy runtime configuration
 COPY --from=builder /app/apps/psyomat/backend/package.json ./
 COPY --from=builder /app/apps/psyomat/backend/templates ./templates/
-COPY apps/psyomat/backend/.env.production ./.env.production
 
-# Ensure runtime NODE_ENV is production for configuration loading
-ENV NODE_ENV=production
+# NOTE: NO .env files are copied into the image
+# All environment variables are injected at runtime by K8s from 1Password Vault
+# This allows the same image to work for staging and production
 
-# Set up path aliases and production environment
+# Set up path aliases
 RUN mkdir -p /app/node_modules/@repo && \
-    ln -sf /app/packages/shared /app/node_modules/@repo/shared && \
-    sed -i 's/NODE_ENV=development/NODE_ENV=production/g' ./.env.production
+    ln -sf /app/packages/shared /app/node_modules/@repo/shared
 
 # Install Playwright browsers (as root)
 RUN npx playwright install chromium

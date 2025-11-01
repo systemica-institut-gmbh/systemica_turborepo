@@ -4,11 +4,15 @@ import path from "path";
 
 // Load environment variables based on NODE_ENV
 const nodeEnv = process.env.NODE_ENV || "development";
-const envFile = `.env.${nodeEnv}`;
 
-// Try to load the environment-specific file first, then fallback to .env
-dotenv.config({ path: path.resolve(process.cwd(), envFile) });
-dotenv.config({ path: path.resolve(process.cwd(), ".env") });
+// Only load .env files in development and test environments
+// In production/staging, K8s fetches all variables from 1Password Vault and injects via envFrom
+if (nodeEnv === "development" || nodeEnv === "test") {
+    const envFile = `.env.${nodeEnv}`;
+    dotenv.config({ path: path.resolve(process.cwd(), envFile) });
+    dotenv.config({ path: path.resolve(process.cwd(), ".env") });
+    console.log(`[${nodeEnv}] Loaded environment from ${envFile}`);
+}
 
 import express from "express";
 import cors, { CorsOptions } from "cors";

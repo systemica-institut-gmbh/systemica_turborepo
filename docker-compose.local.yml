@@ -1,0 +1,227 @@
+services:
+  # MongoDB instances
+  dia-mongodb:
+    image: mongo:8.0
+    container_name: dia-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - dia_mongodb_data:/data/db
+
+  sv-mongodb:
+    image: mongo:8.0
+    container_name: sv-mongodb
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - sv_mongodb_data:/data/db
+
+  docs-mongodb:
+    image: mongo:8.0
+    container_name: docs-mongodb
+    restart: unless-stopped
+    ports:
+      - "27019:27017"
+    volumes:
+      - docs_mongodb_data:/data/db
+
+  psyomat-mongodb:
+    image: mongo:8.0
+    container_name: psyomat-mongodb
+    restart: unless-stopped
+    ports:
+      - "27020:27017"
+    volumes:
+      - psyomat_mongodb_data:/data/db
+
+  # Backend services
+  # NOTE: For local testing - loads from .env.development files (same structure as K8s ConfigMaps)
+  # In K8s, ALL environment variables are injected from 1Password Vault via envFrom
+
+  dia-backend:
+    build:
+      context: .
+      dockerfile: apps/dia/backend/Dockerfile
+      cache_from:
+        - dia-backend:latest
+    container_name: dia-backend
+    restart: unless-stopped
+    ports:
+      - "4001:4001"
+    env_file:
+      - apps/dia/backend/.env.development # Mirrors K8s ConfigMap structure
+    environment:
+      - NODE_ENV=development # Must set explicitly (not in .env file)
+      - PORT=4001
+    depends_on:
+      - dia-mongodb
+
+  sv-backend:
+    build:
+      context: .
+      dockerfile: apps/sv/backend/Dockerfile
+      cache_from:
+        - sv-backend:latest
+    container_name: sv-backend
+    restart: unless-stopped
+    ports:
+      - "4002:4002"
+    env_file:
+      - apps/sv/backend/.env.development # Mirrors K8s ConfigMap structure
+    environment:
+      - NODE_ENV=development
+      - PORT=4002
+    depends_on:
+      - sv-mongodb
+
+  docs-backend:
+    build:
+      context: .
+      dockerfile: apps/docs/backend/Dockerfile
+      cache_from:
+        - docs-backend:latest
+    container_name: docs-backend
+    restart: unless-stopped
+    ports:
+      - "4003:4003"
+    env_file:
+      - apps/docs/backend/.env.development # Mirrors K8s ConfigMap structure
+    environment:
+      - NODE_ENV=development
+      - PORT=4003
+    depends_on:
+      - docs-mongodb
+
+  psyomat-backend:
+    build:
+      context: .
+      dockerfile: apps/psyomat/backend/Dockerfile
+      cache_from:
+        - psyomat-backend:latest
+    container_name: psyomat-backend
+    restart: unless-stopped
+    ports:
+      - "4006:4006"
+    env_file:
+      - apps/psyomat/backend/.env.development # Mirrors K8s ConfigMap structure
+    environment:
+      - NODE_ENV=development
+      - PORT=4006
+    depends_on:
+      - psyomat-mongodb
+
+  # Frontend services
+  dia-frontend:
+    build:
+      context: .
+      dockerfile: apps/dia/frontend/Dockerfile
+      cache_from:
+        - dia-frontend:latest
+    container_name: dia-frontend
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_HOST=localhost:4001
+    depends_on:
+      - dia-backend
+
+  sv-frontend:
+    build:
+      context: .
+      dockerfile: apps/sv/frontend/Dockerfile
+      cache_from:
+        - sv-frontend:latest
+    container_name: sv-frontend
+    restart: unless-stopped
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:4002
+    depends_on:
+      - sv-backend
+
+  docs-frontend:
+    build:
+      context: .
+      dockerfile: apps/docs/frontend/Dockerfile
+      cache_from:
+        - docs-frontend:latest
+    container_name: docs-frontend
+    restart: unless-stopped
+    ports:
+      - "3003:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:4003
+    depends_on:
+      - docs-backend
+
+  psyomat-frontend:
+    build:
+      context: .
+      dockerfile: apps/psyomat/frontend/Dockerfile
+      cache_from:
+        - psyomat-frontend:latest
+    container_name: psyomat-frontend
+    restart: unless-stopped
+    ports:
+      - "3006:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:4006
+    depends_on:
+      - psyomat-backend
+
+  systemica-institut:
+    build:
+      context: .
+      dockerfile: apps/systemica-institut/Dockerfile
+      cache_from:
+        - systemica-institut:latest
+    container_name: systemica-institut
+    restart: unless-stopped
+    ports:
+      - "3004:3000"
+    environment:
+      - NODE_ENV=development
+
+  systemica-ambulanz:
+    build:
+      context: .
+      dockerfile: apps/systemica-ambulanz/Dockerfile
+      cache_from:
+        - systemica-ambulanz:latest
+    container_name: systemica-ambulanz
+    restart: unless-stopped
+    ports:
+      - "3005:3000"
+    environment:
+      - NODE_ENV=development
+
+  sysbehave:
+    build:
+      context: .
+      dockerfile: apps/sysbehave/Dockerfile
+      cache_from:
+        - sysbehave:latest
+    container_name: sysbehave
+    restart: unless-stopped
+    ports:
+      - "3007:3000"
+    environment:
+      - NODE_ENV=development
+
+volumes:
+  dia_mongodb_data:
+    driver: local
+  sv_mongodb_data:
+    driver: local
+  docs_mongodb_data:
+    driver: local
+  psyomat_mongodb_data:
+    driver: local

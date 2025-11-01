@@ -93,12 +93,12 @@ WORKDIR /app/apps/dia/backend/dist
 # Copy runtime configuration
 COPY --from=builder /app/apps/dia/backend/package.json ./
 COPY --from=builder /app/apps/dia/backend/templates ./templates/
-COPY apps/dia/backend/.env.production ./.env.production
 
-# Ensure runtime NODE_ENV is production for env selection
-ENV NODE_ENV=production
+# NOTE: NO .env files are copied into the image
+# All environment variables are injected at runtime by K8s from 1Password Vault
+# This allows the same image to work for staging and production
 
-# Set up path aliases and production environment
+# Set up path aliases
 RUN mkdir -p /app/node_modules/@repo && \
     ln -sf /app/packages/shared /app/node_modules/@repo/shared
 
