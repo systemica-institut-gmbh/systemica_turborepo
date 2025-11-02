@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const psychotherapieausbildungUlmMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Psychotherapieausbildung Ulm - Systemisch-integrative Ausbildung | Systemica Institut",
     description:
         "Sie möchten in Ulm eine systemisch-integrative Psychotherapieausbildung absolvieren? Systemica ist eine staatlich anerkannte Ausbildungsstätte für Psychologische Psychotherapie und Kinder- und Jugendlichenpsychotherapie.",

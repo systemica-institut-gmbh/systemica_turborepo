@@ -9,7 +9,7 @@ import { formInputGroups, heroSectionData } from "./data";
 import ContactForm from "@/components/custom/ContactForm";
 import FacilityTabSections from "./TabSections";
 
-export const kooperationspartnerMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Kooperationspartner - Kliniken, Institute und Lehrpraxen | Systemica",
     description:
         "Durch enge Verzahnung mit anderen Instituten, Kliniken und Lehrpraxen gelingt Systemica der Spagat zwischen psychotherapeutischer Praxis und theoretischer Ausbildung.",

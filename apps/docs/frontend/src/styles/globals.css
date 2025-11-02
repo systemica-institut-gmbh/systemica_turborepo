@@ -501,8 +501,7 @@ hr {
 }
 
 .user-main-content {
-  min-height: calc(100vh - 130px);
-  padding-top: 100px;
+  min-height: calc(100vh - 160px);
 }
 
 .loader {
@@ -826,9 +825,7 @@ fieldset legend span {
   }
 
   .user-main-content {
-    padding-left: 0;
-    padding-right: 0;
-    padding-top: 40px;
+    padding: 40px 0px;
     background: var(--color-white);
   }
   .user-main-content .form-middle {
@@ -933,9 +930,7 @@ fieldset legend span {
   }
 
   .user-main-content {
-    padding-left: 0;
-    padding-right: 0;
-    padding-top: 40px;
+           padding: 40px 0px;
     background: var(--color-white);
   }
   .user-main-content .form-middle {

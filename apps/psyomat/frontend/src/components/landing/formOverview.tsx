@@ -143,8 +143,8 @@ const FormOverView = () => {
                                                 </span>
                                             </p>
                                             <Image
-                                                width={300}
-                                                height={421}
+                                                width={1024}
+                                                height={646}
                                                 src={data.img}
                                                 alt="mockup"
                                                 className="max-w-[174px] lg:max-w-[300px] xl:max-w-[420px]"

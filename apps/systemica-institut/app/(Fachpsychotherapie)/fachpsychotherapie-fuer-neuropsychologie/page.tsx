@@ -12,7 +12,7 @@ import MenuCTA from "@/components/header/menuCta";
 import Heading from "@/components/custom/Heading";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const fachpsychotherapieFuerNeuropsychologieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Fachpsychotherapie für Neuropsychologie - Systemische Methoden | Systemica Institut",
     description:
         "Anerkennungsfähiges Jahr im Gebiet Systemische Therapie für Neuropsychologische Psychotherapie. Kooperation mit externer Weiterbildungsstätte möglich.",

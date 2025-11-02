@@ -13,7 +13,7 @@ import systemicaKarlsruheImg from "@/public/images/photos/systemica-karlsruhe.we
 import SectionFooter from "@/components/custom/SectionFooter";
 import sabinaHaaseImg from "@/public/images/people/sabina-haase-bigger.png";
 
-export const karlsruheMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemica Institut Karlsruhe | Psychotherapie Ausbildung & Ambulanz",
     description:
         "Systemica Institut Karlsruhe in der Ettlingerstraße 59: Approbationsausbildung in systemisch-integrativer Psychotherapie, moderne Räume mit Blick auf den Zoologischen Stadtgarten, zentrale Lage am Hauptbahnhof.",

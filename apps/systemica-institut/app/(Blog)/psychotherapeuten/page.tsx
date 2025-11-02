@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const psychotherapeutenMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Psychotherapeuten - Ausbildung, Gehalt und Voraussetzungen | Systemica Institut",
     description:
         "Wenn Sie in Deutschland Psychotherapeut werden möchten, stehen Ihnen hierfür verschiedene Möglichkeiten für die Psychotherapeuten Ausbildung zur Verfügung. Erfahren Sie alles über Voraussetzungen, Gehalt und Ausbildungswege.",

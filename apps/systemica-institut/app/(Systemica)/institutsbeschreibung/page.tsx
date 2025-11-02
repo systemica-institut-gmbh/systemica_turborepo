@@ -12,7 +12,7 @@ import circularWoodMazeImg from "@/public/images/photos/circular-wood-maze.png";
 import NavLink from "@/components/custom/NavLink";
 import ContactForm from "@/components/custom/ContactForm";
 
-export const institutsbeschreibungMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Institutsbeschreibung - Systemica Institut für systemische Therapie",
     description:
         "Bei unserem Aus-, Fort- und Weiterbildungsangebot legen wir auf die fachliche und persönliche Entwicklung unserer Teilnehmer:innen größten Wert. Praxisnahe, erfahrungsorientierte Seminare mit starkem theoretischem und evidenzbasiertem Hintergrund.",

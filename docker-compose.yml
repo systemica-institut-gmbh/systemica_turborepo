@@ -47,8 +47,6 @@ services:
         restart: unless-stopped
         ports:
             - "4001:4001"
-        environment:
-            - NODE_ENV=production
         depends_on:
             - dia-mongodb
 
@@ -62,8 +60,6 @@ services:
         restart: unless-stopped
         ports:
             - "4002:4002"
-        environment:
-            - NODE_ENV=production
         depends_on:
             - sv-mongodb
 
@@ -77,8 +73,6 @@ services:
         restart: unless-stopped
         ports:
             - "4003:4003"
-        environment:
-            - NODE_ENV=production
         depends_on:
             - docs-mongodb
 
@@ -92,8 +86,6 @@ services:
         restart: unless-stopped
         ports:
             - "4006:4006"
-        environment:
-            - NODE_ENV=production
         depends_on:
             - psyomat-mongodb
 
@@ -108,9 +100,6 @@ services:
         restart: unless-stopped
         ports:
             - "3001:3000"
-        environment:
-            - NODE_ENV=production
-            - NEXT_PUBLIC_API_HOST=localhost:4001
         depends_on:
             - dia-backend
 
@@ -124,9 +113,6 @@ services:
         restart: unless-stopped
         ports:
             - "3002:3000"
-        environment:
-            - NODE_ENV=production
-            - NEXT_PUBLIC_API_URL=http://localhost:4002
         depends_on:
             - sv-backend
 
@@ -140,9 +126,6 @@ services:
         restart: unless-stopped
         ports:
             - "3003:3000"
-        environment:
-            - NODE_ENV=production
-            - NEXT_PUBLIC_API_URL=http://localhost:4003
         depends_on:
             - docs-backend
 
@@ -156,9 +139,6 @@ services:
         restart: unless-stopped
         ports:
             - "3006:3000"
-        environment:
-            - NODE_ENV=production
-            - NEXT_PUBLIC_API_URL=http://localhost:4006
         depends_on:
             - psyomat-backend
 
@@ -172,9 +152,6 @@ services:
         restart: unless-stopped
         ports:
             - "3004:3000"
-        environment:
-            - NODE_ENV=production
-
     systemica-ambulanz:
         build:
             context: .
@@ -185,9 +162,6 @@ services:
         restart: unless-stopped
         ports:
             - "3005:3000"
-        environment:
-            - NODE_ENV=production
-
     sysbehave:
         build:
             context: .
@@ -198,9 +172,6 @@ services:
         restart: unless-stopped
         ports:
             - "3007:3000"
-        environment:
-            - NODE_ENV=production
-
 volumes:
     dia_mongodb_data:
         driver: local

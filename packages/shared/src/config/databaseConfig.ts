@@ -1,4 +1,3 @@
-import { MongoMemoryReplSet } from "mongodb-memory-server";
 import mongoose, { ConnectOptions } from "mongoose";
 import logger from "../processors/logging/logger";
 
@@ -14,23 +13,8 @@ import logger from "../processors/logging/logger";
  */
 export async function connectToDatabase(afterConnectCallback?: () => void): Promise<void> {
     try {
-        let dbUrl;
-
-        if (process.env.NODE_ENV === "test") {
-            // This will create an new instance of "MongoMemoryReplSet" and automatically start all Servers
-            const mongo = await MongoMemoryReplSet.create({
-                replSet: { count: 3 },
-                instanceOpts: [{ port: 27070 }, { port: 27071 }, { port: 27072 }],
-            }); // This will create an ReplSet with 4 members
-
-            const uri = mongo.getUri();
-
-            dbUrl = uri;
-        } else if (process.env.NODE_ENV === "development") {
-            dbUrl = process.env.DB_URL_DEVELOPMENT;
-        } else {
-            dbUrl = process.env.DB_URL!;
-        }
+        // Use DB_URL from environment variables
+        const dbUrl = process.env.DB_URL;
 
         // Check if the database URL is defined
         if (!dbUrl) {

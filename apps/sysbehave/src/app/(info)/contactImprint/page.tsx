@@ -294,12 +294,9 @@ export default function ContactImprintPage() {
                 </div>
                 <div className="max-w-lg text-left text-lg leading-[24px]">
                     <p>
-                        Alle Texte und Inhalte auf dieser{" "}
-                        <StyledLink className="underline" href="/">
-                            Website
-                        </StyledLink>{" "}
-                        wurden gründlich und gewissenhaft geprüft. Dennoch übernehme ich keine Gewährleistung oder
-                        Garantie auf Richtigkeit, Vollständigkeit und Aktualität der Angaben.
+                        Alle Texte und Inhalte auf dieser Website wurden gründlich und gewissenhaft geprüft. Dennoch
+                        übernehme ich keine Gewährleistung oder Garantie auf Richtigkeit, Vollständigkeit und Aktualität
+                        der Angaben.
                     </p>
                 </div>
                 <div className="max-w-lg text-left text-lg leading-[24px]">

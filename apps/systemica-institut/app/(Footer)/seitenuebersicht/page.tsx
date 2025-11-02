@@ -6,7 +6,7 @@ import Heading from "@/components/custom/Heading";
 import { siteLinks, blogs } from "./data";
 import LinkGroup from "./LinkGroup";
 
-export const seitenuebersichtMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Seitenübersicht | Systemica Institut - Alle Inhalte im Überblick",
     description:
         "Vollständige Seitenübersicht des Systemica Instituts: Approbation, Fachpsychotherapie, Team, Veranstaltungen, Blog und alle wichtigen Informationen zur Psychotherapie Ausbildung.",

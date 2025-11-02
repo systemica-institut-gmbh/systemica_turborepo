@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const unterschiedePsychologePsychotherapeutMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Unterschiede Psychologe Psychotherapeut Psychiater - Überblick | Systemica Institut",
     description:
         "Unterschiede zwischen Psychologe, Psychotherapeut und Psychiater: Leistungsspektrum, beruflicher Werdegang und Nutzung von Psychopharmaka. Alle wichtigen Informationen im Überblick.",

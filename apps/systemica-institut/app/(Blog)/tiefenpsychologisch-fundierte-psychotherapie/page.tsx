@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const tiefenpsychologischFundiertePsychotherapieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Tiefenpsychologisch fundierte Psychotherapie - Ablauf & Wirkfaktoren | Systemica Institut",
     description:
         "Tiefenpsychologisch fundierte Psychotherapie basiert auf psychoanalytischer Theorie. Erfahren Sie alles über Ablauf, Wirkfaktoren und die Unterschiede zur Psychoanalyse.",

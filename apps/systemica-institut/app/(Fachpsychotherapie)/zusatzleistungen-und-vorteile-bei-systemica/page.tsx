@@ -9,7 +9,7 @@ import systemicaTrioImg from "@/public/images/people/systemica-trio.png";
 import Heading from "@/components/custom/Heading";
 import NavLink from "@/components/custom/NavLink";
 
-export const zusatzleistungenUndVorteileBeiSystemicaMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Zusatzleistungen und Vorteile bei Systemica - Weiterbildung mit Extras",
     description:
         "Systemica bietet zahlreiche psychotherapeutisch relevante Zusatzqualifikationen, Bonis und Extras. Blockwoche, AIR-Programm, digitale Prozesse und mehr.",

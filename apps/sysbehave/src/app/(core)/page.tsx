@@ -96,11 +96,9 @@ export default function Home() {
         >
             <div className="text-heading-text mx-auto max-w-4xl space-y-8 text-lg leading-relaxed">
                 <Paragraph>
-                    <StyledLink href="/psychotherapie" className="underline">
-                        Psychotherapie
-                    </StyledLink>{" "}
-                    bedeutet für mich den Gewinn an individueller Freiheit und die Wiederentdeckung von Ressourcen.
-                    Gemeinsam werden wir uns lösungsorientiert auf die Suche nach neuen Möglichkeitsräumen begeben.
+                    Psychotherapie bedeutet für mich den Gewinn an individueller Freiheit und die Wiederentdeckung von
+                    Ressourcen. Gemeinsam werden wir uns lösungsorientiert auf die Suche nach neuen Möglichkeitsräumen
+                    begeben.
                 </Paragraph>
 
                 <Paragraph>

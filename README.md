@@ -30,25 +30,35 @@ Monorepo containing Systemica ecosystem applications and shared packages, built 
 
 ## 📁 Apps
 
-| App | Description | Dev Command |
-|-----|-------------|-------------|
-| **systemica-ambulanz** | Ambulance services website | `pnpm dev:systemica-ambulanz` |
-| **systemica-institut** | Institute services website | `pnpm dev:systemica-institut` |
-| **dia** | DIA application | `pnpm dev:dia` |
-| **docs** | Documentation site | `pnpm dev:docs` |
-| **psyomat** | Psyomat application | `pnpm dev:psyomat` |
-| **rotter-kollegen** | Rotter Kollegen website | `pnpm dev:rotter-kollegen` |
-| **sv** | SV application | `pnpm dev:sv` |
+### Full-Stack Applications (Backend + Frontend)
+
+| App | Description | Backend Port | Frontend Port |
+|-----|-------------|--------------|---------------|
+| **dia** | Diagnostic and Assessment application | 4000/4001 | 3001 |
+| **docs** | Documentation and certification management | 4000/4003 | 3003 |
+| **psyomat** | Psychosomatic diagnostics application | 4006 | 3006 |
+| **sv** | Supervision management system | 4001/4002 | 3002 |
+
+### Frontend-Only Applications
+
+| App | Description | Port |
+|-----|-------------|------|
+| **systemica-ambulanz** | Ambulance services website | 3005 |
+| **systemica-institut** | Institute services website | 3004 |
+| **rotter-kollegen** | Rotter Kollegen website | - |
+| **sysbehave** | SysBehave website | 3007 |
 
 ## 📦 Packages
 
 | Package | Description | Type |
 |---------|-------------|------|
-| **systemica-components** | Shared component library | Components |
+| **shared** | Backend utilities, logger, middleware, database | Backend Utils |
+| **systemica-components** | Shared component library (Stencil) | Components |
 | **ui-shadcn** | Shadcn UI components | UI |
 | **ui-mui** | Material-UI components | UI |
 | **ui-shadcnblocks** | Shadcn block components | UI |
-| **utils** | Utility functions | Utils |
+| **seo** | SEO utilities and helpers | Utils |
+| **utils** | General utility functions | Utils |
 | **eslint-config** | ESLint configuration | Config |
 | **typescript-config** | TypeScript configuration | Config |
 | **tailwind-config** | Tailwind CSS configuration | Config |
@@ -116,13 +126,104 @@ pnpm remove <package>       # Remove dependency
 
 ## 🐳 Docker
 
+The monorepo includes Docker configurations for all applications with separate backend/frontend services and dedicated MongoDB instances.
+
+### Docker Compose Files
+
+- **`docker-compose.yml`**: Production-like build configuration
+- **`docker-compose.local.yml`**: Development configuration with environment files
+
+### Available Services
+
+#### Backend Services (with MongoDB)
+| Service | Port | MongoDB Port | Description |
+|---------|------|--------------|-------------|
+| `dia-backend` | 4001 | 27017 | DIA API server |
+| `sv-backend` | 4002 | 27018 | SV (Supervision) API server |
+| `docs-backend` | 4003 | 27019 | Documentation API server |
+| `psyomat-backend` | 4006 | 27020 | Psyomat API server |
+
+#### Frontend Services
+| Service | Port | Description |
+|---------|------|-------------|
+| `dia-frontend` | 3001 | DIA Next.js app |
+| `sv-frontend` | 3002 | SV Next.js app |
+| `docs-frontend` | 3003 | Docs Next.js app |
+| `psyomat-frontend` | 3006 | Psyomat Next.js app |
+| `systemica-institut` | 3004 | Systemica Institut website |
+| `systemica-ambulanz` | 3005 | Systemica Ambulanz website |
+| `sysbehave` | 3007 | SysBehave website |
+
+### Quick Start
+
+```bash
+# Start all services
+docker-compose -f docker-compose.local.yml up
+
+# Start specific service with dependencies
+docker-compose -f docker-compose.local.yml up dia-backend dia-mongodb
+
+# Build and start
+docker-compose -f docker-compose.local.yml up --build
+
+# Run in background
+docker-compose -f docker-compose.local.yml up -d
+
+# Stop all services
+docker-compose -f docker-compose.local.yml down
+
+# Stop and remove volumes (⚠️ deletes database data)
+docker-compose -f docker-compose.local.yml down -v
+```
+
+### Production Build
+
 ```bash
 # Build all images
 docker-compose build
 
-# Run specific app
-docker-compose up systemica-ambulanz
+# Build specific service
+docker-compose build dia-backend
+
+# Run production setup
+docker-compose up -d
 ```
+
+### Environment Configuration
+
+#### Local Development (`docker-compose.local.yml`)
+- Loads `.env.development` files from each backend app
+- Mirrors Kubernetes ConfigMap structure
+- Environment variables required in backend `.env.development`:
+  - `DB_URL` - MongoDB connection string
+  - `TOKEN_KEY` - JWT secret (where applicable)
+  - `ENCRYPTION_KEY` & `SIGNING_KEY` - Mongoose encryption keys
+  - `ALLOW_ORIGINS` - CORS origins array
+  - `EMAIL_*` - Email configuration
+  - Additional app-specific variables (see each backend's `.env.example`)
+
+#### Production (`docker-compose.yml`)
+- No environment files mounted
+- Environment variables must be provided externally
+- In Kubernetes: variables injected from 1Password Vault via envFrom
+
+### MongoDB Instances
+
+Each backend has its own MongoDB instance:
+- `dia-mongodb`: Port 27017
+- `sv-mongodb`: Port 27018
+- `docs-mongodb`: Port 27019
+- `psyomat-mongodb`: Port 27020
+
+Data persists in named volumes: `dia_mongodb_data`, `sv_mongodb_data`, etc.
+
+### Troubleshooting
+
+1. **Port conflicts**: Ensure ports 3001-3007 and 4001-4006, 27017-27020 are available
+2. **Environment files**: Create `.env.development` files for local development
+3. **Build cache**: Use `--no-cache` flag if builds fail
+4. **Volumes**: Remove volumes with `-v` flag to reset databases
+5. **Logs**: View logs with `docker-compose logs <service-name>`
 
 ## 🔗 Related
 

@@ -92,15 +92,14 @@ WORKDIR /app/apps/sv/backend/dist
 # Copy runtime configuration
 COPY --from=builder /app/apps/sv/backend/package.json ./
 COPY --from=builder /app/apps/sv/backend/templates ./templates/
-COPY apps/sv/backend/.env.production ./.env.production
 
-# Ensure runtime NODE_ENV matches the env file selection logic
-ENV NODE_ENV=production
+# NOTE: NO .env files are copied into the image
+# All environment variables are injected at runtime by K8s from 1Password Vault
+# This allows the same image to work for staging and production
 
-# Set up path aliases and production environment
+# Set up path aliases
 RUN mkdir -p /app/node_modules/@repo && \
-    ln -sf /app/packages/shared /app/node_modules/@repo/shared && \
-    sed -i 's/NODE_ENV=development/NODE_ENV=production/g' ./.env.production
+    ln -sf /app/packages/shared /app/node_modules/@repo/shared
 
 # Create non-root user for security
 RUN addgroup --system --gid 1001 nodejs && \

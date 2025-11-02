@@ -321,13 +321,7 @@ export default function CostPage() {
         <>
             <HeroSection imageSrc="/cost.png" imageAlt="kosten" heading="Kosten">
                 <div className="text-heading-text mx-auto max-w-4xl space-y-8 text-lg leading-relaxed">
-                    <Paragraph>
-                        Die Kosten entsprechen der Gebührenordnung für{" "}
-                        <StyledLink href="/" className="underline">
-                            Psychotherapeuten
-                        </StyledLink>{" "}
-                        (GOP).
-                    </Paragraph>
+                    <Paragraph>Die Kosten entsprechen der Gebührenordnung für (GOP).</Paragraph>
 
                     <div className="space-y-8">
                         <Paragraph className="font-semibold">Private Krankenkassen und Beihilfe</Paragraph>

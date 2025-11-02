@@ -5,7 +5,7 @@ export default defineConfig({
     test: {
         globals: true,
         environment: "node",
-        setupFiles: ["./__tests__/setup/mocks.setup.ts", "./__tests__/setup/vitest.setup.ts"],
+        setupFiles: ["./__tests__/setup.ts"],
         testTimeout: 60000, // 60 seconds
         hookTimeout: 60000,
         teardownTimeout: 300000, // Increased to 300 seconds (5 minutes) for proper MongoDB shutdown

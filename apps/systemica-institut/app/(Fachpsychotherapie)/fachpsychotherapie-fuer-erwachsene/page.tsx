@@ -17,7 +17,7 @@ import MisalignedGridBlueSection from "./MisalignedGridBlueSection";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const fachpsychotherapieFuerErwachseneMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Fachpsychotherapie für Erwachsene - Systemische Therapie | Systemica Institut",
     description:
         "Systemisch-integrative Weiterbildung in Fachpsychotherapie für Erwachsene. Dreijährige ambulante Weiterbildungsbefugnis bei Systemica in Ulm. Voll- oder Teilzeit.",

@@ -13,7 +13,7 @@ import systemicaStuttgartImg from "@/public/images/photos/systemica-stuttgart.jp
 import SectionFooter from "@/components/custom/SectionFooter";
 import sabinaHaaseImg from "@/public/images/people/sabina-haase-bigger.png";
 
-export const stuttgartMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemica Institut Stuttgart | Psychotherapie Ausbildung Bad Cannstatt",
     description:
         "Systemica Institut Stuttgart in der Martin-Luther-Straße 22: Systemisch-integrative Psychotherapie Ausbildung im Jahrhunderthaus Bad Cannstatt, moderne Ausstattung mit interaktivem Monitor, nahe Kurpark.",

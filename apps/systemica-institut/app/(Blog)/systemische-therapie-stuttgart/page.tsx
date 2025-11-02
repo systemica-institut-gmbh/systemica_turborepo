@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const systemischeTherapieStuttgartMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemische Therapie Stuttgart - Ausbildung & Behandlung | Systemica Institut",
     description:
         "Systemische Therapie Stuttgart: Zugelassene Ausbildungsstätte für Psychologische Psychotherapie und Kinder- & Jugendlichenpsychotherapie. Kassenärztlich und privat getragene Behandlungen verfügbar.",

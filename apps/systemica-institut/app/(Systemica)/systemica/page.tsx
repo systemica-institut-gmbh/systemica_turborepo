@@ -5,7 +5,7 @@ import { seoConfig } from "@/config/seo";
 import MainSection from "@/components/custom/MainSection";
 import { heroSection, homeShadedSection } from "./data";
 
-export const systemicaMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Systemica Institut - Systemisch-integrative Aus-, Fort- und Weiterbildung",
     description:
         "Systemica ist ein Aus-, Fort- und Weiterbildungsinstitut mit systemisch-integrativem Fokus für Psychotherapeuten, mit Standorten in Ulm, Stuttgart und Karlsruhe.",

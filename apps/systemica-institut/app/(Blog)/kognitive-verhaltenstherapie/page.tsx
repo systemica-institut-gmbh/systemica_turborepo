@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const kognitiveVerhaltenstherapieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Kognitive Verhaltenstherapie - Definition und Anwendung | Systemica Institut",
     description:
         "Kognitive Verhaltenstherapie (KVT) ist eine Erweiterung der verhaltensorientierten Sichtweise. Erfahren Sie alles über Kognitionen, Techniken und therapeutische Anwendung der KVT.",

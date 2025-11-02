@@ -7,7 +7,7 @@ import { carouselCards, gridSectionsData, heroSection } from "./data";
 import MainSection from "@/components/custom/MainSection";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
-export const mehrAlsNurEineFachkundeMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Mehr als nur eine Fachkunde - Verklammerte Weiterbildung | Systemica Institut",
     description:
         "Verklammerte fachpsychotherapeutische Weiterbildung in mehr als nur einem Richtlinienverfahren. Systemisch-integrative Ausrichtung bei Systemica.",

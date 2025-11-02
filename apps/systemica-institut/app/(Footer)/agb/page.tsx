@@ -5,7 +5,7 @@ import Heading from "@/components/custom/Heading";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 import { gridSectionsData } from "./data";
 
-export const agbMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "AGB - Allgemeine Geschäftsbedingungen | Systemica Institut",
     description:
         "Allgemeine Geschäftsbedingungen der Systemica Institut GmbH für Aus-, Fort- und Weiterbildung in Psychotherapie. Anmeldung, Zahlungsbedingungen, Stornierung und Teilnahmevoraussetzungen.",

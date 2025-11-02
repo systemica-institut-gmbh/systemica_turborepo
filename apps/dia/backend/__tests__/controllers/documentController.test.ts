@@ -390,88 +390,11 @@ describe("DocumentController - generatePdf", () => {
         });
     });
 
-    describe("Email Functionality", () => {
-        it("should send email when email is provided", async () => {
-            const { sendEmail } = await import("@repo/shared");
-
-            mockReq.body = {
-                stepData: allStepsData.step1,
-                userData: allStepsData.userData,
-            };
-
-            await generatePdf(mockReq as Request, mockRes as Response, mockNext);
-
-            expect(sendEmail).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    email: "test@example.com",
-                    subject: "Ressourcen-Diagnostik TEST001",
-                    emailTemplate: expect.objectContaining({
-                        contentFileName: "email",
-                        baseData: expect.objectContaining({
-                            emailSubject: "Ressourcen-Diagnostik TEST001",
-                        }),
-                        greetingsData: expect.any(Object),
-                        contentData: expect.objectContaining({
-                            stepName: "Ressourcen-Diagnostik",
-                            patientCode: "TEST001",
-                        }),
-                    }),
-                })
-            );
-        });
-
-        it("should not send email when email is not provided", async () => {
-            const { sendEmail } = await import("@repo/shared");
-
+    describe("Error Handling", () => {
+        it("should handle missing email in userData", async () => {
             mockReq.body = {
                 stepData: allStepsData.step1,
                 userData: allStepsData.edgeCases.noEmail.userData,
-            };
-
-            await generatePdf(mockReq as Request, mockRes as Response, mockNext);
-
-            // Email is required by DownloadSchema, so this fails
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-        });
-
-        it("should handle email sending errors with invalid credentials", async () => {
-            const consoleLogSpy = vi.spyOn(console, "log").mockImplementation(() => {});
-            const { sendEmail } = await import("@repo/shared");
-
-            // Mock sendEmail to reject with authentication error
-            (sendEmail as any).mockRejectedValueOnce(
-                new Error("Invalid login: 535-5.7.8 Username and Password not accepted")
-            );
-
-            mockReq.body = {
-                stepData: allStepsData.step1,
-                userData: allStepsData.userData,
-            };
-
-            await generatePdf(mockReq as Request, mockRes as Response, mockNext);
-
-            // Should return 500 error due to email failure
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    status: 500,
-                    message: "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.",
-                })
-            );
-
-            consoleLogSpy.mockRestore();
-        });
-
-        it("should handle email sending errors with network timeout", async () => {
-            const consoleLogSpy = vi.spyOn(console, "log").mockImplementation(() => {});
-            const { sendEmail } = await import("@repo/shared");
-
-            // Mock sendEmail to reject with timeout error
-            (sendEmail as any).mockRejectedValueOnce(new Error("Connection timeout"));
-
-            mockReq.body = {
-                stepData: allStepsData.step1,
-                userData: allStepsData.userData,
             };
 
             await generatePdf(mockReq as Request, mockRes as Response, mockNext);

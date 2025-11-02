@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const psychotherapieStudiumMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Psychotherapie Studium - Aufbau, Inhalte und Voraussetzungen | Systemica Institut",
     description:
         "Das Psychotherapie Studium wurde mit der Reform des Psychotherapeutengesetzes gegen Ende des Jahres 2020 möglich. Erfahren Sie alles über Aufbau, Inhalte, NC und Weiterbildung.",

@@ -4,7 +4,7 @@ import { blog } from "./data";
 import { Metadata } from "next";
 import { createMetadata } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const tiefenpsychologieMetadata: Metadata = createMetadata({
+export const metadata: Metadata = createMetadata({
     title: "Tiefenpsychologie - Unbewusste Konfliktdynamik & Therapie | Systemica Institut",
     description:
         "Tiefenpsychologie fokussiert auf unbewusste Konfliktdynamik und frühe Bindungserfahrungen. Erfahren Sie alles über tiefenpsychologische Methoden, Menschenbild und den Unterschied zur Verhaltenstherapie.",

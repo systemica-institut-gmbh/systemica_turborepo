@@ -6,18 +6,16 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
 // Mock bcrypt
-vi.mock("bcryptjs", async () => {
-    const actual = await vi.importActual("bcryptjs");
-    return {
-        ...actual,
-        default: {
-            compare: vi.fn(),
-            hash: vi.fn(),
-        },
+vi.mock("bcryptjs", () => ({
+    default: {
         compare: vi.fn(),
         hash: vi.fn(),
-    };
-});
+        genSalt: vi.fn(),
+    },
+    compare: vi.fn(),
+    hash: vi.fn(),
+    genSalt: vi.fn(),
+}));
 
 // Mock jsonwebtoken
 vi.mock("jsonwebtoken", () => ({

@@ -209,12 +209,8 @@ export default function AboutPage() {
         >
             <div className="text-heading-text mx-auto max-w-4xl space-y-8 text-lg leading-relaxed">
                 <Paragraph>
-                    Als Psychologischer{" "}
-                    <StyledLink href="/teamentwicklung" className="underline">
-                        Psychotherapeut
-                    </StyledLink>{" "}
-                    biete ich Ihnen in meiner psychotherapeutischen Praxis in Ulm diagnostische und therapeutische Hilfe
-                    bei psychischen Störungen und belastenden Problemen.
+                    Als Psychologischer Psychotherapeut biete ich Ihnen in meiner psychotherapeutischen Praxis in Ulm
+                    diagnostische und therapeutische Hilfe bei psychischen Störungen und belastenden Problemen.
                 </Paragraph>
 
                 <Paragraph>
