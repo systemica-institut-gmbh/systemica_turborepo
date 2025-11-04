@@ -173,8 +173,6 @@ deploy_sv_backend_staging:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
-  needs:
-    - job: check_sv_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -201,8 +199,6 @@ deploy_sv_backend_production:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
-  needs:
-    - job: check_sv_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
@@ -229,8 +225,6 @@ deploy_sv_frontend_staging:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
-  needs:
-    - job: check_sv_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -257,8 +251,6 @@ deploy_sv_frontend_production:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
-  needs:
-    - job: check_sv_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
