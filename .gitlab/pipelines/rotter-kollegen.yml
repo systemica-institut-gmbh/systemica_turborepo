@@ -1,8 +1,27 @@
 include:
   - local: .gitlab/pipelines/_base.yml
 
+check_rotter_kollegen_version:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/rotter-kollegen/package.json
+  script:
+    - APP_VERSION=$(jq -r '.version' apps/rotter-kollegen/package.json)
+    - IMAGE_TAG="$CI_REGISTRY_IMAGE/rotter-kollegen:${APP_VERSION}"
+    - echo "Validating rotter-kollegen version ${APP_VERSION}"
+    - |
+      if docker manifest inspect "$IMAGE_TAG" >/dev/null 2>&1; then
+        echo "Image ${IMAGE_TAG} already exists. Update the version before running this pipeline."
+        exit 1
+      fi
+    - echo "Image ${IMAGE_TAG} not found; proceeding with build jobs."
+
 build_rotter_kollegen_staging:
   stage: build
+  needs:
+    - job: check_rotter_kollegen_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -33,6 +52,8 @@ build_rotter_kollegen_staging:
 
 build_rotter_kollegen_production:
   stage: build
+  needs:
+    - job: check_rotter_kollegen_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
@@ -72,6 +93,8 @@ deploy_rotter_kollegen_staging:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
+  needs:
+    - job: check_rotter_kollegen_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -98,6 +121,8 @@ deploy_rotter_kollegen_production:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
+  needs:
+    - job: check_rotter_kollegen_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
