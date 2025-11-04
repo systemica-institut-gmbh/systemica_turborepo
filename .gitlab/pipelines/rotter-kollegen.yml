@@ -93,8 +93,6 @@ deploy_rotter_kollegen_staging:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
-  needs:
-    - job: check_rotter_kollegen_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -121,8 +119,6 @@ deploy_rotter_kollegen_production:
   stage: deploy
   image: ubuntu:22.04
   resource_group: gitops-main
-  needs:
-    - job: check_rotter_kollegen_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
