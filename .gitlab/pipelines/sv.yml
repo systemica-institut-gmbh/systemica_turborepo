@@ -1,42 +1,41 @@
 include:
   - local: .gitlab/pipelines/_base.yml
 
-build_sv_backend:
+check_sv_version:
   stage: build
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
       changes:
         - apps/sv/backend/package.json
+        - apps/sv/frontend/package.json
   script:
+    - BACKEND_VERSION=$(jq -r '.version' apps/sv/backend/package.json)
+    - FRONTEND_VERSION=$(jq -r '.version' apps/sv/frontend/package.json)
+    - BACKEND_IMAGE="$CI_REGISTRY_IMAGE/sv-backend:${BACKEND_VERSION}"
+    - FRONTEND_IMAGE="$CI_REGISTRY_IMAGE/sv-frontend:${FRONTEND_VERSION}"
+    - echo "Validating sv-backend version ${BACKEND_VERSION}"
     - |
-      case "$CI_COMMIT_BRANCH" in
-        staging)
-          BACKEND_ITEM_ID="$SV_BACKEND_STAGING_ITEM_ID"
-          ;;
-        production)
-          BACKEND_ITEM_ID="$SV_BACKEND_PRODUCTION_ITEM_ID"
-          ;;
-        *)
-          echo "Unsupported branch '$CI_COMMIT_BRANCH' for sv-backend"
-          exit 1
-          ;;
-      esac
-    - |
-      if [ -z "$OP_CONNECT_HOST" ] || [ -z "$OP_CONNECT_TOKEN" ] || [ -z "$SYSTEMICA_VAULT_ID" ] || [ -z "$BACKEND_ITEM_ID" ]; then
-        echo "OP_CONNECT_HOST, OP_CONNECT_TOKEN, SYSTEMICA_VAULT_ID, and sv backend item ID must be set."
+      if docker manifest inspect "$BACKEND_IMAGE" >/dev/null 2>&1; then
+        echo "Image ${BACKEND_IMAGE} already exists. Update the backend version before running this pipeline."
         exit 1
       fi
+    - echo "Validating sv-frontend version ${FRONTEND_VERSION}"
     - |
-      curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
-        "${OP_CONNECT_HOST}/v1/vaults/${SYSTEMICA_VAULT_ID}/items/${BACKEND_ITEM_ID}" \
-        -o secret.json
-    - |
-      jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/sv/backend/.env.production
-    - |
-      if [ ! -s apps/sv/backend/.env.production ]; then
-        echo "Failed to populate SV backend env from item ${BACKEND_ITEM_ID}"
+      if docker manifest inspect "$FRONTEND_IMAGE" >/dev/null 2>&1; then
+        echo "Image ${FRONTEND_IMAGE} already exists. Update the frontend version before running this pipeline."
         exit 1
       fi
+    - echo "No existing images found for current SV versions; proceeding."
+
+build_sv_backend_staging:
+  stage: build
+  needs:
+    - job: check_sv_version
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/sv/backend/package.json
+  script:
     - APP_VERSION=$(jq -r '.version' apps/sv/backend/package.json)
     - echo "Building sv-backend v${APP_VERSION}"
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
@@ -59,44 +58,55 @@ build_sv_backend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/sv-backend:${APP_VERSION}"
     - docker push "$CI_REGISTRY_IMAGE/sv-backend:latest"
-    - rm -f apps/sv/backend/.env.production secret.json
 
-build_sv_frontend:
+build_sv_backend_production:
   stage: build
+  needs:
+    - job: check_sv_version
   rules:
-    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/sv/backend/package.json
+  script:
+    - APP_VERSION=$(jq -r '.version' apps/sv/backend/package.json)
+    - IMAGE_TAG="$CI_REGISTRY_IMAGE/sv-backend:${APP_VERSION}"
+    - echo "Checking for existing sv-backend image ${IMAGE_TAG}"
+    - |
+      if docker manifest inspect "$IMAGE_TAG" >/dev/null 2>&1; then
+        echo "Image ${IMAGE_TAG} already exists; skipping build."
+        exit 0
+      fi
+    - echo "Image ${IMAGE_TAG} not found; building sv-backend"
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/sv-backend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/sv/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/sv-backend:latest" \
+          -t "$CI_REGISTRY_IMAGE/sv-backend:${APP_VERSION}" \
+          -t "$CI_REGISTRY_IMAGE/sv-backend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/sv/backend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/sv-backend:${APP_VERSION}" \
+          -t "$CI_REGISTRY_IMAGE/sv-backend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/sv-backend:${APP_VERSION}"
+    - docker push "$CI_REGISTRY_IMAGE/sv-backend:latest"
+
+build_sv_frontend_staging:
+  stage: build
+  needs:
+    - job: check_sv_version
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
         - apps/sv/frontend/package.json
   script:
-    - |
-      case "$CI_COMMIT_BRANCH" in
-        staging)
-          FRONTEND_ITEM_ID="$SV_FRONTEND_STAGING_ITEM_ID"
-          ;;
-        production)
-          FRONTEND_ITEM_ID="$SV_FRONTEND_PRODUCTION_ITEM_ID"
-          ;;
-        *)
-          echo "Unsupported branch '$CI_COMMIT_BRANCH' for sv-frontend"
-          exit 1
-          ;;
-      esac
-    - |
-      if [ -z "$OP_CONNECT_HOST" ] || [ -z "$OP_CONNECT_TOKEN" ] || [ -z "$SYSTEMICA_VAULT_ID" ] || [ -z "$FRONTEND_ITEM_ID" ]; then
-        echo "OP_CONNECT_HOST, OP_CONNECT_TOKEN, SYSTEMICA_VAULT_ID, and sv frontend item ID must be set."
-        exit 1
-      fi
-    - |
-      curl -sSL -H "Authorization: Bearer ${OP_CONNECT_TOKEN}" \
-        "${OP_CONNECT_HOST}/v1/vaults/${SYSTEMICA_VAULT_ID}/items/${FRONTEND_ITEM_ID}" \
-        -o secret.json
-    - |
-      jq -r '(.fields[] | select(.label == "notesPlain" or .label == "ENV" or .label == "env" or .type == "STRING") | .value)' secret.json > apps/sv/frontend/.env.production
-    - |
-      if [ ! -s apps/sv/frontend/.env.production ]; then
-        echo "Failed to populate SV frontend env from item ${FRONTEND_ITEM_ID}"
-        exit 1
-      fi
     - APP_VERSION=$(jq -r '.version' apps/sv/frontend/package.json)
     - echo "Building sv-frontend v${APP_VERSION}"
     - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
@@ -119,7 +129,45 @@ build_sv_frontend:
       fi
     - docker push "$CI_REGISTRY_IMAGE/sv-frontend:${APP_VERSION}"
     - docker push "$CI_REGISTRY_IMAGE/sv-frontend:latest"
-    - rm -f apps/sv/frontend/.env.production secret.json
+
+build_sv_frontend_production:
+  stage: build
+  needs:
+    - job: check_sv_version
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/sv/frontend/package.json
+  script:
+    - APP_VERSION=$(jq -r '.version' apps/sv/frontend/package.json)
+    - IMAGE_TAG="$CI_REGISTRY_IMAGE/sv-frontend:${APP_VERSION}"
+    - echo "Checking for existing sv-frontend image ${IMAGE_TAG}"
+    - |
+      if docker manifest inspect "$IMAGE_TAG" >/dev/null 2>&1; then
+        echo "Image ${IMAGE_TAG} already exists; skipping build."
+        exit 0
+      fi
+    - echo "Image ${IMAGE_TAG} not found; building sv-frontend"
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/sv-frontend:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/sv/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/sv-frontend:latest" \
+          -t "$CI_REGISTRY_IMAGE/sv-frontend:${APP_VERSION}" \
+          -t "$CI_REGISTRY_IMAGE/sv-frontend:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/sv/frontend/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/sv-frontend:${APP_VERSION}" \
+          -t "$CI_REGISTRY_IMAGE/sv-frontend:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/sv-frontend:${APP_VERSION}"
+    - docker push "$CI_REGISTRY_IMAGE/sv-frontend:latest"
 
 deploy_sv_backend_staging:
   stage: deploy

@@ -86,7 +86,7 @@ const InvoicePage = (): React.JSX.Element => {
                 }
             } else if (clickedOption === 2) {
                 const response = await axiosInstance.post(`/testRun`);
-                if (response.status === 200) {
+                if (response.status === 200 && response.data?.data) {
                     const responseData = response.data?.data as DownloadResponse;
                     const link = document.createElement("a");
                     link.href = "data:application/zip;base64," + responseData?.base64Pdf;
@@ -95,8 +95,8 @@ const InvoicePage = (): React.JSX.Element => {
                     document.body.appendChild(link);
                     link.click();
                     document.body.removeChild(link);
-                    setLoading(false);
                 }
+                setLoading(false);
             }
             setClickedOption(null);
         } catch (error: unknown) {
