@@ -191,21 +191,54 @@ docker-compose up -d
 
 ### Environment Configuration
 
+All applications follow a consistent pattern for environment variables:
+
+#### Configuration Pattern
+- **Application-specific variables** (API keys, database URLs, etc.): Loaded from `.env.development` via `env_file`
+- **Infrastructure variables** (NODE_ENV, PORT): Set explicitly in docker-compose `environment` section
+- ⚠️ **Important**: `.env` files should NEVER be copied into Docker images for security
+- **NODE_ENV** is always set by docker-compose or Kubernetes, never in `.env` files
+
 #### Local Development (`docker-compose.local.yml`)
-- Loads `.env.development` files from each backend app
-- Mirrors Kubernetes ConfigMap structure
-- Environment variables required in backend `.env.development`:
-  - `DB_URL` - MongoDB connection string
-  - `TOKEN_KEY` - JWT secret (where applicable)
-  - `ENCRYPTION_KEY` & `SIGNING_KEY` - Mongoose encryption keys
-  - `ALLOW_ORIGINS` - CORS origins array
-  - `EMAIL_*` - Email configuration
-  - Additional app-specific variables (see each backend's `.env.example`)
+
+**Backend Applications:**
+Each backend loads `.env.development` containing:
+- `DB_URL` - MongoDB connection string
+- `TOKEN_KEY` - JWT secret (where applicable)
+- `ENCRYPTION_KEY` & `SIGNING_KEY` - Mongoose encryption keys
+- `ALLOW_ORIGINS` - CORS origins array
+- `EMAIL_*` - Email configuration
+- Additional app-specific variables (see each backend's `.env.example`)
+
+**Frontend Applications:**
+Each frontend loads `.env.development` containing:
+- `NEXT_PUBLIC_API_HOST` - Backend API host (e.g., `localhost:4002`)
+- `NEXT_PUBLIC_*` - Other public environment variables
+- See each frontend's `.env.example` for specific requirements
+
+**Static Sites (systemica-institut, systemica-ambulanz, sysbehave):**
+Each loads `.env.development` containing:
+- `EMAIL_*` - Email configuration
+- `NEXT_PUBLIC_*` - Public configuration variables
+- See each app's `.env.example` for specific requirements
 
 #### Production (`docker-compose.yml`)
 - No environment files mounted
 - Environment variables must be provided externally
 - In Kubernetes: variables injected from 1Password Vault via envFrom
+- Infrastructure variables set in deployment manifests
+
+#### File Structure
+```
+apps/
+├── <app-name>/
+│   ├── .env.development    # Development config (committed to git for backends)
+│   ├── .env.example        # Template (always committed)
+│   ├── .env                # Local overrides (gitignored)
+│   └── .env.production     # Production config (gitignored)
+```
+
+**Note**: Only `.env.example` and backend `.env.development` files are committed to git.
 
 ### MongoDB Instances
 

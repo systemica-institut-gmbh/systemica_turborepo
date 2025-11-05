@@ -56,11 +56,39 @@ pnpm lint             # Run ESLint
 pnpm check-types      # TypeScript check
 ```
 
+## ⚙️ Environment Variables
+
+### Configuration Files
+- `.env.development` - Development environment (loaded automatically by Next.js and docker-compose)
+- `.env.example` - Template showing required variables
+- `.env` - Local overrides (gitignored, optional)
+
+### Required Variables
+```bash
+# API Configuration
+NEXT_PUBLIC_API_HOST=localhost:4001
+```
+
+### Local Development
+When running `pnpm dev`, Next.js automatically loads `.env.development`.
+
+### Docker Development
+`docker-compose.local.yml` loads environment variables from `.env.development`:
+```yaml
+env_file:
+  - apps/dia/frontend/.env.development
+environment:
+  - NODE_ENV=development  # Set by docker-compose
+```
+
+**Note**: `NODE_ENV` is set by docker-compose/Kubernetes, NOT in `.env` files.
+
 ## 🔍 Common Issues
 
 1. **Port conflicts**: App runs on port 3001 by default
 2. **Material-UI issues**: Check @ui-mui package integration
 3. **TypeScript errors**: Check `tsconfig.json` configuration
+4. **Environment variables**: Ensure `.env.development` exists with required variables
 
 ## 📊 Performance
 
