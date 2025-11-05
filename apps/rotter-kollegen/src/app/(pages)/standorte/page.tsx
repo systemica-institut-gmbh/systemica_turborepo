@@ -57,39 +57,38 @@ export default function StandortePage() {
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
             <div className="grid w-full space-y-20 overflow-x-hidden md:space-y-32 md:px-24">
                 {/* Hero Section */}
-                <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-3 lg:gap-0">
-                    <div className="space-y-8 lg:col-span-2 lg:pr-8">
-                        <div className="grid grid-cols-1 lg:grid-cols-2">
-                            <div className="lg:col-span-1">
-                                <Heading level="h1" className="mb-4 text-left">
-                                    Standorte
-                                </Heading>
+                <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-6 lg:gap-0">
+                    <div className="space-y-8 lg:col-span-3 lg:pr-8">
+                        <Heading level="h1" className="mb-4 text-left">
+                            Standorte
+                        </Heading>
 
-                                <div className="space-y-6">
-                                    <Text variant="body">
-                                        Unsere Standorte sind modern, ruhig und auf Diskretion ausgelegt. Alle Praxen
-                                        liegen zentral und sind sehr gut mit dem ÖPNV erreichbar. Bei Anreise mit dem
-                                        PKW empfehlen wir Ihnen die umliegenden Parkhäuser.
-                                    </Text>
+                        <div className="space-y-6">
+                            <Text variant="body">
+                                Unsere Standorte sind modern, ruhig und auf Diskretion ausgelegt. Alle Praxen liegen
+                                zentral und sind sehr gut mit dem ÖPNV erreichbar. Bei Anreise mit dem PKW empfehlen wir
+                                Ihnen die umliegenden Parkhäuser.
+                            </Text>
 
-                                    <Text variant="body">
-                                        Für die erste Kontaktaufnahme nutzen Sie bitte unsere{" "}
-                                        <Link href="/terminvereinbarung" className="text-secondary hover:underline">
-                                            Terminvereinbarung
-                                        </Link>
-                                        . Die Terminvergabe erfolgt standortübergreifend – so erhalten Sie zeitnah den
-                                        passenden Termin an Ihrem Wunschstandort.
-                                    </Text>
+                            <Text variant="body">
+                                Für die erste Kontaktaufnahme nutzen Sie bitte unsere{" "}
+                                <Link href="/terminvereinbarung" className="text-secondary hover:underline">
+                                    Terminvereinbarung
+                                </Link>
+                                . Die Terminvergabe erfolgt standortübergreifend – so erhalten Sie zeitnah den passenden
+                                Termin an Ihrem Wunschstandort.
+                            </Text>
 
-                                    <Text variant="body">
-                                        Auf Wunsch bieten wir auch die Möglichkeit zu Videosprechstunden an.
-                                    </Text>
-                                </div>
-                            </div>
+                            <Text variant="body">
+                                Auf Wunsch bieten wir auch die Möglichkeit zu Videosprechstunden an.
+                            </Text>
                         </div>
                     </div>
 
-                    <div className="lg:col-span-1 lg:mt-0">
+                    {/* Empty column for spacing */}
+                    <div className="hidden lg:col-span-1 lg:block"></div>
+
+                    <div className="lg:col-span-2 lg:mt-0">
                         <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
                             <picture>
                                 <source
@@ -121,8 +120,8 @@ export default function StandortePage() {
 
                 {/* Locations Section */}
                 <div className="space-y-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-3">
-                        <div className="lg:col-span-1">
+                    <div className="grid grid-cols-1 lg:grid-cols-6">
+                        <div className="lg:col-span-3">
                             <Heading level="h2" className="mb-4">
                                 Zu den Standorten
                             </Heading>
@@ -160,8 +159,8 @@ export default function StandortePage() {
 
                 {/* General Information Section */}
                 <div className="space-y-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-3">
-                        <div className="lg:col-span-1">
+                    <div className="grid grid-cols-1 lg:grid-cols-6">
+                        <div className="lg:col-span-3">
                             <Heading level="h2" className="mb-4">
                                 Allgemeine Informationen
                             </Heading>
