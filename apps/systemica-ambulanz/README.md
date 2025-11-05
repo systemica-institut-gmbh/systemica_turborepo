@@ -78,11 +78,44 @@ pnpm lint             # Run ESLint
 pnpm check-types      # TypeScript check
 ```
 
+## ⚙️ Environment Variables
+
+### Configuration Files
+- `.env.development` - Development environment (loaded automatically by Next.js and docker-compose)
+- `.env.example` - Template showing required variables
+- `.env` - Local overrides (gitignored, optional)
+
+### Required Variables
+```bash
+# Email Configuration
+EMAIL_HOST=stalwart.rrfo.de
+EMAIL_PORT=465
+EMAIL_USER=email-configuration@psyomat.de
+EMAIL_PASSWORD=your-email-password
+EMAIL_FROM=Systemica Ambulanz <email-configuration@psyomat.de>
+EMAIL_TO=kontakt@systemica-ambulanz.de
+```
+
+### Local Development
+When running `pnpm dev`, Next.js automatically loads `.env.development`.
+
+### Docker Development
+`docker-compose.local.yml` loads environment variables from `.env.development`:
+```yaml
+env_file:
+  - apps/systemica-ambulanz/.env.development
+environment:
+  - NODE_ENV=development  # Set by docker-compose
+```
+
+**Note**: `NODE_ENV` is set by docker-compose/Kubernetes, NOT in `.env` files.
+
 ## 🔍 Common Issues
 
 1. **Components not loading**: Ensure `packages/systemica-components` is built
 2. **404 errors**: Check if files exist in `packages/systemica-components/dist/`
 3. **TypeScript errors**: Check `declarations.d.ts` for missing types
+4. **Environment variables**: Ensure `.env.development` exists with required email configuration
 
 ## 📊 Performance
 

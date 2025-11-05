@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SysBehave Website
 
-## Getting Started
-
-First, run the development server:
+## 🎯 Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Install dependencies
+pnpm install
+
+# Start development server
+pnpm run dev:sysbehave
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Access**: http://localhost:3007
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📋 What This Is
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js website for SysBehave services. Part of the Systemica ecosystem showcasing systemic therapy and counseling services.
 
-## Learn More
+## 🏗️ Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 15** + **React 19** + **TypeScript**
+- **Tailwind CSS** for styling
+- **Framer Motion** for animations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔧 Key Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Responsive Design**: Mobile-first approach
+- **TypeScript**: Full type safety
+- **Docker Support**: Production-ready containerization
+- **Google Verification**: SEO optimization
 
-## Deploy on Vercel
+## 📁 Quick Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/
+│   ├── (core)/            # Core pages (home, about, cost)
+│   ├── (services)/        # Service pages (therapy, counseling, etc.)
+│   └── (info)/            # Info pages (contact, imprint)
+├── components/            # React components
+└── styles/                # Global styles
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Development
+
+### Prerequisites
+- Node.js ^20+ (or v22.1.0+)
+- pnpm 9.0.0+
+
+### Commands
+```bash
+pnpm dev              # Start dev server (port 3007)
+pnpm build            # Build for production
+pnpm start            # Start production server
+pnpm lint             # Run ESLint
+pnpm check-types      # TypeScript check
+```
+
+## ⚙️ Environment Variables
+
+### Configuration Files
+- `.env.development` - Development environment (loaded automatically by Next.js and docker-compose)
+- `.env.example` - Template showing required variables
+- `.env` - Local overrides (gitignored, optional)
+
+### Required Variables
+```bash
+# Google Verification Code
+NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=your-google-verification-code-here
+```
+
+### Local Development
+When running `pnpm dev`, Next.js automatically loads `.env.development`.
+
+### Docker Development
+`docker-compose.local.yml` loads environment variables from `.env.development`:
+```yaml
+env_file:
+  - apps/sysbehave/.env.development
+environment:
+  - NODE_ENV=development  # Set by docker-compose
+```
+
+**Note**: `NODE_ENV` is set by docker-compose/Kubernetes, NOT in `.env` files.
+
+## 🔍 Common Issues
+
+1. **Port conflicts**: App runs on port 3007 by default
+2. **TypeScript errors**: Check `tsconfig.json` configuration
+3. **Environment variables**: Ensure `.env.development` exists with Google verification code
+
+## 📊 Performance
+
+- **Image Optimization**: Next.js built-in
+- **Code Splitting**: Automatic with Next.js
+- **Caching**: Built-in Next.js caching
+
+## 🐳 Docker
+
+```bash
+docker build -t sysbehave .
+docker run -p 3007:3007 sysbehave
+```
+
+## 🔗 Related
+
+- [Systemica Institut](../systemica-institut) - Institute website
+- [Systemica Ambulanz](../systemica-ambulanz) - Ambulance website
+- [Main Repository](../../) - Overall docs
