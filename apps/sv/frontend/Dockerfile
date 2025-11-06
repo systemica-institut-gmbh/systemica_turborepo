@@ -31,6 +31,10 @@ ENV PATH="/app/node_modules/.bin:$PATH"
 # ===== Builder Stage =====
 FROM deps AS builder
 
+# Accept build arguments for NEXT_PUBLIC_ environment variables
+# These are injected at build time (from docker-compose or K8s build process)
+ARG NEXT_PUBLIC_API_HOST
+ENV NEXT_PUBLIC_API_HOST=${NEXT_PUBLIC_API_HOST}
 # Copy source code
 WORKDIR /app
 COPY apps/sv/frontend/src ./apps/sv/frontend/src/

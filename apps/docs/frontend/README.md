@@ -59,32 +59,73 @@ pnpm check-types      # TypeScript check
 ## ⚙️ Environment Variables
 
 ### Configuration Files
-- `.env.development` - Development environment (loaded automatically by Next.js and docker-compose)
-- `.env.example` - Template showing required variables
-- `.env` - Local overrides (gitignored, optional)
+- **Root `.env`** - For Docker Compose build-time variable substitution (gitignored)
+- **Root `.env.example`** - Template showing all required variables (committed)
+- **App `.env`** - For local `pnpm dev` only (gitignored)
+- **App `.env.example`** - App-specific template (committed)
 
 ### Required Variables
-```bash
-# API Configuration
-NEXT_PUBLIC_API_HOST=localhost:4003
 
-# Default Password (optional)
+**For Docker (root `/.env`):**
+```bash
+DOCS_API_HOST=localhost:4003
+DOCS_DEFAULT_PASSWORD=
+```
+
+**For Local pnpm dev (`apps/docs/frontend/.env`):**
+```bash
+NEXT_PUBLIC_API_HOST=localhost:4003
 NEXT_PUBLIC_DEFAULT_PASSWORD=
 ```
 
-### Local Development
-When running `pnpm dev`, Next.js automatically loads `.env.development`.
+### How Environment Variables Work
 
-### Docker Development
-`docker-compose.local.yml` loads environment variables from `.env.development`:
-```yaml
-env_file:
-  - apps/docs/frontend/.env.development
-environment:
-  - NODE_ENV=development  # Set by docker-compose
+#### Local `pnpm dev` (outside Docker)
+```bash
+pnpm dev
+# → Next.js reads apps/docs/frontend/.env
+# → NEXT_PUBLIC_API_HOST=localhost:4003
+# → NEXT_PUBLIC_DEFAULT_PASSWORD=
 ```
 
-**Note**: `NODE_ENV` is set by docker-compose/Kubernetes, NOT in `.env` files.
+#### Docker Build (docker-compose)
+```bash
+docker-compose -f docker-compose.local.yml up --build docs-frontend
+# → Docker Compose reads root /.env
+# → Passes DOCS_API_HOST as build arg: NEXT_PUBLIC_API_HOST=${DOCS_API_HOST}
+# → Passes DOCS_DEFAULT_PASSWORD as build arg: NEXT_PUBLIC_DEFAULT_PASSWORD=${DOCS_DEFAULT_PASSWORD}
+# → Next.js embeds NEXT_PUBLIC_ variables at build time
+```
+
+### Setup for New Developers
+
+1. **Copy root environment template:**
+   ```bash
+   cp .env.example .env
+   # Edit /.env if needed (already has correct values)
+   ```
+
+2. **For local pnpm dev (optional):**
+   ```bash
+   cp apps/docs/frontend/.env.example apps/docs/frontend/.env
+   ```
+
+3. **Start Docker or local dev:**
+   ```bash
+   # Docker
+   docker-compose -f docker-compose.local.yml up --build docs-frontend
+   
+   # OR local dev
+   pnpm dev
+   ```
+
+### Production
+In production/K8s, variables are injected from **1Password Vault**:
+- `DOCS_API_HOST` and `DOCS_DEFAULT_PASSWORD` are provided as environment variables
+- Passed to Docker build as `${DOCS_API_HOST}` and `${DOCS_DEFAULT_PASSWORD}`
+- No `.env` files are used or copied into images
+
+**Important**: `NEXT_PUBLIC_` variables are embedded at **build time**, not runtime. You must rebuild after changing environment variables.
 
 ## 🔍 Common Issues
 

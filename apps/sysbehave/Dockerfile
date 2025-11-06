@@ -46,6 +46,11 @@ ENV PATH="/app/node_modules/.bin:$PATH"
 # ===== Builder Stage =====
 FROM deps AS builder
 
+# Accept build arguments for NEXT_PUBLIC_ environment variables
+# These are injected at build time (from docker-compose or K8s build process)
+ARG NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE
+ENV NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=${NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE}
+
 # Copy source code
 COPY apps/sysbehave/src ./apps/sysbehave/src/
 COPY apps/sysbehave/public ./apps/sysbehave/public/
