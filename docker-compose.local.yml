@@ -119,14 +119,15 @@ services:
       dockerfile: apps/dia/frontend/Dockerfile
       cache_from:
         - dia-frontend:latest
+      args:
+        # Read from root .env file (DIA_API_HOST variable)
+        - NEXT_PUBLIC_API_HOST=${DIA_API_HOST}
     container_name: dia-frontend
     restart: unless-stopped
     ports:
       - "3001:3000"
-    env_file:
-      - apps/dia/frontend/.env.development # Loads NEXT_PUBLIC_API_HOST from .env.development
     environment:
-      - NODE_ENV=development # Must set explicitly (not in .env file)
+      - NODE_ENV=development # Runtime environment variable
     depends_on:
       - dia-backend
 
@@ -136,14 +137,15 @@ services:
       dockerfile: apps/sv/frontend/Dockerfile
       cache_from:
         - sv-frontend:latest
+      args:
+        # Read from root .env file (SV_API_HOST variable)
+        - NEXT_PUBLIC_API_HOST=${SV_API_HOST}
     container_name: sv-frontend
     restart: unless-stopped
     ports:
       - "3002:3000"
-    env_file:
-      - apps/sv/frontend/.env.development # Loads NEXT_PUBLIC_API_HOST from .env.development
     environment:
-      - NODE_ENV=development # Must set explicitly (not in .env file)
+      - NODE_ENV=development # Runtime environment variable
     depends_on:
       - sv-backend
 
@@ -153,14 +155,16 @@ services:
       dockerfile: apps/docs/frontend/Dockerfile
       cache_from:
         - docs-frontend:latest
+      args:
+        # Read from root .env file (DOCS_API_HOST and DOCS_DEFAULT_PASSWORD variables)
+        - NEXT_PUBLIC_API_HOST=${DOCS_API_HOST}
+        - NEXT_PUBLIC_DEFAULT_PASSWORD=${DOCS_DEFAULT_PASSWORD}
     container_name: docs-frontend
     restart: unless-stopped
     ports:
       - "3003:3000"
-    env_file:
-      - apps/docs/frontend/.env.development # Loads NEXT_PUBLIC_API_HOST from .env.development
     environment:
-      - NODE_ENV=development # Must set explicitly (not in .env file)
+      - NODE_ENV=development # Runtime environment variable
     depends_on:
       - docs-backend
 
@@ -170,14 +174,15 @@ services:
       dockerfile: apps/psyomat/frontend/Dockerfile
       cache_from:
         - psyomat-frontend:latest
+      args:
+        # Read from root .env file (PSYOMAT_API_HOST variable)
+        - NEXT_PUBLIC_API_HOST=${PSYOMAT_API_HOST}
     container_name: psyomat-frontend
     restart: unless-stopped
     ports:
       - "3006:3000"
-    env_file:
-      - apps/psyomat/frontend/.env.development # Loads NEXT_PUBLIC_API_HOST from .env.development
     environment:
-      - NODE_ENV=development # Must set explicitly (not in .env file)
+      - NODE_ENV=development # Runtime environment variable
     depends_on:
       - psyomat-backend
 
@@ -217,14 +222,15 @@ services:
       dockerfile: apps/sysbehave/Dockerfile
       cache_from:
         - sysbehave:latest
+      args:
+        # Read from root .env file (SYSBEHAVE_GOOGLE_VERIFICATION_CODE variable)
+        - NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=${SYSBEHAVE_GOOGLE_VERIFICATION_CODE}
     container_name: sysbehave
     restart: unless-stopped
     ports:
       - "3007:3000"
-    env_file:
-      - apps/sysbehave/.env.development # Loads NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE from .env.development
     environment:
-      - NODE_ENV=development # Must set explicitly (not in .env file)
+      - NODE_ENV=development # Runtime environment variable
 
 volumes:
   dia_mongodb_data:

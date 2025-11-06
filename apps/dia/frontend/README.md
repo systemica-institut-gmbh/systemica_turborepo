@@ -59,29 +59,69 @@ pnpm check-types      # TypeScript check
 ## ⚙️ Environment Variables
 
 ### Configuration Files
-- `.env.development` - Development environment (loaded automatically by Next.js and docker-compose)
-- `.env.example` - Template showing required variables
-- `.env` - Local overrides (gitignored, optional)
+- **Root `.env`** - For Docker Compose build-time variable substitution (gitignored)
+- **Root `.env.example`** - Template showing all required variables (committed)
+- **App `.env`** - For local `pnpm dev` only (gitignored)
+- **App `.env.example`** - App-specific template (committed)
 
 ### Required Variables
+
+**For Docker (root `/.env`):**
 ```bash
-# API Configuration
+DIA_API_HOST=localhost:4001
+```
+
+**For Local pnpm dev (`apps/dia/frontend/.env`):**
+```bash
 NEXT_PUBLIC_API_HOST=localhost:4001
 ```
 
-### Local Development
-When running `pnpm dev`, Next.js automatically loads `.env.development`.
+### How Environment Variables Work
 
-### Docker Development
-`docker-compose.local.yml` loads environment variables from `.env.development`:
-```yaml
-env_file:
-  - apps/dia/frontend/.env.development
-environment:
-  - NODE_ENV=development  # Set by docker-compose
+#### Local `pnpm dev` (outside Docker)
+```bash
+pnpm dev
+# → Next.js reads apps/dia/frontend/.env
+# → NEXT_PUBLIC_API_HOST=localhost:4001
 ```
 
-**Note**: `NODE_ENV` is set by docker-compose/Kubernetes, NOT in `.env` files.
+#### Docker Build (docker-compose)
+```bash
+docker-compose -f docker-compose.local.yml up --build dia-frontend
+# → Docker Compose reads root /.env
+# → Passes DIA_API_HOST as build arg: NEXT_PUBLIC_API_HOST=${DIA_API_HOST}
+# → Next.js embeds NEXT_PUBLIC_API_HOST at build time
+```
+
+### Setup for New Developers
+
+1. **Copy root environment template:**
+   ```bash
+   cp .env.example .env
+   # Edit /.env if needed (already has correct values)
+   ```
+
+2. **For local pnpm dev (optional):**
+   ```bash
+   cp apps/dia/frontend/.env.example apps/dia/frontend/.env
+   ```
+
+3. **Start Docker or local dev:**
+   ```bash
+   # Docker
+   docker-compose -f docker-compose.local.yml up --build dia-frontend
+   
+   # OR local dev
+   pnpm dev
+   ```
+
+### Production
+In production/K8s, variables are injected from **1Password Vault**:
+- `DIA_API_HOST` is provided as environment variable
+- Passed to Docker build as `${DIA_API_HOST}`
+- No `.env` files are used or copied into images
+
+**Important**: `NEXT_PUBLIC_` variables are embedded at **build time**, not runtime. You must rebuild after changing environment variables.
 
 ## 🔍 Common Issues
 
