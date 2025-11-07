@@ -59,29 +59,39 @@ pnpm check-types      # TypeScript check
 ## ⚙️ Environment Variables
 
 ### Configuration Files
-- `.env.development` - Development environment (loaded automatically by Next.js and docker-compose)
-- `.env.example` - Template showing required variables
-- `.env` - Local overrides (gitignored, optional)
+- `.env.development` – Development defaults (committed)
+- `.env.example` – Template for new environments
+- `.env` – Optional local overrides (gitignored)
 
 ### Required Variables
+
+**For local dev (`.env.development`):**
 ```bash
-# Google Verification Code
 NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=your-google-verification-code-here
 ```
 
-### Local Development
-When running `pnpm dev`, Next.js automatically loads `.env.development`.
+### How Environment Variables Work
 
-### Docker Development
-`docker-compose.local.yml` loads environment variables from `.env.development`:
-```yaml
-env_file:
-  - apps/sysbehave/.env.development
-environment:
-  - NODE_ENV=development  # Set by docker-compose
+#### Local `pnpm dev`
+```bash
+pnpm dev
+# → Next.js reads .env.development
+# → NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=...
 ```
 
-**Note**: `NODE_ENV` is set by docker-compose/Kubernetes, NOT in `.env` files.
+#### Docker Runtime (docker-compose)
+```bash
+export NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=your-google-verification-code-here
+docker-compose -f docker-compose.local.yml up --build sysbehave
+# → Committed .env.development loads defaults (overridden by exported value)
+# → Build output includes placeholder: _GOOGLE_VERIFICATION_KEYWORD_
+# → entrypoint.sh replaces keyword with NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE at startup
+```
+
+### Production
+In production/K8s, `NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE` is injected from **1Password Vault** as an environment variable. The container entrypoint performs a find-and-replace on the built JavaScript files, swapping `_GOOGLE_VERIFICATION_KEYWORD_` with the actual verification code. This lets the same image run across environments without rebuilding.
+
+> **Important:** the container exits with an error if `NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE` is not provided at runtime.
 
 ## 🔍 Common Issues
 

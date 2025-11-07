@@ -201,15 +201,15 @@ All applications follow a consistent pattern for environment variables with diff
 - `.env.development` files committed to git for local development
 
 **Frontend Applications:**
-- **Build-time environment variables** needed during Docker image build
-- Variables must be available **before** Next.js build runs
-- Root `.env` file used for docker-compose variable substitution
-- App-level `.env` files for local `pnpm dev` only
+- Docker image builds with placeholder token: `_API_URL_KEYWORD_`
+- Runtime environment variables (committed `.env.development` or injected values) must provide `NEXT_PUBLIC_API_HOST`
+- Container entrypoint replaces the placeholder with the runtime host value before starting Next.js
+- Root `.env` file or exported variables supply service-specific hosts in Compose/K8s deployments
 
 ⚠️ **Important**: 
 - `.env` files are NEVER copied into Docker images
 - `NODE_ENV` is always set by docker-compose or Kubernetes, never in `.env` files
-- Frontend `NEXT_PUBLIC_` variables are embedded at build time, not runtime
+- If `NEXT_PUBLIC_API_HOST` is missing at runtime the container exits to avoid serving stale configuration
 
 #### Local Development (`docker-compose.local.yml`)
 
@@ -229,23 +229,7 @@ Variables include:
 - Additional app-specific variables (see each backend's `.env.example`)
 
 **Frontend Applications:**
-Docker Compose reads from **root `.env` file** for build-time variable substitution:
-
-```yaml
-# Root /.env file
-DIA_API_HOST=localhost:4001
-SV_API_HOST=localhost:4003
-DOCS_API_HOST=localhost:4003
-PSYOMAT_API_HOST=localhost:4006
-```
-
-These are passed as build arguments:
-```yaml
-args:
-  - NEXT_PUBLIC_API_HOST=${SV_API_HOST}
-```
-
-For local `pnpm dev` (outside Docker), each frontend has its own `.env.development` file:
+Docker Compose reads environment variables from each app's `.env.development` file (when exported) or from host environment variables set at runtime. For example:
 ```bash
 # apps/sv/frontend/.env.development (committed to git)
 NEXT_PUBLIC_API_HOST=localhost:4003
@@ -253,7 +237,7 @@ NEXT_PUBLIC_API_HOST=localhost:4003
 
 #### Production (`docker-compose.yml`)
 - **Backends**: Variables injected from 1Password Vault via environment
-- **Frontends**: Build args injected from 1Password Vault (e.g., `${DIA_API_HOST}`)
+- **Frontends**: Runtime env vars injected from 1Password Vault (e.g., `NEXT_PUBLIC_API_HOST`)
 - No `.env` files mounted or copied
 - Infrastructure variables (NODE_ENV, PORT) set in deployment manifests
 
