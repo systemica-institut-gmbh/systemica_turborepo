@@ -31,13 +31,6 @@ ENV PATH="/app/node_modules/.bin:$PATH"
 # ===== Builder Stage =====
 FROM deps AS builder
 
-# Accept build arguments for NEXT_PUBLIC_ environment variables
-# These are injected at build time (from docker-compose or K8s build process)
-ARG NEXT_PUBLIC_API_HOST
-ARG NEXT_PUBLIC_DEFAULT_PASSWORD
-ENV NEXT_PUBLIC_API_HOST=${NEXT_PUBLIC_API_HOST}
-ENV NEXT_PUBLIC_DEFAULT_PASSWORD=${NEXT_PUBLIC_DEFAULT_PASSWORD}
-
 # Copy source code
 COPY apps/docs/frontend/src ./apps/docs/frontend/src/
 COPY apps/docs/frontend/public ./apps/docs/frontend/public/
@@ -77,8 +70,10 @@ WORKDIR /app/apps/docs/frontend
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# Set ownership
-RUN chown -R nextjs:nodejs .next
+# Copy entrypoint script and adjust permissions before switching user
+COPY apps/docs/frontend/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh && \
+    chown -R nextjs:nodejs .next
 
 # Switch to non-root user
 USER nextjs
@@ -87,4 +82,5 @@ USER nextjs
 EXPOSE 3000
 
 # Start the application
+ENTRYPOINT ["/entrypoint.sh"]
 CMD ["pnpm", "start"] 

@@ -96,13 +96,12 @@ services:
             dockerfile: apps/dia/frontend/Dockerfile
             cache_from:
                 - dia-frontend:latest
-            args:
-                # In production/K8s, these are injected from 1Password vault
-                - NEXT_PUBLIC_API_HOST=${DIA_API_HOST}
         container_name: dia-frontend
         restart: unless-stopped
         ports:
             - "3001:3000"
+        environment:
+            - NEXT_PUBLIC_API_HOST=${DIA_API_HOST}
         depends_on:
             - dia-backend
 
@@ -112,13 +111,12 @@ services:
             dockerfile: apps/sv/frontend/Dockerfile
             cache_from:
                 - sv-frontend:latest
-            args:
-                # In production/K8s, these are injected from 1Password vault
-                - NEXT_PUBLIC_API_HOST=${SV_API_HOST}
         container_name: sv-frontend
         restart: unless-stopped
         ports:
             - "3002:3000"
+        environment:
+            - NEXT_PUBLIC_API_HOST=${SV_API_HOST}
         depends_on:
             - sv-backend
 
@@ -128,14 +126,13 @@ services:
             dockerfile: apps/docs/frontend/Dockerfile
             cache_from:
                 - docs-frontend:latest
-            args:
-                # In production/K8s, these are injected from 1Password vault
-                - NEXT_PUBLIC_API_HOST=${DOCS_API_HOST}
-                - NEXT_PUBLIC_DEFAULT_PASSWORD=${DOCS_DEFAULT_PASSWORD}
         container_name: docs-frontend
         restart: unless-stopped
         ports:
             - "3003:3000"
+        environment:
+            - NEXT_PUBLIC_API_HOST=${DOCS_API_HOST}
+            - NEXT_PUBLIC_DEFAULT_PASSWORD=${DOCS_DEFAULT_PASSWORD}
         depends_on:
             - docs-backend
 
@@ -145,13 +142,12 @@ services:
             dockerfile: apps/psyomat/frontend/Dockerfile
             cache_from:
                 - psyomat-frontend:latest
-            args:
-                # In production/K8s, these are injected from 1Password vault
-                - NEXT_PUBLIC_API_HOST=${PSYOMAT_API_HOST}
         container_name: psyomat-frontend
         restart: unless-stopped
         ports:
             - "3006:3000"
+        environment:
+            - NEXT_PUBLIC_API_HOST=${PSYOMAT_API_HOST}
         depends_on:
             - psyomat-backend
 
@@ -181,13 +177,12 @@ services:
             dockerfile: apps/sysbehave/Dockerfile
             cache_from:
                 - sysbehave:latest
-            args:
-                # In production/K8s, these are injected from 1Password vault
-                - NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=${SYSBEHAVE_GOOGLE_VERIFICATION_CODE}
         container_name: sysbehave
         restart: unless-stopped
         ports:
             - "3007:3000"
+        environment:
+            - NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=${SYSBEHAVE_GOOGLE_VERIFICATION_CODE}
 volumes:
     dia_mongodb_data:
         driver: local

@@ -2,8 +2,8 @@
 # ===== Base Stage =====
 FROM node:20.8.1-alpine AS base
 
-# Install git and pnpm
-RUN apk add --no-cache git && npm install -g pnpm
+# Install pnpm
+RUN npm install -g pnpm
 
 WORKDIR /app
 
@@ -46,11 +46,6 @@ ENV PATH="/app/node_modules/.bin:$PATH"
 # ===== Builder Stage =====
 FROM deps AS builder
 
-# Accept build arguments for NEXT_PUBLIC_ environment variables
-# These are injected at build time (from docker-compose or K8s build process)
-ARG NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE
-ENV NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=${NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE}
-
 # Copy source code
 COPY apps/sysbehave/src ./apps/sysbehave/src/
 COPY apps/sysbehave/public ./apps/sysbehave/public/
@@ -66,7 +61,7 @@ RUN pnpm run build
 FROM node:20.8.1-alpine AS runner
 
 # Install only runtime dependencies
-RUN apk add --no-cache git && npm install -g pnpm
+RUN npm install -g pnpm
 
 WORKDIR /app
 
@@ -94,8 +89,10 @@ WORKDIR /app/apps/sysbehave
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# Set ownership
-RUN chown -R nextjs:nodejs .next
+# Copy entrypoint script and adjust permissions before switching user
+COPY apps/sysbehave/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh && \
+    chown -R nextjs:nodejs .next
 
 # Switch to non-root user
 USER nextjs
@@ -104,4 +101,5 @@ USER nextjs
 EXPOSE 3000
 
 # Start the application
+ENTRYPOINT ["/entrypoint.sh"]
 CMD ["pnpm", "start"]

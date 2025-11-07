@@ -61,18 +61,13 @@ pnpm check-types      # TypeScript check
 ### Configuration Files
 - **Root `.env`** - For Docker Compose build-time variable substitution (gitignored)
 - **Root `.env.example`** - Template showing all required variables (committed)
-- **App `.env`** - For local `pnpm dev` only (gitignored)
+- **App `.env.development`** - For local `pnpm dev` (committed to git)
 - **App `.env.example`** - App-specific template (committed)
+- **App `.env`** - Local overrides (gitignored, optional)
 
 ### Required Variables
 
-**For Docker (root `/.env`):**
-```bash
-DOCS_API_HOST=localhost:4003
-DOCS_DEFAULT_PASSWORD=
-```
-
-**For Local pnpm dev (`apps/docs/frontend/.env`):**
+**For Local pnpm dev (`apps/docs/frontend/.env.development`):**
 ```bash
 NEXT_PUBLIC_API_HOST=localhost:4003
 NEXT_PUBLIC_DEFAULT_PASSWORD=
@@ -83,29 +78,26 @@ NEXT_PUBLIC_DEFAULT_PASSWORD=
 #### Local `pnpm dev` (outside Docker)
 ```bash
 pnpm dev
-# → Next.js reads apps/docs/frontend/.env
+# → Next.js reads apps/docs/frontend/.env.development
 # → NEXT_PUBLIC_API_HOST=localhost:4003
-# → NEXT_PUBLIC_DEFAULT_PASSWORD=
+# → NEXT_PUBLIC_DEFAULT_PASSWORD= (optional)
 ```
 
-#### Docker Build (docker-compose)
+#### Docker Runtime (docker-compose)
 ```bash
+export NEXT_PUBLIC_API_HOST=localhost:4003 # or your API host
+export NEXT_PUBLIC_DEFAULT_PASSWORD= # optional, overrides default if needed
 docker-compose -f docker-compose.local.yml up --build docs-frontend
-# → Docker Compose reads root /.env
-# → Passes DOCS_API_HOST as build arg: NEXT_PUBLIC_API_HOST=${DOCS_API_HOST}
-# → Passes DOCS_DEFAULT_PASSWORD as build arg: NEXT_PUBLIC_DEFAULT_PASSWORD=${DOCS_DEFAULT_PASSWORD}
-# → Next.js embeds NEXT_PUBLIC_ variables at build time
+# → Docker Compose reads the exported NEXT_PUBLIC_* variables
+# → Build creates bundle with placeholder: _API_URL_KEYWORD_
+# → At container startup, entrypoint.sh replaces keyword with NEXT_PUBLIC_API_HOST
 ```
 
 ### Setup for New Developers
 
-1. **Copy root environment template:**
-   ```bash
-   cp .env.example .env
-   # Edit /.env if needed (already has correct values)
-   ```
+1. **Frontend `.env.development` already committed**
 
-2. **For local pnpm dev (optional):**
+2. **Optional - Create local overrides:**
    ```bash
    cp apps/docs/frontend/.env.example apps/docs/frontend/.env
    ```
@@ -113,6 +105,7 @@ docker-compose -f docker-compose.local.yml up --build docs-frontend
 3. **Start Docker or local dev:**
    ```bash
    # Docker
+   export NEXT_PUBLIC_API_HOST=localhost:4003
    docker-compose -f docker-compose.local.yml up --build docs-frontend
    
    # OR local dev
@@ -120,12 +113,9 @@ docker-compose -f docker-compose.local.yml up --build docs-frontend
    ```
 
 ### Production
-In production/K8s, variables are injected from **1Password Vault**:
-- `DOCS_API_HOST` and `DOCS_DEFAULT_PASSWORD` are provided as environment variables
-- Passed to Docker build as `${DOCS_API_HOST}` and `${DOCS_DEFAULT_PASSWORD}`
-- No `.env` files are used or copied into images
+In production/K8s, `NEXT_PUBLIC_API_HOST` (and optional `NEXT_PUBLIC_DEFAULT_PASSWORD`) are injected from **1Password Vault** as environment variables. The container entrypoint performs a find-and-replace on the built JavaScript files, swapping `_API_URL_KEYWORD_` with the actual API host. This allows you to reuse the same image across staging and production without rebuilding.
 
-**Important**: `NEXT_PUBLIC_` variables are embedded at **build time**, not runtime. You must rebuild after changing environment variables.
+> **Important:** the container exits with an error if `NEXT_PUBLIC_API_HOST` is not provided at runtime.
 
 ## 🔍 Common Issues
 

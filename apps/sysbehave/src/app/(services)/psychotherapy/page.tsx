@@ -3,6 +3,9 @@ import HeroSection from "@/components/heroSection";
 import ListSection from "@/components/listSection";
 import { SEO_CONSTANTS } from "@/constants/seo";
 import { Paragraph, StyledLink } from "@/components";
+import { getEnvConfig } from "@/utils/envConfig";
+
+const { googleVerificationCode } = getEnvConfig();
 
 export const metadata: Metadata = {
     // Page-specific metadata
@@ -63,7 +66,7 @@ export const metadata: Metadata = {
     metadataBase: new URL(SEO_CONSTANTS.siteUrl),
 
     verification: {
-        google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE || "your-google-verification-code-here",
+        google: googleVerificationCode,
     },
 
     category: "Psychotherapie",

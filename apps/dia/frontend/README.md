@@ -61,17 +61,13 @@ pnpm check-types      # TypeScript check
 ### Configuration Files
 - **Root `.env`** - For Docker Compose build-time variable substitution (gitignored)
 - **Root `.env.example`** - Template showing all required variables (committed)
-- **App `.env`** - For local `pnpm dev` only (gitignored)
+- **App `.env.development`** - For local `pnpm dev` (committed to git)
 - **App `.env.example`** - App-specific template (committed)
+- **App `.env`** - Local overrides (gitignored, optional)
 
 ### Required Variables
 
-**For Docker (root `/.env`):**
-```bash
-DIA_API_HOST=localhost:4001
-```
-
-**For Local pnpm dev (`apps/dia/frontend/.env`):**
+**For Local pnpm dev (`apps/dia/frontend/.env.development`):**
 ```bash
 NEXT_PUBLIC_API_HOST=localhost:4001
 ```
@@ -81,27 +77,24 @@ NEXT_PUBLIC_API_HOST=localhost:4001
 #### Local `pnpm dev` (outside Docker)
 ```bash
 pnpm dev
-# → Next.js reads apps/dia/frontend/.env
+# → Next.js reads apps/dia/frontend/.env.development
 # → NEXT_PUBLIC_API_HOST=localhost:4001
 ```
 
-#### Docker Build (docker-compose)
+#### Docker Runtime (docker-compose)
 ```bash
+export NEXT_PUBLIC_API_HOST=localhost:4001 # or your API host
 docker-compose -f docker-compose.local.yml up --build dia-frontend
-# → Docker Compose reads root /.env
-# → Passes DIA_API_HOST as build arg: NEXT_PUBLIC_API_HOST=${DIA_API_HOST}
-# → Next.js embeds NEXT_PUBLIC_API_HOST at build time
+# → Docker Compose reads NEXT_PUBLIC_API_HOST from host environment (or .env.development if exported)
+# → Build creates bundle with placeholder: _API_URL_KEYWORD_
+# → At container startup, entrypoint.sh replaces keyword with NEXT_PUBLIC_API_HOST
 ```
 
 ### Setup for New Developers
 
-1. **Copy root environment template:**
-   ```bash
-   cp .env.example .env
-   # Edit /.env if needed (already has correct values)
-   ```
+1. **Frontend `.env.development` already committed**
 
-2. **For local pnpm dev (optional):**
+2. **Optional - Create local overrides:**
    ```bash
    cp apps/dia/frontend/.env.example apps/dia/frontend/.env
    ```
@@ -109,6 +102,7 @@ docker-compose -f docker-compose.local.yml up --build dia-frontend
 3. **Start Docker or local dev:**
    ```bash
    # Docker
+   export NEXT_PUBLIC_API_HOST=localhost:4001
    docker-compose -f docker-compose.local.yml up --build dia-frontend
    
    # OR local dev
@@ -116,12 +110,9 @@ docker-compose -f docker-compose.local.yml up --build dia-frontend
    ```
 
 ### Production
-In production/K8s, variables are injected from **1Password Vault**:
-- `DIA_API_HOST` is provided as environment variable
-- Passed to Docker build as `${DIA_API_HOST}`
-- No `.env` files are used or copied into images
+In production/K8s, `NEXT_PUBLIC_API_HOST` is injected from **1Password Vault** as an environment variable. The container entrypoint performs a find-and-replace on the built JavaScript files, swapping `_API_URL_KEYWORD_` with the actual API host. This allows you to reuse the same image across staging and production without rebuilding.
 
-**Important**: `NEXT_PUBLIC_` variables are embedded at **build time**, not runtime. You must rebuild after changing environment variables.
+> **Important:** the container exits with an error if `NEXT_PUBLIC_API_HOST` is not provided at runtime.
 
 ## 🔍 Common Issues
 
