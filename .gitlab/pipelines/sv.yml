@@ -1,36 +1,44 @@
 include:
   - local: .gitlab/pipelines/_base.yml
 
-check_sv_version:
+check_sv_backend_version:
   stage: build
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
       changes:
         - apps/sv/backend/package.json
-        - apps/sv/frontend/package.json
   script:
     - BACKEND_VERSION=$(jq -r '.version' apps/sv/backend/package.json)
-    - FRONTEND_VERSION=$(jq -r '.version' apps/sv/frontend/package.json)
     - BACKEND_IMAGE="$CI_REGISTRY_IMAGE/sv-backend:${BACKEND_VERSION}"
-    - FRONTEND_IMAGE="$CI_REGISTRY_IMAGE/sv-frontend:${FRONTEND_VERSION}"
     - echo "Validating sv-backend version ${BACKEND_VERSION}"
     - |
       if docker manifest inspect "$BACKEND_IMAGE" >/dev/null 2>&1; then
         echo "Image ${BACKEND_IMAGE} already exists. Update the backend version before running this pipeline."
         exit 1
       fi
+    - echo "No existing backend image found; proceeding."
+
+check_sv_frontend_version:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/sv/frontend/package.json
+  script:
+    - FRONTEND_VERSION=$(jq -r '.version' apps/sv/frontend/package.json)
+    - FRONTEND_IMAGE="$CI_REGISTRY_IMAGE/sv-frontend:${FRONTEND_VERSION}"
     - echo "Validating sv-frontend version ${FRONTEND_VERSION}"
     - |
       if docker manifest inspect "$FRONTEND_IMAGE" >/dev/null 2>&1; then
         echo "Image ${FRONTEND_IMAGE} already exists. Update the frontend version before running this pipeline."
         exit 1
       fi
-    - echo "No existing images found for current SV versions; proceeding."
+    - echo "No existing frontend image found; proceeding."
 
 build_sv_backend_staging:
   stage: build
   needs:
-    - job: check_sv_version
+    - job: check_sv_backend_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -62,7 +70,7 @@ build_sv_backend_staging:
 build_sv_backend_production:
   stage: build
   needs:
-    - job: check_sv_version
+    - job: check_sv_backend_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
@@ -101,7 +109,7 @@ build_sv_backend_production:
 build_sv_frontend_staging:
   stage: build
   needs:
-    - job: check_sv_version
+    - job: check_sv_frontend_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
       changes:
@@ -133,7 +141,7 @@ build_sv_frontend_staging:
 build_sv_frontend_production:
   stage: build
   needs:
-    - job: check_sv_version
+    - job: check_sv_frontend_version
   rules:
     - if: '$CI_COMMIT_BRANCH == "production"'
       changes:
