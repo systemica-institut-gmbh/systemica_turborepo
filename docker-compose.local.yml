@@ -123,9 +123,10 @@ services:
     restart: unless-stopped
     ports:
       - "3001:3000"
+    env_file:
+      - apps/dia/frontend/.env.development
     environment:
-      - NODE_ENV=development
-      - NEXT_PUBLIC_API_HOST=localhost:4001
+      - NODE_ENV=development # Runtime environment variable
     depends_on:
       - dia-backend
 
@@ -139,9 +140,10 @@ services:
     restart: unless-stopped
     ports:
       - "3002:3000"
+    env_file:
+      - apps/sv/frontend/.env.development # Mirrors K8s ConfigMap structure
     environment:
-      - NODE_ENV=development
-      - NEXT_PUBLIC_API_URL=http://localhost:4002
+      - NODE_ENV=development # Runtime environment variable
     depends_on:
       - sv-backend
 
@@ -155,9 +157,10 @@ services:
     restart: unless-stopped
     ports:
       - "3003:3000"
+    env_file:
+      - apps/docs/frontend/.env.development
     environment:
-      - NODE_ENV=development
-      - NEXT_PUBLIC_API_URL=http://localhost:4003
+      - NODE_ENV=development # Runtime environment variable
     depends_on:
       - docs-backend
 
@@ -171,9 +174,10 @@ services:
     restart: unless-stopped
     ports:
       - "3006:3000"
+    env_file:
+      - apps/psyomat/frontend/.env.development
     environment:
-      - NODE_ENV=development
-      - NEXT_PUBLIC_API_URL=http://localhost:4006
+      - NODE_ENV=development # Runtime environment variable
     depends_on:
       - psyomat-backend
 
@@ -187,8 +191,10 @@ services:
     restart: unless-stopped
     ports:
       - "3004:3000"
+    env_file:
+      - apps/systemica-institut/.env.development # Loads email configuration from .env.development
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=development # Must set explicitly (not in .env file)
 
   systemica-ambulanz:
     build:
@@ -200,8 +206,10 @@ services:
     restart: unless-stopped
     ports:
       - "3005:3000"
+    env_file:
+      - apps/systemica-ambulanz/.env.development # Loads email configuration from .env.development
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=development # Must set explicitly (not in .env file)
 
   sysbehave:
     build:
@@ -213,8 +221,11 @@ services:
     restart: unless-stopped
     ports:
       - "3007:3000"
+    env_file:
+      - apps/sysbehave/.env.development
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=development # Runtime environment variable
+      - NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=${NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE:-}
 
 volumes:
   dia_mongodb_data:

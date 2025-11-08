@@ -59,12 +59,71 @@ pnpm lint             # Run ESLint
 pnpm check-types      # TypeScript check
 ```
 
+## ⚙️ Environment Variables
+
+### Configuration Files
+- **Root `.env`** - For Docker Compose build-time variable substitution (gitignored)
+- **Root `.env.example`** - Template showing all required variables (committed)
+- **App `.env.development`** - For local `pnpm dev` (committed to git)
+- **App `.env.example`** - App-specific template (committed)
+- **App `.env`** - Local overrides (gitignored, optional)
+
+### Required Variables
+
+**For Local pnpm dev (`apps/psyomat/frontend/.env.development`):**
+```bash
+NEXT_PUBLIC_API_HOST=localhost:4006
+```
+
+### How Environment Variables Work
+
+#### Local `pnpm dev` (outside Docker)
+```bash
+pnpm dev
+# → Next.js reads apps/psyomat/frontend/.env.development
+# → NEXT_PUBLIC_API_HOST=localhost:4006
+```
+
+#### Docker Runtime (docker-compose)
+```bash
+export NEXT_PUBLIC_API_HOST=localhost:4006 # or your API host
+docker-compose -f docker-compose.local.yml up --build psyomat-frontend
+# → Docker Compose reads NEXT_PUBLIC_API_HOST from host environment (or .env.development if exported)
+# → Build creates bundle with placeholder: _API_URL_KEYWORD_
+# → At container startup, entrypoint.sh replaces keyword with NEXT_PUBLIC_API_HOST
+```
+
+### Setup for New Developers
+
+1. **Frontend `.env.development` already committed**
+
+2. **Optional - Create local overrides:**
+   ```bash
+   cp apps/psyomat/frontend/.env.example apps/psyomat/frontend/.env
+   ```
+
+3. **Start Docker or local dev:**
+   ```bash
+   # Docker
+   export NEXT_PUBLIC_API_HOST=localhost:4006
+   docker-compose -f docker-compose.local.yml up --build psyomat-frontend
+   
+   # OR local dev
+   pnpm dev
+   ```
+
+### Production
+In production/K8s, `NEXT_PUBLIC_API_HOST` is injected from **1Password Vault** as an environment variable. The container entrypoint performs a find-and-replace on the built JavaScript files, swapping `_API_URL_KEYWORD_` with the actual API host. This allows you to reuse the same image across staging and production without rebuilding.
+
+> **Important:** the container exits with an error if `NEXT_PUBLIC_API_HOST` is not provided at runtime.
+
 ## 🔍 Common Issues
 
 1. **Port conflicts**: App runs on port 3006 by default
 2. **Redux issues**: Check store configuration
 3. **Chart.js errors**: Verify chart component setup
 4. **TypeScript errors**: Check `tsconfig.json` configuration
+5. **Environment variables**: Ensure `.env.development` exists with required variables
 
 ## 📊 Performance
 

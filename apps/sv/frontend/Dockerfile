@@ -71,8 +71,10 @@ WORKDIR /app/apps/sv/frontend
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# Set ownership
-RUN chown -R nextjs:nodejs .next
+# Copy entrypoint script and make it executable (must be done before switching user)
+COPY apps/sv/frontend/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh && \
+    chown -R nextjs:nodejs .next
 
 # Switch to non-root user
 USER nextjs
@@ -81,4 +83,5 @@ USER nextjs
 EXPOSE 3000
 
 # Start the application
+ENTRYPOINT ["/entrypoint.sh"]
 CMD ["pnpm", "start"] 

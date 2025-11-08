@@ -191,21 +191,98 @@ docker-compose up -d
 
 ### Environment Configuration
 
+All applications follow a consistent pattern for environment variables with different approaches for backends vs frontends:
+
+#### Configuration Pattern
+
+**Backend Applications:**
+- **Runtime environment variables** loaded via `env_file` in docker-compose
+- Variables are injected when the container **starts**
+- `.env.development` files committed to git for local development
+
+**Frontend Applications:**
+- Docker image builds with placeholder token: `_API_URL_KEYWORD_`
+- Runtime environment variables (committed `.env.development` or injected values) must provide `NEXT_PUBLIC_API_HOST`
+- Container entrypoint replaces the placeholder with the runtime host value before starting Next.js
+- Root `.env` file or exported variables supply service-specific hosts in Compose/K8s deployments
+
+⚠️ **Important**: 
+- `.env` files are NEVER copied into Docker images
+- `NODE_ENV` is always set by docker-compose or Kubernetes, never in `.env` files
+- If `NEXT_PUBLIC_API_HOST` is missing at runtime the container exits to avoid serving stale configuration
+
 #### Local Development (`docker-compose.local.yml`)
-- Loads `.env.development` files from each backend app
-- Mirrors Kubernetes ConfigMap structure
-- Environment variables required in backend `.env.development`:
-  - `DB_URL` - MongoDB connection string
-  - `TOKEN_KEY` - JWT secret (where applicable)
-  - `ENCRYPTION_KEY` & `SIGNING_KEY` - Mongoose encryption keys
-  - `ALLOW_ORIGINS` - CORS origins array
-  - `EMAIL_*` - Email configuration
-  - Additional app-specific variables (see each backend's `.env.example`)
+
+**Backend Applications:**
+Each backend loads `.env.development` via `env_file`:
+```yaml
+env_file:
+  - apps/sv/backend/.env.development
+```
+
+Variables include:
+- `DB_URL` - MongoDB connection string
+- `TOKEN_KEY` - JWT secret (where applicable)
+- `ENCRYPTION_KEY` & `SIGNING_KEY` - Mongoose encryption keys
+- `ALLOW_ORIGINS` - CORS origins array
+- `EMAIL_*` - Email configuration
+- Additional app-specific variables (see each backend's `.env.example`)
+
+**Frontend Applications:**
+Docker Compose reads environment variables from each app's `.env.development` file (when exported) or from host environment variables set at runtime. For example:
+```bash
+# apps/sv/frontend/.env.development (committed to git)
+NEXT_PUBLIC_API_HOST=localhost:4003
+```
 
 #### Production (`docker-compose.yml`)
-- No environment files mounted
-- Environment variables must be provided externally
-- In Kubernetes: variables injected from 1Password Vault via envFrom
+- **Backends**: Variables injected from 1Password Vault via environment
+- **Frontends**: Runtime env vars injected from 1Password Vault (e.g., `NEXT_PUBLIC_API_HOST`)
+- No `.env` files mounted or copied
+- Infrastructure variables (NODE_ENV, PORT) set in deployment manifests
+
+#### File Structure
+
+**Root Level:**
+```
+/.env                # For docker-compose variable substitution (gitignored)
+/.env.example        # Template showing all required variables (committed)
+```
+
+**Backend Applications:**
+```
+apps/<backend-name>/
+├── .env.development    # Runtime config (committed to git)
+├── .env.example        # Template (committed)
+└── .env                # Local overrides (gitignored)
+```
+
+**Frontend Applications:**
+```
+apps/<frontend-name>/
+├── .env.development    # Local pnpm dev (committed to git)
+├── .env.example        # Template (committed)
+└── .env                # Local overrides (gitignored, optional)
+```
+
+#### Setup for New Developers
+
+1. **Copy root environment template:**
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Backend and Frontend applications** already have `.env.development` committed
+
+3. **Optional**: Create local overrides if needed:
+   ```bash
+   cp apps/sv/frontend/.env.example apps/sv/frontend/.env
+   ```
+
+4. **Start Docker Compose:**
+   ```bash
+   docker-compose -f docker-compose.local.yml up --build
+   ```
 
 ### MongoDB Instances
 

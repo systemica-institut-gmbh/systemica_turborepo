@@ -2,8 +2,8 @@
 # ===== Base Stage =====
 FROM node:20.8.1-alpine AS base
 
-# Install git and pnpm
-RUN apk add --no-cache git && npm install -g pnpm
+# Install pnpm
+RUN npm install -g pnpm
 
 WORKDIR /app
 
@@ -45,7 +45,7 @@ RUN pnpm run build
 FROM node:20.8.1-alpine AS runner
 
 # Install only runtime dependencies
-RUN apk add --no-cache git && npm install -g pnpm
+RUN npm install -g pnpm
 
 WORKDIR /app
 
@@ -70,8 +70,10 @@ WORKDIR /app/apps/psyomat/frontend
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# Set ownership
-RUN chown -R nextjs:nodejs .next
+# Copy entrypoint script and adjust permissions before switching user
+COPY apps/psyomat/frontend/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh && \
+    chown -R nextjs:nodejs .next
 
 # Switch to non-root user
 USER nextjs
@@ -80,4 +82,5 @@ USER nextjs
 EXPOSE 3000
 
 # Start the application
+ENTRYPOINT ["/entrypoint.sh"]
 CMD ["pnpm", "start"] 

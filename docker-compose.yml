@@ -100,6 +100,8 @@ services:
         restart: unless-stopped
         ports:
             - "3001:3000"
+        environment:
+            - NEXT_PUBLIC_API_HOST=${DIA_API_HOST}
         depends_on:
             - dia-backend
 
@@ -113,6 +115,8 @@ services:
         restart: unless-stopped
         ports:
             - "3002:3000"
+        environment:
+            - NEXT_PUBLIC_API_HOST=${SV_API_HOST}
         depends_on:
             - sv-backend
 
@@ -126,6 +130,9 @@ services:
         restart: unless-stopped
         ports:
             - "3003:3000"
+        environment:
+            - NEXT_PUBLIC_API_HOST=${DOCS_API_HOST}
+            - NEXT_PUBLIC_DEFAULT_PASSWORD=${DOCS_DEFAULT_PASSWORD}
         depends_on:
             - docs-backend
 
@@ -139,6 +146,8 @@ services:
         restart: unless-stopped
         ports:
             - "3006:3000"
+        environment:
+            - NEXT_PUBLIC_API_HOST=${PSYOMAT_API_HOST}
         depends_on:
             - psyomat-backend
 
@@ -172,6 +181,8 @@ services:
         restart: unless-stopped
         ports:
             - "3007:3000"
+        environment:
+            - NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=${SYSBEHAVE_GOOGLE_VERIFICATION_CODE}
 volumes:
     dia_mongodb_data:
         driver: local
