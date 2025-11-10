@@ -7,14 +7,14 @@ import { getConfig } from "../../config/emailConfig";
  * @returns {string} - The plain text representation of the HTML content.
  */
 export const convertHtmlToPlainText = (html: string): string => {
-  return html
-    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "") // Remove <style> tags and their contents
-    .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "") // Remove <script> tags and their contents
-    .replace(/<br\s*\/?>/gi, "\n") // Replace <br> tags with newlines
-    .replace(/<\/p>/gi, "\n\n") // Replace </p> tags with double newlines
-    .replace(/<[^>]+>/g, "") // Remove all other HTML tags
-    .replace(/\n\s*\n/g, "\n\n") // Remove extra blank lines
-    .trim(); // Remove leading/trailing whitespace
+    return html
+        .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "") // Remove <style> tags and their contents
+        .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "") // Remove <script> tags and their contents
+        .replace(/<br\s*\/?>/gi, "\n") // Replace <br> tags with newlines
+        .replace(/<\/p>/gi, "\n\n") // Replace </p> tags with double newlines
+        .replace(/<[^>]+>/g, "") // Remove all other HTML tags
+        .replace(/\n\s*\n/g, "\n\n") // Remove extra blank lines
+        .trim(); // Remove leading/trailing whitespace
 };
 
 /**
@@ -30,22 +30,32 @@ export const convertHtmlToPlainText = (html: string): string => {
  * @throws {Error} - Throws an error if the email sending fails.
  */
 export const sendEmailProcessor = async (
-  transporter: Transporter,
-  emailParams: SendMailOptions
+    transporter: Transporter,
+    emailParams: SendMailOptions
 ): Promise<string | undefined> => {
-  try {
-    const emailConfig = getConfig();
-    const from = emailConfig.emailFrom;
+    try {
+        const emailConfig = getConfig();
+        const from = emailConfig.emailFrom;
 
-    // Send the email and return the message ID
-    const info = await transporter.sendMail({
-      ...emailParams,
-      from,
-      text: convertHtmlToPlainText(emailParams?.html as string),
-    });
+        console.log("[SEND EMAIL] Attempting to send email:");
+        console.log(`  - To: ${emailParams?.to}`);
+        console.log(`  - From: ${from}`);
+        console.log(`  - Subject: ${emailParams?.subject}`);
+        console.log(`  - Has HTML: ${!!emailParams?.html}`);
+        console.log(`  - Has Attachments: ${!!emailParams?.attachments}`);
 
-    return info.messageId;
-  } catch (error) {
-    throw new Error(`Failed to send email to ${emailParams?.to}: ${error}`);
-  }
+        // Send the email and return the message ID
+        const info = await transporter.sendMail({
+            ...emailParams,
+            from,
+            text: convertHtmlToPlainText(emailParams?.html as string),
+        });
+
+        console.log(`[SEND EMAIL] ✓ Email sent successfully! MessageId: ${info.messageId}`);
+
+        return info.messageId;
+    } catch (error) {
+        console.error(`[SEND EMAIL] ❌ Failed to send email to ${emailParams?.to}:`, error);
+        throw new Error(`Failed to send email to ${emailParams?.to}: ${error}`);
+    }
 };

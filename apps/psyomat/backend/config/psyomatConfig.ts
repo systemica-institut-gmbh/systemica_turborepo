@@ -1,5 +1,5 @@
 import path from "path";
-import { addConfig, updateConfig, setConfig } from "@repo/shared";
+import { addEmailConfig, updateEmailConfig, setEmailConfig } from "@repo/shared";
 
 // Centralized color configuration
 export const THEME_COLORS = {
@@ -18,11 +18,19 @@ export const THEME_COLORS = {
  */
 export const configureEmailSettings = (): void => {
     try {
-        // Add a new config for Systemica Institut
-        addConfig("psyomat");
+        console.log("[PSYOMAT EMAIL CONFIG] Reading environment variables...");
+        console.log(`  - EMAIL_FROM: ${process.env.EMAIL_FROM || "NOT SET (will use default)"}`);
+        console.log(`  - EMAIL_HOST: ${process.env.EMAIL_HOST || "NOT SET (will use default)"}`);
+        console.log(`  - EMAIL_PORT: ${process.env.EMAIL_PORT || "NOT SET (will use default)"}`);
+        console.log(`  - EMAIL_USER: ${process.env.EMAIL_USER || "NOT SET (will use default)"}`);
+        console.log(
+            `  - EMAIL_PASSWORD: ${process.env.EMAIL_PASSWORD ? "***SET***" : "NOT SET (will use default)"} (length: ${process.env.EMAIL_PASSWORD?.length || 0})`
+        );
 
-        // Update the config with proper email settings from environment variables
-        updateConfig("psyomat", {
+        // Add a new config for Systemica Institut
+        addEmailConfig("psyomat");
+
+        const emailConfig = {
             templateFolderPath: path.resolve(__dirname, "..", "templates", "email"),
             // Use centralized CSS variables from THEME_COLORS
             cssVariables: {
@@ -40,14 +48,20 @@ export const configureEmailSettings = (): void => {
             emailPort: parseInt(process.env.EMAIL_PORT || "465"),
             emailUser: process.env.EMAIL_USER || "app@psyscreen.de",
             emailPassword: process.env.EMAIL_PASSWORD || "",
-        });
+        };
+
+        // Update the config with proper email settings from environment variables
+        updateEmailConfig("psyomat", emailConfig);
 
         // Set the active config to systemica
-        setConfig("psyomat");
+        setEmailConfig("psyomat");
 
-        console.log("Email configuration set successfully for Systemica Institut");
+        console.log("[PSYOMAT EMAIL CONFIG] ✓ Email configuration set successfully");
+        console.log(`  - Final Host: ${emailConfig.emailHost}`);
+        console.log(`  - Final Port: ${emailConfig.emailPort}`);
+        console.log(`  - Final User: ${emailConfig.emailUser}`);
     } catch (error) {
-        console.error("Error configuring email settings:", error);
+        console.error("[PSYOMAT EMAIL CONFIG] ❌ Error configuring email settings:", error);
         throw error;
     }
 };
