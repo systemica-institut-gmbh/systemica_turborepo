@@ -33,6 +33,7 @@ export const createTransporter = (): nodemailer.Transporter => {
     console.log("[EMAIL CONFIG] Creating/checking email transporter:");
     console.log(`  - Host: ${host || "NOT SET"}`);
     console.log(`  - Port: ${port || "NOT SET"}`);
+    console.log(`  - Secure (SSL/TLS): ${port === 465 ? "YES (port 465)" : "NO (STARTTLS)"}`);
     console.log(`  - User: ${user || "NOT SET"}`);
     console.log(`  - Password: ${pass ? "***SET***" : "NOT SET"} (length: ${pass?.length || 0})`);
     console.log(`  - From: ${emailConfig.emailFrom || "NOT SET"}`);
@@ -57,6 +58,7 @@ export const createTransporter = (): nodemailer.Transporter => {
             transporter: nodemailer.createTransport({
                 host,
                 port,
+                secure: port === 465, // Use SSL/TLS for port 465
                 auth: { user, pass },
                 pool: true, // Enable connection pooling
                 maxConnections: 5, // Adjust the number of connections as needed
