@@ -97,11 +97,19 @@ export const configurePdfSettings = (): void => {
  */
 export const configureEmailSettings = (): void => {
     try {
+        console.log("[SV EMAIL CONFIG] Reading environment variables...");
+        console.log(`  - EMAIL_FROM: ${process.env.EMAIL_FROM || "NOT SET (will use default)"}`);
+        console.log(`  - EMAIL_HOST: ${process.env.EMAIL_HOST || "NOT SET (will use default)"}`);
+        console.log(`  - EMAIL_PORT: ${process.env.EMAIL_PORT || "NOT SET (will use default)"}`);
+        console.log(`  - EMAIL_USER: ${process.env.EMAIL_USER || "NOT SET (will use default)"}`);
+        console.log(
+            `  - EMAIL_PASSWORD: ${process.env.EMAIL_PASSWORD ? "***SET***" : "NOT SET (will use default)"} (length: ${process.env.EMAIL_PASSWORD?.length || 0})`
+        );
+
         // Add a new config for Systemica Institut
         addEmailConfig("systemica");
 
-        // Update the config with proper email settings from environment variables
-        updateEmailConfig("systemica", {
+        const emailConfig = {
             templateFolderPath: path.resolve(__dirname, "..", "templates", "email"),
             // Use centralized CSS variables from THEME_COLORS
             cssVariables: {
@@ -122,14 +130,20 @@ export const configureEmailSettings = (): void => {
             emailPort: parseInt(process.env.EMAIL_PORT || "587"),
             emailUser: process.env.EMAIL_USER || "app@systemica-institut.de",
             emailPassword: process.env.EMAIL_PASSWORD || "",
-        });
+        };
+
+        // Update the config with proper email settings from environment variables
+        updateEmailConfig("systemica", emailConfig);
 
         // Set the active config to systemica
         setEmailConfig("systemica");
 
-        console.log("Email configuration set successfully for Systemica Institut");
+        console.log("[SV EMAIL CONFIG] ✓ Email configuration set successfully");
+        console.log(`  - Final Host: ${emailConfig.emailHost}`);
+        console.log(`  - Final Port: ${emailConfig.emailPort}`);
+        console.log(`  - Final User: ${emailConfig.emailUser}`);
     } catch (error) {
-        console.error("Error configuring email settings:", error);
+        console.error("[SV EMAIL CONFIG] ❌ Error configuring email settings:", error);
         throw error;
     }
 };
