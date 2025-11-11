@@ -426,6 +426,7 @@ export const generatePdf = async (
         const savedDocument = await DownloadSchema.create(downloadToSave);
         const documentId = savedDocument._id.toString();
 
+        // Send email with PDF attachment
         const subject = requestBody?.stepName + " " + requestBody?.patientCode;
         const emailTemplate = {
             contentFileName: "email",
@@ -438,11 +439,25 @@ export const generatePdf = async (
             contentData: {
                 stepName: requestBody?.stepName || "",
                 patientCode: requestBody?.patientCode || "",
-                downloadLink: (process.env.FRONTEND_URL || "") + "download/" + documentId,
+                // downloadLink: downloadLink, // Uncomment when download link logic is enabled
             },
         };
+
         if (email) {
-            await sendEmail({ email, subject, emailTemplate });
+            // Convert base64 to Buffer for email attachment
+            const pdfBuffer = Buffer.from(base64Pdf, "base64");
+            await sendEmail({
+                email,
+                subject,
+                emailTemplate,
+                attachments: [
+                    {
+                        filename: pdf_name,
+                        content: pdfBuffer,
+                        contentType: "application/pdf",
+                    },
+                ],
+            });
         }
 
         /* Delete generated file */
@@ -453,6 +468,7 @@ export const generatePdf = async (
             message: "Datei wurde generiert",
             data: {
                 file_name: pdf_name,
+                base64File: base64Pdf, // Include base64 for immediate download
             },
         };
         res.status(200).send(response);
