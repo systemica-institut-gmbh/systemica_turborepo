@@ -22,7 +22,7 @@ import { initializeSystemicaConfig } from "./config/systemicaConfig";
 import { initializeAdmin } from "./utils/initAdmin";
 
 const app = express();
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 4002;
 
 const allowUrls = process.env.ALLOW_ORIGINS || "[]"; // Ensure allowUrls is always a string
 // Parse the ALLOW_ORIGINS string from the .env file

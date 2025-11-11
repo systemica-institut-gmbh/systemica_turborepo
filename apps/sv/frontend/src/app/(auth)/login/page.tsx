@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import Image from "next/image";
 import { useAuth } from "@context/auth.context";
+import { useLoading } from "@context/loading.context";
 import axiosInstance from "@utils/axiosInstance";
 import Login from "@components/pages/auth/login";
 import { SOMETHING_WRONG } from "@constants/index";
@@ -12,7 +12,7 @@ import { LoginFormData, AuthUserData } from "@app-types/auth";
 
 const LoginPage = React.memo(() => {
     const { dispatch } = useAuth();
-    const [loading, setLoading] = useState(false)
+    const { loading, setLoading } = useLoading();
     const router = useRouter();
 
     const onSubmit = async (data: LoginFormData) => {
@@ -54,12 +54,12 @@ const LoginPage = React.memo(() => {
     };
 
     return (
-        <div className={`landing-page-login-wrapper w-full flex flex-col items-center bgcolor-f8f8f8}`}>
+        <div className={`landing-page-login-wrapper bgcolor-f8f8f8} flex w-full flex-col items-center`}>
             <Login onSubmit={onSubmit} loading={loading} />
         </div>
     );
 });
 
-LoginPage.displayName = 'LoginPage';
+LoginPage.displayName = "LoginPage";
 
 export default LoginPage;
