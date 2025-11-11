@@ -289,8 +289,7 @@ const CancellationFeeInvoice: React.FC = () => {
                                 htmlInput: { step: "0.01", readOnly: true },
                                 inputLabel: { shrink: invoiceAmount ? true : false },
                             }}
-                            errorObject={errors?.invoiceAmount}
-                            {...register("invoiceAmount", { required: "Dieses Feld ist ein Pflichtfeld" })}
+                            {...register("invoiceAmount")}
                         />
                     </Grid>
                 </Grid>

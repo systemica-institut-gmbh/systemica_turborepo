@@ -21,7 +21,7 @@ import router from "./api/routes/index";
 import { initializeSystemicaConfig } from "./config/systemicaConfig";
 
 const app = express();
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 4001;
 
 const allowUrls = process.env.ALLOW_ORIGINS || "[]"; // Ensure allowUrls is always a string
 // Parse the ALLOW_ORIGINS string from the .env file

@@ -18,7 +18,7 @@ const CancellationFeeInvoice: React.FC<{ todaysDate: string }> = ({ todaysDate }
             <div className="content-aus pb0">
                 <div className="tworowpa toppaimp relative">
                     <div
-                        className="absolute right-0 top-0 z-10 hidden sm:mr-[200px] sm:block md:mr-[180px] lg:mr-[200px] xl:mr-[115px]"
+                        className="absolute right-0 top-0 z-10 hidden sm:mr-[200px] md:mr-[180px] lg:mr-[200px] lg:block xl:mr-[115px]"
                         style={{ marginTop: "20px" }}
                     >
                         <a href="https://systemica-institut.de/">
