@@ -182,8 +182,13 @@ input[type='checkbox']:checked {
   }
 }
 
-main:has(systemica-patient-onboarding) {
-  min-height: 100dvh;
+body:has(systemica-patient-onboarding) {
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(systemica-patient-onboarding) main {
+  flex: 1;
   background: #fff !important;
 }
 
