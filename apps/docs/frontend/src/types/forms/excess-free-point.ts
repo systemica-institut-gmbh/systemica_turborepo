@@ -6,4 +6,5 @@ export interface ExcessFreePointFormData {
     // Excess Free Point specific fields
     details?: string;
     iAgree?: boolean;
+    files?: File[];
 }

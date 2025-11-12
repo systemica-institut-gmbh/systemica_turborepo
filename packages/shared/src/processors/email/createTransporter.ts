@@ -29,17 +29,7 @@ export const createTransporter = (): nodemailer.Transporter => {
     const user = emailConfig.emailUser;
     const pass = emailConfig.emailPassword;
 
-    // Log email configuration for debugging
-    console.log("[EMAIL CONFIG] Creating/checking email transporter:");
-    console.log(`  - Host: ${host || "NOT SET"}`);
-    console.log(`  - Port: ${port || "NOT SET"}`);
-    console.log(`  - Secure (SSL/TLS): ${port === 465 ? "YES (port 465)" : "NO (STARTTLS)"}`);
-    console.log(`  - User: ${user || "NOT SET"}`);
-    console.log(`  - Password: ${pass ? "***SET***" : "NOT SET"} (length: ${pass?.length || 0})`);
-    console.log(`  - From: ${emailConfig.emailFrom || "NOT SET"}`);
-
     if (!host || !port || !user || !pass) {
-        console.error("[EMAIL CONFIG] ❌ Missing required email configuration!");
         throw new Error("Email configuration is not properly set. Please check your email configuration.");
     }
 
@@ -48,10 +38,7 @@ export const createTransporter = (): nodemailer.Transporter => {
     // Create a new transporter if config has changed or doesn't exist
     if (!transporterCache || transporterCache.configHash !== configHash) {
         if (transporterCache?.transporter) {
-            console.log("[EMAIL CONFIG] Config changed, closing old transporter");
             transporterCache.transporter.close();
-        } else {
-            console.log("[EMAIL CONFIG] Creating new transporter (first time)");
         }
 
         transporterCache = {
@@ -68,10 +55,8 @@ export const createTransporter = (): nodemailer.Transporter => {
             }),
             configHash,
         };
-
-        console.log(`[EMAIL CONFIG] ✓ Transporter created with hash: ${configHash}`);
     } else {
-        console.log(`[EMAIL CONFIG] ✓ Using cached transporter (hash: ${configHash})`);
+        // Existing transporter is reused
     }
 
     return transporterCache.transporter;

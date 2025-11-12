@@ -1,5 +1,5 @@
 import { Grid, Typography } from "@mui/material";
-import { useContext } from "react";
+import { ChangeEvent, useContext } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { FormContext } from "@context/forms.context";
 import TextField from "@ui-mui/textField";
@@ -7,7 +7,7 @@ import Select from "@ui-mui/select";
 import DatePicker from "@ui-mui/datePicker";
 import { Dayjs } from "dayjs";
 import { ControlledValues, Step2Data } from "@app-types/forms";
-import { themeColors } from "@constants/colorCodes"
+import { themeColors } from "@constants/colorCodes";
 
 const PersonalInformation = () => {
     const { state, dispatch } = useContext(FormContext);
@@ -16,7 +16,7 @@ const PersonalInformation = () => {
         setValue,
         control,
         formState: { errors },
-    } = useFormContext();
+    } = useFormContext<Step2Data>();
 
     const formatIban = (iban: string) => {
         if (iban) {
@@ -34,6 +34,43 @@ const PersonalInformation = () => {
         } else {
             return "";
         }
+    };
+
+    const handleIbanChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const previousValue = state?.controlledValues?.iban ?? "";
+        const sanitizedValue = e.target.value.replace(/\s/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+        if (!sanitizedValue) {
+            setValue("iban", "", { shouldValidate: true });
+            dispatch({
+                type: "CONTROLLED_VALUES",
+                payload: {
+                    controlledValues: {
+                        ...state?.controlledValues,
+                        iban: "",
+                    } as ControlledValues,
+                },
+            });
+            return "";
+        }
+
+        if (sanitizedValue.length > 22) {
+            return previousValue ?? "";
+        }
+
+        const formattedValue = sanitizedValue.match(/.{1,4}/g)?.join(" ") || "";
+        setValue("iban", formattedValue, { shouldValidate: true });
+        dispatch({
+            type: "CONTROLLED_VALUES",
+            payload: {
+                controlledValues: {
+                    ...state?.controlledValues,
+                    iban: formattedValue,
+                } as ControlledValues,
+            },
+        });
+
+        return formattedValue;
     };
 
     const handleChange = (field: keyof Step2Data, value: Dayjs | null) => {
@@ -232,7 +269,19 @@ const PersonalInformation = () => {
                         <Controller
                             name="iban"
                             control={control}
-                            rules={{ required: "Dieses Feld ist ein Pflichtfeld" }}
+                            rules={{
+                                required: "Dieses Feld ist ein Pflichtfeld",
+                                validate: (value) => {
+                                    const normalizedValue = (value || "").replace(/\s/g, "");
+                                    if (!normalizedValue) {
+                                        return "Dieses Feld ist ein Pflichtfeld";
+                                    }
+                                    if (!/^DE\d{20}$/.test(normalizedValue)) {
+                                        return "Bitte geben Sie eine gültige IBAN ein.";
+                                    }
+                                    return true;
+                                },
+                            }}
                             render={({ field }) => (
                                 <TextField
                                     sx={{ pl: [0, 0, 1, 1] }}
@@ -241,11 +290,12 @@ const PersonalInformation = () => {
                                     label="IBAN*"
                                     variant="outlined"
                                     focusColor={themeColors.PrimaryColor}
-                                    value={formatIban(field.value)}
+                                    value={formatIban(field.value ?? state?.controlledValues?.iban ?? "") ?? ""}
                                     ref={field.ref}
                                     errorObject={errors?.iban}
                                     onChange={(e) => {
-                                        field.onChange(e);
+                                        const formattedValue = handleIbanChange(e as ChangeEvent<HTMLInputElement>);
+                                        field.onChange(formattedValue);
                                     }}
                                 />
                             )}

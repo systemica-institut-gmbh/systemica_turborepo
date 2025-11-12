@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { Grid, Typography } from "@mui/material";
-import { useFormContext } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 import TextField from "@ui-mui/textField";
 import Checkbox from "@ui-mui/checkbox";
 import FileUpload from "@ui-mui/fileUpload";
@@ -13,6 +13,9 @@ const ExcessFreePoint: React.FC = () => {
     const {
         register,
         setValue,
+        control,
+        clearErrors,
+        getValues,
         formState: { errors },
     } = useFormContext<ExcessFreePointFormData>();
 
@@ -26,6 +29,11 @@ const ExcessFreePoint: React.FC = () => {
                 uploadedAttachments: [...files],
             },
         });
+
+        setValue("files", files, { shouldValidate: true });
+        if (files.length > 0) {
+            clearErrors("files");
+        }
     };
 
     const onDrop = (files: File[]) => {
@@ -35,6 +43,8 @@ const ExcessFreePoint: React.FC = () => {
                 uploadedAttachments: files,
             },
         });
+        setValue("files", files, { shouldValidate: true });
+        clearErrors("files");
     };
 
     return (
@@ -53,7 +63,8 @@ const ExcessFreePoint: React.FC = () => {
                             color: "#363F4A",
                             fontFamily: "Metropolis",
                             fontStyle: "normal",
-                        }}>
+                        }}
+                    >
                         Belege
                     </Typography>
                 </Grid>
@@ -64,9 +75,9 @@ const ExcessFreePoint: React.FC = () => {
                     <TextField
                         className="pedding-0"
                         sx={{
-                            "pl": 1,
-                            "pr": 1,
-                            "mt": 4,
+                            pl: 1,
+                            pr: 1,
+                            mt: 4,
                             "& .MuiInputLabel-root": {
                                 whiteSpace: "initial",
                                 paddingRight: 2.5,
@@ -90,7 +101,7 @@ const ExcessFreePoint: React.FC = () => {
                                 setValue("details", value.slice(0, 1300), {
                                     shouldValidate: true,
                                 });
-                            }
+                            },
                         })}
                     />
                 </Grid>
@@ -98,25 +109,48 @@ const ExcessFreePoint: React.FC = () => {
 
             <Grid container spacing={[4, 4, 2]} sx={{ mt: 4 }}>
                 <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }} sx={{ pl: [0, 0, 0, 1], pr: [0, 0, 0, 1] }}>
-                    <FileUpload
-                        maxSize={1.5}
-                        acceptExtensions={["application/pdf"]}
-                        maxFiles="10"
-                        existingFiles={state?.uploadedAttachments || []}
-                        onDropFun={(files: File[]) => onDrop(files)}
+                    <Controller
+                        name="files"
+                        control={control}
+                        rules={{
+                            validate: () => {
+                                const currentFiles = getValues("files") || [];
+                                if (!currentFiles || currentFiles.length === 0) {
+                                    return "Dieses Feld ist ein Pflichtfeld";
+                                }
+                                return true;
+                            },
+                        }}
+                        render={() => (
+                            <FileUpload
+                                maxSize={1.5}
+                                acceptExtensions={["application/pdf"]}
+                                maxFiles="10"
+                                existingFiles={state?.uploadedAttachments || []}
+                                onDropFun={(files: File[]) => onDrop(files)}
+                            />
+                        )}
                     />
                 </Grid>
                 <Grid size={{ xs: 12, sm: 12, md: 6, xl: 6 }}>
                     {state?.uploadedAttachments?.map((file: File, index: number) => (
                         <div
-                            className="flex items-center my-1 xs:ml-0 sm:ml-3"
+                            className="xs:ml-0 my-1 flex items-center sm:ml-3"
                             style={{
                                 overflowWrap: "anywhere",
                                 paddingTop: index > 0 ? "12px" : 0,
                             }}
-                            key={file.name}>
+                            key={file.name}
+                        >
                             <div className="mr-2">
-                                <svg className="attachIcon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <svg
+                                    className="attachIcon"
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 20 20"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
                                     <path
                                         d="M12.4995 6.24963L5.99112 12.8661C5.7567 13.1006 5.625 13.4185 5.625 13.75C5.625 14.0815 5.7567 14.3995 5.99112 14.6339C6.22554 14.8683 6.54348 15 6.875 15C7.20652 15 7.52446 14.8683 7.75888 14.6339L15.5173 6.7674C15.7495 6.53525 15.9336 6.25966 16.0592 5.95634C16.1849 5.65303 16.2495 5.32794 16.2495 4.99963C16.2495 4.67133 16.1849 4.34624 16.0592 4.04293C15.9336 3.73961 15.7495 3.46401 15.5173 3.23187C15.2852 2.99972 15.0096 2.81557 14.7063 2.68994C14.4029 2.5643 14.0778 2.49963 13.7495 2.49963C13.4212 2.49963 13.0961 2.5643 12.7928 2.68994C12.4895 2.81557 12.2139 2.99972 11.9818 3.23187L4.22335 11.0984C3.52009 11.8016 3.125 12.7555 3.125 13.75C3.125 14.7446 3.52009 15.6984 4.22335 16.4017C4.92661 17.1049 5.88044 17.5 6.875 17.5C7.86956 17.5 8.82339 17.1049 9.52665 16.4017L15.937 9.99964"
                                         stroke="#7b7b7b"
@@ -126,11 +160,29 @@ const ExcessFreePoint: React.FC = () => {
                                     />
                                 </svg>
                             </div>
-                            <span className="text-[#7b7b7b] text-base">{file.name}</span>
-                            <span className="ml-3 cursor-pointer cancelIcon" onClick={() => deleteFile(index)}>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                                    <path d="M9 1L1 9" stroke="#0E0E0E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                    <path d="M9 9L1 1" stroke="#0E0E0E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                            <span className="text-base text-[#7b7b7b]">{file.name}</span>
+                            <span className="cancelIcon ml-3 cursor-pointer" onClick={() => deleteFile(index)}>
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="10"
+                                    height="10"
+                                    viewBox="0 0 10 10"
+                                    fill="none"
+                                >
+                                    <path
+                                        d="M9 1L1 9"
+                                        stroke="#0E0E0E"
+                                        strokeWidth="1.5"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                    <path
+                                        d="M9 9L1 1"
+                                        stroke="#0E0E0E"
+                                        strokeWidth="1.5"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
                                 </svg>
                             </span>
                         </div>
@@ -138,7 +190,11 @@ const ExcessFreePoint: React.FC = () => {
                 </Grid>
             </Grid>
 
-            <Grid container spacing={[4, 4, 2]} sx={{ mt: [(state?.uploadedAttachments?.length || 0) > 0 ? 4 : 0, 0, 4] }}>
+            <Grid
+                container
+                spacing={[4, 4, 2]}
+                sx={{ mt: [(state?.uploadedAttachments?.length || 0) > 0 ? 4 : 0, 0, 4] }}
+            >
                 <Grid size={12} sx={{ pl: 1, pr: 1 }}>
                     <Checkbox
                         label={
@@ -148,7 +204,8 @@ const ExcessFreePoint: React.FC = () => {
                                     fontWeight: 400,
                                     color: "#6F7680",
                                     fontFamily: "Inter",
-                                }}>
+                                }}
+                            >
                                 Ich bestätige ich, dass die Angaben auf dem Nachweis akkurat und vollständig sind.
                             </span>
                         }
@@ -194,8 +251,15 @@ const ExcessFreePoint: React.FC = () => {
                                     backgroundColor: "#1E9091",
                                     justifyContent: "center",
                                     alignItems: "center",
-                                }}>
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="16px" height="16px">
+                                }}
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="white"
+                                    width="16px"
+                                    height="16px"
+                                >
                                     <path d="M20.285 5.57a.996.996 0 00-1.41 0L9 15.44l-3.88-3.88a.996.996 0 10-1.41 1.41l4.59 4.58a.996.996 0 001.41 0l10.57-10.58a.996.996 0 000-1.41z" />
                                 </svg>
                             </span>
@@ -207,4 +271,4 @@ const ExcessFreePoint: React.FC = () => {
     );
 };
 
-export default ExcessFreePoint; 
+export default ExcessFreePoint;

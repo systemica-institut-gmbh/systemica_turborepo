@@ -97,15 +97,6 @@ export const configurePdfSettings = (): void => {
  */
 export const configureEmailSettings = (): void => {
     try {
-        console.log("[SV EMAIL CONFIG] Reading environment variables...");
-        console.log(`  - EMAIL_FROM: ${process.env.EMAIL_FROM || "NOT SET (will use default)"}`);
-        console.log(`  - EMAIL_HOST: ${process.env.EMAIL_HOST || "NOT SET (will use default)"}`);
-        console.log(`  - EMAIL_PORT: ${process.env.EMAIL_PORT || "NOT SET (will use default)"}`);
-        console.log(`  - EMAIL_USER: ${process.env.EMAIL_USER || "NOT SET (will use default)"}`);
-        console.log(
-            `  - EMAIL_PASSWORD: ${process.env.EMAIL_PASSWORD ? "***SET***" : "NOT SET (will use default)"} (length: ${process.env.EMAIL_PASSWORD?.length || 0})`
-        );
-
         // Add a new config for Systemica Institut
         addEmailConfig("systemica");
 
@@ -137,11 +128,6 @@ export const configureEmailSettings = (): void => {
 
         // Set the active config to systemica
         setEmailConfig("systemica");
-
-        console.log("[SV EMAIL CONFIG] ✓ Email configuration set successfully");
-        console.log(`  - Final Host: ${emailConfig.emailHost}`);
-        console.log(`  - Final Port: ${emailConfig.emailPort}`);
-        console.log(`  - Final User: ${emailConfig.emailUser}`);
     } catch (error) {
         console.error("[SV EMAIL CONFIG] ❌ Error configuring email settings:", error);
         throw error;

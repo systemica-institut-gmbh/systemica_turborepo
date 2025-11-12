@@ -74,6 +74,7 @@ export interface PersonalInformation {
     birthDate?: string | Date | null;
     birthPlace?: string;
     phoneNumber?: string; // For expense reimbursement
+    iban?: string | null; // Bank account IBAN
 }
 
 // CONSOLIDATED: Common form fields that appear in multiple certificate types

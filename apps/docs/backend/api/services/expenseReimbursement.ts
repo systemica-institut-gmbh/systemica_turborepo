@@ -14,7 +14,7 @@ interface FormData {
     postalCode?: string;
     city?: string;
     country?: string;
-    total?: string;
+    totalAmount?: string;
     phoneNumber?: string;
     iban?: string;
     statement?: string;
@@ -65,7 +65,7 @@ export const expenseReimbursement = async (data: FormData): Promise<object> => {
             : `${data?.firstName} ${data?.lastName}`;
 
         const qrCode = await createQrCode({
-            paymentAmount: parseFloat(data?.total || "0"),
+            paymentAmount: parseFloat(data?.totalAmount || "0"),
             invoiceNumber,
             BIC: "",
             CreditorName,
@@ -89,7 +89,7 @@ export const expenseReimbursement = async (data: FormData): Promise<object> => {
             invoiceNumber: invoiceNumber || "",
             iban: data?.iban || "",
             statement: data.statement || "",
-            total: data.total || "",
+            total: data.totalAmount || "",
             qrCode: qrCode || "",
             todayDate: `${day}.${month}.${year}`,
         };

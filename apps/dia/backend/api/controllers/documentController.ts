@@ -341,7 +341,7 @@ export const generatePdf = async (
                     pageRanges: "1",
                     outputPath: pdfFilePath,
                     viewport: {
-                        width: 980,
+                        width: 900,
                         height: 1000,
                         deviceScaleFactor: 5,
                     },
@@ -361,11 +361,6 @@ export const generatePdf = async (
                     cssPath,
                     pageRanges: "2-",
                     outputPath: pdfFilePath,
-                    viewport: {
-                        width: 980,
-                        height: 1000,
-                        deviceScaleFactor: 5,
-                    },
                 },
                 margin: { top: "135px", bottom: "65px" },
                 landscape: false,

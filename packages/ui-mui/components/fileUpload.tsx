@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState } from "react";
 import { useDropzone, DropzoneOptions } from "react-dropzone";
@@ -21,34 +21,30 @@ const FileUpload: React.FC<FileUploadProps> = ({
     existingFiles = [],
     minFiles = 1,
     maxFiles = Infinity,
-    text = ""
+    text = "",
 }) => {
     const [customError, setCustomError] = useState<string>("");
     const {
         clearErrors,
+        trigger,
         formState: { errors },
     } = useFormContext();
 
     // Convert maxFiles to number if it's a string
-    const maxFilesNum = typeof maxFiles === 'string' ? parseInt(maxFiles, 10) : maxFiles;
+    const maxFilesNum = typeof maxFiles === "string" ? parseInt(maxFiles, 10) : maxFiles;
 
     // Create accept object for dropzone
     const acceptObject: Record<string, string[]> = {};
-    acceptExtensions.forEach(ext => {
-        if (ext.startsWith('application/')) {
-            acceptObject[ext] = [];
-        } else {
-            acceptObject[`${ext}/*`] = [];
-        }
+    acceptExtensions.forEach((ext) => {
+        acceptObject[ext] = [];
     });
 
     const dropzoneOptions: DropzoneOptions = {
         accept: acceptObject,
         maxSize: maxSize * 1024 * 1024,
         onDrop: (acceptedFiles: File[]) => {
-            const isValidFile = acceptedFiles.length > 0 && acceptedFiles.every((file) =>
-                acceptExtensions.some((extension) => file.type.startsWith(`${extension}`))
-            );
+            const isValidFile =
+                acceptedFiles.length > 0 && acceptedFiles.every((file) => acceptExtensions.includes(file.type));
 
             const invalidFilesBySize = acceptedFiles.filter((file) => file.size > maxSize * 1024 * 1024);
 
@@ -58,9 +54,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             }
 
             if (isValidFile) {
-                const validFiles = acceptedFiles.filter((file) =>
-                    acceptExtensions.some((extension) => file.type.startsWith(`${extension}`))
-                );
+                const validFiles = acceptedFiles.filter((file) => acceptExtensions.includes(file.type));
                 const updatedFiles = [...existingFiles, ...validFiles];
 
                 if (updatedFiles.length > maxFilesNum) {
@@ -75,10 +69,13 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
                 onDropFun(updatedFiles);
 
-                clearErrors();
+                clearErrors("files");
                 setCustomError("");
+                trigger("files");
             } else {
-                setCustomError(`Nur Dateien des Typs ${acceptExtensions.join(", ")} mit einer Größe von bis zu ${maxSize} MB sind erlaubt.`);
+                setCustomError(
+                    `Nur Dateien des Typs ${acceptExtensions.join(", ")} mit einer Größe von bis zu ${maxSize} MB sind erlaubt.`
+                );
                 return;
             }
         },
@@ -90,7 +87,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
         <>
             <div {...getRootProps()} className={`fileUpload ${isDragActive ? "active" : ""}`}>
                 <input {...getInputProps()} />
-                <p className="text-[#7b7b7b] text-base">
+                <p className="text-base text-[#7b7b7b]">
                     {text ? (
                         text
                     ) : (
@@ -101,14 +98,10 @@ const FileUpload: React.FC<FileUploadProps> = ({
                     )}
                 </p>
             </div>
-            {errors?.files && (
-                <span className="validationErr">
-                    {(errors.files as { message?: string })?.message}
-                </span>
-            )}
+            {errors?.files && <span className="validationErr">{(errors.files as { message?: string })?.message}</span>}
             {customError && <p className="validationErr">{customError}</p>}
         </>
     );
 };
 
-export default FileUpload; 
+export default FileUpload;
