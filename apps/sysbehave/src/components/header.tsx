@@ -152,7 +152,9 @@ const Header = () => {
                                     key={item.href}
                                     href={item.href || "#"}
                                     className={`group relative text-[17px] font-normal transition-all duration-200 ease-in-out ${
-                                        pathname === item.href ? "text-primary" : "text-heading-text hover:text-primary"
+                                        pathname === item.href
+                                            ? "text-primary dark:text-primary"
+                                            : "text-heading-text dark:text-heading-text hover:text-primary dark:hover:text-primary"
                                     }`}
                                 >
                                     {item.label}
@@ -166,7 +168,7 @@ const Header = () => {
                             {/* Theme Toggle Button */}
                             <button
                                 onClick={toggleTheme}
-                                className="text-heading-text hover:text-primary group relative cursor-pointer text-[17px] font-normal transition-all duration-200 ease-in-out"
+                                className="text-heading-text hover:text-primary dark:text-heading-text dark:hover:text-primary group relative cursor-pointer text-[17px] font-normal transition-all duration-200 ease-in-out"
                                 aria-label="Toggle light/dark mode"
                             >
                                 h/d
@@ -182,12 +184,12 @@ const Header = () => {
 
             {/* Mobile Menu Overlay */}
             {isMobileMenuOpen && (
-                <div className="fixed inset-0 z-50 bg-white xl:hidden">
+                <div className="bg-background dark:bg-background fixed inset-0 z-50 xl:hidden">
                     {/* Header with logo and close button */}
                     <div className="flex items-center justify-end p-4">
                         <button
                             onClick={closeMobileMenu}
-                            className="text-black transition-colors duration-200"
+                            className="text-heading-text dark:text-heading-text transition-colors duration-200"
                             aria-label="Close mobile menu"
                         >
                             <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -210,7 +212,7 @@ const Header = () => {
                                         <div className="space-y-1.5">
                                             <button
                                                 onClick={toggleServices}
-                                                className={`text-body-text w-full text-left text-[28px] font-semibold transition-colors duration-200`}
+                                                className="text-body-text dark:text-body-text w-full text-left text-[28px] font-semibold transition-colors duration-200"
                                             >
                                                 {item.label}
                                             </button>
@@ -225,8 +227,8 @@ const Header = () => {
                                                             onClick={closeMobileMenuKeepServices}
                                                             className={`block w-full break-words text-left text-[28px] font-semibold transition-colors duration-200 ${
                                                                 pathname === subItem.href
-                                                                    ? "text-primary"
-                                                                    : "text-body-text hover:text-primary"
+                                                                    ? "text-primary dark:text-primary"
+                                                                    : "text-body-text dark:text-body-text hover:text-primary dark:hover:text-primary"
                                                             }`}
                                                         >
                                                             {subItem.label}
@@ -241,8 +243,8 @@ const Header = () => {
                                             onClick={closeMobileMenu}
                                             className={`block break-words text-[28px] font-semibold ${
                                                 pathname === item.href
-                                                    ? "text-primary"
-                                                    : "hover:text-primary text-body-text"
+                                                    ? "text-primary dark:text-primary"
+                                                    : "text-body-text dark:text-body-text hover:text-primary dark:hover:text-primary"
                                             }`}
                                         >
                                             {item.label}
@@ -251,6 +253,14 @@ const Header = () => {
                                 </div>
                             ))}
                         </div>
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            className="text-body-text dark:text-body-text hover:text-primary dark:hover:text-primary block text-left text-[28px] font-semibold transition-colors duration-200"
+                            aria-label="Toggle light/dark mode"
+                        >
+                            h/d
+                        </button>
                     </nav>
                 </div>
             )}
