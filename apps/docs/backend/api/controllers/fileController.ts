@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import path from "path";
 import fs from "fs";
-import { mergePdfProcessor, logger } from "@repo/shared";
+import { mergePdfProcessor, logger, ensureDirectoryExists } from "@repo/shared";
 
 /**
  * Save PDF files
@@ -98,9 +98,12 @@ export const saveTravelExpensesPdfs = async (req: Request, res: Response): Promi
             return res.status(400).send(response);
         }
 
-        const pdfPaths = filenames.map((filename) => path.join(__dirname, "../../public/pdfs/uploads/", filename));
+        const uploadsDir = path.join(__dirname, "../../public/pdfs/uploads/");
+        ensureDirectoryExists(uploadsDir);
+
+        const pdfPaths = filenames.map((filename) => path.join(uploadsDir, filename));
         const mergedFilename = `${Date.now()}.pdf`;
-        const mergedFilePath = path.join(__dirname, "../../public/pdfs/uploads/", mergedFilename);
+        const mergedFilePath = path.join(uploadsDir, mergedFilename);
 
         logger.info(`[saveTravelExpensesPdfs] PDF paths: ${JSON.stringify(pdfPaths)}`);
         logger.info(`[saveTravelExpensesPdfs] Merged file path: ${mergedFilePath}`);

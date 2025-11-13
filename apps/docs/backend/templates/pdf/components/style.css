@@ -764,6 +764,10 @@ h6 {
   align-items: baseline;
 }
 
+.items-start {
+  align-items: flex-start;
+}
+
 /* Change the checkbox color when checked */
 .checkboxReisekosten:checked {
   accent-color: var(--primary-color) !important;
@@ -772,12 +776,9 @@ h6 {
 .custom-checkbox {
   display: inline-flex;
   align-items: center;
-}
-
-.custom-checkbox {
-  display: inline-flex;
-  align-items: center;
+  justify-content: flex-start;
   padding-right: 8px;
+  white-space: nowrap;
 }
 
 .checkboxReisekosten {

@@ -184,7 +184,7 @@
                                     {/if}
                                 </td>
                                 <td class="align-top flex justify-between">
-                                    <span class="spanText c6f7680 w-full">
+                                    <span class="spanText c6f7680 w-full break-all">
                                         {item.fuelReceipt}
                                     </span>
                                     <span class="text-right align-top spanText c6f7680">
@@ -338,11 +338,12 @@
                                 </td>
                                 <td width="14%">
                                     <span class="invoinum c6f7680 break-all" style="padding-top:0">
-                                        {item.date || ''}
+                                        {item.mealDate || ''}
                                     </span>
                                 </td>
                                 <td class="flex justify-between">
-                                    <span class="invoinum c6f7680 break-all flex items-center" style="padding-top:0px;">
+                                    <span class="invoinum c6f7680 flex items-center"
+                                        style="padding-top:0px; padding-right:16px; white-space: nowrap;">
                                         <label class="custom-checkbox">
                                             <input type="checkbox" class="checkboxReisekosten" checked={item.breakfast}
                                                 readonly />
@@ -400,7 +401,10 @@
                                     <span class="angaben">Übernachtung</span>
                                 </td>
                                 <td width="40%" class="align-top">
-                                    <span class="invoinum c6f7680 break-all">{formData.reimbursementType}</span>
+                                    {#if formData.reimbursementType}
+                                    <span class="invoinum c6f7680 break-all">Erstattungsart
+                                        {formData.reimbursementType}</span>
+                                    {/if}
                                 </td>
                                 <td></td>
                             </tr>

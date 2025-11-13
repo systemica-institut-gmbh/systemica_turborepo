@@ -689,7 +689,7 @@ const TravelExpense = ({ todaysDate }: { todaysDate: string }) => {
                                                         (1000 * 60 * 60 * 24) -
                                                         1
                                                 )}{" "}
-                                                x {travelExpenseData?.overnightAllowance}
+                                                x {travelExpenseData?.overnightAllowance}€
                                             </span>
                                         </td>
                                         <td className="text-right">

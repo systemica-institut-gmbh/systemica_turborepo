@@ -23,7 +23,7 @@ import { setupMulterStorage } from "./utils/multerSetup";
 import { savePdfs, saveTravelExpensesPdfs } from "./api/controllers/fileController";
 
 const app = express();
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 4003;
 
 const allowUrls = process.env.ALLOW_ORIGINS || "[]"; // Ensure allowUrls is always a string
 // Parse the ALLOW_ORIGINS string from the .env file
