@@ -4,7 +4,6 @@ export type PlausibleRuntimeConfig = {
     PLAUSIBLE_DOMAIN: string;
     PLAUSIBLE_CUSTOM_DOMAIN?: string;
     PLAUSIBLE_SCRIPT_SRC?: string;
-    API_HOST?: string;
 };
 
 export type PlausibleClientConfig = {

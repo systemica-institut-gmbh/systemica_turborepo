@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
-import { buildPlausibleRuntimeScript } from "@repo/analytics-plausible";
+import { buildPlausibleRuntimeConfig, serializeRuntimeConfig } from "@repo/analytics-plausible";
 
 export function GET() {
-    return new NextResponse(buildPlausibleRuntimeScript(), {
+    const runtimeConfig = {
+        ...buildPlausibleRuntimeConfig(),
+        API_HOST: process.env.NEXT_PUBLIC_API_HOST || "",
+    };
+
+    return new NextResponse(serializeRuntimeConfig(runtimeConfig), {
         headers: {
             "content-type": "application/javascript; charset=utf-8",
             "cache-control": "no-cache, no-store, must-revalidate",
