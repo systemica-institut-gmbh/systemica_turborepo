@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@repo/analytics-plausible": "workspace:*",
     "@repo/ui-shadcn": "workspace:*",
     "next": "15.4.6",
     "react": "19.1.0",

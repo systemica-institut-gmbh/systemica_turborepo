@@ -41,6 +41,8 @@ export const PlausibleAnalyticsProvider = ({
     trackLocalhost = process.env.NODE_ENV !== "production",
 }: PlausibleAnalyticsProviderProps) => {
     const [config, setConfig] = useState<PlausibleClientConfig | null>(null);
+    console.log("config", config);
+
     useEffect(() => {
         let isMounted = true;
 

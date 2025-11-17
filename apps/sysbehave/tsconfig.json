@@ -19,7 +19,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@repo/analytics-plausible": ["../../packages/analytics/plausible/src"],
+      "@repo/analytics-plausible/*": ["../../packages/analytics/plausible/src/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
