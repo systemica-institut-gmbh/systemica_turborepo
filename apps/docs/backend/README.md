@@ -112,6 +112,7 @@ Create `.env.development` and `.env.test` files (see `.env.example` for template
 - `SIGNING_KEY` - Signing key for encryption
 - `ALLOW_ORIGINS` - JSON array of allowed CORS origins (e.g., `["http://localhost:3003"]`)
 - `FRONTEND_URL` - Frontend URL for emails/redirects
+- `DEFAULT_PASSWORD` - Password checked by the `/api/login` endpoint used by the frontend portal
 - `VAT` - VAT rate (e.g., 19)
 
 **Fee Configuration:**

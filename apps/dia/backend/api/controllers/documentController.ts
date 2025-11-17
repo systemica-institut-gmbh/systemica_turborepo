@@ -116,9 +116,8 @@ export const generatePdf = async (
                 path.join(__dirname, "../../templates/pdf/contents/social_network_diagnostics.html"),
                 "utf8"
             );
-            console.log("requestBody.step2", requestBody.step2);
+
             const graphData = JSON.parse(requestBody.step2?.data || "{}")?.mergedData as GraphDataItem[];
-            console.log("graphData", graphData);
             if (graphData?.length > 0) {
                 const firstRing = graphData?.filter(
                     (item: GraphDataItem) =>

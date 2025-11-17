@@ -5,6 +5,7 @@ export const buildPlausibleRuntimeConfig = (env: PlausibleEnvSource = process.en
     PLAUSIBLE_DOMAIN: env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? "",
     PLAUSIBLE_CUSTOM_DOMAIN: env.NEXT_PUBLIC_PLAUSIBLE_CUSTOM_DOMAIN || undefined,
     PLAUSIBLE_SCRIPT_SRC: env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC || "",
+    API_HOST: env.NEXT_PUBLIC_API_HOST || "",
 });
 
 export const serializePlausibleRuntimeConfig = (

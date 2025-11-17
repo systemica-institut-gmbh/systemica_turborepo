@@ -8,6 +8,7 @@ import Button from "@ui-mui/button";
 import { useForm } from "react-hook-form";
 import Link from "next/link";
 import { LoginFormData } from "@app-types/forms";
+import { verifyPassword } from "@services/auth.service";
 
 const Login: React.FC = () => {
     const {
@@ -16,21 +17,27 @@ const Login: React.FC = () => {
         formState: { errors },
     } = useForm<LoginFormData>();
 
-    const [passwordError, setPasswordError] = useState(false);
+    const [passwordError, setPasswordError] = useState<string | null>(null);
+    const [isSubmitted, setIsSubmitted] = useState(false);
     const router = useRouter();
 
-    const checkPassword = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const defaultPassword = process.env.NEXT_PUBLIC_DEFAULT_PASSWORD || "maturana";
-        setPasswordError(e?.target?.value !== defaultPassword);
-    };
-
-    const onSubmit = (data: LoginFormData) => {
-        const defaultPassword = process.env.NEXT_PUBLIC_DEFAULT_PASSWORD || "maturana";
-        if (data.password === defaultPassword) {
-            localStorage.setItem("systemica-loggedin", "true");
-            router.push("/forms");
-        } else {
-            setPasswordError(true);
+    const onSubmit = async (data: LoginFormData) => {
+        setPasswordError(null);
+        setIsSubmitted(true);
+        try {
+            const result = await verifyPassword(data.password);
+            if (!result.success) {
+                setPasswordError(result.message || "Falsches Passwort");
+                return;
+            } else {
+                localStorage.setItem("systemica-loggedin", "true");
+                router.push("/forms");
+            }
+        } catch (error) {
+            console.error("Login error", error);
+            setPasswordError("Falsches Passwort" as string);
+        } finally {
+            setIsSubmitted(false);
         }
     };
 
@@ -48,11 +55,10 @@ const Login: React.FC = () => {
                                 variant="outlined"
                                 fullWidth
                                 focusColor="#44A6A7"
-                                error={passwordError || !!errors?.password}
+                                error={Boolean(passwordError) || !!errors?.password}
                                 errorObject={errors?.password}
-                                errorText={passwordError ? "Falsches Passwort" : undefined}
+                                errorText={passwordError || undefined}
                                 {...register("password", { required: "Dieses Feld ist ein Pflichtfeld" })}
-                                onBlur={checkPassword}
                             />
                         </div>
                     </div>
@@ -98,6 +104,7 @@ const Login: React.FC = () => {
 
                     <Button
                         type="submit"
+                        disabled={isSubmitted}
                         variant="contained"
                         color="primary"
                         fullWidth

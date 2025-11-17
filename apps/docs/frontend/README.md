@@ -70,7 +70,7 @@ pnpm check-types      # TypeScript check
 **For Local pnpm dev (`apps/docs/frontend/.env.development`):**
 ```bash
 NEXT_PUBLIC_API_HOST=localhost:4003
-NEXT_PUBLIC_DEFAULT_PASSWORD=
+# Plausible env vars live in the repo-level .env/.env.development
 ```
 
 ### How Environment Variables Work
@@ -79,18 +79,16 @@ NEXT_PUBLIC_DEFAULT_PASSWORD=
 ```bash
 pnpm dev
 # → Next.js reads apps/docs/frontend/.env.development
-# → NEXT_PUBLIC_API_HOST=localhost:4003
-# → NEXT_PUBLIC_DEFAULT_PASSWORD= (optional)
+# → The /env route exposes NEXT_PUBLIC_API_HOST + Plausible values at runtime
 ```
 
 #### Docker Runtime (docker-compose)
 ```bash
 export NEXT_PUBLIC_API_HOST=localhost:4003 # or your API host
-export NEXT_PUBLIC_DEFAULT_PASSWORD= # optional, overrides default if needed
 docker-compose -f docker-compose.local.yml up --build docs-frontend
-# → Docker Compose reads the exported NEXT_PUBLIC_* variables
-# → Build creates bundle with placeholder: _API_URL_KEYWORD_
-# → At container startup, entrypoint.sh replaces keyword with NEXT_PUBLIC_API_HOST
+# → docker-compose passes env vars into the container
+# → /env reads process.env when the container starts (no string replacement)
+# → Browser requests http://localhost:3003/env to discover the live API host/Plausible config
 ```
 
 ### Setup for New Developers
@@ -104,18 +102,15 @@ docker-compose -f docker-compose.local.yml up --build docs-frontend
 
 3. **Start Docker or local dev:**
    ```bash
-   # Docker
-   export NEXT_PUBLIC_API_HOST=localhost:4003
+   # Docker (env vars supplied via docker-compose/.env)
    docker-compose -f docker-compose.local.yml up --build docs-frontend
-   
+
    # OR local dev
    pnpm dev
    ```
 
 ### Production
-In production/K8s, `NEXT_PUBLIC_API_HOST` (and optional `NEXT_PUBLIC_DEFAULT_PASSWORD`) are injected from **1Password Vault** as environment variables. The container entrypoint performs a find-and-replace on the built JavaScript files, swapping `_API_URL_KEYWORD_` with the actual API host. This allows you to reuse the same image across staging and production without rebuilding.
-
-> **Important:** the container exits with an error if `NEXT_PUBLIC_API_HOST` is not provided at runtime.
+In production/K8s, `NEXT_PUBLIC_API_HOST` and Plausible vars are injected from **1Password** via `envFrom`. The `/env` route reads them at runtime so the browser always sees the live values—no entrypoint script or placeholder replacement required. Portal access is now validated on the backend through `DEFAULT_PASSWORD` (set in `apps/docs/backend/.env` or your secret store); the frontend just calls `/api/login`.
 
 ## 🔍 Common Issues
 

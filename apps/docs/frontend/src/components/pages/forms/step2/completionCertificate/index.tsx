@@ -56,8 +56,6 @@ const CompletionCertificate: React.FC = () => {
         formState: { errors, isSubmitted },
     } = useFormContext<CompletionCertificateFormData>();
 
-    console.log("errors?.practicalActivity", errors?.practicalActivity);
-
     const [practicalActivity, setPracticalActivity] = useState<PracticalActivityRowData[]>(
         state?.completionCertificate?.practicalActivity?.map((item: PracticalActivityData) => ({
             cooperationPartnerPT: item.cooperationPartnerPT,
