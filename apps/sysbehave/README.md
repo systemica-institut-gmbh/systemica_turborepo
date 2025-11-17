@@ -63,9 +63,9 @@ pnpm check-types      # TypeScript check
 - `.env.example` – Template for new environments
 - `.env` – Optional local overrides (gitignored)
 
-### Required Variables
+### Key Variables
 
-**For local dev (`.env.development`):**
+**For local dev (`.env.development`) - optional unless you're actively verifying with Google Search Console:**
 ```bash
 NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=your-google-verification-code-here
 ```
@@ -75,7 +75,7 @@ NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=your-google-verification-code-here
 #### Local `pnpm dev`
 ```bash
 pnpm dev
-# → Next.js reads .env.development
+# → Next.js reads .env.development (uses placeholder when unset)
 # → NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=...
 ```
 
@@ -85,13 +85,13 @@ export NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=your-google-verification-code-here
 docker-compose -f docker-compose.local.yml up --build sysbehave
 # → Committed .env.development loads defaults (overridden by exported value)
 # → Build output includes placeholder: _GOOGLE_VERIFICATION_KEYWORD_
-# → entrypoint.sh replaces keyword with NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE at startup
+# → entrypoint.sh replaces keyword with NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE at startup (or strips placeholder if unset)
 ```
 
 ### Production
 In production/K8s, `NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE` is injected from **1Password Vault** as an environment variable. The container entrypoint performs a find-and-replace on the built JavaScript files, swapping `_GOOGLE_VERIFICATION_KEYWORD_` with the actual verification code. This lets the same image run across environments without rebuilding.
 
-> **Important:** the container exits with an error if `NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE` is not provided at runtime.
+> **Important:** The variable is only required in production where Google verification must succeed. For staging/preview builds the app now runs without it and the verification meta tag is simply omitted.
 
 ## 🔍 Common Issues
 

@@ -68,15 +68,10 @@ const Header = () => {
         if (newTheme) {
             document.documentElement.classList.add("dark");
             localStorage.setItem("theme", "dark");
-            console.log("Dark mode enabled");
         } else {
             document.documentElement.classList.remove("dark");
             localStorage.setItem("theme", "light");
-            console.log("Light mode enabled");
         }
-
-        // Debug: Check if class was added
-        console.log("HTML classes:", document.documentElement.classList.toString());
     };
 
     const toggleMobileMenu = () => {
