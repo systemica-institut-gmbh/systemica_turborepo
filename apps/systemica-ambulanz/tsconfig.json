@@ -12,6 +12,8 @@
       "@public/*": ["./public/*"],
       "@interfaces/*": ["./interfaces/*"],
       "@utils/*": ["./utils/*"],
+      "@repo/analytics-plausible": ["../../packages/analytics/plausible/src"],
+      "@repo/analytics-plausible/*": ["../../packages/analytics/plausible/src/*"],
       "@repo/seo": ["../../packages/seo/src"],
       "@repo/seo/*": ["../../packages/seo/src/*"],
     },

@@ -207,7 +207,7 @@ services:
     ports:
       - "3005:3000"
     env_file:
-      - apps/systemica-ambulanz/.env.development # Loads email configuration from .env.development
+      - apps/systemica-ambulanz/.env.development # Loads email and Plausible configuration from .env.development
     environment:
       - NODE_ENV=development # Must set explicitly (not in .env file)
 
