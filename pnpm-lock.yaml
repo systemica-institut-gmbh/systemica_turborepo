@@ -196,6 +196,9 @@ importers:
       '@next/swc-linux-arm64-musl':
         specifier: 15.4.1
         version: 15.4.1
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../../packages/analytics/plausible
       '@ui-mui':
         specifier: workspace:*
         version: link:../../../packages/ui-mui
@@ -399,6 +402,9 @@ importers:
       '@next/swc-linux-arm64-musl':
         specifier: 15.4.1
         version: 15.4.1
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../../packages/analytics/plausible
       '@ui-mui':
         specifier: workspace:*
         version: link:../../../packages/ui-mui
@@ -644,6 +650,9 @@ importers:
       '@reduxjs/toolkit':
         specifier: ^2.0.1
         version: 2.8.2(react-redux@9.2.0(@types/react@19.1.0)(react@19.1.0)(redux@5.0.1))(react@19.1.0)
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../../packages/analytics/plausible
       '@ui-mui':
         specifier: workspace:*
         version: link:../../../packages/ui-mui
@@ -683,9 +692,6 @@ importers:
       react-dom:
         specifier: ^19.1.0
         version: 19.1.0(react@19.1.0)
-      react-ga:
-        specifier: ^3.3.1
-        version: 3.3.1(prop-types@15.8.1)(react@19.1.0)
       react-hook-form:
         specifier: ^7.56.4
         version: 7.60.0(react@19.1.0)
@@ -1013,6 +1019,9 @@ importers:
       '@next/swc-linux-arm64-musl':
         specifier: 15.4.1
         version: 15.4.1
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../../packages/analytics/plausible
       '@ui-mui':
         specifier: workspace:*
         version: link:../../../packages/ui-mui
@@ -1323,7 +1332,7 @@ importers:
         version: 15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0)
       next-plausible:
         specifier: ^3.12.4
-        version: 3.12.4(next@15.5.4(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       react:
         specifier: ^19.1.0
         version: 19.1.0
@@ -1354,7 +1363,7 @@ importers:
     dependencies:
       next-plausible:
         specifier: ^3.12.4
-        version: 3.12.4(next@15.5.4(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
     devDependencies:
       '@typescript-eslint/eslint-plugin':
         specifier: ^7.17.0
@@ -1397,7 +1406,7 @@ importers:
         version: 4.5.3
       next-plausible:
         specifier: ^3.12.4
-        version: 3.12.4(next@15.5.4(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       react:
         specifier: '>=16.8.0'
         version: 19.1.0
@@ -1573,7 +1582,7 @@ importers:
         version: 4.36.1
       next-plausible:
         specifier: ^3.12.4
-        version: 3.12.4(next@15.5.4(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       swiper:
         specifier: ^11.2.6
         version: 11.2.10
@@ -1607,7 +1616,7 @@ importers:
     dependencies:
       next-plausible:
         specifier: ^3.12.4
-        version: 3.12.4(next@15.5.4(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
 
   packages/ui-mui:
     dependencies:
@@ -9308,12 +9317,6 @@ packages:
     engines: {node: '>=10', npm: '>=6'}
     peerDependencies:
       react: '>=16.13.1'
-
-  react-ga@3.3.1:
-    resolution: {integrity: sha512-4Vc0W5EvXAXUN/wWyxvsAKDLLgtJ3oLmhYYssx+YzphJpejtOst6cbIHCIyF50Fdxuf5DDKqRYny24yJ2y7GFQ==}
-    peerDependencies:
-      prop-types: ^15.6.0
-      react: ^15.6.2 || ^16.0 || ^17 || ^18
 
   react-hook-form@7.60.0:
     resolution: {integrity: sha512-SBrYOvMbDB7cV8ZfNpaiLcgjH/a1c7aK0lK+aNigpf4xWLO8q+o4tcvVurv3c4EOyzn/3dCsYt4GKD42VvJ/+A==}
@@ -18838,12 +18841,6 @@ snapshots:
       react: 19.1.0
       react-dom: 19.1.0(react@19.1.0)
 
-  next-plausible@3.12.4(next@15.5.4(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
-    dependencies:
-      next: 15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0)
-      react: 19.1.0
-      react-dom: 19.1.0(react@19.1.0)
-
   next-server@9.0.5(lru-cache@11.2.2)(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
     dependencies:
       '@ampproject/toolbox-optimizer': 1.0.1(lru-cache@11.2.2)
@@ -19669,11 +19666,6 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.27.6
       react: 19.0.0-rc-f994737d14-20240522
-
-  react-ga@3.3.1(prop-types@15.8.1)(react@19.1.0):
-    dependencies:
-      prop-types: 15.8.1
-      react: 19.1.0
 
   react-hook-form@7.60.0(react@19.0.0-rc-f994737d14-20240522):
     dependencies:

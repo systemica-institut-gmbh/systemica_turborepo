@@ -13,7 +13,9 @@
       "@utils/*": ["./src/utils/*"],
       "@constants/*": ["./src/constants/*"],
       "@services/*": ["./src/services/*"],
-      "@ui-mui/*": ["../../../packages/ui-mui/components/*"]
+      "@ui-mui/*": ["../../../packages/ui-mui/components/*"],
+      "@repo/analytics-plausible": ["../../../packages/analytics/plausible/src"],
+      "@repo/analytics-plausible/*": ["../../../packages/analytics/plausible/src/*"]
     }
   },
   "include": [
