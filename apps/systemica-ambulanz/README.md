@@ -100,15 +100,11 @@ EMAIL_TO=kontakt@systemica-ambulanz.de
 When running `pnpm dev`, Next.js automatically loads `.env.development`.
 
 ### Docker Development
-`docker-compose.local.yml` loads environment variables from `.env.development`:
+`docker-compose.local.yml` loads everything from `.env.development` via `env_file`, matching our K8s ConfigMap:
 ```yaml
 env_file:
   - apps/systemica-ambulanz/.env.development
-environment:
-  - NODE_ENV=development  # Set by docker-compose
 ```
-
-**Note**: `NODE_ENV` is set by docker-compose/Kubernetes, NOT in `.env` files.
 
 ## 🔍 Common Issues
 
