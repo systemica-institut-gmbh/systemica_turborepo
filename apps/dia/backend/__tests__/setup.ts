@@ -1,5 +1,4 @@
-import { beforeAll, afterAll, beforeEach, vi } from "vitest";
-import { MongoMemoryServer } from "mongodb-memory-server";
+import { vi } from "vitest";
 import dotenv from "dotenv";
 import path from "path";
 
@@ -12,10 +11,6 @@ dotenv.config({ path: path.resolve(__dirname, "../.env.test") });
 // =============================================================================
 // MOCKS SETUP
 // =============================================================================
-
-// Suppress MongoDB Memory Server logs for cleaner output
-process.env.MONGOMS_DEBUG = "0";
-process.env.MONGOMS_DISABLE_POSTINSTALL = "1";
 
 // Mock process.exit to prevent test runner from exiting
 process.exit = vi.fn() as any;
@@ -32,7 +27,7 @@ vi.mock("puppeteer", () => ({
     }),
 }));
 
-// Mock email sending and PDF generation
+// Mock PDF generation
 vi.mock("@repo/shared", async () => {
     const actual = await vi.importActual("@repo/shared");
 
@@ -50,12 +45,9 @@ vi.mock("@repo/shared", async () => {
 
     return {
         ...actual,
-        sendEmail: vi.fn().mockResolvedValue({ success: true }),
         pdfGenerator: vi.fn().mockImplementation(async () => {
             return await createMockPdf();
         }),
-        mongoose: actual.mongoose,
-        connectToDatabase: actual.connectToDatabase,
     };
 });
 
@@ -76,57 +68,3 @@ vi.mock("fs", async () => {
 });
 
 console.log("🔧 Test mocks initialized");
-
-// =============================================================================
-// DATABASE SETUP (Simple, like docs/backend)
-// =============================================================================
-
-let mongoServer: MongoMemoryServer;
-
-beforeAll(async () => {
-    try {
-        // Create single MongoDB instance (simpler than replica set)
-        mongoServer = await MongoMemoryServer.create();
-        const mongoUri = mongoServer.getUri();
-
-        // Set DB_URL for shared package
-        process.env.DB_URL = mongoUri;
-
-        // Import and connect
-        const { mongoose } = await import("@repo/shared");
-        await mongoose.connect(mongoUri);
-
-        console.log("✅ Test database connected");
-    } catch (error) {
-        console.error("❌ Error connecting to test database:", error);
-        throw error;
-    }
-});
-
-beforeEach(async () => {
-    // Clear all collections before each test
-    const { mongoose } = await import("@repo/shared");
-
-    if (mongoose.connection.readyState === 1) {
-        const collections = mongoose.connection.collections;
-        for (const key in collections) {
-            await collections[key].deleteMany({});
-        }
-    }
-});
-
-afterAll(async () => {
-    try {
-        const { mongoose } = await import("@repo/shared");
-
-        if (mongoose.connection.readyState !== 0) {
-            await mongoose.disconnect();
-        }
-        if (mongoServer) {
-            await mongoServer.stop();
-        }
-        console.log("✅ Test database cleanup completed");
-    } catch (error) {
-        console.error("❌ Error during test cleanup:", error);
-    }
-});

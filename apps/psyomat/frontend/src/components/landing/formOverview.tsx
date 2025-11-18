@@ -45,8 +45,8 @@ const FormOverView = () => {
     const [currentSlide, setCurrentSlide] = useState({ currentSlide: 0 });
     const [activeSlide, setActiveSlide] = useState(1);
 
-    const sliderRef = useRef<Slider>(null);
-    const sliderRef1 = useRef<Slider>(null);
+    const sliderRef = useRef<any>(null);
+    const sliderRef1 = useRef<any>(null);
 
     const handleSlideChange = (index: number) => {
         setCurrentSlide({ currentSlide: index });
@@ -100,6 +100,7 @@ const FormOverView = () => {
 
                     <div className="!w-full">
                         <div className="hidden w-full md:block">
+                            {/* @ts-expect-error - react-slick types incompatible with React 19 */}
                             <Slider ref={sliderRef} {...settings}>
                                 {slideData.map((data, index) => (
                                     <div key={index} className="mt-[30px] !flex gap-[10px] md:mt-[40px] 2xl:gap-[71px]">
@@ -155,6 +156,7 @@ const FormOverView = () => {
                             </Slider>
                         </div>
                         <div className="relative block md:hidden">
+                            {/* @ts-expect-error - react-slick types incompatible with React 19 */}
                             <Slider ref={sliderRef1} {...settingresponsive}>
                                 <div className="flex flex-col items-start gap-[30px] md:gap-0 lg:flex-row">
                                     <h1 className="mx-[2px] pt-[20px] text-[20px] font-normal text-[#282828]">

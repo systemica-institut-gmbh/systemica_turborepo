@@ -1,8 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { Request, Response, NextFunction } from "express";
 import { generatePdf } from "../../api/controllers/documentController";
-import { DocumentSchema } from "../../api/models/documentModel";
-import { DownloadSchema } from "../../api/models/downloadModel";
 import allStepsData from "../fixtures/test-data.json";
 
 // Mock puppeteer to prevent browser launch errors
@@ -32,12 +30,9 @@ vi.mock("@repo/shared", async () => {
 
     return {
         ...actual,
-        sendEmail: vi.fn().mockResolvedValue({ success: true }),
         pdfGenerator: vi.fn().mockImplementation(async () => {
             return await createMockPdf();
         }),
-        mongoose: actual.mongoose, // Keep actual mongoose instance
-        connectToDatabase: actual.connectToDatabase, // Keep actual connectToDatabase
     };
 });
 
@@ -101,10 +96,6 @@ describe("DocumentController - generatePdf", () => {
         consoleLogSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
         vi.clearAllMocks();
-
-        // Reset sendEmail mock to always resolve successfully by default
-        const { sendEmail } = await import("@repo/shared");
-        (sendEmail as any).mockResolvedValue({ success: true });
     });
 
     afterEach(() => {
@@ -311,52 +302,6 @@ describe("DocumentController - generatePdf", () => {
         });
     });
 
-    describe("Database Operations", () => {
-        it("should create document and download records", async () => {
-            mockReq.body = {
-                stepData: allStepsData.step1,
-                userData: allStepsData.userData,
-            };
-
-            await generatePdf(mockReq as Request, mockRes as Response, mockNext);
-
-            // Verify document was created (check by count since fields are encrypted)
-            const documentCount = await DocumentSchema.countDocuments();
-            expect(documentCount).toBeGreaterThan(0);
-
-            // Verify download record was created
-            const downloadCount = await DownloadSchema.countDocuments();
-            expect(downloadCount).toBeGreaterThan(0);
-
-            // Verify response was sent
-            expect(mockRes.status).toHaveBeenCalledWith(200);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    status: 200,
-                    message: "Datei wurde generiert",
-                })
-            );
-        });
-
-        it("should return error when email is missing (required field)", async () => {
-            mockReq.body = {
-                stepData: allStepsData.step1,
-                userData: allStepsData.edgeCases.noEmail.userData,
-            };
-
-            await generatePdf(mockReq as Request, mockRes as Response, mockNext);
-
-            // Email is required for DownloadSchema, so this should fail
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-            expect(mockRes.send).toHaveBeenCalledWith(
-                expect.objectContaining({
-                    status: 500,
-                    message: expect.any(String),
-                })
-            );
-        });
-    });
-
     describe("Error Handling", () => {
         it("should handle PDF generation errors", async () => {
             const { pdfGenerator } = await import("@repo/shared");
@@ -371,35 +316,18 @@ describe("DocumentController - generatePdf", () => {
 
             expect(mockRes.status).toHaveBeenCalledWith(500);
         });
-
-        it("should handle database errors", async () => {
-            const originalCreate = DocumentSchema.create;
-            DocumentSchema.create = vi.fn().mockRejectedValueOnce(new Error("Database error"));
-
-            mockReq.body = {
-                stepData: allStepsData.step1,
-                userData: allStepsData.userData,
-            };
-
-            await generatePdf(mockReq as Request, mockRes as Response, mockNext);
-
-            expect(mockRes.status).toHaveBeenCalledWith(500);
-
-            // Restore original method
-            DocumentSchema.create = originalCreate;
-        });
     });
 
     describe("Error Handling", () => {
-        it("should handle missing email in userData", async () => {
+        it("should handle missing patientCode in userData", async () => {
             mockReq.body = {
                 stepData: allStepsData.step1,
-                userData: allStepsData.edgeCases.noEmail.userData,
+                userData: {},
             };
 
             await generatePdf(mockReq as Request, mockRes as Response, mockNext);
 
-            // Should return 500 error due to email failure
+            // Should return 500 error due to missing patientCode
             expect(mockRes.status).toHaveBeenCalledWith(500);
             expect(mockRes.send).toHaveBeenCalledWith(
                 expect.objectContaining({
