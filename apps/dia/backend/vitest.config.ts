@@ -8,7 +8,7 @@ export default defineConfig({
         setupFiles: ["./__tests__/setup.ts"],
         testTimeout: 60000, // 60 seconds
         hookTimeout: 60000,
-        teardownTimeout: 300000, // Increased to 300 seconds (5 minutes) for proper MongoDB shutdown
+        teardownTimeout: 300000, // Increased to 300 seconds (5 minutes) for proper test cleanup
         // Run tests sequentially - one file at a time
         pool: "forks",
         poolOptions: {

@@ -3,9 +3,7 @@ import fs from "fs";
 
 import { PDFDocument } from "pdf-lib";
 import path from "path";
-import { DocumentSchema, type IDocument } from "../models/documentModel";
-import { DownloadSchema, type IDownload } from "../models/downloadModel";
-import { sendEmail, pdfGenerator } from "@repo/shared";
+import { pdfGenerator } from "@repo/shared";
 import { GraphDataItem, RequestBody } from "../../types/steps";
 import { Step3DataItem, ExtractedValue } from "../../types/steps";
 import { getInitials, processRing } from "../../helpers/documentHelper";
@@ -17,10 +15,7 @@ export const generatePdf = async (
 ): Promise<void> => {
     try {
         const stepData = req.body?.stepData;
-        const userData = req?.body?.userData;
-        const email = userData?.email;
-        const password = userData?.password;
-        const patientCode = userData?.patientCode;
+        const patientCode = req?.body?.userData?.patientCode;
 
         if (!patientCode) {
             throw new Error("Patient code is required");
@@ -29,8 +24,6 @@ export const generatePdf = async (
         if (!stepData?.stepName) {
             throw new Error("Step name is required");
         }
-
-        const requestBody = { ...stepData, ...userData };
         const date = new Date();
         const month = date.getMonth() + 1;
         let html = "";
@@ -60,11 +53,11 @@ export const generatePdf = async (
             .replace("{{Date}}", formattedDate)
             .replace(
                 "{{CustomPadding}}",
-                requestBody?.step === 1 || requestBody?.step === 2 ? `style="padding: 0 20mm;"` : ""
+                stepData?.step === 1 || stepData?.step === 2 ? `style="padding: 0 20mm;"` : ""
             );
         // For step 3, step3Header uses no custom padding
         let step3Header = header;
-        if (requestBody?.step === 3) {
+        if (stepData?.step === 3) {
             step3Header = header
                 .replace("{{stepName}}", stepData.stepName)
                 .replace("{{patientCode}}", patientCode)
@@ -72,13 +65,13 @@ export const generatePdf = async (
                 .replace("{{CustomPadding}}", "");
         }
 
-        if (requestBody?.step === 1) {
+        if (stepData?.step === 1) {
             html = await fs.promises.readFile(
                 path.join(__dirname, "../../templates/pdf/contents/resource_diagnostics.html"),
                 "utf8"
             );
 
-            let step1Data = JSON.parse(requestBody.step1?.data || "{}");
+            let step1Data = JSON.parse(stepData.step1?.data || "{}");
             let loopHtml =
                 '<div class="row-main-content"><div class="row-column" style="align-items: flex-start;"><div class="row-title">Ressourcen</div>';
 
@@ -111,14 +104,13 @@ export const generatePdf = async (
             });
 
             html = html.replace("{{ResourceDiagnostics}}", loopHtml);
-        } else if (requestBody?.step === 2) {
+        } else if (stepData?.step === 2) {
             html = await fs.promises.readFile(
                 path.join(__dirname, "../../templates/pdf/contents/social_network_diagnostics.html"),
                 "utf8"
             );
-            console.log("requestBody.step2", requestBody.step2);
-            const graphData = JSON.parse(requestBody.step2?.data || "{}")?.mergedData as GraphDataItem[];
-            console.log("graphData", graphData);
+
+            const graphData = JSON.parse(stepData.step2?.data || "{}")?.mergedData as GraphDataItem[];
             if (graphData?.length > 0) {
                 const firstRing = graphData?.filter(
                     (item: GraphDataItem) =>
@@ -245,13 +237,13 @@ export const generatePdf = async (
 
                 html = html.replace("{{tableRows}}", tableRows);
             }
-        } else if (requestBody?.step === 3) {
+        } else if (stepData?.step === 3) {
             html = await fs.promises.readFile(
                 path.join(__dirname, "../../templates/pdf/contents/biographical_lifeline.html"),
                 "utf8"
             );
 
-            const step3Data = JSON.parse(requestBody.step3?.data || "[]") as Step3DataItem[];
+            const step3Data = JSON.parse(stepData.step3?.data || "[]") as Step3DataItem[];
 
             const tableRows = step3Data
                 ?.map(
@@ -302,24 +294,24 @@ export const generatePdf = async (
                 .replace("{{tableRows}}", tableRows)
                 .replace("{{yAxisVal}}", String(maxLifeYear))
                 .replace("{{allData}}", JSON.stringify(extractedValues));
-        } else if (requestBody?.step === 4) {
+        } else if (stepData?.step === 4) {
             html = await fs.promises.readFile(
                 path.join(__dirname, "../../templates/pdf/contents/sporl_analysis.html"),
                 "utf8"
             );
 
-            const step4Data = JSON.parse(requestBody.step4?.data || "[]");
+            const step4Data = JSON.parse(stepData.step4?.data || "[]");
 
             for (const key in step4Data) {
                 html = html.replace(`{{${key}}}`, step4Data[key]);
             }
-        } else if (requestBody?.step === 5) {
+        } else if (stepData?.step === 5) {
             html = await fs.promises.readFile(
                 path.join(__dirname, "../../templates/pdf/contents/system_analysis.html"),
                 "utf8"
             );
 
-            const step5Data = JSON.parse(requestBody.step5?.data || "[]");
+            const step5Data = JSON.parse(stepData.step5?.data || "[]");
 
             for (const key in step5Data) {
                 html = html.replace(`{{${key}}}`, step5Data[key]);
@@ -328,7 +320,7 @@ export const generatePdf = async (
 
         // Create a browser instance and generate PDF using the utility
         const cssPath = path.join(__dirname, "../../templates/pdf/components/style.css");
-        if (requestBody?.step === 3) {
+        if (stepData?.step === 3) {
             // First page: landscape
             const firstPdfBytes = await pdfGenerator({
                 templatePath: "", // Not used for customTemplate
@@ -393,7 +385,7 @@ export const generatePdf = async (
                     },
                 },
                 margin: { top: "135px", bottom: "65px" },
-                landscape: requestBody?.step === 4 || requestBody?.step === 5 ? true : false,
+                landscape: stepData?.step === 4 || stepData?.step === 5 ? true : false,
             });
             await fs.promises.writeFile(pdfFilePath, pdfBytes);
         }
@@ -401,59 +393,6 @@ export const generatePdf = async (
         const bitmap = await fs.promises.readFile(pdfFilePath);
         // convert binary data to base64 encoded string
         const base64Pdf = Buffer.from(bitmap).toString("base64");
-
-        const dataToSave: IDocument = {
-            fileName: pdf_name,
-            base64File: base64Pdf,
-            patientCode: patientCode,
-        };
-
-        await DocumentSchema.create(dataToSave);
-
-        const downloadToSave: IDownload = {
-            fileName: pdf_name,
-            base64File: base64Pdf,
-            email: email || "",
-            patientCode: patientCode,
-            password: password || "",
-        };
-
-        const savedDocument = await DownloadSchema.create(downloadToSave);
-        const documentId = savedDocument._id.toString();
-
-        // Send email with PDF attachment
-        const subject = requestBody?.stepName + " " + requestBody?.patientCode;
-        const emailTemplate = {
-            contentFileName: "email",
-            baseData: {
-                emailSubject: subject,
-            },
-            greetingsData: {
-                recipientGreetingName: "",
-            },
-            contentData: {
-                stepName: requestBody?.stepName || "",
-                patientCode: requestBody?.patientCode || "",
-                // downloadLink: downloadLink, // Uncomment when download link logic is enabled
-            },
-        };
-
-        if (email) {
-            // Convert base64 to Buffer for email attachment
-            const pdfBuffer = Buffer.from(base64Pdf, "base64");
-            await sendEmail({
-                email,
-                subject,
-                emailTemplate,
-                attachments: [
-                    {
-                        filename: pdf_name,
-                        content: pdfBuffer,
-                        contentType: "application/pdf",
-                    },
-                ],
-            });
-        }
 
         /* Delete generated file */
         fs.unlinkSync(pdfFilePath);
@@ -463,7 +402,7 @@ export const generatePdf = async (
             message: "Datei wurde generiert",
             data: {
                 file_name: pdf_name,
-                base64File: base64Pdf, // Include base64 for immediate download
+                base64File: base64Pdf,
             },
         };
         res.status(200).send(response);

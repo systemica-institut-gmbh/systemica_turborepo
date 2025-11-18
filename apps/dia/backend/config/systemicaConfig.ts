@@ -1,8 +1,5 @@
 import path from "path";
 import {
-    addEmailConfig,
-    updateEmailConfig,
-    setEmailConfig,
     addConfig as addPdfConfig,
     updateConfig as updatePdfConfig,
     setConfig as setPdfConfig,
@@ -10,7 +7,7 @@ import {
 
 // Centralized color configuration
 export const THEME_COLORS = {
-    primaryColor: "#005859", // Main brand color used across PDF and email templates
+    primaryColor: "#005859", // Main brand color used across PDF templates
     primaryLight: "#1e9091", // Lighter variant of primary color
     greetingTextColor: "#363f4a", // Greeting component text color
     mutedTextColor: "#6f7680", // Content templates and closing text color
@@ -93,56 +90,9 @@ export const configurePdfSettings = (): void => {
 };
 
 /**
- * Configures email settings for Systemica Institut
- * This runs once at application startup
- */
-export const configureEmailSettings = (): void => {
-    try {
-
-        // Add a new config for Systemica Institut
-        addEmailConfig("systemica");
-
-        const emailConfig = {
-            templateFolderPath: path.resolve(__dirname, "..", "templates", "email"),
-            // Use centralized CSS variables from THEME_COLORS
-            cssVariables: {
-                "--primary-color": THEME_COLORS.primaryColor,
-                "--primary-light": THEME_COLORS.primaryLight,
-                "--greeting-text-color": THEME_COLORS.greetingTextColor,
-                "--muted-text-color": THEME_COLORS.mutedTextColor,
-                "--closing-name-color": THEME_COLORS.closingNameColor,
-                "--footer-text-color": THEME_COLORS.footerTextColor,
-                "--footer-name-color": THEME_COLORS.footerNameColor,
-            },
-            headerData: {
-                logoSrc: "https://docs.systemica-institut.de/systemica.png",
-                logoHref: "https://systemica-institut.de",
-                logoAlt: "Systemica Institut",
-            },
-            emailFrom: process.env.EMAIL_FROM || "Systemica <app@systemica-institut.de>",
-            emailHost: process.env.EMAIL_HOST || "mail.your-server.de",
-            emailPort: parseInt(process.env.EMAIL_PORT || "587"),
-            emailUser: process.env.EMAIL_USER || "app@systemica-institut.de",
-            emailPassword: process.env.EMAIL_PASSWORD || "",
-        };
-
-        // Update the config with proper email settings from environment variables
-        updateEmailConfig("systemica", emailConfig);
-
-        // Set the active config to systemica
-        setEmailConfig("systemica");
-
-    } catch (error) {
-        console.error("[DIA EMAIL CONFIG] ❌ Error configuring email settings:", error);
-        throw error;
-    }
-};
-
-/**
  * Initializes all Systemica Institut configurations
  * Call this once at application startup
  */
 export const initializeSystemicaConfig = (): void => {
-    configureEmailSettings();
     configurePdfSettings();
 };

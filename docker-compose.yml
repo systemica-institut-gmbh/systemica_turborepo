@@ -1,14 +1,5 @@
 services:
     # MongoDB instances
-    dia-mongodb:
-        image: mongo:8.0
-        container_name: dia-mongodb
-        restart: unless-stopped
-        ports:
-            - "27017:27017"
-        volumes:
-            - dia_mongodb_data:/data/db
-
     sv-mongodb:
         image: mongo:8.0
         container_name: sv-mongodb
@@ -47,8 +38,6 @@ services:
         restart: unless-stopped
         ports:
             - "4001:4001"
-        depends_on:
-            - dia-mongodb
 
     sv-backend:
         build:
@@ -184,8 +173,6 @@ services:
         environment:
             - NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=${SYSBEHAVE_GOOGLE_VERIFICATION_CODE}
 volumes:
-    dia_mongodb_data:
-        driver: local
     sv_mongodb_data:
         driver: local
     docs_mongodb_data:
