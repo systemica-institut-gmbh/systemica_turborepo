@@ -27,17 +27,6 @@ const TofChart = () => {
         (psychodynamicTherapyData.reduce((sum, value) => sum + value, 0) * 100) / total
     );
 
-    // Debug logging
-    console.log("=== TofChart Component Debug ===");
-    console.log("systemicTherapyData:", systemicTherapyData);
-    console.log("behavioralTherapyData:", behavioralTherapyData);
-    console.log("psychodynamicTherapyData:", psychodynamicTherapyData);
-    console.log("total:", total);
-    console.log("systemicTherapyPercentage:", systemicTherapyPercentage);
-    console.log("behavioralTherapyPercentage:", behavioralTherapyPercentage);
-    console.log("psychodynamicTherapyPercentage:", psychodynamicTherapyPercentage);
-    console.log("=== End TofChart Component Debug ===");
-
     const data = {
         labels: ["Systemische Therapie", "Verhaltenstherapie", "Psychodynamische Therapie"],
         datasets: [

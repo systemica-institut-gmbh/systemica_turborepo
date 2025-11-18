@@ -78,16 +78,16 @@ NEXT_PUBLIC_API_HOST=localhost:4003
 ```bash
 pnpm dev
 # → Next.js reads apps/sv/frontend/.env.development
-# → NEXT_PUBLIC_API_HOST=localhost:4003
+# → The /env route exposes NEXT_PUBLIC_API_HOST + Plausible values at runtime
 ```
 
 #### Docker Runtime (docker-compose)
 ```bash
 export NEXT_PUBLIC_API_HOST=localhost:4003 # or your API host
 docker-compose -f docker-compose.local.yml up --build sv-frontend
-# → Docker Compose reads NEXT_PUBLIC_API_HOST from host environment (or .env.development if exported)
-# → Build creates bundle with placeholder: _API_URL_KEYWORD_
-# → At container startup, entrypoint.sh replaces keyword with NEXT_PUBLIC_API_HOST
+# → docker-compose passes env vars into the container
+# → The app’s /env route reads process.env when the container starts (no string replacement)
+# → Browser requests http://localhost:3002/env to read the live API host and Plausible config
 ```
 
 ### Setup for New Developers
@@ -101,18 +101,17 @@ docker-compose -f docker-compose.local.yml up --build sv-frontend
 
 3. **Start Docker or local dev:**
    ```bash
-   # Docker
-   export NEXT_PUBLIC_API_HOST=localhost:4003
+   # Docker (env vars supplied via docker-compose/.env)
    docker-compose -f docker-compose.local.yml up --build sv-frontend
-   
+
    # OR local dev
    pnpm dev
    ```
 
 ### Production
-In production/K8s, `NEXT_PUBLIC_API_HOST` is injected from **1Password Vault** as an environment variable. The container entrypoint performs a find-and-replace on the built JavaScript files, swapping `_API_URL_KEYWORD_` with the actual API host. This allows you to reuse the same image across staging and production without rebuilding.
+In production/K8s, `NEXT_PUBLIC_API_HOST` (and Plausible vars) are injected from **1Password** via `envFrom`. The `/env` route reads them when the container starts, so the browser always gets the live values without any string replacement or custom entrypoint.
 
-> **Important:** the container exits with an error if `NEXT_PUBLIC_API_HOST` is not provided at runtime.
+> **Important:** make sure to define `NEXT_PUBLIC_API_HOST` in production secrets—`/env` will render an empty string if it’s missing.
 
 ## 🔍 Common Issues
 

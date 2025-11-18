@@ -28,19 +28,11 @@ const allowUrls = process.env.ALLOW_ORIGINS || "[]"; // Ensure allowUrls is alwa
 // Parse the ALLOW_ORIGINS string from the .env file
 const allowedOrigins: string[] = JSON.parse(allowUrls);
 
-// Debug logging for CORS configuration
-console.log("[CORS] Environment ALLOW_ORIGINS:", allowUrls);
-console.log("[CORS] Parsed allowed origins:", allowedOrigins);
-
 const corsOptions: CorsOptions = {
     origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
-        console.log("[CORS] Request from origin:", origin);
-        console.log("[CORS] Checking against allowed origins:", allowedOrigins);
         if (!origin || allowedOrigins.includes(origin)) {
-            console.log("[CORS] ✓ Origin allowed");
             callback(null, true); // Allow the request
         } else {
-            console.log("[CORS] ✗ Origin rejected");
             callback(new Error("Not allowed by CORS")); // Reject the request
         }
     },

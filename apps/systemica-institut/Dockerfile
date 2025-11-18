@@ -4,7 +4,8 @@ WORKDIR /app
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
-COPY . .
+# ===== Dependencies Stage =====
+FROM base AS deps
 
 # Copy workspace configuration
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
@@ -66,5 +67,5 @@ WORKDIR /app/apps/systemica-institut
 # Expose port
 EXPOSE 3000
 
-# Start the specific app
-CMD ["pnpm", "--filter", "systemica-institut", "start"]
+# Start the app
+CMD ["pnpm", "start"]

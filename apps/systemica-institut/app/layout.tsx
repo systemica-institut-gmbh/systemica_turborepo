@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 import Script from "next/script";
+import { PlausibleAnalyticsProvider } from "@repo/analytics-plausible";
 import { metroFont } from "@utils/fonts";
 import CustomLayout from "@components/CustomLayout";
 
@@ -33,12 +34,15 @@ export default function RootLayout({
                         __html: `window.stencil = window.stencil || {}; window.stencil.assetPath = '/systemica-components/';`,
                     }}
                 />
+                <Script src="/env" strategy="beforeInteractive" />
             </head>
             <body
                 className={`min-h-screen bg-[#fff] text-[#6f7680] ${inter.className} ${inter.variable} ${metroFont.variable}`}
                 suppressHydrationWarning={true}
             >
-                <CustomLayout>{children}</CustomLayout>
+                <PlausibleAnalyticsProvider>
+                    <CustomLayout>{children}</CustomLayout>
+                </PlausibleAnalyticsProvider>
             </body>
         </html>
     );

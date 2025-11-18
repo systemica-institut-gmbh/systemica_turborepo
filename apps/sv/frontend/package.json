@@ -1,6 +1,6 @@
 {
   "name": "sv-frontend",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "type": "module",
   "private": true,
   "scripts": {
@@ -17,6 +17,7 @@
     "@mui/icons-material": "^7.1.0",
     "@mui/material": "^7.1.0",
     "@mui/x-date-pickers": "^8.0.0",
+    "@repo/analytics-plausible": "workspace:*",
     "@ui-mui": "workspace:*",
     "axios": "^1.9.0",
     "date-fns": "^4.1.0",

@@ -91,6 +91,9 @@ services:
             - "3001:3000"
         environment:
             - NEXT_PUBLIC_API_HOST=${DIA_API_HOST}
+            - NEXT_PUBLIC_PLAUSIBLE_DOMAIN=${DIA_PLAUSIBLE_DOMAIN}
+            - NEXT_PUBLIC_PLAUSIBLE_CUSTOM_DOMAIN=${DIA_PLAUSIBLE_CUSTOM_DOMAIN}
+            - NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC=${DIA_PLAUSIBLE_SCRIPT_SRC}
         depends_on:
             - dia-backend
 
@@ -106,6 +109,9 @@ services:
             - "3002:3000"
         environment:
             - NEXT_PUBLIC_API_HOST=${SV_API_HOST}
+            - NEXT_PUBLIC_PLAUSIBLE_DOMAIN=${SV_PLAUSIBLE_DOMAIN}
+            - NEXT_PUBLIC_PLAUSIBLE_CUSTOM_DOMAIN=${SV_PLAUSIBLE_CUSTOM_DOMAIN}
+            - NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC=${SV_PLAUSIBLE_SCRIPT_SRC}
         depends_on:
             - sv-backend
 
@@ -121,7 +127,9 @@ services:
             - "3003:3000"
         environment:
             - NEXT_PUBLIC_API_HOST=${DOCS_API_HOST}
-            - NEXT_PUBLIC_DEFAULT_PASSWORD=${DOCS_DEFAULT_PASSWORD}
+            - NEXT_PUBLIC_PLAUSIBLE_DOMAIN=${DOCS_PLAUSIBLE_DOMAIN}
+            - NEXT_PUBLIC_PLAUSIBLE_CUSTOM_DOMAIN=${DOCS_PLAUSIBLE_CUSTOM_DOMAIN}
+            - NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC=${DOCS_PLAUSIBLE_SCRIPT_SRC}
         depends_on:
             - docs-backend
 
@@ -137,6 +145,9 @@ services:
             - "3006:3000"
         environment:
             - NEXT_PUBLIC_API_HOST=${PSYOMAT_API_HOST}
+            - NEXT_PUBLIC_PLAUSIBLE_DOMAIN=${PSYOMAT_PLAUSIBLE_DOMAIN}
+            - NEXT_PUBLIC_PLAUSIBLE_CUSTOM_DOMAIN=${PSYOMAT_PLAUSIBLE_CUSTOM_DOMAIN}
+            - NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC=${PSYOMAT_PLAUSIBLE_SCRIPT_SRC}
         depends_on:
             - psyomat-backend
 
@@ -172,6 +183,9 @@ services:
             - "3007:3000"
         environment:
             - NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE=${SYSBEHAVE_GOOGLE_VERIFICATION_CODE}
+            - NEXT_PUBLIC_PLAUSIBLE_DOMAIN=${SYSBEHAVE_PLAUSIBLE_DOMAIN}
+            - NEXT_PUBLIC_PLAUSIBLE_CUSTOM_DOMAIN=${SYSBEHAVE_PLAUSIBLE_CUSTOM_DOMAIN}
+            - NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC=${SYSBEHAVE_PLAUSIBLE_SCRIPT_SRC}
 volumes:
     sv_mongodb_data:
         driver: local

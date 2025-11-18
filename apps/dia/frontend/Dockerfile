@@ -13,7 +13,8 @@ FROM base AS deps
 # Copy only dependency files first (better caching)
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 
-# Copy only packages that are workspace dependencies
+# Copy workspace packages
+COPY packages/analytics ./packages/analytics/
 COPY packages/ui-mui ./packages/ui-mui/
 COPY packages/typescript-config ./packages/typescript-config/
 COPY packages/eslint-config ./packages/eslint-config/
@@ -31,7 +32,12 @@ ENV PATH="/app/node_modules/.bin:$PATH"
 # ===== Builder Stage =====
 FROM deps AS builder
 
+# Build workspace packages before app build
+WORKDIR /app/packages/analytics/plausible
+RUN pnpm run build
+
 # Copy source code
+WORKDIR /app
 COPY apps/dia/frontend/src ./apps/dia/frontend/src/
 COPY apps/dia/frontend/public ./apps/dia/frontend/public/
 COPY apps/dia/frontend/*.config.* ./apps/dia/frontend/
@@ -51,6 +57,7 @@ WORKDIR /app
 
 # Copy only necessary files for production
 COPY --from=deps /app/package.json /app/pnpm-workspace.yaml /app/pnpm-lock.yaml ./
+COPY --from=builder /app/packages/analytics ./packages/analytics/
 COPY --from=deps /app/packages/ui-mui ./packages/ui-mui/
 COPY --from=deps /app/packages/typescript-config ./packages/typescript-config/
 COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/
@@ -70,10 +77,8 @@ WORKDIR /app/apps/dia/frontend
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# Copy entrypoint script and make it executable before switching user
-COPY apps/dia/frontend/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh && \
-    chown -R nextjs:nodejs .next
+# Ensure Next.js build artifacts are owned by the non-root user
+RUN chown -R nextjs:nodejs .next
 
 # Switch to non-root user
 USER nextjs
@@ -82,5 +87,4 @@ USER nextjs
 EXPOSE 3000
 
 # Start the application
-ENTRYPOINT ["/entrypoint.sh"]
-CMD ["pnpm", "start"] 
+CMD ["pnpm", "start"]

@@ -196,6 +196,9 @@ importers:
       '@next/swc-linux-arm64-musl':
         specifier: 15.4.1
         version: 15.4.1
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../../packages/analytics/plausible
       '@ui-mui':
         specifier: workspace:*
         version: link:../../../packages/ui-mui
@@ -399,6 +402,9 @@ importers:
       '@next/swc-linux-arm64-musl':
         specifier: 15.4.1
         version: 15.4.1
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../../packages/analytics/plausible
       '@ui-mui':
         specifier: workspace:*
         version: link:../../../packages/ui-mui
@@ -644,6 +650,9 @@ importers:
       '@reduxjs/toolkit':
         specifier: ^2.0.1
         version: 2.8.2(react-redux@9.2.0(@types/react@19.1.0)(react@19.1.0)(redux@5.0.1))(react@19.1.0)
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../../packages/analytics/plausible
       '@ui-mui':
         specifier: workspace:*
         version: link:../../../packages/ui-mui
@@ -683,9 +692,6 @@ importers:
       react-dom:
         specifier: ^19.1.0
         version: 19.1.0(react@19.1.0)
-      react-ga:
-        specifier: ^3.3.1
-        version: 3.3.1(prop-types@15.8.1)(react@19.1.0)
       react-hook-form:
         specifier: ^7.56.4
         version: 7.60.0(react@19.1.0)
@@ -1013,6 +1019,9 @@ importers:
       '@next/swc-linux-arm64-musl':
         specifier: 15.4.1
         version: 15.4.1
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../../packages/analytics/plausible
       '@ui-mui':
         specifier: workspace:*
         version: link:../../../packages/ui-mui
@@ -1074,6 +1083,9 @@ importers:
 
   apps/sysbehave:
     dependencies:
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../packages/analytics/plausible
       '@repo/ui-shadcn':
         specifier: workspace:*
         version: link:../../packages/ui-shadcn
@@ -1120,12 +1132,9 @@ importers:
       '@mui/material':
         specifier: ^7.1.0
         version: 7.2.0(@emotion/react@11.14.0(@types/react@19.1.0)(react@19.1.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.1.0)(react@19.1.0))(@types/react@19.1.0)(react@19.1.0))(@types/react@19.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
-      axios:
-        specifier: ^1.9.0
-        version: 1.10.0
-      cookies-next:
-        specifier: ^4.2.1
-        version: 4.3.0
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../packages/analytics/plausible
       framer-motion:
         specifier: ^11.11.13
         version: 11.18.2(@emotion/is-prop-valid@1.3.1)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -1208,12 +1217,12 @@ importers:
       '@mui/material':
         specifier: ^7.1.0
         version: 7.2.0(@emotion/react@11.14.0(@types/react@19.1.0)(react@19.1.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.1.0)(react@19.1.0))(@types/react@19.1.0)(react@19.1.0))(@types/react@19.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      '@repo/analytics-plausible':
+        specifier: workspace:*
+        version: link:../../packages/analytics/plausible
       axios:
         specifier: ^1.9.0
         version: 1.10.0
-      cookies-next:
-        specifier: ^4.2.1
-        version: 4.3.0
       framer-motion:
         specifier: ^11.11.13
         version: 11.18.2(@emotion/is-prop-valid@1.3.1)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -1282,7 +1291,79 @@ importers:
         specifier: ^5.8.3
         version: 5.8.3
 
+  packages/analytics:
+    dependencies:
+      next:
+        specifier: ^15.3.3
+        version: 15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0)
+      next-plausible:
+        specifier: ^3.12.4
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      react:
+        specifier: ^19.1.0
+        version: 19.1.0
+    devDependencies:
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.17
+      '@types/react':
+        specifier: ^19.1.0
+        version: 19.2.0
+      eslint:
+        specifier: ^9.17.0
+        version: 9.31.0(jiti@2.4.2)
+      tsup:
+        specifier: ^8.1.0
+        version: 8.5.0(jiti@2.4.2)(postcss@8.5.6)(typescript@5.8.3)(yaml@2.8.0)
+      typescript:
+        specifier: ^5.8.3
+        version: 5.8.3
+
+  packages/analytics/plausible:
+    dependencies:
+      next:
+        specifier: ^15.3.3
+        version: 15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0)
+      next-plausible:
+        specifier: ^3.12.4
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      react:
+        specifier: ^19.1.0
+        version: 19.1.0
+    devDependencies:
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../../eslint-config
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../../typescript-config
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.17
+      '@types/react':
+        specifier: ^19.1.0
+        version: 19.2.0
+      eslint:
+        specifier: ^9.17.0
+        version: 9.31.0(jiti@2.4.2)
+      tsup:
+        specifier: ^8.1.0
+        version: 8.5.0(jiti@2.4.2)(postcss@8.5.6)(typescript@5.8.3)(yaml@2.8.0)
+      typescript:
+        specifier: ^5.8.3
+        version: 5.8.3
+
   packages/eslint-config:
+    dependencies:
+      next-plausible:
+        specifier: ^3.12.4
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
     devDependencies:
       '@typescript-eslint/eslint-plugin':
         specifier: ^7.17.0
@@ -1323,6 +1404,9 @@ importers:
       fast-xml-parser:
         specifier: ^4.3.2
         version: 4.5.3
+      next-plausible:
+        specifier: ^3.12.4
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       react:
         specifier: '>=16.8.0'
         version: 19.1.0
@@ -1496,6 +1580,9 @@ importers:
       '@stencil/core':
         specifier: ^4.35.3
         version: 4.36.1
+      next-plausible:
+        specifier: ^3.12.4
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       swiper:
         specifier: ^11.2.6
         version: 11.2.10
@@ -1525,7 +1612,11 @@ importers:
         specifier: ^1.0.7
         version: 1.0.7(tailwindcss@3.4.17(ts-node@10.9.2(@types/node@22.16.4)(typescript@5.8.3)))
 
-  packages/typescript-config: {}
+  packages/typescript-config:
+    dependencies:
+      next-plausible:
+        specifier: ^3.12.4
+        version: 3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
 
   packages/ui-mui:
     dependencies:
@@ -4781,9 +4872,6 @@ packages:
   '@types/connect@3.4.38':
     resolution: {integrity: sha512-K6uROf1LD88uDQqJCktA4yzL1YYAK6NgfsI0v/mTgyPKWsX1CnJ0XPSDhViejru1GcRkLWb8RlzFYJRqGUbaug==}
 
-  '@types/cookie@0.6.0':
-    resolution: {integrity: sha512-4Kh9a6B2bQciAhf7FSuMRRkUWecJgJu9nPnx3yzpsfXX/c50REIqpHY4C82bXP90qrLtXtkDxTZosYO3UpOwlA==}
-
   '@types/cookiejar@2.1.5':
     resolution: {integrity: sha512-he+DHOWReW0nghN24E1WUqM0efK4kI9oTqDm6XmK8ZPe2djZ90BSNdGnIyCLzCPw7/pogPlGbzI2wHGGmi4O/Q==}
 
@@ -6015,15 +6103,8 @@ packages:
     resolution: {integrity: sha512-6DnInpx7SJ2AK3+CTUE/ZM0vWTUboZCegxhC2xiIydHR9jNuTAASBrfEpHhiGOZw/nX51bHt6YQl8jsGo4y/0w==}
     engines: {node: '>= 0.6'}
 
-  cookie@0.7.2:
-    resolution: {integrity: sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==}
-    engines: {node: '>= 0.6'}
-
   cookiejar@2.1.4:
     resolution: {integrity: sha512-LDx6oHrK+PhzLKJU9j5S7/Y3jM/mUHvD/DeI1WQmJn652iPC5Y4TBzC9l+5OMOXlyTTA+SmVUPm0HQUwpD5Jqw==}
-
-  cookies-next@4.3.0:
-    resolution: {integrity: sha512-XxeCwLR30cWwRd94sa9X5lRCDLVujtx73tv+N0doQCFIDl83fuuYdxbu/WQUt9aSV7EJx7bkMvJldjvzuFqr4w==}
 
   core-js-compat@3.44.0:
     resolution: {integrity: sha512-JepmAj2zfl6ogy34qfWtcE7nHKAJnKsQFRn++scjVS2bZFllwptzw61BZcZFYBPpUznLfAvh0LGhxKppk04ClA==}
@@ -9236,12 +9317,6 @@ packages:
     engines: {node: '>=10', npm: '>=6'}
     peerDependencies:
       react: '>=16.13.1'
-
-  react-ga@3.3.1:
-    resolution: {integrity: sha512-4Vc0W5EvXAXUN/wWyxvsAKDLLgtJ3oLmhYYssx+YzphJpejtOst6cbIHCIyF50Fdxuf5DDKqRYny24yJ2y7GFQ==}
-    peerDependencies:
-      prop-types: ^15.6.0
-      react: ^15.6.2 || ^16.0 || ^17 || ^18
 
   react-hook-form@7.60.0:
     resolution: {integrity: sha512-SBrYOvMbDB7cV8ZfNpaiLcgjH/a1c7aK0lK+aNigpf4xWLO8q+o4tcvVurv3c4EOyzn/3dCsYt4GKD42VvJ/+A==}
@@ -14250,19 +14325,17 @@ snapshots:
   '@types/body-parser@1.19.6':
     dependencies:
       '@types/connect': 3.4.38
-      '@types/node': 20.19.8
+      '@types/node': 20.19.17
 
   '@types/connect@3.4.38':
     dependencies:
       '@types/node': 20.19.17
 
-  '@types/cookie@0.6.0': {}
-
   '@types/cookiejar@2.1.5': {}
 
   '@types/cors@2.8.19':
     dependencies:
-      '@types/node': 20.19.8
+      '@types/node': 20.19.17
 
   '@types/estree@1.0.8': {}
 
@@ -14305,7 +14378,7 @@ snapshots:
 
   '@types/jsdom@21.1.7':
     dependencies:
-      '@types/node': 20.19.8
+      '@types/node': 20.19.17
       '@types/tough-cookie': 4.0.5
       parse5: 7.3.0
 
@@ -14316,7 +14389,7 @@ snapshots:
   '@types/jsonwebtoken@9.0.10':
     dependencies:
       '@types/ms': 2.1.0
-      '@types/node': 20.19.8
+      '@types/node': 20.19.17
 
   '@types/methods@1.1.4': {}
 
@@ -14388,7 +14461,7 @@ snapshots:
 
   '@types/qrcode@1.5.5':
     dependencies:
-      '@types/node': 20.19.8
+      '@types/node': 20.19.17
 
   '@types/qs@6.14.0': {}
 
@@ -14409,7 +14482,7 @@ snapshots:
 
   '@types/react-slick@0.23.13':
     dependencies:
-      '@types/react': 19.1.0
+      '@types/react': 19.2.0
 
   '@types/react-transition-group@4.4.12(@types/react@19.1.0)':
     dependencies:
@@ -14999,7 +15072,7 @@ snapshots:
       sirv: 3.0.1
       tinyglobby: 0.2.14
       tinyrainbow: 1.2.0
-      vitest: 2.1.9(@types/node@20.19.8)(@vitest/ui@2.1.9)(jsdom@26.1.0)(lightningcss@1.30.1)(sass-embedded@1.89.2)(sass@1.51.0)
+      vitest: 2.1.9(@types/node@20.19.17)(@vitest/ui@2.1.9)(jsdom@26.1.0)(lightningcss@1.30.1)(sass-embedded@1.89.2)(sass@1.51.0)
 
   '@vitest/utils@1.6.1':
     dependencies:
@@ -15831,14 +15904,7 @@ snapshots:
 
   cookie@0.7.1: {}
 
-  cookie@0.7.2: {}
-
   cookiejar@2.1.4: {}
-
-  cookies-next@4.3.0:
-    dependencies:
-      '@types/cookie': 0.6.0
-      cookie: 0.7.2
 
   core-js-compat@3.44.0:
     dependencies:
@@ -17073,7 +17139,7 @@ snapshots:
 
   fix-dts-default-cjs-exports@1.0.1:
     dependencies:
-      magic-string: 0.30.17
+      magic-string: 0.30.19
       mlly: 1.7.4
       rollup: 4.45.1
 
@@ -18769,6 +18835,12 @@ snapshots:
       react: 19.1.0
       react-dom: 19.1.0(react@19.1.0)
 
+  next-plausible@3.12.4(next@15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
+    dependencies:
+      next: 15.5.4(@babel/core@7.28.0)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.51.0)
+      react: 19.1.0
+      react-dom: 19.1.0(react@19.1.0)
+
   next-server@9.0.5(lru-cache@11.2.2)(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
     dependencies:
       '@ampproject/toolbox-optimizer': 1.0.1(lru-cache@11.2.2)
@@ -19594,11 +19666,6 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.27.6
       react: 19.0.0-rc-f994737d14-20240522
-
-  react-ga@3.3.1(prop-types@15.8.1)(react@19.1.0):
-    dependencies:
-      prop-types: 15.8.1
-      react: 19.1.0
 
   react-hook-form@7.60.0(react@19.0.0-rc-f994737d14-20240522):
     dependencies:
@@ -21034,7 +21101,7 @@ snapshots:
       source-map: 0.8.0-beta.0
       sucrase: 3.35.0
       tinyexec: 0.3.2
-      tinyglobby: 0.2.14
+      tinyglobby: 0.2.15
       tree-kill: 1.2.2
     optionalDependencies:
       postcss: 8.5.6

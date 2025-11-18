@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "../styles/globals.css";
 import { ThemeProvider } from "@components/themeProvider";
 import { FormProvider } from "@context/forms.context";
 import { LoadingProvider } from "@context/loading.context";
 import { Toaster } from "react-hot-toast";
+import { PlausibleAnalyticsProvider } from "@repo/analytics-plausible";
 
 // Configure Inter font from Google Fonts
 const inter = Inter({
@@ -69,15 +71,20 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="de" className={`${inter.variable} ${interTight.variable} ${metropolis.variable}`}>
+            <head>
+                <Script src="/env" strategy="beforeInteractive" />
+            </head>
             <body suppressHydrationWarning>
-                <ThemeProvider>
-                    <Toaster position="top-right" />
-                    <LoadingProvider>
-                        <FormProvider>
-                            {children}
-                        </FormProvider>
-                    </LoadingProvider>
-                </ThemeProvider>
+                <PlausibleAnalyticsProvider>
+                    <ThemeProvider>
+                        <Toaster position="top-right" />
+                        <LoadingProvider>
+                            <FormProvider>
+                                {children}
+                            </FormProvider>
+                        </LoadingProvider>
+                    </ThemeProvider>
+                </PlausibleAnalyticsProvider>
             </body>
         </html>
     );

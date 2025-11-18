@@ -23,10 +23,9 @@ const Step2 = () => {
     // If step1 is undefined when Step2 is rendered, set a default value
     useEffect(() => {
         if (state?.step1 === undefined) {
-            console.log('Step1 is undefined, setting default value 1');
             dispatch({
                 type: "STEP1",
-                payload: { step1: 1 }
+                payload: { step1: 1 },
             });
         }
     }, [state?.step1, dispatch]);
@@ -50,7 +49,8 @@ const Step2 = () => {
                                 color: "#363F4A",
                                 fontFamily: "Metropolis",
                                 fontStyle: "normal",
-                            }}>
+                            }}
+                        >
                             Formularspezifische Angaben
                         </Typography>
                     </Grid>
@@ -69,10 +69,12 @@ const Step2 = () => {
                                     fontFamily: "Inter",
                                     fontStyle: "normal",
                                     lineHeight: 1.6,
-                                }}>
-                                Die Akkreditierungsnummer (AKNR), Veranstalter-ID (VID) und Punkte sind nur auszufüllen, sofern diese relevant sind. Sollte es sich um eine
-                                eintägige Veranstaltung gehandelt haben, können Sie das Enddatum freilassen. Die Veranstaltung muss von Systemica organisiert worden sein,
-                                Veranstaltungen von Dritten können nicht bescheinigt werden.
+                                }}
+                            >
+                                Die Akkreditierungsnummer (AKNR), Veranstalter-ID (VID) und Punkte sind nur auszufüllen,
+                                sofern diese relevant sind. Sollte es sich um eine eintägige Veranstaltung gehandelt
+                                haben, können Sie das Enddatum freilassen. Die Veranstaltung muss von Systemica
+                                organisiert worden sein, Veranstaltungen von Dritten können nicht bescheinigt werden.
                             </Typography>
                         </Grid>
                     )}
@@ -107,7 +109,7 @@ const Step2 = () => {
 
             {state?.step1 === 14 && <ExcessFreePoint />}
         </>
-    )
-}
+    );
+};
 
-export default Step2
+export default Step2;

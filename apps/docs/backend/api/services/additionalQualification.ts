@@ -243,8 +243,6 @@ export const additionalQualification = async (data: FormData): Promise<object> =
                 fs.unlinkSync(tempPath);
             }
         });
-        console.log("tempPaths", tempPaths);
-        console.log("pdfPaths", pdfPaths);
 
         return {
             pdfFilePath: pdfPaths,
