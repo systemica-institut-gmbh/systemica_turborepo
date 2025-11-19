@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-
 import Script from "next/script";
+import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { seoConfig } from "@/utils/seo";
+
 import { PlausibleAnalyticsProvider } from "@repo/analytics-plausible";
 import { metroFont } from "@/utils/fonts";
 import CustomLayout from "@/components/CustomLayout";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
+
 export const metadata: Metadata = {
     title: "Ambulante Psychotherapie - Aufnahme Online Oder Telefonisch",
     description:
