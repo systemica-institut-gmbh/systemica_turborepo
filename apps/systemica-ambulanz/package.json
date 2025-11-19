@@ -1,6 +1,6 @@
 {
   "name": "systemica-ambulanz",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "type": "module",
   "private": true,
   "scripts": {
@@ -34,7 +34,6 @@
     "@repo/eslint-config": "workspace:*",
     "@repo/seo": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@rrfo/seo": "^1.0.1",
     "@tailwindcss/postcss": "^4.1.11",
     "@types/node": "^22.15.4",
     "@types/react": "^19.1.0",

@@ -15,6 +15,7 @@ COPY packages/analytics ./packages/analytics/
 COPY packages/systemica-components ./packages/systemica-components/
 COPY packages/typescript-config ./packages/typescript-config/
 COPY packages/eslint-config ./packages/eslint-config/
+COPY packages/seo ./packages/seo/
 
 # Copy app package.json
 COPY apps/systemica-ambulanz/package.json ./apps/systemica-ambulanz/
