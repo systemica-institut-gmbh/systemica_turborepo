@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -7,20 +7,13 @@ import { gridSectionsData, heroSection } from "./data";
 import SectionFooter from "@/components/custom/SectionFooter";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
-// Create the metadata generator using the factory
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Kosten Einer Psychotherapie | Systemica Ambulanz";
     const description =
         "Die Kosten einer Psychotherapie wird bei psychischem Krankheitswert durch alle gesetzlichen und privaten Krankenkassen getragen. Systemische Therapie wird vollständig übernommen.";
     const canonical = `${seoConfig.siteUrl}/kosten-einer-psychotherapie`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -127,12 +120,17 @@ export const generateMetadata: (
                 ],
             },
         ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const KostenEinerPsychotherapie = () => {
     return (
-        <div className="grid gap-2 bg-[#fff]">
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="grid gap-2 bg-[#fff]">
             <MainSection
                 section={heroSection}
                 wide={2}
@@ -148,6 +146,7 @@ const KostenEinerPsychotherapie = () => {
                 <SectionFooter />
             </div>
         </div>
+        </>
     );
 };
 

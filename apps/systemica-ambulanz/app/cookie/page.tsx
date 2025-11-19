@@ -1,25 +1,18 @@
 import { Metadata } from "next";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 
 import CookieContent from "./CookieContent";
 
 const currYear = new Date().getFullYear();
 
-// Moderate SEO Metadata Generation for Cookie Settings Page
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = `Cookie-Einstellungen ${currYear} | Datenschutz & Tracking | Systemica Ambulanz`;
     const description =
         "Cookie-Einstellungen der Systemica Ambulanz. Verwalten Sie Ihre Cookie-Präferenzen für essenzielle und externe Cookies. DSGVO-konform ✓ Jederzeit änderbar ✓";
     const canonical = `${seoConfig.siteUrl}/cookie`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -158,66 +151,17 @@ export const generateMetadata: (
                 ],
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Cookie-Einstellungen",
-                    "Cookie-Manager",
-                    "Datenschutz Cookies",
-                    "DSGVO Cookies",
-                    "Google Analytics Cookies",
-                    "Essenzielle Cookies",
-                    "Externe Cookies",
-                    "Cookie Präferenzen",
-                    "Tracking Einstellungen",
-                    "Systemica Ambulanz Cookies",
-                    "Website Cookies verwalten",
-                    "Cookie Consent",
-                    "Privacy Settings",
-                    `Cookie Einstellungen ${currYear}`,
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow",
-            },
-            {
-                name: "theme-color",
-                content: "#005859",
-            },
-            {
-                property: "og:type",
-                content: "website",
-            },
-            {
-                name: "application:category",
-                content: "Privacy Tool",
-            },
-            {
-                name: "privacy:compliance",
-                content: "GDPR, DSGVO",
-            },
-            {
-                name: "format-detection",
-                content: "telephone=no, email=no",
-            },
-        ],
-        alternates: {
-            canonical: canonical,
-        },
-        other: {
-            "application-type": "Privacy Manager",
-            "gdpr-compliant": "true",
-            "cookie-management": "enabled",
-        },
-    };
-});
+    });
+};
 
-const Cookie = () => <CookieContent />;
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
+
+const Cookie = () => (
+    <>
+        {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+        <CookieContent />
+    </>
+);
 
 export default Cookie;

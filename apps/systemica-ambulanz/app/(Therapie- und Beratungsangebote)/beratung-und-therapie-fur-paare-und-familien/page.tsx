@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -7,20 +7,13 @@ import { gridSectionsData, heroSection } from "./data";
 import SectionFooter from "@/components/custom/SectionFooter";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
-// SEO Metadata Generation
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Paartherapie & Familientherapie | Systemische Beratung | Systemica Ambulanz";
     const description =
         "Systemische Paartherapie und Familientherapie bei Systemica Ambulanz. Lösung konfliktbehafteter Beziehungsmuster, Verbesserung der Kommunikation. Selbstzahlerleistung in Ulm, Stuttgart und Karlsruhe.";
     const canonical = `${seoConfig.siteUrl}/beratung-und-therapie-fur-paare-und-familien`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -351,99 +344,26 @@ export const generateMetadata: (
                 medicalSpecialty: ["Couples Therapy", "Family Therapy", "Systemic Therapy"],
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Paartherapie",
-                    "Familientherapie",
-                    "Paarberatung",
-                    "Familienberatung",
-                    "Systemische Paartherapie",
-                    "Systemische Familientherapie",
-                    "Systemische Beratung",
-                    "Beziehungsprobleme",
-                    "Kommunikationsprobleme",
-                    "Beziehungsberatung",
-                    "Eheberatung",
-                    "Paartherapie Ulm",
-                    "Paartherapie Stuttgart",
-                    "Paartherapie Karlsruhe",
-                    "Familientherapie Ulm",
-                    "Familientherapie Stuttgart",
-                    "Familientherapie Karlsruhe",
-                    "Systemica Ambulanz",
-                    "Selbstzahler",
-                    "Privattherapie",
-                    "Baden-Württemberg",
-                    "Betriebspsychotherapie",
-                    "Notfallpsychologie",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Ulm, Stuttgart, Karlsruhe",
-            },
-            {
-                property: "article:section",
-                content: "Therapie- und Beratungsangebote",
-            },
-            {
-                property: "article:tag",
-                content: [
-                    "Paartherapie",
-                    "Familientherapie",
-                    "Systemische Beratung",
-                    "Selbstzahler",
-                    "Beziehungstherapie",
-                ].join(", "),
-            },
-            {
-                name: "format-detection",
-                content: "telephone=yes",
-            },
-            {
-                property: "business:contact_data:telephone",
-                content: "0731 718 862 42",
-            },
-            {
-                property: "business:contact_data:region",
-                content: "Baden-Württemberg",
-            },
-            {
-                property: "business:contact_data:country_name",
-                content: "Deutschland",
-            },
-        ],
-        alternates: {
-            canonical: canonical,
-        },
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const BeratungUndTherapieFurPaareUndFamilien = () => {
     return (
-        <div className="grid gap-2 bg-[#fff]">
-            <MainSection section={heroSection} wide={2} index={0} customClass="-mb-4 md:mb-4" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="grid gap-2 bg-[#fff]">
+                <MainSection section={heroSection} wide={2} index={0} customClass="-mb-4 md:mb-4" />
 
-            <SectionComponentSwitch gridSectionsData={gridSectionsData} />
+                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
 
-            <div className="mt-20 md:mt-0">
-                <SectionFooter />
+                <div className="mt-20 md:mt-0">
+                    <SectionFooter />
+                </div>
             </div>
-        </div>
+        </>
     );
 };
 

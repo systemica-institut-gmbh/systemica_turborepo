@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -6,20 +6,13 @@ import PsychotherapieTeam from "../psychotherapie-team/page";
 
 const currYear = new Date().getFullYear();
 
-// Create the metadata generator using the factory
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = `Best Psychotherapie Team | Systemica Ambulanz ${currYear}`;
     const description =
         "Unser Psychotherapie Team für Ihre psychotherapeutische Behandlung umfasst Psychologische Psychotherapeut:innen in Aus- und Weiterbildung. Bei uns sind Sie in guten Händen.";
     const canonical = `${seoConfig.siteUrl}/team`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -231,11 +224,19 @@ export const generateMetadata: (
                 ],
             },
         ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const Team = () => {
-    return <PsychotherapieTeam />;
+    return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <PsychotherapieTeam />
+        </>
+    );
 };
 
 export default Team;

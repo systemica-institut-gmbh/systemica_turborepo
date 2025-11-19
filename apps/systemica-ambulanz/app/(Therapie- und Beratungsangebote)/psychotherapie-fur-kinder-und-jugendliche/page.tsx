@@ -1,5 +1,5 @@
 import React from "react";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -7,20 +7,13 @@ import MainSection from "@/components/custom/MainSection";
 import { gridSectionsData, heroSection } from "./data";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
-// SEO Metadata Generation
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Psychotherapie für Kinder und Jugendliche | Systemische Therapie | Systemica Ambulanz";
     const description =
         "Systemische Psychotherapie für Kinder und Jugendliche bei Systemica Ambulanz. Ambulante Behandlung von Kindern und Jugendlichen mit systemischen Therapiemethoden. Bald verfügbar in Ulm, Stuttgart und Karlsruhe.";
     const canonical = `${seoConfig.siteUrl}/psychotherapie-fur-kinder-und-jugendliche`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -375,115 +368,22 @@ export const generateMetadata: (
                 ],
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Psychotherapie Kinder Jugendliche",
-                    "Systemische Kinder Jugendlichentherapie",
-                    "Kinderpsychotherapie Ulm",
-                    "Kinderpsychotherapie Stuttgart",
-                    "Kinderpsychotherapie Karlsruhe",
-                    "Jugendlichenpsychotherapie",
-                    "Kinderpsychologe",
-                    "Jugendpsychologe",
-                    "Systemische Familientherapie",
-                    "Entwicklungsstörungen",
-                    "Verhaltensauffälligkeiten Kinder",
-                    "ADHS Therapie",
-                    "Angststörungen Kinder",
-                    "Depression Jugendliche",
-                    "Schulprobleme Therapie",
-                    "Familiäre Konflikte",
-                    "Systemica Ambulanz",
-                    "Baden-Württemberg",
-                    "Ambulante Kindertherapie",
-                    "Spieltherapie",
-                    "Entwicklungspsychologie",
-                    "Familiensystem",
-                    "Mehrgenerational Therapie",
-                    "Peer Group Integration",
-                    "Soziale Probleme Kinder",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Ulm, Stuttgart, Karlsruhe",
-            },
-            {
-                property: "article:section",
-                content: "Therapie- und Beratungsangebote",
-            },
-            {
-                property: "article:tag",
-                content: [
-                    "Kinderpsychotherapie",
-                    "Jugendlichentherapie",
-                    "Systemische Therapie",
-                    "Familientherapie",
-                    "Entwicklungspsychologie",
-                    "Kindertherapie",
-                    "Bewilligungsprozess 2025",
-                ].join(", "),
-            },
-            {
-                name: "format-detection",
-                content: "telephone=yes",
-            },
-            {
-                property: "business:contact_data:telephone",
-                content: "0731 718 862 42",
-            },
-            {
-                property: "business:contact_data:region",
-                content: "Baden-Württemberg",
-            },
-            {
-                property: "business:contact_data:country_name",
-                content: "Deutschland",
-            },
-            {
-                name: "theme-color",
-                content: "#005859",
-            },
-            {
-                name: "msapplication-TileColor",
-                content: "#005859",
-            },
-            {
-                property: "og:image:alt",
-                content: "Systemische Psychotherapie für Kinder und Jugendliche bei Systemica Ambulanz",
-            },
-            {
-                name: "twitter:image:alt",
-                content: "Systemische Psychotherapie für Kinder und Jugendliche bei Systemica Ambulanz",
-            },
-        ],
-        alternates: {
-            canonical: canonical,
-        },
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const PsychotherapieFurKinderUndJugendliche = () => {
     return (
-        <div className="bg-[#fff]">
-            <MainSection section={heroSection} wide={2} index={0} customClass="mb-20 md:mb-10" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff]">
+                <MainSection section={heroSection} wide={2} index={0} customClass="mb-20 md:mb-10" />
 
-            <SectionComponentSwitch gridSectionsData={gridSectionsData} />
-        </div>
+                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
+            </div>
+        </>
     );
 };
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -7,20 +7,13 @@ import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 import { gridSectionsData } from "./data";
 import Heading from "@/components/custom/Heading";
 
-// SEO Metadata Generation
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Impressum | Systemica Ambulanz | Rechtliche Informationen & Kontakt";
     const description =
         "Impressum der Systemica Institut GmbH - Ambulante Psychotherapie. Rechtliche Informationen, Kontaktdaten, Aufsichtsbehörden und Berufskammer. Staatlich anerkannte Ausbildungsstätte in Ulm, Stuttgart, Karlsruhe.";
     const canonical = `${seoConfig.siteUrl}/impressum`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -419,190 +412,28 @@ export const generateMetadata: (
                 jurisdiction: "DE-BW",
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Impressum",
-                    "Systemica Institut GmbH",
-                    "Rechtliche Informationen",
-                    "Anbieterkennzeichnung",
-                    "Geschäftsführer Patrick Rotter",
-                    "Staatlich anerkannte Ausbildungsstätte",
-                    "Kassenärztliche Ermächtigung",
-                    "Regierungspräsidium Stuttgart",
-                    "Landespsychotherapeutenkammer",
-                    "Psychotherapeutengesetz",
-                    "Baden-Württemberg",
-                    "Ulm Einsteinstraße",
-                    "HRB 739461",
-                    "DE328932264",
-                    "Handelsregister Ulm",
-                    "Aufsichtsbehörde",
-                    "Berufskammer",
-                    "Telemediengesetz TMG",
-                    "Haftungsausschluss",
-                    "Urheberrecht",
-                    "Psychotherapie Ambulanz",
-                    "Systemische Therapie",
-                    "Kontaktdaten",
-                    "Bankverbindung",
-                    "Umsatzsteuer-ID",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: "Systemica Institut GmbH",
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Ulm, Baden-Württemberg",
-            },
-            {
-                property: "article:section",
-                content: "Legal",
-            },
-            {
-                property: "article:tag",
-                content: [
-                    "Impressum",
-                    "Legal",
-                    "Business Information",
-                    "Contact",
-                    "Regulatory Compliance",
-                    "German Law",
-                ].join(", "),
-            },
-            {
-                name: "format-detection",
-                content: "telephone=yes, email=yes",
-            },
-            {
-                property: "business:contact_data:street_address",
-                content: "Einsteinstraße 35",
-            },
-            {
-                property: "business:contact_data:locality",
-                content: "Ulm",
-            },
-            {
-                property: "business:contact_data:postal_code",
-                content: "89077",
-            },
-            {
-                property: "business:contact_data:region",
-                content: "Baden-Württemberg",
-            },
-            {
-                property: "business:contact_data:country_name",
-                content: "Deutschland",
-            },
-            {
-                property: "business:contact_data:telephone",
-                content: "+49 731 718 862 42",
-            },
-            {
-                property: "business:contact_data:email",
-                content: "kontakt@systemica-ambulanz.de",
-            },
-            {
-                name: "theme-color",
-                content: "#005859",
-            },
-            {
-                name: "msapplication-TileColor",
-                content: "#005859",
-            },
-            {
-                name: "legal:document_type",
-                content: "Impressum",
-            },
-            {
-                name: "legal:jurisdiction",
-                content: "Germany, Baden-Württemberg",
-            },
-            {
-                name: "legal:compliance",
-                content: "TMG, PsychThG, Impressumspflicht",
-            },
-            {
-                name: "business:legal_name",
-                content: "Systemica Institut GmbH",
-            },
-            {
-                name: "business:registration_number",
-                content: "HRB 739461",
-            },
-            {
-                name: "business:vat_id",
-                content: "DE328932264",
-            },
-            {
-                name: "business:ceo",
-                content: "Patrick Rotter",
-            },
-            {
-                property: "og:type",
-                content: "website",
-            },
-            {
-                property: "og:image:alt",
-                content: "Impressum Systemica Institut GmbH - Rechtliche Informationen",
-            },
-            {
-                name: "twitter:image:alt",
-                content: "Impressum Systemica Institut GmbH - Rechtliche Informationen",
-            },
-            {
-                name: "document:type",
-                content: "Legal Document",
-            },
-            {
-                name: "document:language",
-                content: "German",
-            },
-            {
-                name: "regulatory:authority",
-                content: "Regierungspräsidium Stuttgart",
-            },
-            {
-                name: "professional:chamber",
-                content: "Landespsychotherapeutenkammer Baden-Württemberg",
-            },
-        ],
-        alternates: {
-            canonical: canonical,
-        },
-        other: {
-            "legal-document-type": "Impressum",
-            "business-registration": "HRB 739461",
-            "regulatory-status": "State Approved",
-            "professional-accreditation": "Licensed Healthcare Provider",
-        },
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const Impressum = () => {
     return (
-        <div className="bg-[#fff] md:-mt-20 md:pt-20">
-            <div className="mx-auto mt-5 w-screen max-w-6xl px-4 pt-2">
-                <div className="mb-6 mt-4 max-w-xl md:-mb-2 md:mt-0">
-                    <Heading text={"Impressum"} size="text-3xl" mdSize="md:text-5xl md:leading-[4rem]" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff] md:-mt-20 md:pt-20">
+                <div className="mx-auto mt-5 w-screen max-w-6xl px-4 pt-2">
+                    <div className="mb-6 mt-4 max-w-xl md:-mb-2 md:mt-0">
+                        <Heading text={"Impressum"} size="text-3xl" mdSize="md:text-5xl md:leading-[4rem]" />
+                    </div>
+                </div>
+
+                <div className="[&_h2]:mb-1 md:[&_h2]:mb-3 md:[&_h2]:pt-3 md:[&_h2]:leading-7 lg:[&_h2]:mb-3">
+                    <SectionComponentSwitch gridSectionsData={gridSectionsData} />
                 </div>
             </div>
-
-            <div className="[&_h2]:mb-1 md:[&_h2]:mb-3 md:[&_h2]:pt-3 md:[&_h2]:leading-7 lg:[&_h2]:mb-3">
-                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
-            </div>
-        </div>
+        </>
     );
 };
 

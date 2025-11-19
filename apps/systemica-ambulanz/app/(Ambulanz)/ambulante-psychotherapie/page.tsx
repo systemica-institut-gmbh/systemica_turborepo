@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -6,20 +6,13 @@ import MainSection from "@/components/custom/MainSection";
 import { gridSectionsData, heroSection } from "./data";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
-// Create the metadata generator using the factory
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Ambulante Psychotherapie - Psychischen Problemen Begegnen";
     const description =
         "Ambulante Psychotherapie ist eine besondere Form der zwischenmenschlichen Arbeitsbeziehung zur Behandlung psychischer Probleme. Systemische Therapie als Einzel- oder Gruppentherapie.";
     const canonical = `${seoConfig.siteUrl}/ambulante-psychotherapie`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -95,16 +88,22 @@ export const generateMetadata: (
                 ],
             },
         ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const AmbulantePsychotherapie = () => {
     return (
-        <div className="grid gap-2 bg-[#fff]">
-            <MainSection section={heroSection} wide={2} index={0} ctaType={2} customClass="md:mb-3" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="grid gap-2 bg-[#fff]">
+                <MainSection section={heroSection} wide={2} index={0} ctaType={2} customClass="md:mb-3" />
 
-            <SectionComponentSwitch gridSectionsData={gridSectionsData} />
-        </div>
+                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
+            </div>
+        </>
     );
 };
 

@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -7,20 +7,13 @@ import { heroSection } from "./data";
 import SectionFooter from "@/components/custom/SectionFooter";
 import FormSection from "./FormSection";
 
-// Create the metadata generator using the factory
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Ihr Behandlungserfolg Ist Uns Wichtig - Anonyme Bewertung Ihrer Therapie";
     const description =
         "Bewerten Sie anonym Ihre psychotherapeutische Behandlung bei Systemica Ambulanz. Ihr Feedback hilft uns, die Qualität unserer Therapie kontinuierlich zu verbessern und Ihren Behandlungserfolg zu optimieren.";
     const canonical = `${seoConfig.siteUrl}/ihr-behandlungserfolg-ist-uns-wichtig`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -210,12 +203,17 @@ export const generateMetadata: (
                 ),
             },
         ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const IhrBehandlungserfolgIstUnsWichtig = () => {
     return (
-        <div className="grid gap-2 bg-[#fff]">
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="grid gap-2 bg-[#fff]">
             <MainSection section={heroSection} wide={1} index={0} customClass="mb-14 md:mb-6" />
 
             <FormSection />
@@ -224,6 +222,7 @@ const IhrBehandlungserfolgIstUnsWichtig = () => {
                 <SectionFooter />
             </div>
         </div>
+        </>
     );
 };
 

@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
-import { seoConfig } from "@/utils/seo";
 
 import { PlausibleAnalyticsProvider } from "@repo/analytics-plausible";
 import { metroFont } from "@/utils/fonts";

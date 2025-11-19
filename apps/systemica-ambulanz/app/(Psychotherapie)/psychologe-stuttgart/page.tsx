@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -9,13 +9,7 @@ import MainBlueSection from "@/components/custom/MainBlueSection";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
 // Create the metadata generator using the factory
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Psychologe Stuttgart - Systemische Psychotherapie | Systemica Ambulanz";
     const description =
         "Psychologe Stuttgart: Kassenärztlich anerkannte systemische Psychotherapie in unserer Ambulanz. Behandlung von Depressionen, Ängsten, Traumata und anderen psychischen Störungen. Gesetzlich und privat versicherte Patienten.";
@@ -24,7 +18,7 @@ export const generateMetadata: (
     // Get Stuttgart location info
     const stuttgartLocation = seoConfig.businessInfo.locations.find((loc) => loc.name.toLowerCase() === "stuttgart");
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -279,76 +273,31 @@ export const generateMetadata: (
                 accessibilityFeature: "Ground floor access with steps",
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Psychologe Stuttgart",
-                    "Psychotherapie Stuttgart",
-                    "Systemische Therapie",
-                    "Kassenleistung",
-                    "Depression Behandlung",
-                    "Angst Therapie",
-                    "Trauma Behandlung",
-                    "Paarberatung",
-                    "Familientherapie",
-                    "Ambulante Psychotherapie",
-                    "Systemica Ambulanz",
-                    "Martin-Luther-Straße 22",
-                    "Baden-Württemberg",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Stuttgart",
-            },
-            {
-                name: "geo.position",
-                content: "48.7758;9.1829",
-            },
-            {
-                name: "ICBM",
-                content: "48.7758, 9.1829",
-            },
-            {
-                property: "article:section",
-                content: "Psychotherapie",
-            },
-            {
-                property: "article:tag",
-                content: ["Psychologe", "Stuttgart", "Systemische Therapie", "Kassenleistung"].join(", "),
-            },
-        ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const PsychotherapieUlm = () => {
     return (
-        <div className="bg-[#fff]">
-            <MainSection section={heroSection} wide={2} index={0} customClass="mb-16 md:mb-10" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
 
-            <SectionComponentSwitch gridSectionsData={gridSectionsData} />
+            <div className="bg-[#fff]">
+                <MainSection section={heroSection} wide={2} index={0} customClass="mb-16 md:mb-10" />
 
-            <MainBlueSection section={blueSectionData} customClass="md:-mt-20" />
+                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
 
-            <SectionComponentSwitch gridSectionsData={gridSectionsData2} />
+                <MainBlueSection section={blueSectionData} customClass="md:-mt-20" />
 
-            <div className="mt-10 md:mt-0">
-                <SectionFooter {...sectionFooterData} />
+                <SectionComponentSwitch gridSectionsData={gridSectionsData2} />
+
+                <div className="mt-10 md:mt-0">
+                    <SectionFooter {...sectionFooterData} />
+                </div>
             </div>
-        </div>
+        </>
     );
 };
 

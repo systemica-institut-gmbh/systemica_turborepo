@@ -1,5 +1,5 @@
 import React from "react";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -9,20 +9,13 @@ import Heading from "@/components/custom/Heading";
 
 const currYear = new Date().getFullYear();
 
-// SEO Metadata Generation
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = `Allgemeine Behandlungsbedingungen ${currYear} | AGB Psychotherapie | Systemica Ambulanz`;
     const description =
         "Allgemeine Behandlungsbedingungen der Systemica Ambulanz. Informationen zu Behandlungsverträgen, Kosten, Ausfallhonoraren, Schweigepflicht und rechtlichen Bestimmungen für Psychotherapie.";
     const canonical = `${seoConfig.siteUrl}/allgemeine-behandlungsbedingungen`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -396,178 +389,32 @@ export const generateMetadata: (
                 ],
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Allgemeine Behandlungsbedingungen",
-                    "AGB Psychotherapie",
-                    "Behandlungsvertrag",
-                    "Psychotherapie Bedingungen",
-                    "Behandlungskosten",
-                    "Ausfallhonorar",
-                    "Schweigepflicht Psychotherapie",
-                    "GKV Abrechnung Psychotherapie",
-                    "PKV Psychotherapie",
-                    "Systemica Ambulanz AGB",
-                    "Patientenrechte Psychotherapie",
-                    "Kinder Jugend Psychotherapie AGB",
-                    "Datenschutz Psychotherapie",
-                    "Terminabsage Psychotherapie",
-                    "Behandlungsvertrag Psychotherapie",
-                    "Krankenversicherung Psychotherapie",
-                    "Selbstzahler Psychotherapie",
-                    "Systemische Therapie AGB",
-                    "Psychotherapeut Schweigepflicht",
-                    "Therapie Kosten Abrechnung",
-                    "Ulm Psychotherapie Bedingungen",
-                    "Stuttgart Psychotherapie AGB",
-                    "Karlsruhe Therapie Bedingungen",
-                    "Forschungsklausel Psychotherapie",
-                    `Behandlungsbedingungen ${currYear}`,
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Ulm, Baden-Württemberg",
-            },
-            {
-                property: "article:section",
-                content: "Legal",
-            },
-            {
-                property: "article:tag",
-                content: [
-                    "AGB",
-                    "Behandlungsbedingungen",
-                    "Legal",
-                    "Terms of Service",
-                    "Psychotherapy",
-                    "Medical Law",
-                ].join(", "),
-            },
-            {
-                name: "format-detection",
-                content: "telephone=yes, email=yes",
-            },
-            {
-                property: "business:contact_data:telephone",
-                content: "+49 731 718 862 42",
-            },
-            {
-                property: "business:contact_data:email",
-                content: "info@systemica-ambulanz.de",
-            },
-            {
-                property: "business:contact_data:region",
-                content: "Baden-Württemberg",
-            },
-            {
-                property: "business:contact_data:country_name",
-                content: "Deutschland",
-            },
-            {
-                name: "theme-color",
-                content: "#005859",
-            },
-            {
-                name: "msapplication-TileColor",
-                content: "#005859",
-            },
-            {
-                name: "legal:document_type",
-                content: "Terms of Service",
-            },
-            {
-                name: "legal:jurisdiction",
-                content: "Germany",
-            },
-            {
-                name: "legal:compliance",
-                content: "BGB, PatientenRG, DSGVO",
-            },
-            {
-                property: "og:type",
-                content: "website",
-            },
-            {
-                property: "og:image:alt",
-                content: "Allgemeine Behandlungsbedingungen Systemica Ambulanz - Transparente Psychotherapie",
-            },
-            {
-                name: "twitter:image:alt",
-                content: "Allgemeine Behandlungsbedingungen Systemica Ambulanz - Transparente Psychotherapie",
-            },
-            {
-                name: "document:type",
-                content: "Legal Document",
-            },
-            {
-                name: "document:language",
-                content: "German",
-            },
-            {
-                name: "document:effective_date",
-                content: "2023-05-01",
-            },
-            {
-                name: "last-modified",
-                content: new Date().toISOString().split("T")[0],
-            },
-            {
-                name: "medical:service_type",
-                content: "Psychotherapy",
-            },
-            {
-                name: "medical:specialty",
-                content: "Systemic Therapy",
-            },
-            {
-                name: "medical:payment_methods",
-                content: "GKV, PKV, Selbstzahler",
-            },
-        ],
-        alternates: {
-            canonical: canonical,
-        },
-        other: {
-            "legal-document-type": "Terms of Service",
-            "healthcare-compliance": "German Healthcare Law",
-            "document-version": "Mai 2023",
-            "service-area": "Baden-Württemberg",
-        },
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const AllgemeineBehandlungsbedingungen = () => {
     return (
-        <div className="bg-[#fff] md:-mt-20 md:pt-20">
-            <div className="mx-auto mt-8 w-screen max-w-6xl px-4 pt-2 md:mt-5">
-                <div className="mb-16 max-w-xl md:mb-0">
-                    <Heading
-                        text={"Allgemeine Behandlungsbedingungen"}
-                        size="text-2xl"
-                        mdSize="md:text-[2.6rem] md:leading-[3rem]"
-                    />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff] md:-mt-20 md:pt-20">
+                <div className="mx-auto mt-8 w-screen max-w-6xl px-4 pt-2 md:mt-5">
+                    <div className="mb-16 max-w-xl md:mb-0">
+                        <Heading
+                            text={"Allgemeine Behandlungsbedingungen"}
+                            size="text-2xl"
+                            mdSize="md:text-[2.6rem] md:leading-[3rem]"
+                        />
+                    </div>
+                </div>
+
+                <div className="-mt-10 [&_h2]:mb-3 md:[&_h2]:leading-[2rem]">
+                    <SectionComponentSwitch gridSectionsData={gridSectionsData} />
                 </div>
             </div>
-
-            <div className="-mt-10 [&_h2]:mb-3 md:[&_h2]:leading-[2rem]">
-                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
-            </div>
-        </div>
+        </>
     );
 };
 

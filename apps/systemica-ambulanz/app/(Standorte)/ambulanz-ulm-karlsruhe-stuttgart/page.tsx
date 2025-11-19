@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -8,13 +8,7 @@ import SectionFooter from "@/components/custom/SectionFooter";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
 // Create the metadata generator using the factory
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Psychotherapie Ambulanz Standorte: Ulm, Karlsruhe & Stuttgart | Systemica";
     const description =
         "Unsere Psychotherapie Ambulanzen in Ulm (Einsteinstraße 35), Karlsruhe (Ettlingerstraße 59) und Stuttgart (Martin-Luther-Straße 22). Systemisch fundierte Behandlung, kassenärztlich anerkannt, alle drei Standorte zentral gelegen.";
@@ -23,7 +17,7 @@ export const generateMetadata: (
     // Get all location info
     const locations = seoConfig.businessInfo.locations;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -320,84 +314,27 @@ export const generateMetadata: (
                 })),
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Psychotherapie Ambulanz Ulm",
-                    "Psychotherapie Ambulanz Stuttgart",
-                    "Psychotherapie Ambulanz Karlsruhe",
-                    "Systemische Psychotherapie",
-                    "Institutsambulanz",
-                    "Kassenärztlich anerkannt",
-                    "Baden-Württemberg",
-                    "Einsteinstraße 35 Ulm",
-                    "Martin-Luther-Straße 22 Stuttgart",
-                    "Ettlingerstraße 59 Karlsruhe",
-                    "Psychotherapie Standorte",
-                    "Systemisch fundiert",
-                    "Ohne Überweisung",
-                    "Gesetzliche Krankenkasse",
-                    "Private Krankenkasse",
-                    "Patientinnenportal",
-                    "Terminvereinbarung",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Ulm, Stuttgart, Karlsruhe",
-            },
-            {
-                name: "geo.position",
-                content: "48.3974,9.9934;48.7758,9.1829;49.0069,8.4037",
-            },
-            {
-                name: "ICBM",
-                content: "48.3974, 9.9934; 48.7758, 9.1829; 49.0069, 8.4037",
-            },
-            {
-                property: "article:section",
-                content: "Standorte",
-            },
-            {
-                property: "article:tag",
-                content: [
-                    "Psychotherapie",
-                    "Ambulanz",
-                    "Ulm",
-                    "Stuttgart",
-                    "Karlsruhe",
-                    "Systemische Therapie",
-                    "Standorte",
-                ].join(", "),
-            },
-        ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const AmbulanzUlmKarlsruhe = () => {
     return (
-        <div className="grid gap-2 bg-[#fff]">
-            <MainSection section={heroSection} wide={2} index={0} customClass="md:[&_.image-div]:mt-2 md:mb-3" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
 
-            <SectionComponentSwitch gridSectionsData={gridSectionsData} />
+            <div className="grid gap-2 bg-[#fff]">
+                <MainSection section={heroSection} wide={2} index={0} customClass="md:[&_.image-div]:mt-2 md:mb-3" />
 
-            <div className="mt-10 md:mt-32">
-                <SectionFooter />
+                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
+
+                <div className="mt-10 md:mt-32">
+                    <SectionFooter />
+                </div>
             </div>
-        </div>
+        </>
     );
 };
 

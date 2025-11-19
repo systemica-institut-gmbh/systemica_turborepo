@@ -1,5 +1,5 @@
 import React from "react";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -9,20 +9,13 @@ import Heading from "@/components/custom/Heading";
 
 const currYear = new Date().getFullYear();
 
-// SEO Metadata Generation
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = `Datenschutzerklärung ${currYear} | Datenschutz & DSGVO | Systemica Ambulanz`;
     const description =
         "Datenschutzerklärung der Systemica Ambulanz. Informationen zur DSGVO-konformen Verarbeitung Ihrer personenbezogenen Daten, Cookies, Patientenportal und Ihre Rechte als Betroffene/r.";
     const canonical = `${seoConfig.siteUrl}/datenschutzerklarung`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -320,153 +313,28 @@ export const generateMetadata: (
                 },
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Datenschutzerklärung",
-                    "DSGVO",
-                    "Datenschutz-Grundverordnung",
-                    "Personenbezogene Daten",
-                    "Patientendatenschutz",
-                    "Gesundheitsdaten",
-                    "Cookie Policy",
-                    "Betroffenenrechte",
-                    "Datenschutz Psychotherapie",
-                    "Systemica Ambulanz Datenschutz",
-                    "Patientenportal Datenschutz",
-                    "Google Analytics Datenschutz",
-                    "IP Anonymisierung",
-                    "Datenverarbeitung",
-                    "Aufbewahrungsfristen",
-                    "Auskunftsrecht",
-                    "Löschungsrecht",
-                    "Widerspruchsrecht",
-                    "Einwilligung widerrufen",
-                    "Datenschutzbehörde",
-                    "Server-Log-Dateien",
-                    "Kontaktformular Datenschutz",
-                    "Email Datenschutz",
-                    "Hetzner Online GmbH",
-                    "Auftragsdatenverarbeitung",
-                    `Datenschutz ${currYear}`,
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Ulm, Baden-Württemberg",
-            },
-            {
-                property: "article:section",
-                content: "Legal",
-            },
-            {
-                property: "article:tag",
-                content: ["Datenschutz", "DSGVO", "Legal", "Privacy Policy", "Data Protection", "Patient Privacy"].join(
-                    ", "
-                ),
-            },
-            {
-                name: "format-detection",
-                content: "telephone=yes, email=yes",
-            },
-            {
-                property: "business:contact_data:telephone",
-                content: "+49 731 718 862 42",
-            },
-            {
-                property: "business:contact_data:email",
-                content: "datenschutz@systemica-ambulanz.de",
-            },
-            {
-                property: "business:contact_data:region",
-                content: "Baden-Württemberg",
-            },
-            {
-                property: "business:contact_data:country_name",
-                content: "Deutschland",
-            },
-            {
-                name: "theme-color",
-                content: "#005859",
-            },
-            {
-                name: "msapplication-TileColor",
-                content: "#005859",
-            },
-            {
-                name: "legal:document_type",
-                content: "Privacy Policy",
-            },
-            {
-                name: "legal:jurisdiction",
-                content: "Germany, European Union",
-            },
-            {
-                name: "legal:compliance",
-                content: "GDPR, DSGVO",
-            },
-            {
-                property: "og:type",
-                content: "website",
-            },
-            {
-                property: "og:image:alt",
-                content: "Datenschutzerklärung Systemica Ambulanz - DSGVO-konform",
-            },
-            {
-                name: "twitter:image:alt",
-                content: "Datenschutzerklärung Systemica Ambulanz - DSGVO-konform",
-            },
-            {
-                name: "document:type",
-                content: "Legal Document",
-            },
-            {
-                name: "document:language",
-                content: "German",
-            },
-            {
-                name: "last-modified",
-                content: new Date().toISOString().split("T")[0],
-            },
-        ],
-        alternates: {
-            canonical: canonical,
-        },
-        other: {
-            "legal-document-type": "Privacy Policy",
-            "data-protection-regime": "GDPR",
-            "document-version": currYear.toString(),
-        },
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const Datenschutzerklarung = () => {
     return (
-        <div className="bg-[#fff] md:-mt-20 md:pt-20">
-            <div className="mx-auto mt-5 w-screen max-w-6xl px-4 pt-2">
-                <div className="mb-6 mt-4 max-w-xl md:-mb-2 md:mt-0">
-                    <Heading text={"Datenschutzerklärung"} size="text-3xl" mdSize="md:text-5xl md:leading-[4rem]" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff] md:-mt-20 md:pt-20">
+                <div className="mx-auto mt-5 w-screen max-w-6xl px-4 pt-2">
+                    <div className="mb-6 mt-4 max-w-xl md:-mb-2 md:mt-0">
+                        <Heading text={"Datenschutzerklärung"} size="text-3xl" mdSize="md:text-5xl md:leading-[4rem]" />
+                    </div>
+                </div>
+
+                <div className="[&_h2]:mb-1 md:[&_h2]:mb-3 md:[&_h2]:pt-3 md:[&_h2]:leading-7 lg:[&_h2]:mb-3">
+                    <SectionComponentSwitch gridSectionsData={gridSectionsData} />
                 </div>
             </div>
-
-            <div className="[&_h2]:mb-1 md:[&_h2]:mb-3 md:[&_h2]:pt-3 md:[&_h2]:leading-7 lg:[&_h2]:mb-3">
-                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
-            </div>
-        </div>
+        </>
     );
 };
 

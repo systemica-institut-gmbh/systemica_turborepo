@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -10,20 +10,13 @@ import { AccordionItem } from "@/components/custom/dataComponentMapper";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 import PdfDownloadButton from "./PdfDownloadButton";
 
-// SEO Metadata Generation
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Psychotherapie für Erwachsene | Systemische Therapie | Systemica Ambulanz";
     const description =
         "Ambulante systemische Psychotherapie für Erwachsene bei Systemica Ambulanz. Behandlung von Depression, Angst, Trauma, Burnout und weiteren psychischen Belastungen. Krankenkassen-finanziert in Ulm, Stuttgart und Karlsruhe.";
     const canonical = `${seoConfig.siteUrl}/psychotherapie-fur-erwachsene`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -388,141 +381,61 @@ export const generateMetadata: (
                 medicalSpecialty: ["Adult Psychotherapy", "Systemic Therapy", "Mental Health Treatment"],
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Psychotherapie Erwachsene",
-                    "Systemische Psychotherapie",
-                    "Psychotherapie Ulm",
-                    "Psychotherapie Stuttgart",
-                    "Psychotherapie Karlsruhe",
-                    "Depression Therapie",
-                    "Angsttherapie",
-                    "Burnout Behandlung",
-                    "Traumatherapie",
-                    "Zwangstherapie",
-                    "Ambulante Psychotherapie",
-                    "Psychotherapeut Ulm",
-                    "Psychotherapeut Stuttgart",
-                    "Psychotherapeut Karlsruhe",
-                    "Systemica Ambulanz",
-                    "Psychische Gesundheit",
-                    "Krankenkasse Psychotherapie",
-                    "Baden-Württemberg",
-                    "Einzeltherapie",
-                    "Gruppentherapie",
-                    "Digitale Psychotherapie",
-                    "Suchttherapie",
-                    "Persönlichkeitsstörung",
-                    "Schlafstörungen",
-                    "Somatoforme Störungen",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Ulm, Stuttgart, Karlsruhe",
-            },
-            {
-                property: "article:section",
-                content: "Therapie- und Beratungsangebote",
-            },
-            {
-                property: "article:tag",
-                content: [
-                    "Psychotherapie",
-                    "Systemische Therapie",
-                    "Erwachsenentherapie",
-                    "Depression",
-                    "Angst",
-                    "Trauma",
-                    "Burnout",
-                ].join(", "),
-            },
-            {
-                name: "format-detection",
-                content: "telephone=yes",
-            },
-            {
-                property: "business:contact_data:telephone",
-                content: "0731 718 862 42",
-            },
-            {
-                property: "business:contact_data:region",
-                content: "Baden-Württemberg",
-            },
-            {
-                property: "business:contact_data:country_name",
-                content: "Deutschland",
-            },
-            {
-                name: "theme-color",
-                content: "#005859",
-            },
-            {
-                name: "msapplication-TileColor",
-                content: "#005859",
-            },
-        ],
-        alternates: {
-            canonical: canonical,
-        },
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const PsychotherapieFurErwachsene = () => {
     return (
-        <div className="mb-10 bg-[#fff] md:mb-0">
-            <MainSection section={heroSection} wide={2} index={0} customClass="mb-20 md:mb-10" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="mb-10 bg-[#fff] md:mb-0">
+                <MainSection section={heroSection} wide={2} index={0} customClass="mb-20 md:mb-10" />
 
-            <SectionComponentSwitch gridSectionsData={gridSectionsData} />
+                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
 
-            <section className="mx-auto max-w-6xl p-4">
-                <div className="-mt-10 mb-10 grid gap-10 md:grid-cols-5 md:gap-14">
-                    {/* dokumente */}
-                    <div className="col-span-3 -mt-10 md:col-start-1 md:-mt-20">
-                        <h2 className="mb-6 text-2xl font-bold text-[#363f4a] md:text-3xl">Dokumente</h2>
-                        <PdfDownloadButton />
+                <section className="mx-auto max-w-6xl p-4">
+                    <div className="-mt-10 mb-10 grid gap-10 md:grid-cols-5 md:gap-14">
+                        {/* dokumente */}
+                        <div className="col-span-3 -mt-10 md:col-start-1 md:-mt-20">
+                            <h2 className="mb-6 text-2xl font-bold text-[#363f4a] md:text-3xl">Dokumente</h2>
+                            <PdfDownloadButton />
+                        </div>
+
+                        <div className="col-span-3 grid gap-5 md:col-start-1">
+                            <h2 className="mb-2 text-2xl font-bold text-[#363f4a] md:text-3xl">
+                                Häufig gestellte Fragen
+                            </h2>
+                            {accordionData.map((accordion, index) => (
+                                <AccordionItem key={index} accordion={accordion} />
+                            ))}
+                        </div>
+
+                        {/* contact - visible only on desktop */}
+                        <div className="col-span-3 hidden gap-2 rounded-xl bg-[#f8f9fa] p-4 md:col-start-1 md:mb-20 md:grid">
+                            <h2 className="text-lg font-bold text-[#363f4a]">Wurden nicht alle Fragen beantwortet?</h2>
+                            <span className="text-[#363f4a]">
+                                Schreiben Sie uns gerne eine{" "}
+                                <Link
+                                    href={"mailto:kontakt@systemica-ambulanz.de"}
+                                    className="font-[500] text-[#1e9091]"
+                                >
+                                    E-Mail
+                                </Link>{" "}
+                                oder rufen Sie an unter
+                                <Link href={"tel:0731 7188 6242"} className="font-[500] text-[#1e9091]">
+                                    {" "}
+                                    0731 7188 6242
+                                </Link>
+                                .
+                            </span>
+                        </div>
                     </div>
-
-                    <div className="col-span-3 grid gap-5 md:col-start-1">
-                        <h2 className="mb-2 text-2xl font-bold text-[#363f4a] md:text-3xl">Häufig gestellte Fragen</h2>
-                        {accordionData.map((accordion, index) => (
-                            <AccordionItem key={index} accordion={accordion} />
-                        ))}
-                    </div>
-
-                    {/* contact - visible only on desktop */}
-                    <div className="col-span-3 hidden gap-2 rounded-xl bg-[#f8f9fa] p-4 md:col-start-1 md:mb-20 md:grid">
-                        <h2 className="text-lg font-bold text-[#363f4a]">Wurden nicht alle Fragen beantwortet?</h2>
-                        <span className="text-[#363f4a]">
-                            Schreiben Sie uns gerne eine{" "}
-                            <Link href={"mailto:kontakt@systemica-ambulanz.de"} className="font-[500] text-[#1e9091]">
-                                E-Mail
-                            </Link>{" "}
-                            oder rufen Sie an unter
-                            <Link href={"tel:0731 7188 6242"} className="font-[500] text-[#1e9091]">
-                                {" "}
-                                0731 7188 6242
-                            </Link>
-                            .
-                        </span>
-                    </div>
-                </div>
-            </section>
-        </div>
+                </section>
+            </div>
+        </>
     );
 };
 

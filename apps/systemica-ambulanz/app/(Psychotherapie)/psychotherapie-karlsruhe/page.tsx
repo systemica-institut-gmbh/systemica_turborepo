@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -9,13 +9,7 @@ import MainBlueSection from "@/components/custom/MainBlueSection";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
 // Create the metadata generator using the factory
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Psychotherapie Karlsruhe - Systemische Institutsambulanz | Systemica";
     const description =
         "Psychotherapie Karlsruhe: Systemisch fundierte Institutsambulanz, ermächtigt durch kassenärztliche Vereinigung gemäß SGB V § 117. Behandlung von Depression, Angst, Trauma und weiteren psychischen Belastungen. Alle Krankenkassen anerkannt.";
@@ -24,7 +18,7 @@ export const generateMetadata: (
     // Get Karlsruhe location info
     const karlsruheLocation = seoConfig.businessInfo.locations.find((loc) => loc.name.toLowerCase() === "karlsruhe");
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -330,80 +324,31 @@ export const generateMetadata: (
                 },
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Psychotherapie Karlsruhe",
-                    "Systemische Psychotherapie",
-                    "Institutsambulanz",
-                    "SGB V § 117",
-                    "Kassenärztlich ermächtigt",
-                    "Systemisch fundiert",
-                    "Depression Behandlung",
-                    "Angst Therapie",
-                    "Trauma Behandlung",
-                    "Paartherapie",
-                    "Familientherapie",
-                    "Gruppenpsychotherapie",
-                    "Burnout Behandlung",
-                    "Ettlingerstraße 59",
-                    "Baden-Württemberg",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Karlsruhe",
-            },
-            {
-                name: "geo.position",
-                content: "49.0069;8.4037",
-            },
-            {
-                name: "ICBM",
-                content: "49.0069, 8.4037",
-            },
-            {
-                property: "article:section",
-                content: "Psychotherapie",
-            },
-            {
-                property: "article:tag",
-                content: ["Psychotherapie", "Karlsruhe", "Systemische Therapie", "Institutsambulanz", "SGB V"].join(
-                    ", "
-                ),
-            },
-        ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const PsychotherapieKarlsruhe = () => {
     return (
-        <div className="bg-[#fff]">
-            <MainSection section={heroSection} index={0} customClass="mb-16 md:mb-10" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
 
-            <SectionComponentSwitch gridSectionsData={gridSectionsData} />
+            <div className="bg-[#fff]">
+                <MainSection section={heroSection} index={0} customClass="mb-16 md:mb-10" />
 
-            <MainBlueSection section={blueSectionData} />
+                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
 
-            <SectionComponentSwitch gridSectionsData={gridSectionsData2} />
+                <MainBlueSection section={blueSectionData} />
 
-            <div className="mt-10 md:mt-0">
-                <SectionFooter {...sectionFooterData} />
+                <SectionComponentSwitch gridSectionsData={gridSectionsData2} />
+
+                <div className="mt-10 md:mt-0">
+                    <SectionFooter {...sectionFooterData} />
+                </div>
             </div>
-        </div>
+        </>
     );
 };
 

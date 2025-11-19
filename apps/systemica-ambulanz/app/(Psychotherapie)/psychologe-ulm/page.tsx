@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -9,13 +9,7 @@ import MainBlueSection from "@/components/custom/MainBlueSection";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
 // Create the metadata generator using the factory
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Psychologe Ulm - Kassenärztlich anerkannte systemische Therapie | Systemica Ambulanz";
     const description =
         "Psychologe Ulm: Kassenärztlich anerkannte systemische Psychotherapie als Kassenleistung. Behandlung von psychischen Störungen in unserer barrierefreien Ambulanz. Gesetzlich und privat versicherte Patienten willkommen.";
@@ -24,7 +18,7 @@ export const generateMetadata: (
     // Get Ulm location info
     const ulmLocation = seoConfig.businessInfo.locations.find((loc) => loc.name.toLowerCase() === "ulm");
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -309,80 +303,33 @@ export const generateMetadata: (
                 smokingAllowed: false,
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Psychologe Ulm",
-                    "Psychotherapie Ulm",
-                    "Systemische Therapie",
-                    "Kassenleistung",
-                    "Kassenärztlich anerkannt",
-                    "Depression Behandlung",
-                    "Angst Therapie",
-                    "Trauma Behandlung",
-                    "Paarberatung",
-                    "Familientherapie",
-                    "Ambulante Psychotherapie",
-                    "Systemica Ambulanz",
-                    "Einsteinstraße 35",
-                    "Baden-Württemberg",
-                    "Barrierefrei",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Ulm",
-            },
-            {
-                name: "geo.position",
-                content: "48.3984;9.9916",
-            },
-            {
-                name: "ICBM",
-                content: "48.3984, 9.9916",
-            },
-            {
-                property: "article:section",
-                content: "Psychotherapie",
-            },
-            {
-                property: "article:tag",
-                content: ["Psychologe", "Ulm", "Systemische Therapie", "Kassenleistung", "Barrierefrei"].join(", "),
-            },
-        ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const PsychologeUlm = () => {
     return (
-        <div className="bg-[#fff]">
-            <MainSection section={heroSection} index={0} customClass="mb-16 md:mb-10" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
 
-            <SectionComponentSwitch gridSectionsData={gridSectionsData} />
+            <div className="bg-[#fff]">
+                <MainSection section={heroSection} index={0} customClass="mb-16 md:mb-10" />
 
-            <div className="-mt-6 md:-mt-14">
-                <MainBlueSection section={blueSectionData} />
+                <SectionComponentSwitch gridSectionsData={gridSectionsData} />
+
+                <div className="-mt-6 md:-mt-14">
+                    <MainBlueSection section={blueSectionData} />
+                </div>
+
+                <SectionComponentSwitch gridSectionsData={gridSectionsData2} />
+
+                <div className="mt-10 md:mt-0">
+                    <SectionFooter {...sectionFooterData} />
+                </div>
             </div>
-
-            <SectionComponentSwitch gridSectionsData={gridSectionsData2} />
-
-            <div className="mt-10 md:mt-0">
-                <SectionFooter {...sectionFooterData} />
-            </div>
-        </div>
+        </>
     );
 };
 

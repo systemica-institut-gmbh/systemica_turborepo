@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -13,13 +13,7 @@ import phoneIcon from "@/public/images/icons/phone-blue.svg";
 import mailIcon from "@/public/images/icons/mail-blue.svg";
 
 // SEO Metadata Generation
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Psychotherapieambulanz Ulm | Münsterplatz & Einsteinstraße | Systemica";
     const description =
         "Psychotherapieambulanz Ulm mit zwei Standorten: Münsterplatz 40 und Einsteinstraße 35. Systemische Einzel- und Gruppenpsychotherapie, kassenärztlich anerkannt. Ebenerdig und barrierefrei zugänglich.";
@@ -70,7 +64,7 @@ export const generateMetadata: (
         },
     };
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -419,172 +413,83 @@ export const generateMetadata: (
                 medicalSpecialty: ["Systemische Psychotherapie", "Mental Health", "Clinical Psychology"],
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Psychotherapie Ulm",
-                    "Psychotherapieambulanz Ulm",
-                    "Systemische Psychotherapie Ulm",
-                    "Münsterplatz 40 Ulm",
-                    "Einsteinstraße 35 Ulm",
-                    "Psychologe Ulm",
-                    "Psychotherapeut Ulm",
-                    "Ambulanz Ulm",
-                    "Institutsambulanz Ulm",
-                    "Kassenärztlich anerkannt Ulm",
-                    "Systemische Therapie Ulm",
-                    "Gruppentherapie Ulm",
-                    "Einzeltherapie Ulm",
-                    "Paartherapie Ulm",
-                    "Familientherapie Ulm",
-                    "89073 Ulm",
-                    "89077 Ulm",
-                    "Söflingen Ulm",
-                    "Baden-Württemberg",
-                    "Barrierefrei Ulm",
-                    "Kostenfreie Parkplätze",
-                    "Neu-Ulm",
-                    "Alb-Donau-Kreis",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Ulm",
-            },
-            {
-                name: "geo.position",
-                content: `${ulmLocation.coordinates.latitude},${ulmLocation.coordinates.longitude}`,
-            },
-            {
-                name: "ICBM",
-                content: `${ulmLocation.coordinates.latitude}, ${ulmLocation.coordinates.longitude}`,
-            },
-            {
-                property: "article:section",
-                content: "Standorte",
-            },
-            {
-                property: "article:tag",
-                content: [
-                    "Psychotherapie",
-                    "Ambulanz",
-                    "Ulm",
-                    "Systemische Therapie",
-                    "Münsterplatz",
-                    "Einsteinstraße",
-                ].join(", "),
-            },
-            {
-                name: "format-detection",
-                content: "telephone=yes",
-            },
-            {
-                property: "business:contact_data:street_address",
-                content: "Münsterplatz 40 / Einsteinstraße 35",
-            },
-            {
-                property: "business:contact_data:locality",
-                content: "Ulm",
-            },
-            {
-                property: "business:contact_data:region",
-                content: "Baden-Württemberg",
-            },
-            {
-                property: "business:contact_data:postal_code",
-                content: "89073 / 89077",
-            },
-            {
-                property: "business:contact_data:country_name",
-                content: "Deutschland",
-            },
-        ],
-        alternates: {
-            canonical: canonical,
-        },
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const PsychotherapieAmbulanzUlm = () => {
     return (
-        <div className="grid gap-2 bg-[#fff]">
-            <MainSection section={heroSection} wide={2} index={0} ctaType={2} customClass="md:pb-10" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
 
-            <section className="mx-auto mb-10 mt-5 flex w-screen max-w-6xl flex-col gap-8 p-4 md:-mt-8 md:mb-24 md:flex-row lg:pr-64">
-                <div className="flex w-full flex-col items-start gap-5 md:text-lg">
-                    <Heading text={"Psychotherapieambulanz Ulm"} size="text-lg" mdSize="md:text-xl" />
+            <div className="grid gap-2 bg-[#fff]">
+                <MainSection section={heroSection} wide={2} index={0} ctaType={2} customClass="md:pb-10" />
 
-                    <div className="-mt-5 grid md:gap-1">
-                        <span>Systemica Ambulanz</span>
-                        <span>Münsterplatz 40</span>
-                        <span>89073 Ulm</span>
-                    </div>
+                <section className="mx-auto mb-10 mt-5 flex w-screen max-w-6xl flex-col gap-8 p-4 md:-mt-8 md:mb-24 md:flex-row lg:pr-64">
+                    <div className="flex w-full flex-col items-start gap-5 md:text-lg">
+                        <Heading text={"Psychotherapieambulanz Ulm"} size="text-lg" mdSize="md:text-xl" />
 
-                    <NavLink
-                        href="https://www.google.com/maps/place/M%C3%BCnsterplatz+40,+89073+Ulm,+Deutschland/@48.3976551,9.9861332,17z/data=!3m1!4b1!4m10!1m2!2m1!1sM%C3%BCnsterplatz+40+Systemica!3m6!1s0x479966850be63ced:0xb0342dcffe0d6cca!8m2!3d48.3976516!4d9.9910041!15sChpNw7xuc3RlcnBsYXR6IDQwIFN5c3RlbWljYZIBEWNvbXBvdW5kX2J1aWxkaW5n4AEA!16s%2Fg%2F11c1kpw6yr?entry=ttu"
-                        inline
-                    />
+                        <div className="-mt-5 grid md:gap-1">
+                            <span>Systemica Ambulanz</span>
+                            <span>Münsterplatz 40</span>
+                            <span>89073 Ulm</span>
+                        </div>
 
-                    <div className="mt-5 grid md:mt-8 md:gap-1">
-                        <span>Systemica Ambulanz</span>
-                        <span>Einsteinstraße 35</span>
-                        <span>89077 Ulm</span>
-                    </div>
-
-                    <NavLink
-                        href="https://www.google.com/maps/place/Einsteinstra%C3%9Fe+35,+89077+Ulm,+Deutschland/@48.3962049,9.9603039,17z/data=!3m1!4b1!4m6!3m5!1s0x4799643a44e9dd6f:0x30bb9607a70206fe!8m2!3d48.3962049!4d9.9624926!16s%2Fg%2F11cpjjz2gc"
-                        inline
-                    />
-
-                    <Heading text={"Kontaktdaten"} size="text-lg" mdSize="md:text-xl mt-9 md:mt-0" />
-
-                    <div className="-mt-6 grid gap-2 font-semibold">
-                        <IconLink
-                            href="tel:073171886242"
-                            text="0731 7188 6242"
-                            icon={phoneIcon}
-                            color="text-[#1e9091]"
+                        <NavLink
+                            href="https://www.google.com/maps/place/M%C3%BCnsterplatz+40,+89073+Ulm,+Deutschland/@48.3976551,9.9861332,17z/data=!3m1!4b1!4m10!1m2!2m1!1sM%C3%BCnsterplatz+40+Systemica!3m6!1s0x479966850be63ced:0xb0342dcffe0d6cca!8m2!3d48.3976516!4d9.9910041!15sChpNw7xuc3RlcnBsYXR6IDQwIFN5c3RlbWljYZIBEWNvbXBvdW5kX2J1aWxkaW5n4AEA!16s%2Fg%2F11c1kpw6yr?entry=ttu"
+                            inline
                         />
-                        <IconLink
-                            href="mailto:kontakt@systemica-ambulanz.de"
-                            text="kontakt@systemica-ambulanz.de"
-                            icon={mailIcon}
-                            color="text-[#1e9091]"
+
+                        <div className="mt-5 grid md:mt-8 md:gap-1">
+                            <span>Systemica Ambulanz</span>
+                            <span>Einsteinstraße 35</span>
+                            <span>89077 Ulm</span>
+                        </div>
+
+                        <NavLink
+                            href="https://www.google.com/maps/place/Einsteinstra%C3%9Fe+35,+89077+Ulm,+Deutschland/@48.3962049,9.9603039,17z/data=!3m1!4b1!4m6!3m5!1s0x4799643a44e9dd6f:0x30bb9607a70206fe!8m2!3d48.3962049!4d9.9624926!16s%2Fg%2F11cpjjz2gc"
+                            inline
                         />
+
+                        <Heading text={"Kontaktdaten"} size="text-lg" mdSize="md:text-xl mt-9 md:mt-0" />
+
+                        <div className="-mt-6 grid gap-2 font-semibold">
+                            <IconLink
+                                href="tel:073171886242"
+                                text="0731 7188 6242"
+                                icon={phoneIcon}
+                                color="text-[#1e9091]"
+                            />
+                            <IconLink
+                                href="mailto:kontakt@systemica-ambulanz.de"
+                                text="kontakt@systemica-ambulanz.de"
+                                icon={mailIcon}
+                                color="text-[#1e9091]"
+                            />
+                        </div>
                     </div>
-                </div>
 
-                <div className="mt-8 flex w-full flex-col items-start gap-5 md:mt-0 md:text-lg">
-                    <Heading text={"Öffnungszeiten"} size="text-lg" mdSize="md:text-xl" />
+                    <div className="mt-8 flex w-full flex-col items-start gap-5 md:mt-0 md:text-lg">
+                        <Heading text={"Öffnungszeiten"} size="text-lg" mdSize="md:text-xl" />
 
-                    <div className="-mt-5 flex w-full flex-col gap-1">
-                        {workingHours.map((time, index) => (
-                            <div key={index} className="flex w-full items-center justify-between text-left">
-                                <span>{time.day}</span>
-                                <span className="w-[60%]">{time.hours}</span>
-                            </div>
-                        ))}
+                        <div className="-mt-5 flex w-full flex-col gap-1">
+                            {workingHours.map((time, index) => (
+                                <div key={index} className="flex w-full items-center justify-between text-left">
+                                    <span>{time.day}</span>
+                                    <span className="w-[60%]">{time.hours}</span>
+                                </div>
+                            ))}
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <div className="mt-20 md:mt-10">
-                <SectionFooter />
+                <div className="mt-20 md:mt-10">
+                    <SectionFooter />
+                </div>
             </div>
-        </div>
+        </>
     );
 };
 

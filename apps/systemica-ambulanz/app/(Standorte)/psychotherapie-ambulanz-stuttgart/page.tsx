@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -13,13 +13,7 @@ import phoneIcon from "@/public/images/icons/phone-blue.svg";
 import mailIcon from "@/public/images/icons/mail-blue.svg";
 
 // SEO Metadata Generation
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Psychotherapieambulanz Stuttgart | Martin-Luther-Straße 22 | Systemica";
     const description =
         "Psychotherapieambulanz Stuttgart in der Martin-Luther-Straße 22. Systemisch fundierte Einzel- und Gruppenpsychotherapie, kassenärztlich anerkannt. Zentral gelegen, moderne Behandlungsräume, weitestgehend barrierefrei.";
@@ -45,7 +39,7 @@ export const generateMetadata: (
         },
     };
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -348,156 +342,72 @@ export const generateMetadata: (
                 medicalSpecialty: ["Systemische Psychotherapie", "Mental Health", "Clinical Psychology"],
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Psychotherapie Stuttgart",
-                    "Psychotherapieambulanz Stuttgart",
-                    "Systemische Psychotherapie Stuttgart",
-                    "Martin-Luther-Straße 22 Stuttgart",
-                    "Psychologe Stuttgart",
-                    "Psychotherapeut Stuttgart",
-                    "Ambulanz Stuttgart",
-                    "Institutsambulanz Stuttgart",
-                    "Kassenärztlich anerkannt Stuttgart",
-                    "Systemische Therapie Stuttgart",
-                    "Gruppentherapie Stuttgart",
-                    "Einzeltherapie Stuttgart",
-                    "Paarberatung Stuttgart",
-                    "Familientherapie Stuttgart",
-                    "70372 Stuttgart",
-                    "Baden-Württemberg",
-                    "Region Stuttgart",
-                    "Zentral gelegen Stuttgart",
-                    "Barrierefrei Stuttgart",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                name: "geo.region",
-                content: "DE-BW",
-            },
-            {
-                name: "geo.placename",
-                content: "Stuttgart",
-            },
-            {
-                name: "geo.position",
-                content: `${stuttgartLocation.coordinates.latitude},${stuttgartLocation.coordinates.longitude}`,
-            },
-            {
-                name: "ICBM",
-                content: `${stuttgartLocation.coordinates.latitude}, ${stuttgartLocation.coordinates.longitude}`,
-            },
-            {
-                property: "article:section",
-                content: "Standorte",
-            },
-            {
-                property: "article:tag",
-                content: [
-                    "Psychotherapie",
-                    "Ambulanz",
-                    "Stuttgart",
-                    "Systemische Therapie",
-                    "Martin-Luther-Straße",
-                ].join(", "),
-            },
-            {
-                name: "format-detection",
-                content: "telephone=yes",
-            },
-            {
-                property: "business:contact_data:street_address",
-                content: "Martin-Luther-Straße 22",
-            },
-            {
-                property: "business:contact_data:locality",
-                content: "Stuttgart",
-            },
-            {
-                property: "business:contact_data:region",
-                content: "Baden-Württemberg",
-            },
-            {
-                property: "business:contact_data:postal_code",
-                content: "70372",
-            },
-            {
-                property: "business:contact_data:country_name",
-                content: "Deutschland",
-            },
-        ],
-        alternates: {
-            canonical: canonical,
-        },
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const PsychotherapieAmbulanzStuttgart = () => {
     return (
-        <div className="grid gap-2 bg-[#fff]">
-            <MainSection section={heroSection} wide={2} index={0} ctaType={2} customClass="md:pb-10" />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
 
-            <section className="mx-auto mb-10 mt-5 flex w-screen max-w-6xl flex-col gap-8 p-4 md:-mt-8 md:mb-24 md:flex-row lg:pr-64">
-                <div className="flex w-full flex-col items-start gap-4 md:text-lg">
-                    <Heading text={"Psychotherapieambulanz Stuttgart"} size="text-lg" mdSize="md:text-xl" />
+            <div className="grid gap-2 bg-[#fff]">
+                <MainSection section={heroSection} wide={2} index={0} ctaType={2} customClass="md:pb-10" />
 
-                    <div className="-mt-5 grid md:gap-1">
-                        <span>Systemica Ambulanz</span>
-                        <span>Martin-Luther-Straße 22</span>
-                        <span>70372 Stuttgart</span>
-                    </div>
+                <section className="mx-auto mb-10 mt-5 flex w-screen max-w-6xl flex-col gap-8 p-4 md:-mt-8 md:mb-24 md:flex-row lg:pr-64">
+                    <div className="flex w-full flex-col items-start gap-4 md:text-lg">
+                        <Heading text={"Psychotherapieambulanz Stuttgart"} size="text-lg" mdSize="md:text-xl" />
 
-                    <NavLink
-                        href="https://www.google.com/maps/place/Systemica+Institut/@48.8060975,9.2207097,17z/data=!3m2!4b1!5s0x4799c51727f6364b:0x6074bf69e7295c26!4m6!3m5!1s0x4799db8a23e9b907:0xe698f8a9825a2660!8m2!3d48.806094!4d9.2232846!16s%2Fg%2F11t8fgh80m?entry=ttu&g_ep=EgoyMDI1MDExNS4wIKXMDSoASAFQAw%3D%3D"
-                        inline
-                    />
+                        <div className="-mt-5 grid md:gap-1">
+                            <span>Systemica Ambulanz</span>
+                            <span>Martin-Luther-Straße 22</span>
+                            <span>70372 Stuttgart</span>
+                        </div>
 
-                    <Heading text={"Kontaktdaten"} size="text-lg mt-8" mdSize="md:text-xl" />
-
-                    <div className="-mt-6 grid gap-2 font-semibold">
-                        <IconLink
-                            href="tel:073171886242"
-                            text="0731 718 862 42"
-                            icon={phoneIcon}
-                            color="text-[#1e9091]"
+                        <NavLink
+                            href="https://www.google.com/maps/place/Systemica+Institut/@48.8060975,9.2207097,17z/data=!3m2!4b1!5s0x4799c51727f6364b:0x6074bf69e7295c26!4m6!3m5!1s0x4799db8a23e9b907:0xe698f8a9825a2660!8m2!3d48.806094!4d9.2232846!16s%2Fg%2F11t8fgh80m?entry=ttu&g_ep=EgoyMDI1MDExNS4wIKXMDSoASAFQAw%3D%3D"
+                            inline
                         />
-                        <IconLink
-                            href="mailto:kontakt@systemica-ambulanz.de"
-                            text="kontakt@systemica-ambulanz.de"
-                            icon={mailIcon}
-                            color="text-[#1e9091]"
-                        />
+
+                        <Heading text={"Kontaktdaten"} size="text-lg mt-8" mdSize="md:text-xl" />
+
+                        <div className="-mt-6 grid gap-2 font-semibold">
+                            <IconLink
+                                href="tel:073171886242"
+                                text="0731 718 862 42"
+                                icon={phoneIcon}
+                                color="text-[#1e9091]"
+                            />
+                            <IconLink
+                                href="mailto:kontakt@systemica-ambulanz.de"
+                                text="kontakt@systemica-ambulanz.de"
+                                icon={mailIcon}
+                                color="text-[#1e9091]"
+                            />
+                        </div>
                     </div>
-                </div>
 
-                <div className="flex w-full flex-col items-start gap-5 md:text-lg">
-                    <Heading text={"Öffnungszeiten"} size="text-lg mt-5 md:mt-0" mdSize="md:text-xl" />
+                    <div className="flex w-full flex-col items-start gap-5 md:text-lg">
+                        <Heading text={"Öffnungszeiten"} size="text-lg mt-5 md:mt-0" mdSize="md:text-xl" />
 
-                    <div className="-mt-5 flex w-full flex-col gap-1">
-                        {workingHours.map((time, index) => (
-                            <div key={index} className="flex w-full items-center justify-between text-left">
-                                <span>{time.day}</span>
-                                <span className="w-[60%]">{time.hours}</span>
-                            </div>
-                        ))}
+                        <div className="-mt-5 flex w-full flex-col gap-1">
+                            {workingHours.map((time, index) => (
+                                <div key={index} className="flex w-full items-center justify-between text-left">
+                                    <span>{time.day}</span>
+                                    <span className="w-[60%]">{time.hours}</span>
+                                </div>
+                            ))}
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <div className="mt-20 md:mt-10">
-                <SectionFooter />
+                <div className="mt-20 md:mt-10">
+                    <SectionFooter />
+                </div>
             </div>
-        </div>
+        </>
     );
 };
 

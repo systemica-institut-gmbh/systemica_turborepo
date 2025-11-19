@@ -1,4 +1,4 @@
-import { generateMetadataFactory } from "@rrfo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/utils/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -8,20 +8,13 @@ import Heading from "@/components/custom/Heading";
 import Tables from "./Tables";
 import externalLinkIcon from "@/public/images/icons/external-link.svg";
 
-// Create the metadata generator using the factory
-export const generateMetadata: (
-    props: {
-        params: { [key: string]: string | string[] };
-        searchParams: { [key: string]: string | string[] | undefined };
-    },
-    parent: any
-) => Promise<Metadata> = generateMetadataFactory(async ({ params, searchParams }) => {
+const getSEOData = () => {
     const title = "Akute Psychische Notfälle Und Krisen | Systemica Ambulanz";
     const description =
         "Psychische Notfälle | Falls Sie dringend Hilfe benötigen, haben wir Ihnen wichtige Notfallnummern zusammengestellt. In akuten Krisen können Sie auch 112 wählen. Telefonseelsorge: 0800 111 0 111.";
     const canonical = `${seoConfig.siteUrl}/akute-psychische-notfalle-und-krisen`;
 
-    return {
+    return createSEO({
         title,
         description,
         canonical,
@@ -255,12 +248,17 @@ export const generateMetadata: (
                 ],
             },
         ],
-    };
-});
+    });
+};
+
+const seoData = getSEOData();
+export const metadata = seoData.metadata;
 
 const AkutePsychischeNotfalleUndKrisen = () => {
     return (
-        <div className="-mt-10 mb-14 bg-[#fff] pt-10 md:-mt-16 md:mb-20 md:pt-10">
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="-mt-10 mb-14 bg-[#fff] pt-10 md:-mt-16 md:mb-20 md:pt-10">
             <section className="mx-auto mt-5 flex w-screen max-w-6xl grid-cols-9 flex-col gap-8 p-4 md:grid md:text-lg">
                 <Heading
                     text={"Akute psychische Notfälle und Krisen"}
@@ -290,6 +288,7 @@ const AkutePsychischeNotfalleUndKrisen = () => {
                 </div>
             </section>
         </div>
+        </>
     );
 };
 
