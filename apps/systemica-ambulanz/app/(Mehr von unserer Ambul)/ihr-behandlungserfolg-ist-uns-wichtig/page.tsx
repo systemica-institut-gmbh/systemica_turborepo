@@ -168,41 +168,6 @@ const getSEOData = () => {
                 ],
             },
         ],
-        additionalMetaTags: [
-            {
-                name: "keywords",
-                content: [
-                    "Behandlungserfolg",
-                    "Therapieevaluation",
-                    "Patientenfeedback",
-                    "Anonyme Bewertung",
-                    "Psychotherapie Qualität",
-                    "Behandlungsbewertung",
-                    "Therapie Feedback",
-                    "Qualitätssicherung",
-                    "Systemica Ambulanz",
-                    "Psychotherapeutische Behandlung",
-                ].join(", "),
-            },
-            {
-                name: "author",
-                content: seoConfig.businessInfo.name,
-            },
-            {
-                name: "robots",
-                content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-            },
-            {
-                property: "article:section",
-                content: "Qualitätssicherung",
-            },
-            {
-                property: "article:tag",
-                content: ["Behandlungserfolg", "Patientenfeedback", "Therapieevaluation", "Anonyme Bewertung"].join(
-                    ", "
-                ),
-            },
-        ],
     });
 };
 
@@ -214,14 +179,14 @@ const IhrBehandlungserfolgIstUnsWichtig = () => {
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
             <div className="grid gap-2 bg-[#fff]">
-            <MainSection section={heroSection} wide={1} index={0} customClass="mb-14 md:mb-6" />
+                <MainSection section={heroSection} wide={1} index={0} customClass="mb-14 md:mb-6" />
 
-            <FormSection />
+                <FormSection />
 
-            <div className="mt-4 md:mt-10">
-                <SectionFooter />
+                <div className="mt-4 md:mt-10">
+                    <SectionFooter />
+                </div>
             </div>
-        </div>
         </>
     );
 };
