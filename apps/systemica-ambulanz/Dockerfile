@@ -31,6 +31,7 @@ WORKDIR /app/packages/analytics/plausible
 RUN pnpm run build
 
 WORKDIR /app/packages/systemica-components
+
 RUN pnpm run build
 
 # Copy app source and build
@@ -47,6 +48,7 @@ COPY --from=deps /app/package.json /app/pnpm-workspace.yaml /app/pnpm-lock.yaml 
 # Copy built workspace packages (from builder stage - includes dist/)
 COPY --from=builder /app/packages/analytics ./packages/analytics/
 COPY --from=builder /app/packages/systemica-components ./packages/systemica-components/
+COPY --from=builder /app/packages/seo ./packages/seo/
 COPY --from=deps /app/packages/typescript-config ./packages/typescript-config/
 COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/
 
