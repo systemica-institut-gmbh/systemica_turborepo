@@ -1,10 +1,10 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Systemische Psychotherapie Ausbildung - Für Erwachsene, Kinder und Jugendliche | Systemica Institut",
     description:
         "Mit der Anerkennung der Systemischen Therapie als weiteres Richtlinienverfahren durch den Gemeinsamen Bundesausschuss wurden Ende 2019 die ersten systemisch fundierten Psychotherapieausbildungen möglich.",
@@ -91,12 +91,18 @@ export const metadata: Metadata = createMetadata({
         },
     ],
 });
+
+export const metadata = seoData.metadata;
+
 const SystemischePsychotherapieAusbildung = () => {
     return (
-        <div className="bg-[#fff] md:[&_p]:text-lg">
-            <MenuCTA />
-            <BlogTemplate blog={blog} />
-        </div>
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff] md:[&_p]:text-lg">
+                <MenuCTA />
+                <BlogTemplate blog={blog} />
+            </div>
+        </>
     );
 };
 

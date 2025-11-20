@@ -1,11 +1,11 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import MainSection from "@/components/custom/MainSection";
 import { homeShadedSection, homeWhiteSections } from "./data";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Fachpsychotherapie - Systemisch-integrative Weiterbildung | Systemica Institut",
     description:
         "Systemisch-integrative Fachpsychotherapeutische Weiterbildung bei Systemica. Programme für Erwachsene, Kinder & Jugendliche und Neuropsychologie.",
@@ -81,8 +81,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Fachpsychotherapie = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <div>
                 {homeWhiteSections.map((section, index) => (
@@ -109,6 +113,7 @@ const Fachpsychotherapie = () => {
                 ))}
             </div>
         </div>
+        </>
     );
 };
 

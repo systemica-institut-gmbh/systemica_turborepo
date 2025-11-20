@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 
@@ -13,7 +13,7 @@ import PositionCard from "./PositionCard";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import CustomCarousel from "@/components/custom/carousel";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Karriere bei Systemica | Jobs Psychotherapie Ulm Stuttgart Karlsruhe",
     description:
         "Arbeiten bei Systemica Institut: Offene Stellen für Psychotherapeuten, psychotherapeutischen Fachdienst und Initiativbewerbungen in Ulm, Stuttgart & Karlsruhe. Flexible Arbeitszeiten, flache Hierarchien, Home-Office.",
@@ -129,8 +129,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Karriere = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <MainSection section={heroSection} index={0} hasCta={false} customClasses="py-10 md:pb-16 md:pt-10" />
 
@@ -231,6 +235,7 @@ const Karriere = () => {
                 card={sectionCardData}
             />
         </div>
+        </>
     );
 };
 

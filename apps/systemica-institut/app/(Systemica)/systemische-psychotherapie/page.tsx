@@ -1,5 +1,4 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 
@@ -10,7 +9,7 @@ import Heading from "@/components/custom/Heading";
 import therapyDuoChairsImg from "@/public/images/photos/therapy-duo-chairs.png";
 import MenuCTA from "@/components/header/menuCta";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Systemische Psychotherapie - Ausbildung und Weiterbildung | Systemica",
     description:
         "Systemische Psychotherapie Ausbildung: Approbationsausbildung und Fachpsychotherapeutische Weiterbildung in Psychologischer Psychotherapie sowie Kinder- und Jugendlichentherapie.",
@@ -40,10 +39,14 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const SystemischePsychotherapie = () => {
     return (
-        <div className="bg-[#fff]">
-            <MenuCTA />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff]">
+                <MenuCTA />
 
             <section>
                 {alternatingGridSection.map((section, index) => (
@@ -119,7 +122,8 @@ const SystemischePsychotherapie = () => {
                     />
                 ))}
             </div>
-        </div>
+            </div>
+        </>
     );
 };
 

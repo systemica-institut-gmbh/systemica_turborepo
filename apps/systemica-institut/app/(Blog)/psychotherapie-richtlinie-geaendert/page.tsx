@@ -1,10 +1,10 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Psychotherapie-Richtlinie Geändert - Systemische Therapie anerkannt | Systemica Institut",
     description:
         "Am 22.11.2019 hat der Gemeinsame Bundesausschuss die Änderung der Psychotherapie-Richtlinie beschlossen. Die Systemische Psychotherapie wurde für Erwachsene als eigenständiges Psychotherapieverfahren anerkannt.",
@@ -87,13 +87,19 @@ export const metadata: Metadata = createMetadata({
         },
     ],
 });
+
+export const metadata = seoData.metadata;
+
 const PsychotherapieRichtlinieGeaendert = () => {
     return (
-        <div className="bg-[#fff] md:[&_p]:text-lg">
-            <MenuCTA />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff] md:[&_p]:text-lg">
+                <MenuCTA />
 
-            <BlogTemplate blog={blog} />
-        </div>
+                <BlogTemplate blog={blog} />
+            </div>
+        </>
     );
 };
 

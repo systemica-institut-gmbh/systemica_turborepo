@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import HeaderCarousel from "@/components/header/carousel/HeaderCarousel";
@@ -7,7 +7,7 @@ import { carouselCards, gridSectionsData, heroSection } from "./data";
 import MainSection from "@/components/custom/MainSection";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Mehr als nur eine Fachkunde - Verklammerte Weiterbildung | Systemica Institut",
     description:
         "Verklammerte fachpsychotherapeutische Weiterbildung in mehr als nur einem Richtlinienverfahren. Systemisch-integrative Ausrichtung bei Systemica.",
@@ -56,8 +56,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const MehrAlsNurEineFachkunde = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <HeaderCarousel cards={carouselCards} />
 
@@ -75,6 +79,7 @@ const MehrAlsNurEineFachkunde = () => {
 
             <SectionComponentSwitch gridSectionsData={gridSectionsData} />
         </div>
+        </>
     );
 };
 

@@ -1,12 +1,12 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 import { gridSectionsData } from "./data";
 import Heading from "@/components/custom/Heading";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Impressum | Systemica Institut GmbH - Kontakt & Rechtliches",
     description:
         "Impressum der Systemica Institut GmbH, staatlich anerkannte Ausbildungsstätte für Psychotherapie in Ulm. Kontaktdaten, Geschäftsführung, Aufsichtsbehörden und Berufsrechtliches.",
@@ -71,8 +71,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Impressum = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div>
             <div className="mx-auto mt-10 w-screen max-w-6xl px-4 pt-2 md:mt-5">
                 <div className="mb-14 max-w-xl">
@@ -84,6 +88,7 @@ const Impressum = () => {
                 <SectionComponentSwitch gridSectionsData={gridSectionsData} />
             </div>
         </div>
+        </>
     );
 };
 

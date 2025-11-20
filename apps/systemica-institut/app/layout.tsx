@@ -6,13 +6,18 @@ import Script from "next/script";
 import { PlausibleAnalyticsProvider } from "@repo/analytics-plausible";
 import { metroFont } from "@utils/fonts";
 import CustomLayout from "@components/CustomLayout";
+import { createLayoutMetadata } from "@repo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 
-export const metadata: Metadata = {
-    title: "Systemica institut",
-    description: "Systemica institut",
-};
+export const metadata: Metadata = createLayoutMetadata({
+    siteName: seoConfig.siteName,
+    description: seoConfig.defaultDescription,
+    url: seoConfig.siteUrl,
+    locale: seoConfig.openGraph.locale,
+    type: "website",
+});
 
 export default function RootLayout({
     children,

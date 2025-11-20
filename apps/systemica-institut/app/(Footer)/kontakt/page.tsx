@@ -1,12 +1,12 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import MainSection from "@/components/custom/MainSection";
 import { heroSection } from "./data";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Kontakt | Systemica Institut - Nehmen Sie mit uns Kontakt auf",
     description:
         "Kontaktieren Sie das Systemica Institut für Fragen zu Psychotherapie Ausbildung, Weiterbildung und Approbation. Kontaktformular und direkte Kontaktdaten.",
@@ -55,8 +55,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Kontakt = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <MainSection section={heroSection} wide={2} index={0} hasCta={false} customClasses="py-10 md:pb-20" />
 
@@ -66,6 +70,7 @@ const Kontakt = () => {
                 sendBtnText="Nachricht absenden"
             />
         </div>
+        </>
     );
 };
 

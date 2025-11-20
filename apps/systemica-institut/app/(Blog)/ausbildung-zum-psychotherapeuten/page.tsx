@@ -1,11 +1,11 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Ausbildung zum Psychotherapeuten - Erwachsene & Kinder/Jugendliche | Systemica Institut",
     description:
         "Wer in Deutschland die Ausbildung zum Psychotherapeuten absolvieren möchte, muss ein psychologisches oder pädagogisches Studium haben. Erfahren Sie alles über die Ausbildung für Erwachsene und Kinder/Jugendliche.",
@@ -81,13 +81,19 @@ export const metadata: Metadata = createMetadata({
         },
     ],
 });
+
+export const metadata = seoData.metadata;
+
 const AusbildungZumPsychotherapeuten = () => {
     return (
-        <div className="bg-[#fff] md:[&_p]:text-lg">
-            <MenuCTA />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff] md:[&_p]:text-lg">
+                <MenuCTA />
 
-            <BlogTemplate blog={blog} />
-        </div>
+                <BlogTemplate blog={blog} />
+            </div>
+        </>
     );
 };
 

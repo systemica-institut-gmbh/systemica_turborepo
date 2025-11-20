@@ -1,10 +1,10 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Psychotherapeuten - Ausbildung, Gehalt und Voraussetzungen | Systemica Institut",
     description:
         "Wenn Sie in Deutschland Psychotherapeut werden möchten, stehen Ihnen hierfür verschiedene Möglichkeiten für die Psychotherapeuten Ausbildung zur Verfügung. Erfahren Sie alles über Voraussetzungen, Gehalt und Ausbildungswege.",
@@ -88,12 +88,18 @@ export const metadata: Metadata = createMetadata({
         },
     ],
 });
+
+export const metadata = seoData.metadata;
+
 const Psychotherapeuten = () => {
     return (
-        <div className="bg-[#fff] md:[&_p]:text-lg">
-            <MenuCTA />
-            <BlogTemplate blog={blog} />
-        </div>
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff] md:[&_p]:text-lg">
+                <MenuCTA />
+                <BlogTemplate blog={blog} />
+            </div>
+        </>
     );
 };
 

@@ -1,10 +1,10 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Tiefenpsychologie - Unbewusste Konfliktdynamik & Therapie | Systemica Institut",
     description:
         "Tiefenpsychologie fokussiert auf unbewusste Konfliktdynamik und frühe Bindungserfahrungen. Erfahren Sie alles über tiefenpsychologische Methoden, Menschenbild und den Unterschied zur Verhaltenstherapie.",
@@ -91,13 +91,18 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Tiefenpsychologie = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff] md:[&_p]:text-lg">
             <MenuCTA />
 
             <BlogTemplate blog={blog} />
         </div>
+        </>
     );
 };
 

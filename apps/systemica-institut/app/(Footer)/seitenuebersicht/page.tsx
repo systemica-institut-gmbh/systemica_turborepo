@@ -1,12 +1,12 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import Heading from "@/components/custom/Heading";
 import { siteLinks, blogs } from "./data";
 import LinkGroup from "./LinkGroup";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Seitenübersicht | Systemica Institut - Alle Inhalte im Überblick",
     description:
         "Vollständige Seitenübersicht des Systemica Instituts: Approbation, Fachpsychotherapie, Team, Veranstaltungen, Blog und alle wichtigen Informationen zur Psychotherapie Ausbildung.",
@@ -52,8 +52,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Seitenuebersicht = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="mx-auto max-w-6xl p-4 py-10 md:grid md:gap-10 md:pb-28">
             <Heading text="Systemica Seitenübersicht" size="text-xl" mdSize="md:text-2xl md:leading-5 md:mb-0" />
 
@@ -87,6 +91,7 @@ const Seitenuebersicht = () => {
                 </div>
             </section>
         </div>
+        </>
     );
 };
 

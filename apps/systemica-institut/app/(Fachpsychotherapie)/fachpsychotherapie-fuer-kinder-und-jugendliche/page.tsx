@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import HeaderCarousel from "@/components/header/carousel/HeaderCarousel";
@@ -18,7 +18,7 @@ import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import PagePopup from "./PagePopup";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Fachpsychotherapie für Kinder und Jugendliche | Systemica Institut",
     description:
         "Systemisch-integrative fachpsychotherapeutische Weiterbildung für Kinder und Jugendliche. Geplante Weiterbildung in Voll- und Teilzeit bei Systemica.",
@@ -71,8 +71,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const FachpsychotherapieFuerKinderUndJugendliche = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="grid gap-2 bg-[#fff]">
             <HeaderCarousel cards={carouselCards} />
             <PagePopup />
@@ -107,6 +111,7 @@ const FachpsychotherapieFuerKinderUndJugendliche = () => {
                 />
             </div>
         </div>
+        </>
     );
 };
 

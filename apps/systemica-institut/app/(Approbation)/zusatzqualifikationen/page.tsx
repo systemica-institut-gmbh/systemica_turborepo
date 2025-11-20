@@ -1,5 +1,4 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 
@@ -13,7 +12,7 @@ import pentaRobotDiceImg from "@/public/images/photos/penta-robot-dice-discussio
 import NavLink from "@/components/custom/NavLink";
 import HeaderCarousel from "@/components/header/carousel/HeaderCarousel";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Zusatzqualifikationen Psychotherapie - Systemica Institut",
     description:
         "Erweitern Sie Ihre therapeutischen Kompetenzen mit Zusatzqualifikationen in Hypnose, EMDR, Gruppenpsychotherapie und mehr. Bereits im Grundcurriculum integriert am Systemica Institut.",
@@ -375,9 +374,13 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Zusatzqualifikationen = () => {
     return (
-        <div className="grid gap-2 bg-[#fff]">
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="grid gap-2 bg-[#fff]">
             <HeaderCarousel />
 
             <div>
@@ -483,7 +486,8 @@ const Zusatzqualifikationen = () => {
                     </div>
                 </section>
             </div>
-        </div>
+            </div>
+        </>
     );
 };
 

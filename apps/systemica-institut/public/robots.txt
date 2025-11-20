@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /veranstaltungen/curriculum
+Disallow: /veranstaltungen/seminar
+
+Sitemap: https://systemica-institut.de/sitemap.xml

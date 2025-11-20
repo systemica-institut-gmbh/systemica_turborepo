@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 
@@ -10,7 +10,7 @@ import seminarRoomImg from "@/public/images/photos/seminar-room.png";
 import checkmarkIcon from "@/public/images/icons/checkmark.svg";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Seminarraum Ulm mieten | Tagungsraum Söflingen mit moderner Technik",
     description:
         "Seminarraum Ulm in Söflingen mieten: 95 qm Tagungsraum mit Beamer, WLAN, Küche. Flexible Bestuhlung für 8-24 Personen. Nähe Fluss Blau, kostenfreie Parkplätze. Ab 100€ für 5 Stunden.",
@@ -105,8 +105,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Seminarraum = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <Image src={seminarRoomImg} alt="seminar room with chairs" className="mt-1 md:-mt-3 lg:w-screen" />
 
@@ -213,6 +217,7 @@ const Seminarraum = () => {
                 sendBtnText="Nachricht absenden"
             />
         </div>
+        </>
     );
 };
 

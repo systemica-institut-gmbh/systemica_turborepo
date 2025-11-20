@@ -1,10 +1,10 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Tiefenpsychologisch - Bedeutung & therapeutische Ansätze | Systemica Institut",
     description:
         "Was bedeutet tiefenpsychologisch? Erfahren Sie alles über tiefenpsychologische Arbeitsweisen, Interventionen und die historische Entwicklung von Freud bis heute.",
@@ -92,13 +92,18 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Tiefenpsychologisch = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff] md:[&_p]:text-lg">
             <MenuCTA />
 
             <BlogTemplate blog={blog} />
         </div>
+        </>
     );
 };
 

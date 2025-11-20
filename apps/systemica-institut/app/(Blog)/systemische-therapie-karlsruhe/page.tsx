@@ -1,10 +1,10 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Systemische Therapie Karlsruhe - Aus- & Weiterbildung | Systemica Institut",
     description:
         "Systemische Therapie in Karlsruhe erlernen: Staatlich anerkannte Ausbildung zur Psychologischen Psychotherapie und Kinder- & Jugendlichenpsychotherapie. Systemisch-integrative Weiterbildung mit praktischen Elementen.",
@@ -91,12 +91,17 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const SystemischeTherapieKarlsruhe = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff] md:[&_p]:text-lg">
             <MenuCTA />
             <BlogTemplate blog={blog} />
         </div>
+        </>
     );
 };
 

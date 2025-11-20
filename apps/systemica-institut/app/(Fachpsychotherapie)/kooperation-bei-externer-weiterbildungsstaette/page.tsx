@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import { blueSectionData, gridSectionsData, heroSection, sectionCardData } from "./data";
@@ -9,7 +9,7 @@ import MainBlueSection from "@/components/custom/MainBlueSection";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Kooperation bei externer Weiterbildungsstätte - Systemica Institut",
     description:
         "Kooperation mit Systemica als koordinierendes Weiterbildungsinstitut. Alle Bestandteile der fachpsychotherapeutischen Weiterbildung aus einer Hand.",
@@ -61,8 +61,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const KooperationBeiExternerWeiterbildungsstaette = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <div>
                 <MainSection
@@ -87,6 +91,7 @@ const KooperationBeiExternerWeiterbildungsstaette = () => {
                 submissionEmail={submissionEmailMap.fachpsychotherapie}
             />
         </div>
+        </>
     );
 };
 

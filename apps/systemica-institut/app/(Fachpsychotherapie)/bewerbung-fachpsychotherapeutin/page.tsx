@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 
@@ -9,7 +9,7 @@ import checkmarkIcon from "@/public/images/icons/checkmark.svg";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Bewerbung Fachpsychotherapeut:in - Systemica Institut",
     description:
         "Ihre Bewerbung zur Fachpsychotherapeut:in ist ganzjährig möglich. Systemisch-integrative Weiterbildung mit fairer Vergütung und unterstützendem Team bei Systemica.",
@@ -82,8 +82,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const BewerbungSystemica = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <div>
                 <MainSection
@@ -123,6 +127,7 @@ const BewerbungSystemica = () => {
                 submissionEmail={submissionEmailMap.fachpsychotherapie}
             />
         </div>
+        </>
     );
 };
 

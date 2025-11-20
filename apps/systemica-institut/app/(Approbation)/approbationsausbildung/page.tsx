@@ -1,5 +1,4 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import MainSection from "@/components/custom/MainSection";
@@ -7,7 +6,7 @@ import HeaderCarousel from "@/components/header/carousel/HeaderCarousel";
 import { gridSectionsData, heroSection, heroSubSection } from "./data";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Approbationsausbildung in Systemisch-integrativer Therapie",
     description:
         "Systemisch-integrative Ausbildung in Psychologischer Psychotherapie oder Kinder- und Jugendlichentherapie am Systemica Institut. PiA-faire Ausbildung in Ulm, Stuttgart und Karlsruhe in Voll- oder Teilzeit.",
@@ -224,9 +223,13 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Approbationsausbildung = () => {
     return (
-        <div className="grid gap-2 bg-[#fff]">
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="grid gap-2 bg-[#fff]">
             <HeaderCarousel />
 
             <div>
@@ -252,7 +255,8 @@ const Approbationsausbildung = () => {
             </div>
 
             <SectionComponentSwitch gridSectionsData={gridSectionsData} />
-        </div>
+            </div>
+        </>
     );
 };
 

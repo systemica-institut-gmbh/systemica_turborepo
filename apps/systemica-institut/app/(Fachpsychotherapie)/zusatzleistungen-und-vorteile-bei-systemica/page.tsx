@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 
@@ -9,7 +9,7 @@ import systemicaTrioImg from "@/public/images/people/systemica-trio.png";
 import Heading from "@/components/custom/Heading";
 import NavLink from "@/components/custom/NavLink";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Zusatzleistungen und Vorteile bei Systemica - Weiterbildung mit Extras",
     description:
         "Systemica bietet zahlreiche psychotherapeutisch relevante Zusatzqualifikationen, Bonis und Extras. Blockwoche, AIR-Programm, digitale Prozesse und mehr.",
@@ -95,8 +95,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const ZusatzleistungenUndVorteileBeiSystemica = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <div>
                 <MainSection
@@ -167,6 +171,7 @@ const ZusatzleistungenUndVorteileBeiSystemica = () => {
                 </div>
             </section>
         </div>
+        </>
     );
 };
 

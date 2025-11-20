@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +9,7 @@ import singleMirrorLadyImg from "@/public/images/photos/single-mirror-lady.png";
 import MenuCTA from "@/components/header/menuCta";
 import { formatDate } from "@/utils/lib";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Aktuelles von Systemica | News & Blog zu Psychotherapie Ausbildung",
     description:
         "Alle Neuigkeiten von Systemica Institut: Aktuelle Entwicklungen in der Psychotherapie Ausbildung, systemischen Therapie, Fachpsychotherapie und Weiterbildung. Blog mit Fachartikeln und News.",
@@ -56,8 +56,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Aktuelles = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <MenuCTA />
 
@@ -99,6 +103,7 @@ const Aktuelles = () => {
                 ))}
             </section>
         </div>
+        </>
     );
 };
 
