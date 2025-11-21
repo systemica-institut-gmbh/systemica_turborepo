@@ -1,11 +1,8 @@
 import { NextResponse } from "next/server";
-import { buildPlausibleRuntimeConfig, serializeRuntimeConfig } from "@repo/analytics-plausible";
+import { buildPlausibleRuntimeConfig, serializeRuntimeConfig } from "@repo/analytics-plausible/server";
 
 export function GET() {
-    const runtimeConfig = {
-        ...buildPlausibleRuntimeConfig(),
-        API_HOST: process.env.NEXT_PUBLIC_API_HOST || "",
-    };
+    const runtimeConfig = { ...buildPlausibleRuntimeConfig() };
 
     return new NextResponse(serializeRuntimeConfig(runtimeConfig), {
         headers: {

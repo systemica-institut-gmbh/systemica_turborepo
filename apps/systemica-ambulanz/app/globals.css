@@ -8,8 +8,13 @@
 /* Swiper CSS (for slider components) */
 @import url('/systemica-components/swiper.css');
 
+/* ===== IONIC FRAMEWORK ===== */
+/* Ionic Core CSS (required for Ionic components) */
+@import url('/systemica-components/ionic-core.css');
+@import url('/systemica-components/ionic-utils.css');
+
 /* ===== DESIGN SYSTEM ===== */
-/* Systemica Global CSS (includes Ionic core + design system variables + base styles) */
+/* Systemica Global CSS (includes design system variables + base styles) */
 @import url('/systemica-components/global/global.css');
 
 /* Systemica Components CSS (web component styles) */

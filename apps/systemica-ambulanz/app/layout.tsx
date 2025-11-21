@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 
-import { PlausibleAnalyticsProvider } from "@repo/analytics-plausible";
+import { AnalyticsProvider } from "@components/providers/AnalyticsProvider";
 import { metroFont } from "@/utils/fonts";
 import CustomLayout from "@/components/CustomLayout";
 
@@ -41,9 +41,9 @@ export default function RootLayout({
                 className={`min-h-screen bg-[#fff] text-[#6f7680] ${inter.className} ${inter.variable} ${metroFont.variable}`}
                 suppressHydrationWarning={true}
             >
-                <PlausibleAnalyticsProvider>
+                <AnalyticsProvider>
                     <CustomLayout>{children}</CustomLayout>
-                </PlausibleAnalyticsProvider>
+                </AnalyticsProvider>
             </body>
         </html>
     );
