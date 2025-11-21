@@ -30,8 +30,10 @@ FROM deps AS builder
 WORKDIR /app/packages/analytics/plausible
 RUN pnpm run build
 
-WORKDIR /app/packages/systemica-components
+WORKDIR /app/packages/seo
+RUN pnpm run build
 
+WORKDIR /app/packages/systemica-components
 RUN pnpm run build
 
 # Copy app source and build
@@ -54,7 +56,7 @@ COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/
 
 # Copy app configuration and install production dependencies
 COPY --from=deps /app/apps/systemica-ambulanz/package.json ./apps/systemica-ambulanz/
-RUN pnpm install --prod --filter systemica-ambulanz
+RUN pnpm install --prod --filter systemica-ambulanz --ignore-scripts
 
 # Copy built app artifacts
 COPY --from=builder /app/apps/systemica-ambulanz/.next ./apps/systemica-ambulanz/.next/
