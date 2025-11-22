@@ -48,7 +48,8 @@
   },
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "packages/analytics/*"
   ],
   "dependencies": {
     "@changesets/cli": "^2.27.7",
