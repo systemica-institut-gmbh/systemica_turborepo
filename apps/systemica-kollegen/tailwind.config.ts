@@ -9,4 +9,12 @@ module.exports = {
         "../../packages/ui-shadcn/src/**/*.{js,ts,jsx,tsx,mdx}",
         "../../packages/ui-shadcnblocks/src/components/**/*.{js,ts,jsx,tsx,mdx}",
     ],
+    theme: {
+        extend: {
+            fontFamily: {
+                playfair: ["var(--font-playfair)"],
+                poppins: ["var(--font-poppins)"],
+            },
+        },
+    },
 };

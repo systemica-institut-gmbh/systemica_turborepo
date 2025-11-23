@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Marcellus, Poppins } from "next/font/google";
+import { Inter, Marcellus, Poppins, Playfair_Display } from "next/font/google";
 
 import { cn } from "@repo/utils";
 
@@ -30,7 +30,15 @@ const marcellus = Marcellus({
 const poppins = Poppins({
     subsets: ["latin"],
     variable: "--font-poppins",
-    weight: ["400"],
+    weight: ["300", "400"],
+    display: "swap",
+    preload: true,
+});
+
+const playfairDisplay = Playfair_Display({
+    subsets: ["latin"],
+    variable: "--font-playfair",
+    weight: ["400", "500", "600", "700"],
     display: "swap",
     preload: true,
 });
@@ -53,6 +61,7 @@ export default function RootLayout({
                     inter.variable,
                     marcellus.variable,
                     poppins.variable,
+                    playfairDisplay.variable,
                     "font-sans font-normal"
                 )}
                 suppressHydrationWarning
