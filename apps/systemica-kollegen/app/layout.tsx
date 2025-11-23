@@ -4,6 +4,7 @@ import { Inter, Marcellus, Poppins, Playfair_Display } from "next/font/google";
 import { cn } from "@repo/utils";
 
 import { Header } from "@/components/header";
+import { Footer } from "@/components/Footer";
 import { navigationLinks } from "@/config/nav";
 import { Logo } from "@/components/logo";
 import { Logo2 } from "@/components/logo2";
@@ -70,6 +71,7 @@ export default function RootLayout({
                 <div className={"container pt-20"}>
                     {children}
                 </div>
+                <Footer />
             </body>
         </html>
     );
