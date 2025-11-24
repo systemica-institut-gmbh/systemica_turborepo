@@ -14,13 +14,13 @@ interface SendEmailParams {
     bcc?: string | string[];
     cc?: string | string[];
     replyTo?: string | string[];
+    from?: string | { name: string; address: string } | undefined;
 }
 
-const sendEmail = async ({ email, subject, emailTemplate, attachments, bcc, cc, replyTo }: SendEmailParams) => {
+const sendEmail = async ({ email, subject, emailTemplate, attachments, bcc, cc, replyTo, from }: SendEmailParams) => {
     // Create transporter and render email template using predefined system
     const transporter = createTransporter();
     const emailHtml = await renderEmailTemplateProcessor(emailTemplate);
-
     // Send email with PDF attachment
     await sendEmailProcessor(transporter, {
         to: email,
@@ -30,6 +30,7 @@ const sendEmail = async ({ email, subject, emailTemplate, attachments, bcc, cc, 
         bcc: bcc,
         cc: cc,
         replyTo: replyTo,
+        from,
     });
 };
 

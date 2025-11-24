@@ -44,7 +44,6 @@ services:
     env_file:
       - apps/dia/backend/.env.development # Mirrors K8s ConfigMap structure
     environment:
-      - NODE_ENV=development # Must set explicitly (not in .env file)
       - PORT=4001
 
   sv-backend:

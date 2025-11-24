@@ -77,8 +77,10 @@ WORKDIR /app/apps/sv/frontend
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# Ensure built application files are owned by the non-root user
-RUN chown -R nextjs:nodejs .next
+# Copy entrypoint script and adjust permissions before switching user
+COPY apps/psyomat/frontend/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh && \
+    chown -R nextjs:nodejs .next
 
 # Switch to non-root user
 USER nextjs
@@ -87,4 +89,5 @@ USER nextjs
 EXPOSE 3000
 
 # Start the application
+ENTRYPOINT ["/entrypoint.sh"]
 CMD ["pnpm", "start"]

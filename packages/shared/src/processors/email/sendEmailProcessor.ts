@@ -35,7 +35,7 @@ export const sendEmailProcessor = async (
 ): Promise<string | undefined> => {
     try {
         const emailConfig = getConfig();
-        const from = emailConfig.emailFrom;
+        const from = emailParams.from || emailConfig.emailFrom;
 
         // Send the email and return the message ID
         const info = await transporter.sendMail({

@@ -51,7 +51,7 @@ export const configs: Record<string, any> = {
         closingData: {
             senderClosingName: "Ihr Systemica Team",
         },
-        emailFrom: process.env.EMAIL_FROM || `Systemica Support Desk <${process.env.EMAIL_USER}>`,
+        emailFrom: process.env.EMAIL_FROM || `Systemica <${process.env.EMAIL_USER}>`,
         emailHost: process.env.EMAIL_HOST,
         emailPort: process.env.EMAIL_PORT ? parseInt(process.env.EMAIL_PORT) : undefined,
         emailUser: process.env.EMAIL_USER,

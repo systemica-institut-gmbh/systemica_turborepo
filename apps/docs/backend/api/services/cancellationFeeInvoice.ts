@@ -12,10 +12,7 @@ import {
 } from "../../utils/epcQr";
 
 interface FormData {
-    salutation?: string;
     title?: string;
-    firstName?: string;
-    lastName?: string;
     streetAndHouseNumber?: string;
     postalCode?: string;
     city?: string;
@@ -173,7 +170,7 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
         // Send email if email address is provided and not a test
         const email = data?.emailAddress;
         if (!data?.isTest) {
-            const recipientName = `${data.salutation || ""} ${data.firstName || ""} ${data.lastName || ""}`.trim();
+            const recipientName = `${data.therapistFirstName || ""} ${data.therapistLastName || ""}`.trim();
             const subject = `Ausfallhonorarrechnung ${invoiceNumber} vom ${cancellationTreatmentDate}`;
 
             // Prepare template data for predefined email processor
@@ -204,12 +201,22 @@ export const cancellationFeeInvoice = async (data: FormData): Promise<object> =>
                 bcc.push(email);
             }
 
+            const isRotter = data?.biller === "RotterKollegen";
+
+            const from = isRotter
+                ? {
+                      name: "Rotter & Kolleg:innen",
+                      address: process.env.EMAIL_USER as string,
+                  }
+                : "";
+
             await sendEmail({
                 email: data.email,
                 subject,
                 emailTemplate,
                 attachments,
-                bcc: bcc,
+                bcc,
+                from,
             });
         }
 

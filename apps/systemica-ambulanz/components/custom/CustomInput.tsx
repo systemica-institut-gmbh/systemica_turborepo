@@ -10,7 +10,7 @@ const CustomInput = ({
     onChange: (e: React.ChangeEvent<any>) => void;
     isError: boolean;
 }) => {
-    const salutations = ["", "Anrede", "Herr", "Frau", "Divers"];
+    const salutations = ["", "Herr", "Frau", "Divers"];
 
     const commonClasses = "text-lg w-full";
     const allClassNames = `${commonClasses} ${input.classNames}`;
