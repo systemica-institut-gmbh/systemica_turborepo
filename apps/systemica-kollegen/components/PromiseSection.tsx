@@ -42,7 +42,7 @@ function PromiseSection() {
                         className="font-poppins mb-6 text-[16px] font-light uppercase leading-[16px]"
                         style={{ color: "rgb(225, 113, 65)", letterSpacing: "0.3em" }}
                     >
-                        Unser Versprechen
+                        Unser Versprechen an sie
                     </p>
                     <h2
                         className="font-playfair font-medium"
