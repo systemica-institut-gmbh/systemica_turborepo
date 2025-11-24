@@ -9,11 +9,7 @@ export interface StepData {
 }
 
 export interface UserData {
-    email: string;
-    password: string;
     patientCode: string;
-    passwordAcknowledged: boolean;
-    privacyConsent: boolean;
 }
 
 export interface RequestBody {
@@ -47,7 +43,6 @@ export interface ExtractedValue {
     intensity: number;
     lifespan: number;
 }
-
 
 export interface Step1ArrayItem {
     value: string;

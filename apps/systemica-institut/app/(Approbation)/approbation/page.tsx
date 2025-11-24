@@ -1,11 +1,10 @@
 import React from "react";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import MainSection from "@/components/custom/MainSection";
 import { homeWhiteSections, homeShadedSections } from "./data";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Approbationsausbildung - Systemische Psychotherapie Ausbildung",
     description:
         "Systemisch-integrative Approbationsausbildung in Psychologischer Psychotherapie und Kinder- und Jugendlichentherapie am Systemica Institut. DGSF-anerkannte Ausbildung mit hoher Qualität.",
@@ -125,35 +124,40 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Approbation = () => {
     return (
-        <div className="bg-[#fff]">
-            <div>
-                {homeWhiteSections.map((section, index) => (
-                    <MainSection
-                        key={index}
-                        section={section}
-                        wide={2}
-                        index={index}
-                        customClasses={`${
-                            index !== 0 ? "pt-12 md:pt-5" : ""
-                        } mb-2 [&_h1]:text-[1.65rem] [&_h2]:text-[1.65rem] md:[&_h1]:text-[2.8rem] md:[&_h2]:text-[2.8rem]`}
-                    />
-                ))}
-            </div>
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff]">
+                <div>
+                    {homeWhiteSections.map((section, index) => (
+                        <MainSection
+                            key={index}
+                            section={section}
+                            wide={2}
+                            index={index}
+                            customClasses={`${
+                                index !== 0 ? "pt-12 md:pt-5" : ""
+                            } mb-2 [&_h1]:text-[1.65rem] [&_h2]:text-[1.65rem] md:[&_h1]:text-[2.8rem] md:[&_h2]:text-[2.8rem]`}
+                        />
+                    ))}
+                </div>
 
-            <div className="mt-0 grid gap-2 bg-[#fff] md:grid-cols-2 md:[&_.image-div]:max-w-lg">
-                {homeShadedSections.map((section, index) => (
-                    <MainSection
-                        key={index}
-                        section={section}
-                        index={index}
-                        hasCta={false}
-                        customClasses="mb-2 pt-12 md:pt-5 [&_h2]:text-[1.65rem] md:[&_h2]:text-[2.8rem]"
-                    />
-                ))}
+                <div className="mt-0 grid gap-2 bg-[#fff] md:grid-cols-2 md:[&_.image-div]:max-w-lg">
+                    {homeShadedSections.map((section, index) => (
+                        <MainSection
+                            key={index}
+                            section={section}
+                            index={index}
+                            hasCta={false}
+                            customClasses="mb-2 pt-12 md:pt-5 [&_h2]:text-[1.65rem] md:[&_h2]:text-[2.8rem]"
+                        />
+                    ))}
+                </div>
             </div>
-        </div>
+        </>
     );
 };
 

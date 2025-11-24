@@ -87,7 +87,6 @@ superviseeSchema.on("index", async function (error) {
             for (const index of indexes) {
                 if (index.name && typeof index.name === "string" && index.name !== "_id_") {
                     await collection.dropIndex(index.name);
-                    console.log(`Dropped index: ${index.name}`);
                 }
             }
         } catch (err) {

@@ -1,10 +1,10 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Psychotherapieausbildung Reformiert - Neues Psychotherapeutengesetz | Systemica Institut",
     description:
         "Am 26.09.2019 hat der Bundestag die Reform des Psychotherapeut:innengesetzes verabschiedet. Erfahren Sie alles über die Reform der Psychotherapieausbildung und was sich ändert.",
@@ -91,13 +91,19 @@ export const metadata: Metadata = createMetadata({
         },
     ],
 });
+
+export const metadata = seoData.metadata;
+
 const PsychotherapieausbildungReformiert = () => {
     return (
-        <div className="bg-[#fff] md:[&_p]:text-lg">
-            <MenuCTA />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff] md:[&_p]:text-lg">
+                <MenuCTA />
 
-            <BlogTemplate blog={blog} />
-        </div>
+                <BlogTemplate blog={blog} />
+            </div>
+        </>
     );
 };
 

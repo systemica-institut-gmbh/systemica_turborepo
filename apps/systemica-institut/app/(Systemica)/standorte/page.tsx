@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Link from "next/link";
 
@@ -9,7 +9,7 @@ import Heading from "@/components/custom/Heading";
 import SectionFooter from "@/components/custom/SectionFooter";
 import sabinaHaaseImg from "@/public/images/people/sabina-haase-bigger.png";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Standorte Ulm, Stuttgart, Karlsruhe - Systemica Institut",
     description:
         "Systemica Institut mit Standorten in Ulm, Stuttgart und Karlsruhe. Gute Erreichbarkeit mit öffentlichen Verkehrsmitteln. Zentrale Kontaktdaten und Adressen.",
@@ -68,8 +68,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Standorte = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <div className="md:[&_.image-div]:max-w-4xl">
                 <MainSection
@@ -125,6 +129,7 @@ const Standorte = () => {
                 imageAltText="SabinaHaase portrait"
             />
         </div>
+        </>
     );
 };
 

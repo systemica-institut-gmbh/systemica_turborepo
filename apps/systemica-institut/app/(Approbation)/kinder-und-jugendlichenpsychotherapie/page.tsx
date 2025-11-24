@@ -1,5 +1,4 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import MainSection from "@/components/custom/MainSection";
@@ -10,7 +9,7 @@ import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import { formInputGroups, sectionCardData } from "../formData";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Kinder- und Jugendlichenpsychotherapie Ausbildung - Systemica Institut",
     description:
         "Systemisch-integrative Ausbildung in Kinder- und Jugendlichenpsychotherapie am Systemica Institut. Approbation in 3-5 Jahren in Ulm, Stuttgart oder Karlsruhe. Zusatzqualifikationen inklusive.",
@@ -348,9 +347,13 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const KinderUndJugendlichenpsychotherapie = () => {
     return (
-        <div className="grid gap-2 bg-[#fff]">
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="grid gap-2 bg-[#fff]">
             <HeaderCarousel />
 
             <div>
@@ -373,7 +376,8 @@ const KinderUndJugendlichenpsychotherapie = () => {
                     submissionEmail={submissionEmailMap.approbation}
                 />
             </div>
-        </div>
+            </div>
+        </>
     );
 };
 

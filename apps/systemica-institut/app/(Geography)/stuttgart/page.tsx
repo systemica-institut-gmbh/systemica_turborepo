@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,7 +13,7 @@ import systemicaStuttgartImg from "@/public/images/photos/systemica-stuttgart.jp
 import SectionFooter from "@/components/custom/SectionFooter";
 import sabinaHaaseImg from "@/public/images/people/sabina-haase-bigger.png";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Systemica Institut Stuttgart | Psychotherapie Ausbildung Bad Cannstatt",
     description:
         "Systemica Institut Stuttgart in der Martin-Luther-Straße 22: Systemisch-integrative Psychotherapie Ausbildung im Jahrhunderthaus Bad Cannstatt, moderne Ausstattung mit interaktivem Monitor, nahe Kurpark.",
@@ -64,8 +64,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Stuttgart = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <MenuCTA content={2} />
 
@@ -93,6 +97,7 @@ const Stuttgart = () => {
                 imageAltText="Sabina Haase portrait"
             />
         </div>
+        </>
     );
 };
 

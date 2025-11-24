@@ -1,12 +1,12 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import Heading from "@/components/custom/Heading";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 import { gridSectionsData } from "./data";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Datenschutzerklärung | Systemica Institut - DSGVO konform",
     description:
         "Datenschutzerklärung der Systemica Institut GmbH. Umgang mit personenbezogenen Daten bei psychotherapeutischer Aus- und Weiterbildung, SysApp, Docs und Meta Plattformen.",
@@ -58,8 +58,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Datenschutz = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div>
             <div className="mx-auto mt-10 w-screen max-w-6xl px-4 pt-2 md:mt-5">
                 <div className="mb-14 max-w-xl">
@@ -71,6 +75,7 @@ const Datenschutz = () => {
                 <SectionComponentSwitch gridSectionsData={gridSectionsData} />
             </div>
         </div>
+        </>
     );
 };
 

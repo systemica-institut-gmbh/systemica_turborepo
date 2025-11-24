@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 
@@ -10,7 +10,7 @@ import { formInputGroups, heroSectionData } from "./data";
 import MenuCTA from "@/components/header/menuCta";
 import ContactForm from "@/components/custom/ContactForm";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Team - Systemica Institut für systemische Therapie",
     description:
         "Lernen Sie unser Team kennen: Wir stellen uns vor. Systemica steht für eine offene und praxisbezogene Lehre, die an Ihre Kompetenzen anknüpft und diese erweitert und verstärkt. Erfahrene Dozenten, Supervisoren und wissenschaftlicher Beirat.",
@@ -119,8 +119,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Team = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="grid gap-2 bg-[#fff]">
             <MenuCTA />
             <section className={`-mt-10 bg-[#f8f9fa] px-4 py-8 pb-0`}>
@@ -155,6 +159,7 @@ const Team = () => {
                 </div>
             </div>
         </div>
+        </>
     );
 };
 

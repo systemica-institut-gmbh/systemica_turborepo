@@ -1,10 +1,9 @@
 import MainSection from "@/components/custom/MainSection";
 import { homeShadedSection, homeWhiteSections } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: seoConfig.defaultTitle,
     description: seoConfig.defaultDescription,
     canonical: seoConfig.siteUrl,
@@ -114,11 +113,15 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 export default function Home() {
     return (
-        <div className="bg-[#fff]">
-            <div>
-                {homeWhiteSections.map((section, index) => (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff]">
+                <div>
+                    {homeWhiteSections.map((section, index) => (
                     <MainSection
                         key={index}
                         section={section}
@@ -140,6 +143,7 @@ export default function Home() {
                     />
                 ))}
             </div>
-        </div>
+            </div>
+        </>
     );
 }

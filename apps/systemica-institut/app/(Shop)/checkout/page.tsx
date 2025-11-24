@@ -1,8 +1,8 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Curriculum Checkout - Systemica Institut",
     description:
         "Checkout für Systemica Institut Curricula und Ausbildungsmaterialien. Sichere Abwicklung Ihrer Bestellung für systemische Therapie Ausbildungsunterlagen.",
@@ -54,12 +54,17 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Curriculum = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="grid gap-2 bg-[#fff] pb-12">
             {/* @ts-ignore */}
             <systemica-checkout />
         </div>
+        </>
     );
 };
 

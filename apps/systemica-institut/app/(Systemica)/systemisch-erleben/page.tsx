@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import MainSection from "@/components/custom/MainSection";
@@ -13,7 +13,7 @@ import SectionFooter from "@/components/custom/SectionFooter";
 import CarouselCustomCard from "@/components/custom/carousel/CarouselCustomCard";
 import Link from "next/link";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Systemisch Erleben - Videobeiträge und Einblicke | Systemica Institut",
     description:
         "Videobeiträge geben Einblicke in unsere systemische Denk- und Arbeitsweise. Infoveranstaltungen, Fachvorträge und Praktikumsmöglichkeiten am Systemica Institut.",
@@ -44,8 +44,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const SystemischErleben = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="grid gap-2 bg-[#fff]">
             <div>
                 <MainSection
@@ -134,6 +138,7 @@ const SystemischErleben = () => {
                 <SectionFooter />
             </div>
         </div>
+        </>
     );
 };
 

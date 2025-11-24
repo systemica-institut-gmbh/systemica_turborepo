@@ -103,6 +103,10 @@ RUN mkdir -p /app/node_modules/@package && \
     mkdir -p /app/node_modules/@repo && \
     ln -sf /app/packages/shared /app/node_modules/@repo/shared
 
+# Create public/pdfs directories for file uploads and processing
+RUN mkdir -p /app/apps/docs/backend/dist/public/pdfs/uploads && \
+    mkdir -p /app/apps/docs/backend/dist/public/pdfs/temp
+
 # Create non-root user for security
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 --home /app backend && \

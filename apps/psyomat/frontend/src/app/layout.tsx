@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
-import { CookiesConsent } from "../contants/contants";
-import CookieConsent from "@components/cookieConsent/cookieConsent";
+import { PlausibleAnalyticsProvider } from "@repo/analytics-plausible";
 
 // Configure Inter font from Google Fonts
 const inter = Inter({
@@ -31,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     return (
         <html lang="de" suppressHydrationWarning className={`${inter.variable} ${interTight.variable}`}>
             <head>
+                <Script src="/env" strategy="beforeInteractive" />
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
                 <link
@@ -39,9 +40,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 />
             </head>
             <body className={`${inter.className} ${interTight.className}`}>
-                {children}
-                <Toaster position="top-right" />
-                {(CookiesConsent as number) === 1 && <CookieConsent />}
+                <PlausibleAnalyticsProvider>
+                    {children}
+                    <Toaster position="top-right" />
+                </PlausibleAnalyticsProvider>
             </body>
         </html>
     );

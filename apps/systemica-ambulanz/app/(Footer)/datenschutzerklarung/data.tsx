@@ -428,95 +428,58 @@ export const gridSectionsData: (SectionParagraphType | SectionCardType | Section
     },
     {
         type: "paragraph",
-        title: "Google Analytics",
+        title: "Plausible Analytics",
         size: "md:text-lg",
         paragraphs: [
             <>
-                Unsere Plattform kann auch Cookies von Google Analytics nutzen. Google Analytics ist ein Angebot von
-                Google Ireland Limited, Google Building Gordon House, 4 Barrow St, Grand Canal Dock, Dublin 4, D04 V4X7,
-                Irland.
+                Wir nutzen Plausible Analytics, einen datenschutzfreundlichen Webanalysedienst mit Sitz in der
+                Europäischen Union.
             </>,
             <>
-                Die Google Analytics verwendeten Cookies sowie die durch diese erzeugten Informationen über Ihre
-                Benutzung unserer Webangebote werden in der Regel an einen Server von Google in den USA übertragen und
-                dort gespeichert.
+                Plausible arbeitet vollständig ohne Cookies, speichert keine IP-Adressen dauerhaft und erstellt keine
+                Nutzerprofile.
             </>,
-            <>Die Daten bleiben in der Regel längstens für 2 Jahre seit Ihrem letzten Besuch gespeichert.</>,
             <>
-                Die Speicherung von Cookies von Google Analytics erfolgt auf Grundlage von Artikel 6 Artikel 1 f) DSGVO,
-                da wir ein berechtigtes Interesse an der Analyse Ihres Verhaltens auf unseren Webangeboten haben, um
-                diese zu optimieren.
+                Rechtsgrundlage der Datenverarbeitung ist Artikel 6 Absatz 1 f) DSGVO. Unser berechtigtes Interesse
+                liegt in der anonymen Reichweitenmessung zur bedarfsgerechten Gestaltung unseres Angebots.
             </>,
         ],
     },
     {
         type: "paragraph",
-        title: "IP Anonymisierung",
+        title: "Verarbeitete Daten bei Plausible",
         size: "md:text-lg underline",
         paragraphs: [
             <>
-                Auf unseren Webangeboten verwenden wir die Funktion IP Anonymisierung. Dadurch wird Ihre IP-Adresse von
-                Google innerhalb von Mitgliedstaaten der Europäischen Union oder in anderen Vertragsstaaten des
-                Abkommens über den Europäischen Wirtschaftsraum vor der Übermittlung in die USA gekürzt. Nur in
-                Ausnahmefällen wird die volle IP-Adresse an einen Server von Google in den USA übertragen und dort
-                gekürzt. In unserem Auftrag wird Google diese Informationen benutzen, um Ihre Nutzung unserer
-                Webangebote auszuwerten, beispielsweise um Reports über die Websiteaktivitäten zusammenzustellen und um
-                weitere mit der Websitenutzung und der Internetnutzung verbundene Dienstleistungen gegenüber uns zu
-                erbringen. Die im Rahmen von Google Analytics von Ihrem Browser übermittelte IP-Adresse wird nicht mit
-                anderen Daten von Google zusammengeführt.
+                Plausible verarbeitet ausschließlich aggregierte Nutzungsdaten wie Seitenaufrufe, Referrer, Länder,
+                Geräte- und Browsertypen.
+            </>,
+            <>
+                Die Daten werden nicht mit anderen Informationen kombiniert und lassen keinen Rückschluss auf einzelne
+                Personen zu. Alle Rohdaten werden nach 24 Stunden gelöscht.
             </>,
         ],
     },
     {
         type: "paragraph",
-        title: "Browser Plugin",
+        title: "Opt-out und Do-Not-Track",
         size: "md:text-lg underline",
         paragraphs: [
             <>
-                Sie können die Speicherung der Cookies durch eine entsprechende Einstellung Ihrer Browser-Software
-                verhindern; wir weisen Sie jedoch darauf hin, dass Sie in diesem Fall gegebenenfalls nicht sämtliche
-                Funktionen unserer Webangebote vollumfänglich nutzen können. Sie können darüber hinaus die Erfassung der
-                durch den Cookie erzeugten und auf Ihre Nutzung unserer Webangebote bezogenen Daten (inkl. Ihrer
-                IP-Adresse) an Google sowie die Verarbeitung dieser Daten durch Google verhindern, indem Sie das unter
-                dem folgenden Link verfügbare Browser-Plugin herunterladen und installieren:{" "}
-                <Link href={"https://tools.google.com/dlpage/gaoptout?hl=de"}>
-                    https://tools.google.com/dlpage/gaoptout?hl=de
-                </Link>
-                .
+                Wenn Sie in Ihrem Browser die Funktion „Do Not Track“ aktivieren, wird Ihr Besuch von Plausible nicht
+                erfasst.
             </>,
-        ],
-    },
-    {
-        type: "paragraph",
-        title: "Demografische Merkmale bei Google Analytics",
-        size: "md:text-lg underline",
-        paragraphs: [
             <>
-                Unsere Webangebote nutzen die “demografische Merkmale”-Funktion von Google Analytics. Dadurch können
-                Berichte erstellt werden, die Aussagen zu Alter, Geschlecht und Interessen der Seitenbesucher enthalten.
-                Diese Daten stammen aus interessenbezogener Werbung von Google sowie aus Besucherdaten von
-                Drittanbietern. Diese Daten können keiner bestimmten Person zugeordnet werden. Sie können diese Funktion
-                jederzeit über die Anzeigeneinstellungen in Ihrem Google-Konto deaktivieren oder die Erfassung Ihrer
-                Daten durch Google Analytics wie im Punkt “Widerspruch gegen Datenerfassung” dargestellt generell
-                untersagen.
+                Darüber hinaus können Sie uns jederzeit kontaktieren, wenn Sie Fragen zur Verarbeitung der
+                anonymisierten Nutzungsdaten haben.
             </>,
         ],
     },
     {
         type: "paragraph",
-        title: "Google Tag Manager",
+        title: "Keine Nutzung des Google Tag Managers",
         size: "md:text-lg",
-        paragraphs: [
-            <>Unsere Webangebote verwenden den Google Tag Manager.</>,
-            <>
-                Mit dem Google Tag Manager können sogenannte Tags für Websiten über eine Oberfläche verwaltet werden.
-                Der Google Tool Manager implementiert lediglich Tags. In anderen Worten: es werden keine Cookies
-                eingesetzt und es werden keine personenbezogenen Daten erfasst. Der Google Tool Manager löst andere Tags
-                aus, die wiederum gegebenenfalls Daten erfassen. Der Google Tag Manager greift jedoch nicht auf diese
-                Daten zu. Wurde auf Domain- oder Cookie-Ebene eine Deaktivierung vorgenommen, so bleibt sie für alle
-                Tracking-Tags bestehen, insofern diese mit dem Google Tag Manager implementiert werden.
-            </>,
-        ],
+        paragraphs: [<>Wir setzen keinen Google Tag Manager oder vergleichbare Tag-Management-Systeme mehr ein.</>],
     },
     {
         type: "paragraph",

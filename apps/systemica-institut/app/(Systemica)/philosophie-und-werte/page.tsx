@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import MainSection from "@/components/custom/MainSection";
@@ -10,7 +10,7 @@ import Heading from "@/components/custom/Heading";
 import ContactForm from "@/components/custom/ContactForm";
 import CustomCarousel from "@/components/custom/carousel";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Philosophie und Werte - Systemica Institut",
     description:
         "Werte formen Menschen. Bei Systemica richten wir unser Handeln an Kernwerten aus: Offenheit, dialogorientierte Lehre, Diversität, Transparenz und Fairness.",
@@ -38,8 +38,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const PhilosophieUndWerte = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <MainSection section={heroSection} wide={2} index={0} hasCta={false} customClasses="py-10 md:py-16" />
 
@@ -68,6 +72,7 @@ const PhilosophieUndWerte = () => {
                 </div>
             </div>
         </div>
+        </>
     );
 };
 

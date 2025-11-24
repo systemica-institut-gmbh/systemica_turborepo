@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,7 +13,7 @@ import systemicaUlmImg from "@/public/images/photos/systemica-ulm.webp";
 import SectionFooter from "@/components/custom/SectionFooter";
 import sabinaHaaseImg from "@/public/images/people/sabina-haase-bigger.png";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Systemica Institut Ulm | Psychotherapie Ausbildung & Ambulanz - 2 Standorte",
     description:
         "Systemica Institut Ulm mit 2 Standorten: Institut Einsteinstraße 35 (Söflingen) und Ambulanz Münsterplatz 40. Systemisch-integrative Psychotherapie Ausbildung, moderne Technik, kostenfreie Parkplätze.",
@@ -91,8 +91,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const ulm = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <MenuCTA content={2} />
 
@@ -116,6 +120,7 @@ const ulm = () => {
                 imageAltText="Sabina Haase portrait"
             />
         </div>
+        </>
     );
 };
 

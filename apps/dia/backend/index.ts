@@ -16,12 +16,12 @@ if (nodeEnv === "development" || nodeEnv === "test") {
 
 import express from "express";
 import cors, { CorsOptions } from "cors";
-import { apiLimiter, connectToDatabase, notFoundHandler, globalErrorHandler, logger } from "@repo/shared";
+import { apiLimiter, notFoundHandler, globalErrorHandler, logger } from "@repo/shared";
 import router from "./api/routes/index";
 import { initializeSystemicaConfig } from "./config/systemicaConfig";
 
 const app = express();
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 4001;
 
 const allowUrls = process.env.ALLOW_ORIGINS || "[]"; // Ensure allowUrls is always a string
 // Parse the ALLOW_ORIGINS string from the .env file
@@ -36,9 +36,8 @@ const corsOptions: CorsOptions = {
         }
     },
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE", // Allow these HTTP methods
-    credentials: true, // Enable passing cookies, authorization headers, etc.
-    allowedHeaders: ["Content-Type", "x-access-token", "Authorization"],
-    exposedHeaders: ["x-access-token"],
+    credentials: true, // Enable passing cookies
+    allowedHeaders: ["Content-Type"],
 };
 
 // Middleware
@@ -55,11 +54,8 @@ app.set("trust proxy", 1);
 app.use("/api/", apiLimiter);
 
 (async () => {
-    // Connect to the database
-    await connectToDatabase();
-
-    // Configure email and PDF settings once at startup
-    await initializeSystemicaConfig();
+    // Configure PDF settings once at startup
+    initializeSystemicaConfig();
 
     // Health check route - define before main router
     app.get("/api/health", (req, res) => {

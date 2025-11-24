@@ -17,4 +17,3 @@ find /app/apps/sv/frontend/.next -type f -name "*.js" -exec sed -i "s|_API_URL_K
 echo "Replacement complete. Starting application..."
 
 exec "$@"
-

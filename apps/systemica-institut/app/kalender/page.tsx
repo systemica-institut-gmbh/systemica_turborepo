@@ -1,9 +1,9 @@
 import React from "react";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Kalender - Systemica Institut Veranstaltungen und Termine",
     description:
         "Aktuelle Termine und Veranstaltungen des Systemica Instituts. Finden Sie Seminare, Fortbildungen und Ausbildungsveranstaltungen für systemische Therapie in Ulm, Stuttgart und Karlsruhe.",
@@ -49,14 +49,19 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Kalender = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="grid gap-2 bg-[#fff]">
             <section className="px-4 py-4 lg:px-8 lg:py-16">
                 {/* @ts-ignore */}
                 <systemica-calendar />
             </section>
         </div>
+        </>
     );
 };
 

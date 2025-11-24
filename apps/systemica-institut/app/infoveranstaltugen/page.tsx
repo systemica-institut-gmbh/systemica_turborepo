@@ -1,8 +1,8 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Infoveranstaltungen - Systemica Institut Ausbildungsinformationen",
     description:
         "Besuchen Sie unsere Informationsveranstaltungen zum Systemica Institut. Erfahren Sie mehr über unsere Ausbildungsprogramme in systemischer Therapie, Approbationsausbildung und Weiterbildungsmöglichkeiten in Ulm, Stuttgart und Karlsruhe.",
@@ -104,14 +104,19 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Infoveranstaltugen = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="grid gap-2 bg-[#fff]">
             <section className="px-4 py-4 lg:px-8 lg:py-16">
                 {/* @ts-ignore */}
                 <systemica-calendar info />
             </section>
         </div>
+        </>
     );
 };
 

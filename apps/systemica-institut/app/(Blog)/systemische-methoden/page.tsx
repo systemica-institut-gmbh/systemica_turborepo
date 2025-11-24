@@ -1,10 +1,10 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Systemische Methoden - Techniken in Therapie und Beratung | Systemica Institut",
     description:
         "Systemische Methoden in der Therapie und Beratung sind sehr vielschichtig, reich und kreativ. Erfahren Sie alles über strukturelle, strategische, erlebnisbasierte und lösungsorientierte Ansätze.",
@@ -99,13 +99,19 @@ export const metadata: Metadata = createMetadata({
         },
     ],
 });
+
+export const metadata = seoData.metadata;
+
 const SystemischeMethoden = () => {
     return (
-        <div className="bg-[#fff] md:[&_p]:text-lg">
-            <MenuCTA />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff] md:[&_p]:text-lg">
+                <MenuCTA />
 
-            <BlogTemplate blog={blog} />
-        </div>
+                <BlogTemplate blog={blog} />
+            </div>
+        </>
     );
 };
 

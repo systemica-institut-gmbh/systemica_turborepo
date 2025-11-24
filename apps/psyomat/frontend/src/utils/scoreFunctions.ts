@@ -193,231 +193,231 @@ export const formScoreData = () => {
     // Emotionality====================================================================
 
     const emotionalityFearfulness =
-        (assessmentScoreData.h1_50group2 +
-            getReverseValue(assessmentScoreData.h1_50group26) +
-            getReverseValue(assessmentScoreData.h1_50group50) +
-            getReverseValue(assessmentScoreData.h51_100group24) +
-            getReverseValue(assessmentScoreData.h51_100group48) +
-            assessmentScoreData.h101_150group22 +
-            assessmentScoreData.h101_150group46 +
-            getReverseValue(assessmentScoreData.h151_200group20)) /
+        (safeGet(assessmentScoreData, "h1_50group2") +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group26")) +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group50")) +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group24")) +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group48")) +
+            safeGet(assessmentScoreData, "h101_150group22") +
+            safeGet(assessmentScoreData, "h101_150group46") +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group20"))) /
         8;
 
     const emotionalityAnxiety =
-        (assessmentScoreData.h1_50group8 +
-            assessmentScoreData.h1_50group32 +
-            assessmentScoreData.h51_100group6 +
-            getReverseValue(assessmentScoreData.h51_100group30) +
-            assessmentScoreData.h101_150group4 +
-            getReverseValue(assessmentScoreData.h101_150group28) +
-            getReverseValue(assessmentScoreData.h151_200group2) +
-            assessmentScoreData.h151_200group26) /
+        (safeGet(assessmentScoreData, "h1_50group8") +
+            safeGet(assessmentScoreData, "h1_50group32") +
+            safeGet(assessmentScoreData, "h51_100group6") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group30")) +
+            safeGet(assessmentScoreData, "h101_150group4") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group28")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group2")) +
+            safeGet(assessmentScoreData, "h151_200group26")) /
         8;
 
     const emotionalityDependence =
-        (assessmentScoreData.h1_50group14 +
-            assessmentScoreData.h1_50group38 +
-            assessmentScoreData.h51_100group12 +
-            getReverseValue(assessmentScoreData.h51_100group36) +
-            assessmentScoreData.h101_150group10 +
-            getReverseValue(assessmentScoreData.h101_150group34) +
-            assessmentScoreData.h151_200group8 +
-            getReverseValue(assessmentScoreData.h151_200group32)) /
+        (safeGet(assessmentScoreData, "h1_50group14") +
+            safeGet(assessmentScoreData, "h1_50group38") +
+            safeGet(assessmentScoreData, "h51_100group12") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group36")) +
+            safeGet(assessmentScoreData, "h101_150group10") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group34")) +
+            safeGet(assessmentScoreData, "h151_200group8") +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group32"))) /
         8;
 
     const emotionalitySentimentality =
-        (assessmentScoreData.h1_50group20 +
-            assessmentScoreData.h1_50group44 +
-            assessmentScoreData.h51_100group18 +
-            getReverseValue(assessmentScoreData.h51_100group42) +
-            assessmentScoreData.h101_150group16 +
-            getReverseValue(assessmentScoreData.h101_150group40) +
-            getReverseValue(assessmentScoreData.h151_200group14) +
-            assessmentScoreData.h151_200group38) /
+        (safeGet(assessmentScoreData, "h1_50group20") +
+            safeGet(assessmentScoreData, "h1_50group44") +
+            safeGet(assessmentScoreData, "h51_100group18") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group42")) +
+            safeGet(assessmentScoreData, "h101_150group16") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group40")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group14")) +
+            safeGet(assessmentScoreData, "h151_200group38")) /
         8;
 
     // Extraversions=================================================================
 
     const extraversionSocialSelfEsteem =
-        (assessmentScoreData.h1_50group3 +
-            assessmentScoreData.h1_50group27 +
-            assessmentScoreData.h51_100group1 +
-            getReverseValue(assessmentScoreData.h51_100group25) +
-            getReverseValue(assessmentScoreData.h51_100group49) +
-            getReverseValue(assessmentScoreData.h101_150group23) +
-            getReverseValue(assessmentScoreData.h101_150group47) +
-            getReverseValue(assessmentScoreData.h151_200group21)) /
+        (safeGet(assessmentScoreData, "h1_50group3") +
+            safeGet(assessmentScoreData, "h1_50group27") +
+            safeGet(assessmentScoreData, "h51_100group1") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group25")) +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group49")) +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group23")) +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group47")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group21"))) /
         8;
 
     const extraversionSocialBoldness =
-        (assessmentScoreData.h1_50group9 +
-            getReverseValue(assessmentScoreData.h1_50group33) +
-            assessmentScoreData.h51_100group7 +
-            assessmentScoreData.h51_100group31 +
-            getReverseValue(assessmentScoreData.h101_150group5) +
-            assessmentScoreData.h101_150group29 +
-            assessmentScoreData.h151_200group3 +
-            getReverseValue(assessmentScoreData.h151_200group27)) /
+        (safeGet(assessmentScoreData, "h1_50group9") +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group33")) +
+            safeGet(assessmentScoreData, "h51_100group7") +
+            safeGet(assessmentScoreData, "h51_100group31") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group5")) +
+            safeGet(assessmentScoreData, "h101_150group29") +
+            safeGet(assessmentScoreData, "h151_200group3") +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group27"))) /
         8;
 
     const extraversionSociability =
-        (assessmentScoreData.h1_50group15 +
-            getReverseValue(assessmentScoreData.h1_50group39) +
-            assessmentScoreData.h51_100group13 +
-            getReverseValue(assessmentScoreData.h51_100group37) +
-            assessmentScoreData.h101_150group11 +
-            assessmentScoreData.h101_150group35 +
-            getReverseValue(assessmentScoreData.h151_200group9) +
-            assessmentScoreData.h151_200group33) /
+        (safeGet(assessmentScoreData, "h1_50group15") +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group39")) +
+            safeGet(assessmentScoreData, "h51_100group13") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group37")) +
+            safeGet(assessmentScoreData, "h101_150group11") +
+            safeGet(assessmentScoreData, "h101_150group35") +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group9")) +
+            safeGet(assessmentScoreData, "h151_200group33")) /
         8;
 
     const extraversionLiveliness =
-        (getReverseValue(assessmentScoreData.h1_50group21) +
-            assessmentScoreData.h1_50group45 +
-            assessmentScoreData.h51_100group19 +
-            getReverseValue(assessmentScoreData.h51_100group43) +
-            assessmentScoreData.h101_150group17 +
-            assessmentScoreData.h101_150group41 +
-            getReverseValue(assessmentScoreData.h151_200group15) +
-            getReverseValue(assessmentScoreData.h151_200group39)) /
+        (getReverseValue(safeGet(assessmentScoreData, "h1_50group21")) +
+            safeGet(assessmentScoreData, "h1_50group45") +
+            safeGet(assessmentScoreData, "h51_100group19") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group43")) +
+            safeGet(assessmentScoreData, "h101_150group17") +
+            safeGet(assessmentScoreData, "h101_150group41") +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group15")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group39"))) /
         8;
 
     //Agreeableness-----------------------------------------------------------------------------------------
 
     const agreeablenessForgiveness =
-        (assessmentScoreData.h1_50group4 +
-            getReverseValue(assessmentScoreData.h1_50group28) +
-            assessmentScoreData.h51_100group2 +
-            assessmentScoreData.h51_100group26 +
-            assessmentScoreData.h51_100group50 +
-            assessmentScoreData.h101_150group24 +
-            getReverseValue(assessmentScoreData.h101_150group48) +
-            getReverseValue(assessmentScoreData.h151_200group22)) /
+        (safeGet(assessmentScoreData, "h1_50group4") +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group28")) +
+            safeGet(assessmentScoreData, "h51_100group2") +
+            safeGet(assessmentScoreData, "h51_100group26") +
+            safeGet(assessmentScoreData, "h51_100group50") +
+            safeGet(assessmentScoreData, "h101_150group24") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group48")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group22"))) /
         8;
 
     const agreeablenessGentleness =
-        (assessmentScoreData.h1_50group10 +
-            assessmentScoreData.h1_50group34 +
-            assessmentScoreData.h51_100group8 +
-            getReverseValue(assessmentScoreData.h51_100group32) +
-            assessmentScoreData.h101_150group6 +
-            assessmentScoreData.h101_150group30 +
-            assessmentScoreData.h151_200group4 +
-            getReverseValue(assessmentScoreData.h151_200group28)) /
+        (safeGet(assessmentScoreData, "h1_50group10") +
+            safeGet(assessmentScoreData, "h1_50group34") +
+            safeGet(assessmentScoreData, "h51_100group8") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group32")) +
+            safeGet(assessmentScoreData, "h101_150group6") +
+            safeGet(assessmentScoreData, "h101_150group30") +
+            safeGet(assessmentScoreData, "h151_200group4") +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group28"))) /
         8;
 
     const agreeablenessFlexibility =
-        (getReverseValue(assessmentScoreData.h1_50group16) +
-            assessmentScoreData.h1_50group40 +
-            getReverseValue(assessmentScoreData.h51_100group14) +
-            getReverseValue(assessmentScoreData.h51_100group38) +
-            assessmentScoreData.h101_150group12 +
-            getReverseValue(assessmentScoreData.h101_150group36) +
-            getReverseValue(assessmentScoreData.h151_200group10) +
-            getReverseValue(assessmentScoreData.h151_200group34)) /
+        (getReverseValue(safeGet(assessmentScoreData, "h1_50group16")) +
+            safeGet(assessmentScoreData, "h1_50group40") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group14")) +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group38")) +
+            safeGet(assessmentScoreData, "h101_150group12") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group36")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group10")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group34"))) /
         8;
 
     const agreeablenessPatience =
-        (getReverseValue(assessmentScoreData.h1_50group22) +
-            getReverseValue(assessmentScoreData.h1_50group46) +
-            assessmentScoreData.h51_100group20 +
-            assessmentScoreData.h51_100group44 +
-            assessmentScoreData.h101_150group18 +
-            getReverseValue(assessmentScoreData.h101_150group42) +
-            getReverseValue(assessmentScoreData.h151_200group16) +
-            assessmentScoreData.h151_200group40) /
+        (getReverseValue(safeGet(assessmentScoreData, "h1_50group22")) +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group46")) +
+            safeGet(assessmentScoreData, "h51_100group20") +
+            safeGet(assessmentScoreData, "h51_100group44") +
+            safeGet(assessmentScoreData, "h101_150group18") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group42")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group16")) +
+            safeGet(assessmentScoreData, "h151_200group40")) /
         8;
 
     //Conscientiousness---------------------
 
     const conscientiousnessOrganization =
-        (assessmentScoreData.h1_50group5 +
-            assessmentScoreData.h1_50group29 +
-            assessmentScoreData.h51_100group3 +
-            getReverseValue(assessmentScoreData.h51_100group27) +
-            assessmentScoreData.h101_150group1 +
-            getReverseValue(assessmentScoreData.h101_150group25) +
-            getReverseValue(assessmentScoreData.h101_150group49) +
-            getReverseValue(assessmentScoreData.h151_200group23)) /
+        (safeGet(assessmentScoreData, "h1_50group5") +
+            safeGet(assessmentScoreData, "h1_50group29") +
+            safeGet(assessmentScoreData, "h51_100group3") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group27")) +
+            safeGet(assessmentScoreData, "h101_150group1") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group25")) +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group49")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group23"))) /
         8;
 
     const conscientiousnessDiligence =
-        (assessmentScoreData.h1_50group11 +
-            assessmentScoreData.h1_50group35 +
-            assessmentScoreData.h51_100group9 +
-            assessmentScoreData.h51_100group33 +
-            getReverseValue(assessmentScoreData.h101_150group7) +
-            getReverseValue(assessmentScoreData.h101_150group31) +
-            getReverseValue(assessmentScoreData.h151_200group5) +
-            getReverseValue(assessmentScoreData.h151_200group29)) /
+        (safeGet(assessmentScoreData, "h1_50group11") +
+            safeGet(assessmentScoreData, "h1_50group35") +
+            safeGet(assessmentScoreData, "h51_100group9") +
+            safeGet(assessmentScoreData, "h51_100group33") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group7")) +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group31")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group5")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group29"))) /
         8;
 
     const conscientiousnessPerfectionism =
-        (assessmentScoreData.h1_50group17 +
-            getReverseValue(assessmentScoreData.h1_50group41) +
-            assessmentScoreData.h51_100group15 +
-            assessmentScoreData.h51_100group39 +
-            getReverseValue(assessmentScoreData.h101_150group13) +
-            getReverseValue(assessmentScoreData.h101_150group37) +
-            assessmentScoreData.h151_200group11 +
-            assessmentScoreData.h151_200group35) /
+        (safeGet(assessmentScoreData, "h1_50group17") +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group41")) +
+            safeGet(assessmentScoreData, "h51_100group15") +
+            safeGet(assessmentScoreData, "h51_100group39") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group13")) +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group37")) +
+            safeGet(assessmentScoreData, "h151_200group11") +
+            safeGet(assessmentScoreData, "h151_200group35")) /
         8;
 
     const conscientiousnessPrudence =
-        (assessmentScoreData.h1_50group23 +
-            getReverseValue(assessmentScoreData.h1_50group47) +
-            getReverseValue(assessmentScoreData.h51_100group21) +
-            assessmentScoreData.h51_100group45 +
-            assessmentScoreData.h101_150group19 +
-            assessmentScoreData.h101_150group43 +
-            getReverseValue(assessmentScoreData.h151_200group17) +
-            getReverseValue(assessmentScoreData.h151_200group41)) /
+        (safeGet(assessmentScoreData, "h1_50group23") +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group47")) +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group21")) +
+            safeGet(assessmentScoreData, "h51_100group45") +
+            safeGet(assessmentScoreData, "h101_150group19") +
+            safeGet(assessmentScoreData, "h101_150group43") +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group17")) +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group41"))) /
         8;
 
     //OpennesstoExperience======================================================
 
     const opennessToExperienceAestheticAppreciation =
-        (getReverseValue(assessmentScoreData.h1_50group6) +
-            assessmentScoreData.h1_50group30 +
-            getReverseValue(assessmentScoreData.h51_100group4) +
-            assessmentScoreData.h51_100group28 +
-            getReverseValue(assessmentScoreData.h101_150group2) +
-            getReverseValue(assessmentScoreData.h101_150group26) +
-            assessmentScoreData.h101_150group50 +
-            assessmentScoreData.h151_200group24) /
+        (getReverseValue(safeGet(assessmentScoreData, "h1_50group6")) +
+            safeGet(assessmentScoreData, "h1_50group30") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group4")) +
+            safeGet(assessmentScoreData, "h51_100group28") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group2")) +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group26")) +
+            safeGet(assessmentScoreData, "h101_150group50") +
+            safeGet(assessmentScoreData, "h151_200group24")) /
         8;
 
     const opennessToExperienceInquisitiveness =
-        (assessmentScoreData.h1_50group12 +
-            getReverseValue(assessmentScoreData.h1_50group36) +
-            assessmentScoreData.h51_100group10 +
-            assessmentScoreData.h51_100group34 +
-            assessmentScoreData.h101_150group8 +
-            getReverseValue(assessmentScoreData.h101_150group32) +
-            assessmentScoreData.h151_200group6 +
-            getReverseValue(assessmentScoreData.h151_200group30)) /
+        (safeGet(assessmentScoreData, "h1_50group12") +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group36")) +
+            safeGet(assessmentScoreData, "h51_100group10") +
+            safeGet(assessmentScoreData, "h51_100group34") +
+            safeGet(assessmentScoreData, "h101_150group8") +
+            getReverseValue(safeGet(assessmentScoreData, "h101_150group32")) +
+            safeGet(assessmentScoreData, "h151_200group6") +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group30"))) /
         8;
 
     const opennessToExperienceCreativity =
-        (getReverseValue(assessmentScoreData.h1_50group18) +
-            getReverseValue(assessmentScoreData.h1_50group42) +
-            assessmentScoreData.h51_100group16 +
-            assessmentScoreData.h51_100group40 +
-            assessmentScoreData.h101_150group14 +
-            assessmentScoreData.h101_150group38 +
-            assessmentScoreData.h151_200group12 +
-            getReverseValue(assessmentScoreData.h151_200group36)) /
+        (getReverseValue(safeGet(assessmentScoreData, "h1_50group18")) +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group42")) +
+            safeGet(assessmentScoreData, "h51_100group16") +
+            safeGet(assessmentScoreData, "h51_100group40") +
+            safeGet(assessmentScoreData, "h101_150group14") +
+            safeGet(assessmentScoreData, "h101_150group38") +
+            safeGet(assessmentScoreData, "h151_200group12") +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group36"))) /
         8;
 
     const opennessToExperienceUnconventionality =
-        (assessmentScoreData.h1_50group24 +
-            getReverseValue(assessmentScoreData.h1_50group48) +
-            assessmentScoreData.h51_100group22 +
-            getReverseValue(assessmentScoreData.h51_100group46) +
-            assessmentScoreData.h101_150group20 +
-            assessmentScoreData.h101_150group44 +
-            assessmentScoreData.h151_200group18 +
-            getReverseValue(assessmentScoreData.h151_200group42)) /
+        (safeGet(assessmentScoreData, "h1_50group24") +
+            getReverseValue(safeGet(assessmentScoreData, "h1_50group48")) +
+            safeGet(assessmentScoreData, "h51_100group22") +
+            getReverseValue(safeGet(assessmentScoreData, "h51_100group46")) +
+            safeGet(assessmentScoreData, "h101_150group20") +
+            safeGet(assessmentScoreData, "h101_150group44") +
+            safeGet(assessmentScoreData, "h151_200group18") +
+            getReverseValue(safeGet(assessmentScoreData, "h151_200group42"))) /
         8;
 
     // graph array data ======================================================

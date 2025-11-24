@@ -24,10 +24,6 @@ interface AuthAction {
 interface AuthContextType {
     state: AuthState;
     dispatch: Dispatch<AuthAction>;
-    user: User | null;
-    setUser: (user: User | null) => void;
-    isAuthenticated: boolean;
-    setIsAuthenticated: (isAuthenticated: boolean) => void;
 }
 
 // Initial state
@@ -65,8 +61,6 @@ interface AuthProviderProps {
 
 const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [state, dispatch] = useReducer(authReducer, initialState);
-    const [user, setUser] = useState<User | null>(null);
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     // Check localStorage only on the client-side
     useEffect(() => {
@@ -76,7 +70,7 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
     }, []);
 
-    return <Provider value={{ state, dispatch, user, setUser, isAuthenticated, setIsAuthenticated }}>{children}</Provider>;
+    return <Provider value={{ state, dispatch }}>{children}</Provider>;
 };
 
 // Custom hook to use the auth context
@@ -87,12 +81,5 @@ const useAuth = (): AuthContextType => {
     }
     return context;
 };
-
-interface User {
-    id: string;
-    email: string;
-    name: string;
-    role: string;
-}
 
 export { AuthProvider, useAuth, type AuthContextType, type AuthState, type AuthAction };

@@ -180,7 +180,7 @@ export type FormInputType = {
     multipleSelect?: boolean;
     name: string;
     placeholder: string;
-    value: string;
+    value: string | string[];
     classNames: string;
     required?: boolean;
     options?: string[];

@@ -1,11 +1,11 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Heading from "@/components/custom/Heading";
 import SectionComponentSwitch from "@/components/custom/SectionComponentSwitch";
 import { gridSectionsData } from "./data";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "AGB - Allgemeine Geschäftsbedingungen | Systemica Institut",
     description:
         "Allgemeine Geschäftsbedingungen der Systemica Institut GmbH für Aus-, Fort- und Weiterbildung in Psychotherapie. Anmeldung, Zahlungsbedingungen, Stornierung und Teilnahmevoraussetzungen.",
@@ -54,8 +54,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Agb = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div>
             <div className="mx-auto w-screen max-w-6xl px-4 pt-2">
                 {/* <div className='max-w-2xl mt-10 md:mt-0'>
@@ -80,6 +84,7 @@ const Agb = () => {
                 <SectionComponentSwitch gridSectionsData={gridSectionsData} biggerMainColSpan />
             </div>
         </div>
+        </>
     );
 };
 

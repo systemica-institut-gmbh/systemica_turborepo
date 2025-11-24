@@ -47,12 +47,19 @@ export function setupMulterStorage(uploadType: UploadType): MulterInstance {
     const uploadsPath = getUploadPath(uploadType);
 
     // Ensure directory exists
-    if (!fs.existsSync(uploadsPath)) {
-        ensureDirectoryExists(uploadsPath);
+    try {
+        if (!fs.existsSync(uploadsPath)) {
+            ensureDirectoryExists(uploadsPath);
+        } else {
+        }
+    } catch (error) {
+        throw error;
     }
 
     const storage = multer.diskStorage({
-        destination: uploadsPath,
+        destination: (req: any, file: any, cb: (error: Error | null, destination: string) => void) => {
+            cb(null, uploadsPath);
+        },
         filename: getFilename(uploadType),
     });
 

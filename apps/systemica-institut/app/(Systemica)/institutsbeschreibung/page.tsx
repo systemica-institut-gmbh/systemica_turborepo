@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 
@@ -12,7 +12,7 @@ import circularWoodMazeImg from "@/public/images/photos/circular-wood-maze.png";
 import NavLink from "@/components/custom/NavLink";
 import ContactForm from "@/components/custom/ContactForm";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Institutsbeschreibung - Systemica Institut für systemische Therapie",
     description:
         "Bei unserem Aus-, Fort- und Weiterbildungsangebot legen wir auf die fachliche und persönliche Entwicklung unserer Teilnehmer:innen größten Wert. Praxisnahe, erfahrungsorientierte Seminare mit starkem theoretischem und evidenzbasiertem Hintergrund.",
@@ -47,8 +47,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Institutsbeschreibung = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#f8f9fa]">
             <div>
                 <MainSection section={heroSection} wide={2} index={0} hasCta customClasses="pb-10 md:pb-96" />
@@ -213,6 +217,7 @@ const Institutsbeschreibung = () => {
                 </section>
             </div>
         </div>
+        </>
     );
 };
 

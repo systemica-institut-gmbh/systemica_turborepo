@@ -9,11 +9,12 @@ export const formInputGroups: FormInputGroupType[] = [
         fields: [
             {
                 type: "select",
-                options: ["", "Herr", "Frau", "Divers"],
+                options: ["Herr", "Frau", "Divers"],
                 name: "salutation",
                 placeholder: "Anrede",
                 value: "",
                 classNames: "md:col-start-1 md:col-span-1",
+                required: true,
             },
             {
                 type: "text",

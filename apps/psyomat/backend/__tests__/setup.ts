@@ -7,24 +7,15 @@ import path from "path";
 // Load test environment variables from .env.test
 dotenv.config({ path: path.resolve(__dirname, "../.env.test") });
 
-// Mock email sending to prevent SMTP errors in tests
+// Mock email sending and PDF generation to prevent SMTP/Chromium errors in tests
 vi.mock("@repo/shared", async () => {
     const actual = await vi.importActual("@repo/shared");
     return {
         ...actual,
         sendEmail: vi.fn().mockResolvedValue(true),
+        pdfGenerator: vi.fn().mockResolvedValue(Buffer.from("mock-pdf-content")),
     };
 });
-
-// Mock the email utility from packages/utils
-vi.mock("@package/utils/email/sendEmail", () => ({
-    default: vi.fn().mockResolvedValue(true),
-}));
-
-// Mock PDF generator
-vi.mock("@package/utils/pdf/pdfGenerator", () => ({
-    default: vi.fn().mockResolvedValue(Buffer.from("mock-pdf-content")),
-}));
 
 let mongoServer: MongoMemoryServer;
 

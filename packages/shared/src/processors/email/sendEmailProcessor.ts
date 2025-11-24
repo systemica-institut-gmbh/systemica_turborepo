@@ -35,14 +35,7 @@ export const sendEmailProcessor = async (
 ): Promise<string | undefined> => {
     try {
         const emailConfig = getConfig();
-        const from = emailConfig.emailFrom;
-
-        console.log("[SEND EMAIL] Attempting to send email:");
-        console.log(`  - To: ${emailParams?.to}`);
-        console.log(`  - From: ${from}`);
-        console.log(`  - Subject: ${emailParams?.subject}`);
-        console.log(`  - Has HTML: ${!!emailParams?.html}`);
-        console.log(`  - Has Attachments: ${!!emailParams?.attachments}`);
+        const from = emailParams.from || emailConfig.emailFrom;
 
         // Send the email and return the message ID
         const info = await transporter.sendMail({
@@ -50,8 +43,6 @@ export const sendEmailProcessor = async (
             from,
             text: convertHtmlToPlainText(emailParams?.html as string),
         });
-
-        console.log(`[SEND EMAIL] ✓ Email sent successfully! MessageId: ${info.messageId}`);
 
         return info.messageId;
     } catch (error) {

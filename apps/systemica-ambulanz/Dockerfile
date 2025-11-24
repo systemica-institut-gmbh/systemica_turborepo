@@ -4,18 +4,68 @@ WORKDIR /app
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
-COPY . .
+# ===== Dependencies Stage =====
+FROM base AS deps
 
-# Install all workspace dependencies 
+# Copy workspace configuration
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+
+# Copy workspace packages
+COPY packages/analytics ./packages/analytics/
+COPY packages/systemica-components ./packages/systemica-components/
+COPY packages/typescript-config ./packages/typescript-config/
+COPY packages/eslint-config ./packages/eslint-config/
+COPY packages/seo ./packages/seo/
+
+# Copy app package.json
+COPY apps/systemica-ambulanz/package.json ./apps/systemica-ambulanz/
+
+# Install all dependencies
 RUN pnpm install --filter systemica-ambulanz
 
-# Build only the specific app 
-ENV NODE_ENV=production
-ENV NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+# ===== Builder Stage =====
+FROM deps AS builder
+
+# Build workspace packages (required before app build)
+WORKDIR /app/packages/analytics/plausible
+RUN pnpm run build
+
+WORKDIR /app/packages/seo
+RUN pnpm run build
+
+WORKDIR /app/packages/systemica-components
+RUN pnpm run build
+
+# Copy app source and build
+WORKDIR /app
+COPY apps/systemica-ambulanz ./apps/systemica-ambulanz/
 RUN pnpm build --filter systemica-ambulanz
+
+# ===== Runner Stage =====
+FROM base AS runner
+
+# Copy workspace configuration
+COPY --from=deps /app/package.json /app/pnpm-workspace.yaml /app/pnpm-lock.yaml ./
+
+# Copy built workspace packages (from builder stage - includes dist/)
+COPY --from=builder /app/packages/analytics ./packages/analytics/
+COPY --from=builder /app/packages/systemica-components ./packages/systemica-components/
+COPY --from=builder /app/packages/seo ./packages/seo/
+COPY --from=deps /app/packages/typescript-config ./packages/typescript-config/
+COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/
+
+# Copy app configuration and install production dependencies
+COPY --from=deps /app/apps/systemica-ambulanz/package.json ./apps/systemica-ambulanz/
+RUN pnpm install --prod --filter systemica-ambulanz --ignore-scripts
+
+# Copy built app artifacts
+COPY --from=builder /app/apps/systemica-ambulanz/.next ./apps/systemica-ambulanz/.next/
+COPY --from=builder /app/apps/systemica-ambulanz/public ./apps/systemica-ambulanz/public/
+
+WORKDIR /app/apps/systemica-ambulanz
 
 # Expose port
 EXPOSE 3000
 
-# Start the specific app
-CMD ["pnpm", "--filter", "systemica-ambulanz", "start"]
+# Start the app
+CMD ["pnpm", "start"]

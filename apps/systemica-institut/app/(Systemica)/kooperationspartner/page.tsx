@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 
@@ -9,7 +9,7 @@ import { formInputGroups, heroSectionData } from "./data";
 import ContactForm from "@/components/custom/ContactForm";
 import FacilityTabSections from "./TabSections";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Kooperationspartner - Kliniken, Institute und Lehrpraxen | Systemica",
     description:
         "Durch enge Verzahnung mit anderen Instituten, Kliniken und Lehrpraxen gelingt Systemica der Spagat zwischen psychotherapeutischer Praxis und theoretischer Ausbildung.",
@@ -51,8 +51,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Kooperationspartner = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <MenuCTA />
             <section className={`-mt-10 bg-[#f8f9fa] px-4 py-8 pb-10`}>
@@ -86,6 +90,7 @@ const Kooperationspartner = () => {
                 </div>
             </div>
         </div>
+        </>
     );
 };
 

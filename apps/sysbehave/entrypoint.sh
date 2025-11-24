@@ -2,15 +2,15 @@
 set -e
 
 GOOGLE_CODE="${NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE}"
+PLACEHOLDER="_GOOGLE_VERIFICATION_KEYWORD_"
 
 if [ -z "${GOOGLE_CODE}" ]; then
-  echo "Error: NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE is not set. Aborting startup." >&2
-  exit 1
+  echo "NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE not provided. Google verification meta will be omitted."
+  find /app/apps/sysbehave/.next -type f -name "*.js" -exec sed -i "s|${PLACEHOLDER}||g" {} +
+else
+  echo "Injecting Google verification code into build output..."
+  find /app/apps/sysbehave/.next -type f -name "*.js" -exec sed -i "s|${PLACEHOLDER}|${GOOGLE_CODE}|g" {} +
 fi
-
-echo "Replacing _GOOGLE_VERIFICATION_KEYWORD_ with provided verification code in build output..."
-
-find /app/apps/sysbehave/.next -type f -name "*.js" -exec sed -i "s|_GOOGLE_VERIFICATION_KEYWORD_|${GOOGLE_CODE}|g" {} +
 
 echo "Replacement complete. Starting application..."
 

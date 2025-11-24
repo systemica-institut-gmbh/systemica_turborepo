@@ -28,7 +28,8 @@ interface TaxiItem {
 }
 
 interface MealAllowanceItem {
-    date?: string; // Date
+    date?: string; // Legacy field
+    mealDate?: string; // Date in DD.MM.YYYY
     breakfast?: boolean; // Frühstück
     lunch?: boolean; // Mittagessen
     dinner?: boolean; // Abendessen
@@ -88,6 +89,45 @@ interface FormData {
     travelIncidentalCosts?: TravelIncidentalCostItem[]; // Reisenebenkosten items
 }
 
+const parseDate = (value?: string): Date | null => {
+    if (!value) return null;
+
+    const [datePart, timePart] = value.trim().split(" ");
+    if (!datePart) return null;
+
+    const [dayStr, monthStr, yearStr] = datePart.split(".");
+    const day = parseInt(dayStr || "", 10);
+    const month = parseInt(monthStr || "", 10);
+    const year = parseInt(yearStr || "", 10);
+
+    if (Number.isNaN(day) || Number.isNaN(month) || Number.isNaN(year)) {
+        return null;
+    }
+
+    let hours = 0;
+    let minutes = 0;
+
+    if (timePart) {
+        const [hourStr, minuteStr] = timePart.split(":");
+        hours = parseInt(hourStr || "0", 10) || 0;
+        minutes = parseInt(minuteStr || "0", 10) || 0;
+    }
+
+    return new Date(year, month - 1, day, hours, minutes);
+};
+
+const formatDate = (value?: string): string => {
+    const parsed = parseDate(value);
+    if (parsed) {
+        return parsed.toLocaleDateString("de-DE");
+    }
+    if (!value) {
+        return "";
+    }
+    const fallback = new Date(value);
+    return Number.isNaN(fallback.getTime()) ? "" : fallback.toLocaleDateString("de-DE");
+};
+
 export const travelExpense = async (data: FormData): Promise<object> => {
     try {
         const date = new Date();
@@ -128,6 +168,17 @@ export const travelExpense = async (data: FormData): Promise<object> => {
 
         const isErhoehter = data?.increasedMealAllowance === "true";
 
+        const mealAllowanceItems = (data?.mealAllowance || []).map((item) => {
+            if (!item) {
+                return item;
+            }
+
+            return {
+                ...item,
+                mealDate: item.mealDate || formatDate(item.date),
+            };
+        });
+
         // Calculate totals for QR code (same logic as in template)
         let companyVehicleAmount = 0;
         if (data?.companyVehicle) {
@@ -160,8 +211,7 @@ export const travelExpense = async (data: FormData): Promise<object> => {
         let mealAllowanceTotal = 0;
         let mealAllowanceTotalIncreased = 0;
 
-        if (data?.mealAllowance && data.mealAllowance.length > 0) {
-            const mealAllowanceItems = data.mealAllowance;
+        if (mealAllowanceItems.length > 0) {
             mealAllowanceItems.forEach((item, index) => {
                 if (item) {
                     // Determine base value (8h for first/last day, 24h for middle days)
@@ -193,14 +243,22 @@ export const travelExpense = async (data: FormData): Promise<object> => {
 
         // Calculate overnight allowance
         let overnightAllowanceAmount = 0;
+        let overnightDaysValue = 0;
         if (data?.start && data?.end) {
-            const startDate = new Date(data.start);
-            const endDate = new Date(data.end);
-            const timeDiff = endDate.getTime() - startDate.getTime();
-            const overnightDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24)) - 1;
+            const startDate = parseDate(data.start);
+            const endDate = parseDate(data.end);
 
-            if (data?.reimbursementType === "Pauschale" && data?.overnightAllowance) {
-                overnightAllowanceAmount = overnightDays * parseFloat(data.overnightAllowance);
+            if (startDate && endDate) {
+                const timeDiff = endDate.getTime() - startDate.getTime();
+
+                if (!Number.isNaN(timeDiff) && timeDiff > 0) {
+                    overnightDaysValue = Math.max(0, Math.ceil(timeDiff / (1000 * 60 * 60 * 24)) - 1);
+
+                    if (data?.reimbursementType === "Pauschale" && data?.overnightAllowance) {
+                        const overnightAllowanceValue = parseFloat(data.overnightAllowance) || 0;
+                        overnightAllowanceAmount = overnightDaysValue * overnightAllowanceValue;
+                    }
+                }
             }
         }
 
@@ -214,9 +272,10 @@ export const travelExpense = async (data: FormData): Promise<object> => {
 
                     if (meals === 0) {
                         // Find matching meal allowance item by date
-                        const checkInDate = item.checkIn ? new Date(item.checkIn).toLocaleDateString("de-DE") : "";
-                        const mealAllowanceItem = data?.mealAllowance?.find((mealItem) => {
-                            const mealDate = mealItem.date ? new Date(mealItem.date).toLocaleDateString("de-DE") : "";
+                        const checkInDate = formatDate(item.checkIn);
+                        const mealAllowanceItem = mealAllowanceItems.find((mealItem) => {
+                            if (!mealItem) return false;
+                            const mealDate = mealItem.mealDate || formatDate(mealItem.date);
                             return mealDate === checkInDate;
                         });
 
@@ -319,7 +378,7 @@ export const travelExpense = async (data: FormData): Promise<object> => {
             companyVehicle: data?.companyVehicle || [],
             privateVehicle: data?.privateVehicle || [],
             taxi: data?.taxi || [],
-            mealAllowance: data?.mealAllowance || [],
+            mealAllowance: mealAllowanceItems,
             increasedMealAllowance: data?.increasedMealAllowance || "false",
             licensePlate: data?.licensePlate || "",
             privateVehicleRate: 0.3,
@@ -341,12 +400,7 @@ export const travelExpense = async (data: FormData): Promise<object> => {
             grandTotalIncreased: grandTotalIncreased,
 
             // Calculate overnight days for template
-            overnightDays:
-                data?.start && data?.end
-                    ? Math.ceil(
-                          (new Date(data.end).getTime() - new Date(data.start).getTime()) / (1000 * 60 * 60 * 24)
-                      ) - 1
-                    : 0,
+            overnightDays: overnightDaysValue,
         };
 
         // Use custom template approach with automatic CSS loading
@@ -369,14 +423,12 @@ export const travelExpense = async (data: FormData): Promise<object> => {
 
         // Read header template
         const headerPath = path.join(__dirname, "../../templates/pdf/components/header/travelExpenseHeader.html");
-        console.log("headerPath", headerPath);
 
         let header = "<div></div>"; // Default empty header
         if (fs.existsSync(headerPath)) {
             const headerResult = await renderSvelteComponent(headerPath, { formData: templateVariables });
             header = headerResult.html;
         }
-        console.log("header", header);
 
         // Read footer template
         const footerPath = path.join(__dirname, "../../templates/pdf/components/footer.html");

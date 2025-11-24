@@ -17,4 +17,3 @@ find /app/apps/psyomat/frontend/.next -type f -name "*.js" -exec sed -i "s|_API_
 echo "Replacement complete. Starting application..."
 
 exec "$@"
-

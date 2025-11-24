@@ -16,9 +16,10 @@ export const formInputGroups: FormInputGroupType[] = [
       {
         type: 'select',
         name: 'salutation',
-        placeholder: 'Anrede',
+        placeholder: 'Anrede*',
         value: '',
         classNames: 'md:col-start-1 md:col-span-1',
+        required: true,
       },
       {
         type: 'text',

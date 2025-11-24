@@ -1,5 +1,5 @@
 import { FormInputType } from "@/interfaces";
-import { FormControl, InputLabel, Select, TextField } from "@mui/material";
+import { FormControl, InputLabel, MenuItem, Select, TextField } from "@mui/material";
 
 const CustomInput = ({
     input,
@@ -10,7 +10,7 @@ const CustomInput = ({
     onChange: (e: React.ChangeEvent<any>) => void;
     isError: boolean;
 }) => {
-    const salutations = ["", "Anrede", "Herr", "Frau", "Divers"];
+    const salutations = ["Herr", "Frau", "Divers"];
 
     const commonClasses = "text-lg w-full";
     const allClassNames = `${commonClasses} ${input.classNames}`;
@@ -18,22 +18,38 @@ const CustomInput = ({
     switch (input.type) {
         case "select":
             return (
-                <FormControl variant="outlined" className={allClassNames}>
-                    <InputLabel htmlFor={input.name}>{input.placeholder}</InputLabel>
-                    <Select
-                        native
-                        value={input.value}
-                        onChange={(e) => onChange(e as any)}
-                        label={input.placeholder}
-                        sx={{ bgcolor: "white" }}
-                    >
-                        {salutations.map((salutation) => (
-                            <option key={salutation} value={salutation}>
-                                {salutation}
-                            </option>
-                        ))}
-                    </Select>
-                </FormControl>
+                <div className={input.classNames}>
+                    <FormControl variant="outlined" className={allClassNames}>
+                        <InputLabel 
+                            htmlFor={input.name}
+                            sx={{
+                                color: 'rgba(0, 0, 0, 0.6)',
+                                '&.Mui-focused': {
+                                    color: 'rgba(0, 0, 0, 0.6)',
+                                },
+                            }}
+                        >
+                            {input.placeholder}
+                        </InputLabel>
+                        <Select
+                            value={input.value}
+                            onChange={(e) => onChange(e as any)}
+                            label={input.placeholder}
+                            sx={{ bgcolor: "white" }}
+                        >
+                            {salutations.map((salutation) => (
+                                <MenuItem key={salutation} value={salutation}>
+                                    {salutation}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                    </FormControl>
+                    {isError && (
+                        <div className="mt-2 border border-red-500 bg-red-50 p-4 text-sm text-red-600">
+                            Dieses Feld ist ein Pflichtfeld.
+                        </div>
+                    )}
+                </div>
             );
         case "textarea":
             return (

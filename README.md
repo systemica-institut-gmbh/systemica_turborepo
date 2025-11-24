@@ -201,10 +201,10 @@ All applications follow a consistent pattern for environment variables with diff
 - `.env.development` files committed to git for local development
 
 **Frontend Applications:**
-- Docker image builds with placeholder token: `_API_URL_KEYWORD_`
-- Runtime environment variables (committed `.env.development` or injected values) must provide `NEXT_PUBLIC_API_HOST`
-- Container entrypoint replaces the placeholder with the runtime host value before starting Next.js
-- Root `.env` file or exported variables supply service-specific hosts in Compose/K8s deployments
+- Each app exposes a `/env` route that serializes runtime `NEXT_PUBLIC_*` variables (API host, Plausible config, etc.) before hydration
+- `.env.development` files (committed) provide local defaults; Compose/K8s inject their own values via `env_file`/`envFrom`
+- No string-replacement or custom entrypoint scripts are necessary—the same image can run in any environment
+- Ensure required runtime variables (e.g., `NEXT_PUBLIC_API_HOST`) are defined; otherwise `/env` will emit empty strings and analytics/API calls will fail
 
 ⚠️ **Important**: 
 - `.env` files are NEVER copied into Docker images

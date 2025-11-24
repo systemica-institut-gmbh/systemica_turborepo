@@ -43,9 +43,6 @@ export const generateEpcQrCodeProcessor = async (
     } = params;
 
     const amount = parseFloat(`${paymentAmount}`);
-    if (amount <= 0) {
-        throw new Error("Payment amount must be greater than 0");
-    }
 
     // Construct the QR code data as per the EPC standard
     const qrData = [

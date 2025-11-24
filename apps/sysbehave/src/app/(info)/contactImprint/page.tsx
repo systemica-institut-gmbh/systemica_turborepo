@@ -5,7 +5,7 @@ import ListSection from "@/components/listSection";
 import { StrongText, Heading, StyledLink } from "@/components";
 import { getEnvConfig } from "@/utils/envConfig";
 
-const { googleVerificationCode } = getEnvConfig();
+const { googleVerificationMetadata } = getEnvConfig();
 
 export const metadata: Metadata = {
     // Page-specific metadata
@@ -62,9 +62,7 @@ export const metadata: Metadata = {
 
     metadataBase: new URL(SEO_CONSTANTS.siteUrl),
 
-    verification: {
-        google: googleVerificationCode,
-    },
+    verification: googleVerificationMetadata,
 
     category: "Psychotherapie",
     classification: "Health & Wellness",

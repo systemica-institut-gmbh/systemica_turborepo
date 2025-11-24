@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-
 import Script from "next/script";
+
+import { AnalyticsProvider } from "@components/providers/AnalyticsProvider";
 import { metroFont } from "@/utils/fonts";
 import CustomLayout from "@/components/CustomLayout";
 
@@ -34,12 +35,15 @@ export default function RootLayout({
                         __html: `window.stencil = window.stencil || {}; window.stencil.assetPath = '/systemica-components/';`,
                     }}
                 />
+                <Script src="/env" strategy="beforeInteractive" />
             </head>
             <body
                 className={`min-h-screen bg-[#fff] text-[#6f7680] ${inter.className} ${inter.variable} ${metroFont.variable}`}
                 suppressHydrationWarning={true}
             >
-                <CustomLayout>{children}</CustomLayout>
+                <AnalyticsProvider>
+                    <CustomLayout>{children}</CustomLayout>
+                </AnalyticsProvider>
             </body>
         </html>
     );

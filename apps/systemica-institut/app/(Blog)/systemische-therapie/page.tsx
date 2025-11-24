@@ -1,10 +1,10 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Systemische Therapie - Ressourcenorientierte Psychotherapie | Systemica Institut",
     description:
         "Systemische Therapie ist ein konsequent ressourcenorientiert- und lösungsorientiertes wissenschaftlich anerkanntes psychotherapeutisches Verfahren. Erfahren Sie alles über Methoden, Menschenbild und Unterschiede zu anderen Verfahren.",
@@ -92,12 +92,18 @@ export const metadata: Metadata = createMetadata({
         },
     ],
 });
+
+export const metadata = seoData.metadata;
+
 const SystemischeTherapie = () => {
     return (
-        <div className="bg-[#fff] md:[&_p]:text-lg">
-            <MenuCTA />
-            <BlogTemplate blog={blog} />
-        </div>
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <div className="bg-[#fff] md:[&_p]:text-lg">
+                <MenuCTA />
+                <BlogTemplate blog={blog} />
+            </div>
+        </>
     );
 };
 

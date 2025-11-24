@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import HeaderCarousel from "@/components/header/carousel/HeaderCarousel";
@@ -17,7 +17,7 @@ import MisalignedGridBlueSection from "./MisalignedGridBlueSection";
 import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Fachpsychotherapie für Erwachsene - Systemische Therapie | Systemica Institut",
     description:
         "Systemisch-integrative Weiterbildung in Fachpsychotherapie für Erwachsene. Dreijährige ambulante Weiterbildungsbefugnis bei Systemica in Ulm. Voll- oder Teilzeit.",
@@ -89,8 +89,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const FachpsychotherapieFuerErwachsene = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="grid gap-2 bg-[#fff]">
             <HeaderCarousel cards={carouselCards} />
 
@@ -124,6 +128,7 @@ const FachpsychotherapieFuerErwachsene = () => {
                 />
             </div>
         </div>
+        </>
     );
 };
 

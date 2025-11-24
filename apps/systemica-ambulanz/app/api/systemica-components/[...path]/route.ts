@@ -5,15 +5,18 @@ import fs from "fs";
 // Helper function to get the correct base path for both dev and Docker environments
 function getBasePath() {
     const cwd = process.cwd();
-    // Check if we're in Docker (working directory is /app/apps/systemica-ambulanz)
-    if (cwd.includes("/app/apps/systemica-ambulanz")) {
+
+    // Check if we're in Docker
+    if (cwd.includes("/app/apps/")) {
         return "/app";
     }
-    // In dev mode, we're in the systemica-ambulanz directory, so we need to go up to the monorepo root
-    if (cwd.includes("/apps/systemica-ambulanz")) {
-        return path.join(cwd, "../..");
+
+    // Check if cwd ends with apps/systemica-ambulanz (running from app dir)
+    if (cwd.endsWith("/apps/systemica-ambulanz")) {
+        return path.resolve(cwd, "../..");
     }
-    // Fallback to current directory
+
+    // Otherwise assume we're at monorepo root
     return cwd;
 }
 

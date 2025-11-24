@@ -1,10 +1,10 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
 import CookieContent from "./CookieContent";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Cookieeinstellungen - Systemica Institut Datenschutz",
     description:
         "Verwalten Sie Ihre Cookie-Einstellungen für die Systemica Institut Website. Wir benötigen Ihre Zustimmung für bestimmte Cookies und respektieren Ihre Privatsphäre. Informationen zu essenziellen und externen Cookies.",
@@ -50,6 +50,13 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
-const Cookie = () => <CookieContent />;
+export const metadata = seoData.metadata;
+
+const Cookie = () => (
+    <>
+        {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+        <CookieContent />
+    </>
+);
 
 export default Cookie;

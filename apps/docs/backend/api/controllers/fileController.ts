@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import path from "path";
 import fs from "fs";
-import { mergePdfProcessor } from "@repo/shared";
+import { mergePdfProcessor, logger, ensureDirectoryExists } from "@repo/shared";
 
 /**
  * Save PDF files
@@ -10,13 +10,16 @@ export const savePdfs = async (req: Request, res: Response): Promise<Response> =
     try {
         // Check if files were uploaded
         if (!req.files || !Array.isArray(req.files) || req.files.length === 0) {
-            return res.status(400).send({
+            const response = {
                 status: 400,
                 message: "No files uploaded. A file is required to proceed.",
-            });
+            };
+            return res.status(400).send(response);
         }
 
-        const filenames = req.files.map((file: Express.Multer.File) => file.filename);
+        const filenames = req.files.map((file: Express.Multer.File) => {
+            return file.filename;
+        });
 
         const response = {
             status: 200,
@@ -26,12 +29,12 @@ export const savePdfs = async (req: Request, res: Response): Promise<Response> =
 
         return res.status(200).send(response);
     } catch (error) {
-        console.error("Error in savePdfs:", error);
-        return res.status(500).send({
+        const response = {
             status: 500,
             message: "Etwas ist schief gelaufen",
             data: error,
-        });
+        };
+        return res.status(500).send(response);
     }
 };
 
@@ -42,28 +45,35 @@ export const saveTravelExpensesPdfs = async (req: Request, res: Response): Promi
     try {
         // Check if files were uploaded
         if (!req.files || !Array.isArray(req.files) || req.files.length === 0) {
-            return res.status(400).send({
+            const response = {
                 status: 400,
                 message: "No files uploaded. A file is required to proceed.",
-            });
+            };
+            return res.status(400).send(response);
         }
 
         const originalFilenames = req.body.originalFileNames || []; // Extract original filenames
 
         // Extract filenames of uploaded PDF files from request
-        const filenames = req.files.map((file: Express.Multer.File) => file.filename);
+        const filenames = req.files.map((file: Express.Multer.File) => {
+            return file.filename;
+        });
 
         // Check if there are any files to process
         if (filenames.length === 0) {
-            return res.status(400).send({
+            const response = {
                 status: 400,
                 message: "No files uploaded.",
-            });
+            };
+            return res.status(400).send(response);
         }
 
-        const pdfPaths = filenames.map((filename) => path.join(__dirname, "../../public/pdfs/uploads/", filename));
+        const uploadsDir = path.join(__dirname, "../../public/pdfs/uploads/");
+        ensureDirectoryExists(uploadsDir);
+
+        const pdfPaths = filenames.map((filename) => path.join(uploadsDir, filename));
         const mergedFilename = `${Date.now()}.pdf`;
-        const mergedFilePath = path.join(__dirname, "../../public/pdfs/uploads/", mergedFilename);
+        const mergedFilePath = path.join(uploadsDir, mergedFilename);
 
         // Use the proper mergePdfProcessor
         await mergePdfProcessor({
@@ -95,11 +105,11 @@ export const saveTravelExpensesPdfs = async (req: Request, res: Response): Promi
 
         return res.status(200).send(response);
     } catch (error) {
-        console.error("Error merging PDFs:", error);
-        return res.status(500).send({
+        const response = {
             status: 500,
             message: "Etwas ist schief gelaufen",
             data: error instanceof Error ? error.message : error,
-        });
+        };
+        return res.status(500).send(response);
     }
 };

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "../styles/globals.css";
 import { ThemeProvider } from "@components/themeProvider";
 import { AuthProvider } from "@context/auth.context";
 import { LoadingProvider } from "@context/loading.context";
 import { Toaster } from "react-hot-toast";
 import LayoutContent from "@components/layoutContent";
+import { PlausibleAnalyticsProvider } from "@repo/analytics-plausible";
 
 // Configure Inter font from Google Fonts
 const inter = Inter({
@@ -74,15 +76,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             suppressHydrationWarning
             className={`${inter.variable} ${interTight.variable} ${metropolis.variable}`}
         >
+            <head>
+                <Script src="/env" strategy="beforeInteractive" />
+            </head>
             <body>
-                <ThemeProvider>
-                    <LoadingProvider>
-                        <AuthProvider>
-                            <LayoutContent>{children}</LayoutContent>
-                        </AuthProvider>
-                    </LoadingProvider>
-                </ThemeProvider>
-                <Toaster position="top-right" />
+                <PlausibleAnalyticsProvider>
+                    <ThemeProvider>
+                        <LoadingProvider>
+                            <AuthProvider>
+                                <LayoutContent>{children}</LayoutContent>
+                            </AuthProvider>
+                        </LoadingProvider>
+                    </ThemeProvider>
+                    <Toaster position="top-right" />
+                </PlausibleAnalyticsProvider>
             </body>
         </html>
     );

@@ -1,18 +1,18 @@
-import React, { Fragment, useCallback, useContext, useEffect, useState } from "react";
+import React, { Fragment, useContext, useEffect, useRef, useState } from "react";
 import { Grid, IconButton, Typography } from "@mui/material";
 import TextField from "@ui-mui/textField";
 import DatePicker from "@ui-mui/datePicker";
 import Checkbox from "@ui-mui/checkbox";
 import { FormContext } from "@context/forms.context";
 import { useFormContext } from "react-hook-form";
-import { Dayjs } from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 import { formatToDayjs } from "@utils/formatToDayjs";
 import {
     ControlledValues,
     CompletionCertificateFormData,
     PracticalActivityData,
     PracticalActivityRowData,
-    CompletionCertificateField
+    CompletionCertificateField,
 } from "@app-types/forms";
 import { themeColors } from "@constants/colorCodes";
 
@@ -23,6 +23,29 @@ const initialPracticalActivity: PracticalActivityRowData = {
     endDatePT: null,
 };
 
+const toDateValue = (input: string | Dayjs | Date | null | undefined) => {
+    if (!input) return null;
+
+    if (input instanceof Date) {
+        return isNaN(input.getTime()) ? null : input;
+    }
+
+    if (typeof input === "object" && "toDate" in input) {
+        return (input as Dayjs).toDate();
+    }
+
+    const parsed = dayjs(input as dayjs.ConfigType);
+    return parsed.isValid() ? parsed.toDate() : null;
+};
+
+const convertPracticalRows = (rows: PracticalActivityRowData[]) =>
+    rows.map((row) => ({
+        cooperationPartnerPT: row.cooperationPartnerPT,
+        scopePT: row.scopePT,
+        startDatePT: toDateValue(row.startDatePT),
+        endDatePT: toDateValue(row.endDatePT),
+    }));
+
 const CompletionCertificate: React.FC = () => {
     const { state, dispatch } = useContext(FormContext);
     const {
@@ -30,7 +53,7 @@ const CompletionCertificate: React.FC = () => {
         setValue,
         control,
         clearErrors,
-        formState: { errors },
+        formState: { errors, isSubmitted },
     } = useFormContext<CompletionCertificateFormData>();
 
     const [practicalActivity, setPracticalActivity] = useState<PracticalActivityRowData[]>(
@@ -51,6 +74,17 @@ const CompletionCertificate: React.FC = () => {
         })) || [initialPracticalActivity]
     );
 
+    const practicalActivityRef = useRef<PracticalActivityRowData[]>(practicalActivity);
+    const practicalActivity2Ref = useRef<PracticalActivityRowData[]>(practicalActivity2);
+
+    useEffect(() => {
+        practicalActivityRef.current = practicalActivity;
+    }, [practicalActivity]);
+
+    useEffect(() => {
+        practicalActivity2Ref.current = practicalActivity2;
+    }, [practicalActivity2]);
+
     const addMore = (flag: number = 1) => {
         if (!state) return;
 
@@ -58,7 +92,8 @@ const CompletionCertificate: React.FC = () => {
         if (flag === 1) {
             const updatedRows = [...practicalActivity, initialPracticalActivity];
             setPracticalActivity(updatedRows);
-            updateState.practicalActivity = updatedRows.map(row => ({
+            practicalActivityRef.current = updatedRows;
+            updateState.practicalActivity = updatedRows.map((row) => ({
                 cooperationPartnerPT: row.cooperationPartnerPT,
                 scopePT: row.scopePT,
                 startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
@@ -67,7 +102,8 @@ const CompletionCertificate: React.FC = () => {
         } else if (flag === 2) {
             const updatedRows = [...practicalActivity2, initialPracticalActivity];
             setPracticalActivity2(updatedRows);
-            updateState.practicalActivity2 = updatedRows.map(row => ({
+            practicalActivity2Ref.current = updatedRows;
+            updateState.practicalActivity2 = updatedRows.map((row) => ({
                 cooperationPartnerPT: row.cooperationPartnerPT,
                 scopePT: row.scopePT,
                 startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
@@ -86,20 +122,26 @@ const CompletionCertificate: React.FC = () => {
 
         const updateState = { ...state.completionCertificate };
         if (flag === 1 && (updateState?.practicalActivity?.length || 0) > 1) {
-            clearErrors(`practicalActivity[${index}]` as CompletionCertificateField);
+            ["cooperationPartnerPT", "scopePT", "startDatePT", "endDatePT"].forEach((fieldKey) => {
+                clearErrors(`practicalActivity.${index}.${fieldKey}` as CompletionCertificateField);
+            });
             const updatedRows = practicalActivity.filter((_, rowIndex) => rowIndex !== index);
             setPracticalActivity(updatedRows);
-            updateState.practicalActivity = updatedRows.map(row => ({
+            practicalActivityRef.current = updatedRows;
+            updateState.practicalActivity = updatedRows.map((row) => ({
                 cooperationPartnerPT: row.cooperationPartnerPT,
                 scopePT: row.scopePT,
                 startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
                 endDatePT: row.endDatePT ? row.endDatePT.toDate() : null,
             }));
         } else if (flag === 2 && (updateState?.practicalActivity2?.length || 0) > 1) {
-            clearErrors(`practicalActivity2[${index}]` as CompletionCertificateField);
+            ["cooperationPartnerPT", "scopePT", "startDatePT", "endDatePT"].forEach((fieldKey) => {
+                clearErrors(`practicalActivity2.${index}.${fieldKey}` as CompletionCertificateField);
+            });
             const updatedRows = practicalActivity2.filter((_, rowIndex) => rowIndex !== index);
             setPracticalActivity2(updatedRows);
-            updateState.practicalActivity2 = updatedRows.map(row => ({
+            practicalActivity2Ref.current = updatedRows;
+            updateState.practicalActivity2 = updatedRows.map((row) => ({
                 cooperationPartnerPT: row.cooperationPartnerPT,
                 scopePT: row.scopePT,
                 startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
@@ -115,71 +157,82 @@ const CompletionCertificate: React.FC = () => {
         });
     };
 
-    const handleChange = useCallback(
-        (index: number, field: keyof PracticalActivityRowData, value: string | Dayjs | null, flag: number = 1) => {
-            const toUpdateData = flag === 1 ? [...practicalActivity] : [...practicalActivity2];
-            toUpdateData[index] = { ...toUpdateData[index], [field]: value };
+    const handleChange = (
+        index: number,
+        field: keyof PracticalActivityRowData,
+        value: string | Dayjs | null,
+        flag: number = 1
+    ) => {
+        const toUpdateData = flag === 1 ? [...practicalActivity] : [...practicalActivity2];
+        toUpdateData[index] = { ...toUpdateData[index], [field]: value };
 
-            const hasValue = Object.values(toUpdateData[index]).some((val) => val !== "" && val !== null && val !== undefined);
+        const hasValue = Object.values(toUpdateData[index]).some(
+            (val) => val !== "" && val !== null && val !== undefined
+        );
 
-            if (flag === 1) {
-                setPracticalActivity(toUpdateData);
-                // Convert Dayjs to Date for form storage
-                const formValue: string | Date | null = (field === 'startDatePT' || field === 'endDatePT') && value && typeof value === 'object' && 'toDate' in value
+        if (flag === 1) {
+            setPracticalActivity(toUpdateData);
+            practicalActivityRef.current = toUpdateData;
+
+            const formValue: string | Date | null =
+                (field === "startDatePT" || field === "endDatePT") &&
+                value &&
+                typeof value === "object" &&
+                "toDate" in value
                     ? (value as Dayjs).toDate()
-                    : value as (string | Date | null);
-                setValue(`practicalActivity[${index}][${field}]` as CompletionCertificateField, formValue, { shouldValidate: true });
-                if (!hasValue) {
-                    Object.keys(toUpdateData[index]).forEach((key) => {
-                        clearErrors(`practicalActivity[${index}][${key}]` as CompletionCertificateField);
-                    });
-                }
-            } else if (flag === 2) {
-                setPracticalActivity2(toUpdateData);
-                // Convert Dayjs to Date for form storage
-                const formValue2: string | Date | null = (field === 'startDatePT' || field === 'endDatePT') && value && typeof value === 'object' && 'toDate' in value
-                    ? (value as Dayjs).toDate()
-                    : value as (string | Date | null);
-                setValue(`practicalActivity2[${index}][${field}]` as CompletionCertificateField, formValue2, { shouldValidate: true });
-                if (!hasValue) {
-                    Object.keys(toUpdateData[index]).forEach((key) => {
-                        clearErrors(`practicalActivity2[${index}][${key}]` as CompletionCertificateField);
-                    });
-                }
-            }
-        },
-        [clearErrors, setValue, practicalActivity, practicalActivity2]
-    );
+                    : (value as string | Date | null);
 
-    const handleBlur = useCallback(
-        (flag: number = 1) => {
-            if (!state) return;
-
-            const updateState = { ...state.completionCertificate };
-            if (flag === 1) {
-                updateState.practicalActivity = practicalActivity.map(row => ({
-                    cooperationPartnerPT: row.cooperationPartnerPT,
-                    scopePT: row.scopePT,
-                    startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
-                    endDatePT: row.endDatePT ? row.endDatePT.toDate() : null,
-                }));
-            } else if (flag === 2) {
-                updateState.practicalActivity2 = practicalActivity2.map(row => ({
-                    cooperationPartnerPT: row.cooperationPartnerPT,
-                    scopePT: row.scopePT,
-                    startDatePT: row.startDatePT ? row.startDatePT.toDate() : null,
-                    endDatePT: row.endDatePT ? row.endDatePT.toDate() : null,
-                }));
-            }
-            dispatch({
-                type: "UPDATE_COMPLETION_CERTIFICATE",
-                payload: {
-                    completionCertificate: updateState,
-                },
+            setValue(`practicalActivity.${index}.${field}` as CompletionCertificateField, formValue, {
+                shouldValidate: true,
             });
-        },
-        [dispatch, practicalActivity, practicalActivity2, state?.completionCertificate]
-    );
+
+            if (!hasValue) {
+                Object.keys(toUpdateData[index]).forEach((key) => {
+                    clearErrors(`practicalActivity.${index}.${key}` as CompletionCertificateField);
+                });
+            }
+        } else if (flag === 2) {
+            setPracticalActivity2(toUpdateData);
+            practicalActivity2Ref.current = toUpdateData;
+
+            const formValue2: string | Date | null =
+                (field === "startDatePT" || field === "endDatePT") &&
+                value &&
+                typeof value === "object" &&
+                "toDate" in value
+                    ? (value as Dayjs).toDate()
+                    : (value as string | Date | null);
+
+            setValue(`practicalActivity2.${index}.${field}` as CompletionCertificateField, formValue2, {
+                shouldValidate: true,
+            });
+
+            if (!hasValue) {
+                Object.keys(toUpdateData[index]).forEach((key) => {
+                    clearErrors(`practicalActivity2.${index}.${key}` as CompletionCertificateField);
+                });
+            }
+        }
+    };
+
+    const handleBlur = (flag: number = 1) => {
+        if (!state) return;
+
+        const updateState = { ...state.completionCertificate };
+
+        if (flag === 1) {
+            updateState.practicalActivity = convertPracticalRows(practicalActivityRef.current);
+        } else if (flag === 2) {
+            updateState.practicalActivity2 = convertPracticalRows(practicalActivity2Ref.current);
+        }
+
+        dispatch({
+            type: "UPDATE_COMPLETION_CERTIFICATE",
+            payload: {
+                completionCertificate: updateState,
+            },
+        });
+    };
 
     const handleGotCredit = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (!e?.target?.checked) {
@@ -245,12 +298,25 @@ const CompletionCertificate: React.FC = () => {
                             color: "#363F4A",
                             fontFamily: "Metropolis",
                             fontStyle: "normal",
-                        }}>
+                        }}
+                    >
                         Praktische Tätigkeit
                     </Typography>
                 </Grid>
             </Grid>
             {practicalActivity?.map((row, index) => {
+                const hasOtherFields = !!row?.cooperationPartnerPT || !!row?.scopePT || !!row?.endDatePT;
+                const isCooperationRequired = (!row?.cooperationPartnerPT &&
+                    (hasOtherFields || !!row?.startDatePT)) as boolean;
+                const isScopeRequired = (!row?.scopePT &&
+                    (!!row?.cooperationPartnerPT || !!row?.startDatePT || !!row?.endDatePT)) as boolean;
+                const isStartDateRequired = (!row?.startDatePT &&
+                    (!!row?.cooperationPartnerPT || !!row?.scopePT || !!row?.endDatePT)) as boolean;
+                const isEndDateRequired = (!row?.endDatePT &&
+                    (!!row?.cooperationPartnerPT || !!row?.scopePT || !!row?.startDatePT)) as boolean;
+                const showStartDateError = isSubmitted && isStartDateRequired;
+                const showEndDateError = isSubmitted && isEndDateRequired;
+
                 return (
                     <Fragment key={index}>
                         <Grid container spacing={2} sx={{ mt: 4 }}>
@@ -264,11 +330,14 @@ const CompletionCertificate: React.FC = () => {
                                     label="Kooperationspartner der PT I"
                                     variant="outlined"
                                     multiline
-                                    {...register(`practicalActivity[${index}].cooperationPartnerPT` as CompletionCertificateField, {
-                                        required: !!row?.scopePT || !!row?.startDatePT || !!row?.endDatePT,
-                                    })}
-                                    onChange={(e) => handleChange(index, "cooperationPartnerPT", e?.target?.value)}
-                                    onBlur={() => handleBlur()}
+                                    {...register(
+                                        `practicalActivity.${index}.cooperationPartnerPT` as CompletionCertificateField,
+                                        {
+                                            required: isCooperationRequired ? "Dieses Feld ist ein Pflichtfeld" : false,
+                                        }
+                                    )}
+                                    onChange={(e) => handleChange(index, "cooperationPartnerPT", e?.target?.value, 1)}
+                                    onBlur={() => handleBlur(1)}
                                     value={row?.cooperationPartnerPT || ""}
                                     errorObject={errors?.practicalActivity?.[index]?.cooperationPartnerPT}
                                 />
@@ -282,15 +351,16 @@ const CompletionCertificate: React.FC = () => {
                                     focusColor={themeColors.PrimaryColor}
                                     label="Umfang PT I"
                                     variant="outlined"
-                                    {...register(`practicalActivity[${index}].scopePT` as CompletionCertificateField, {
-                                        required: !!row?.cooperationPartnerPT || !!row?.startDatePT || !!row?.endDatePT,
-                                        validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
+                                    {...register(`practicalActivity.${index}.scopePT` as CompletionCertificateField, {
+                                        required: isScopeRequired ? "Dieses Feld ist ein Pflichtfeld" : false,
+                                        validate: (value) =>
+                                            Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                     })}
                                     slotProps={{
-                                        htmlInput: { step: "1", min: "0" }
+                                        htmlInput: { step: "1", min: "0" },
                                     }}
-                                    onChange={(e) => handleChange(index, "scopePT", e?.target?.value)}
-                                    onBlur={() => handleBlur()}
+                                    onChange={(e) => handleChange(index, "scopePT", e?.target?.value, 1)}
+                                    onBlur={() => handleBlur(1)}
                                     value={row?.scopePT || ""}
                                     errorObject={errors?.practicalActivity?.[index]?.scopePT}
                                 />
@@ -301,11 +371,31 @@ const CompletionCertificate: React.FC = () => {
                                     display: "flex",
                                     alignItems: "center",
                                     justifyContent: "center",
-                                }}>
+                                }}
+                            >
                                 <IconButton onClick={() => deleteRow(index, 1)}>
-                                    <svg className="cursor-pointer" width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M26.9995 7L4.99951 7.00001" stroke="#ef0303" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                        <path d="M11 3H21" stroke="#ef0303" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    <svg
+                                        className="cursor-pointer"
+                                        width="24"
+                                        height="24"
+                                        viewBox="0 0 32 32"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M26.9995 7L4.99951 7.00001"
+                                            stroke="#ef0303"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+                                        <path
+                                            d="M11 3H21"
+                                            stroke="#ef0303"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
                                         <path
                                             d="M25 7V26C25 26.2652 24.8946 26.5196 24.7071 26.7071C24.5196 26.8946 24.2652 27 24 27H8C7.73478 27 7.48043 26.8946 7.29289 26.7071C7.10536 26.5196 7 26.2652 7 26V7"
                                             stroke="#ef0303"
@@ -320,36 +410,42 @@ const CompletionCertificate: React.FC = () => {
                         <Grid container spacing={2} sx={{ mt: 4 }}>
                             <Grid size={{ xs: 5.6, sm: 5.6, md: 5.8, xl: 5.8 }}>
                                 <DatePicker
-                                    name={`practicalActivity[${index}].startDatePT`}
+                                    name={`practicalActivity.${index}.startDatePT`}
                                     control={control}
                                     errors={errors}
                                     label="Startdatum"
-                                    required={!!row?.endDatePT || !!row?.cooperationPartnerPT || !!row?.scopePT}
+                                    required={isStartDateRequired}
                                     gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                     className="pedding-0"
                                     sx={{ pl: 1, width: "100%" }}
-                                    onBlur={handleBlur}
+                                    onBlur={() => handleBlur(1)}
                                     onChange={(date: Dayjs | null) => {
-                                        handleChange(index, "startDatePT", date);
+                                        handleChange(index, "startDatePT", date, 1);
                                     }}
                                 />
+                                {showStartDateError && (
+                                    <span className="validationErr">Dieses Feld ist ein Pflichtfeld</span>
+                                )}
                             </Grid>
                             <Grid size={{ xs: 5.6, sm: 5.6, md: 5.8, xl: 5.8 }}>
                                 <DatePicker
-                                    name={`practicalActivity[${index}].endDatePT`}
+                                    name={`practicalActivity.${index}.endDatePT`}
                                     control={control}
                                     errors={errors}
                                     label="Enddatum"
-                                    required={!!row?.startDatePT || !!row?.cooperationPartnerPT || !!row?.scopePT}
+                                    required={isEndDateRequired}
                                     gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                     className="pedding-0"
                                     sx={{ pr: 1, width: "100%" }}
                                     minDate={row?.startDatePT || undefined}
-                                    onBlur={handleBlur}
+                                    onBlur={() => handleBlur(1)}
                                     onChange={(date: Dayjs | null) => {
-                                        handleChange(index, "endDatePT", date);
+                                        handleChange(index, "endDatePT", date, 1);
                                     }}
                                 />
+                                {showEndDateError && (
+                                    <span className="validationErr">Dieses Feld ist ein Pflichtfeld</span>
+                                )}
                             </Grid>
                         </Grid>
                     </Fragment>
@@ -359,8 +455,9 @@ const CompletionCertificate: React.FC = () => {
                 <Grid size={12}>
                     <button
                         type="button"
-                        className="py-3 bg-white w-full flex font-normal text-base text-[#707070] items-center justify-center border-[1px] border-dashed border-[#D6D8DC] rounded-md"
-                        onClick={() => addMore(1)}>
+                        className="flex w-full items-center justify-center rounded-md border-[1px] border-dashed border-[#D6D8DC] bg-white py-3 text-base font-normal text-[#707070]"
+                        onClick={() => addMore(1)}
+                    >
                         Bitte klicken, um ein neues Element hinzuzufügen.
                     </button>
                 </Grid>
@@ -379,12 +476,25 @@ const CompletionCertificate: React.FC = () => {
                             color: "#363F4A",
                             fontFamily: "Metropolis",
                             fontStyle: "normal",
-                        }}>
+                        }}
+                    >
                         Praktische Tätigkeit II
                     </Typography>
                 </Grid>
             </Grid>
             {practicalActivity2?.map((row, index) => {
+                const hasOtherFields = !!row?.cooperationPartnerPT || !!row?.scopePT || !!row?.endDatePT;
+                const isCooperationRequired = (!row?.cooperationPartnerPT &&
+                    (hasOtherFields || !!row?.startDatePT)) as boolean;
+                const isScopeRequired = (!row?.scopePT &&
+                    (!!row?.cooperationPartnerPT || !!row?.startDatePT || !!row?.endDatePT)) as boolean;
+                const isStartDateRequired = (!row?.startDatePT &&
+                    (!!row?.cooperationPartnerPT || !!row?.scopePT || !!row?.endDatePT)) as boolean;
+                const isEndDateRequired = (!row?.endDatePT &&
+                    (!!row?.cooperationPartnerPT || !!row?.scopePT || !!row?.startDatePT)) as boolean;
+                const showStartDateError = isSubmitted && isStartDateRequired;
+                const showEndDateError = isSubmitted && isEndDateRequired;
+
                 return (
                     <Fragment key={index}>
                         <Grid container spacing={2} sx={{ mt: 4 }}>
@@ -398,9 +508,12 @@ const CompletionCertificate: React.FC = () => {
                                     label="Kooperationspartner der PT II"
                                     variant="outlined"
                                     multiline
-                                    {...register(`practicalActivity2[${index}].cooperationPartnerPT` as CompletionCertificateField, {
-                                        required: !!row?.scopePT || !!row?.startDatePT || !!row?.endDatePT,
-                                    })}
+                                    {...register(
+                                        `practicalActivity2.${index}.cooperationPartnerPT` as CompletionCertificateField,
+                                        {
+                                            required: isCooperationRequired ? "Dieses Feld ist ein Pflichtfeld" : false,
+                                        }
+                                    )}
                                     onChange={(e) => handleChange(index, "cooperationPartnerPT", e?.target?.value, 2)}
                                     onBlur={() => handleBlur(2)}
                                     value={row?.cooperationPartnerPT || ""}
@@ -416,12 +529,13 @@ const CompletionCertificate: React.FC = () => {
                                     focusColor={themeColors.PrimaryColor}
                                     label="Umfang PT II"
                                     variant="outlined"
-                                    {...register(`practicalActivity2[${index}].scopePT` as CompletionCertificateField, {
-                                        required: !!row?.cooperationPartnerPT || !!row?.startDatePT || !!row?.endDatePT,
-                                        validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
+                                    {...register(`practicalActivity2.${index}.scopePT` as CompletionCertificateField, {
+                                        required: isScopeRequired ? "Dieses Feld ist ein Pflichtfeld" : false,
+                                        validate: (value) =>
+                                            Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                     })}
                                     slotProps={{
-                                        htmlInput: { step: "1", min: "0" }
+                                        htmlInput: { step: "1", min: "0" },
                                     }}
                                     onChange={(e) => handleChange(index, "scopePT", e?.target?.value, 2)}
                                     onBlur={() => handleBlur(2)}
@@ -435,11 +549,31 @@ const CompletionCertificate: React.FC = () => {
                                     display: "flex",
                                     alignItems: "center",
                                     justifyContent: "center",
-                                }}>
+                                }}
+                            >
                                 <IconButton onClick={() => deleteRow(index, 2)}>
-                                    <svg className="cursor-pointer" width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M26.9995 7L4.99951 7.00001" stroke="#ef0303" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                        <path d="M11 3H21" stroke="#ef0303" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    <svg
+                                        className="cursor-pointer"
+                                        width="24"
+                                        height="24"
+                                        viewBox="0 0 32 32"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M26.9995 7L4.99951 7.00001"
+                                            stroke="#ef0303"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+                                        <path
+                                            d="M11 3H21"
+                                            stroke="#ef0303"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
                                         <path
                                             d="M25 7V26C25 26.2652 24.8946 26.5196 24.7071 26.7071C24.5196 26.8946 24.2652 27 24 27H8C7.73478 27 7.48043 26.8946 7.29289 26.7071C7.10536 26.5196 7 26.2652 7 26V7"
                                             stroke="#ef0303"
@@ -454,36 +588,42 @@ const CompletionCertificate: React.FC = () => {
                         <Grid container spacing={2} sx={{ mt: 4 }}>
                             <Grid size={{ xs: 5.6, sm: 5.6, md: 5.8, xl: 5.8 }}>
                                 <DatePicker
-                                    name={`practicalActivity2[${index}].startDatePT`}
+                                    name={`practicalActivity2.${index}.startDatePT`}
                                     control={control}
                                     errors={errors}
                                     label="Startdatum"
-                                    required={!!row?.endDatePT || !!row?.cooperationPartnerPT || !!row?.scopePT}
+                                    required={isStartDateRequired}
                                     gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                     className="pedding-0"
                                     sx={{ pl: 1, width: "100%" }}
-                                    onBlur={handleBlur}
+                                    onBlur={() => handleBlur(2)}
                                     onChange={(date: Dayjs | null) => {
                                         handleChange(index, "startDatePT", date, 2);
                                     }}
                                 />
+                                {showStartDateError && (
+                                    <span className="validationErr">Dieses Feld ist ein Pflichtfeld</span>
+                                )}
                             </Grid>
                             <Grid size={{ xs: 5.6, sm: 5.6, md: 5.8, xl: 5.8 }}>
                                 <DatePicker
-                                    name={`practicalActivity2[${index}].endDatePT`}
+                                    name={`practicalActivity2.${index}.endDatePT`}
                                     control={control}
                                     errors={errors}
                                     label="Enddatum"
-                                    required={!!row?.startDatePT || !!row?.cooperationPartnerPT || !!row?.scopePT}
+                                    required={isEndDateRequired}
                                     gridSize={{ xs: 12, sm: 12, md: 12, xl: 12 }}
                                     className="pedding-0"
                                     sx={{ pr: 1, width: "100%" }}
                                     minDate={row?.startDatePT || undefined}
-                                    onBlur={handleBlur}
+                                    onBlur={() => handleBlur(2)}
                                     onChange={(date: Dayjs | null) => {
                                         handleChange(index, "endDatePT", date, 2);
                                     }}
                                 />
+                                {showEndDateError && (
+                                    <span className="validationErr">Dieses Feld ist ein Pflichtfeld</span>
+                                )}
                             </Grid>
                         </Grid>
                     </Fragment>
@@ -493,8 +633,9 @@ const CompletionCertificate: React.FC = () => {
                 <Grid size={12}>
                     <button
                         type="button"
-                        className="py-3 bg-white w-full flex font-normal text-base text-[#707070] items-center justify-center border-[1px] border-dashed border-[#D6D8DC] rounded-md"
-                        onClick={() => addMore(2)}>
+                        className="flex w-full items-center justify-center rounded-md border-[1px] border-dashed border-[#D6D8DC] bg-white py-3 text-base font-normal text-[#707070]"
+                        onClick={() => addMore(2)}
+                    >
                         Bitte klicken, um ein neues Element hinzuzufügen.
                     </button>
                 </Grid>
@@ -513,7 +654,8 @@ const CompletionCertificate: React.FC = () => {
                             color: "#363F4A",
                             fontFamily: "Metropolis",
                             fontStyle: "normal",
-                        }}>
+                        }}
+                    >
                         Theoretische Ausbildung
                     </Typography>
                 </Grid>
@@ -534,7 +676,7 @@ const CompletionCertificate: React.FC = () => {
                             validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                         })}
                         slotProps={{
-                            htmlInput: { step: "1", min: "0" }
+                            htmlInput: { step: "1", min: "0" },
                         }}
                         errorObject={errors?.theoreticalTrainingScope}
                     />
@@ -554,7 +696,8 @@ const CompletionCertificate: React.FC = () => {
                             color: "#363F4A",
                             fontFamily: "Metropolis",
                             fontStyle: "normal",
-                        }}>
+                        }}
+                    >
                         Praktische Ausbildung
                     </Typography>
                 </Grid>
@@ -575,7 +718,7 @@ const CompletionCertificate: React.FC = () => {
                             validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                         })}
                         slotProps={{
-                            htmlInput: { step: "1", min: "0" }
+                            htmlInput: { step: "1", min: "0" },
                         }}
                         errorObject={errors?.treatmentUnitsScope}
                     />
@@ -594,7 +737,7 @@ const CompletionCertificate: React.FC = () => {
                             validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                         })}
                         slotProps={{
-                            htmlInput: { step: "1", min: "0" }
+                            htmlInput: { step: "1", min: "0" },
                         }}
                         errorObject={errors?.supervisionUnitsScope}
                     />
@@ -616,7 +759,7 @@ const CompletionCertificate: React.FC = () => {
                             validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                         })}
                         slotProps={{
-                            htmlInput: { step: "1", min: "0" }
+                            htmlInput: { step: "1", min: "0" },
                         }}
                         errorObject={errors?.individualSupervisionScope}
                     />
@@ -650,7 +793,8 @@ const CompletionCertificate: React.FC = () => {
                             color: "#363F4A",
                             fontFamily: "Metropolis",
                             fontStyle: "normal",
-                        }}>
+                        }}
+                    >
                         Selbsterfahrung
                     </Typography>
                 </Grid>
@@ -671,7 +815,7 @@ const CompletionCertificate: React.FC = () => {
                             validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                         })}
                         slotProps={{
-                            htmlInput: { step: "1", min: "0" }
+                            htmlInput: { step: "1", min: "0" },
                         }}
                         errorObject={errors?.selfExperienceScope}
                     />
@@ -705,7 +849,8 @@ const CompletionCertificate: React.FC = () => {
                             color: "#363F4A",
                             fontFamily: "Metropolis",
                             fontStyle: "normal",
-                        }}>
+                        }}
+                    >
                         Freie Spitze
                     </Typography>
                 </Grid>
@@ -726,7 +871,7 @@ const CompletionCertificate: React.FC = () => {
                             validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                         })}
                         slotProps={{
-                            htmlInput: { step: "1", min: "0" }
+                            htmlInput: { step: "1", min: "0" },
                         }}
                         errorObject={errors?.freePeakScope}
                     />
@@ -743,7 +888,8 @@ const CompletionCertificate: React.FC = () => {
                                     fontWeight: 400,
                                     color: "#6F7680",
                                     fontFamily: "Inter",
-                                }}>
+                                }}
+                            >
                                 Meine Ausbildung wurde vollständig abgeschlossen
                             </span>
                         }
@@ -786,14 +932,23 @@ const CompletionCertificate: React.FC = () => {
                                     backgroundColor: "#1E9091",
                                     justifyContent: "center",
                                     alignItems: "center",
-                                }}>
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="16px" height="16px">
+                                }}
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="white"
+                                    width="16px"
+                                    height="16px"
+                                >
                                     <path d="M20.285 5.57a.996.996 0 00-1.41 0L9 15.44l-3.88-3.88a.996.996 0 10-1.41 1.41l4.59 4.58a.996.996 0 001.41 0l10.57-10.58a.996.996 0 000-1.41z" />
                                 </svg>
                             </span>
                         }
                     />
-                    {errors.trainingCompleted && <span className="validationErr ml-4">Dieses Feld ist ein Pflichtfeld</span>}
+                    {errors.trainingCompleted && (
+                        <span className="validationErr ml-4">Dieses Feld ist ein Pflichtfeld</span>
+                    )}
                 </Grid>
             </Grid>
 
@@ -807,7 +962,8 @@ const CompletionCertificate: React.FC = () => {
                                     fontWeight: 400,
                                     color: "#6F7680",
                                     fontFamily: "Inter",
-                                }}>
+                                }}
+                            >
                                 Teile meiner Ausbildung wurden anerkannt.
                             </span>
                         }
@@ -837,8 +993,15 @@ const CompletionCertificate: React.FC = () => {
                                     backgroundColor: "#1E9091",
                                     justifyContent: "center",
                                     alignItems: "center",
-                                }}>
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="16px" height="16px">
+                                }}
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="white"
+                                    width="16px"
+                                    height="16px"
+                                >
                                     <path d="M20.285 5.57a.996.996 0 00-1.41 0L9 15.44l-3.88-3.88a.996.996 0 10-1.41 1.41l4.59 4.58a.996.996 0 001.41 0l10.57-10.58a.996.996 0 000-1.41z" />
                                 </svg>
                             </span>
@@ -862,10 +1025,11 @@ const CompletionCertificate: React.FC = () => {
                                 variant="outlined"
                                 {...register("practicalActivityCreditScope", {
                                     required: "Dieses Feld ist ein Pflichtfeld",
-                                    validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
+                                    validate: (value) =>
+                                        Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                 })}
                                 slotProps={{
-                                    htmlInput: { step: "1", min: "0" }
+                                    htmlInput: { step: "1", min: "0" },
                                 }}
                                 errorObject={errors?.practicalActivityCreditScope}
                             />
@@ -881,10 +1045,11 @@ const CompletionCertificate: React.FC = () => {
                                 variant="outlined"
                                 {...register("practicalActivityCredit2Scope", {
                                     required: "Dieses Feld ist ein Pflichtfeld",
-                                    validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
+                                    validate: (value) =>
+                                        Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                 })}
                                 slotProps={{
-                                    htmlInput: { step: "1", min: "0" }
+                                    htmlInput: { step: "1", min: "0" },
                                 }}
                                 errorObject={errors?.practicalActivityCredit2Scope}
                             />
@@ -903,10 +1068,11 @@ const CompletionCertificate: React.FC = () => {
                                 variant="outlined"
                                 {...register("theoreticalTrainingCreditScope", {
                                     required: "Dieses Feld ist ein Pflichtfeld",
-                                    validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
+                                    validate: (value) =>
+                                        Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                 })}
                                 slotProps={{
-                                    htmlInput: { step: "1", min: "0" }
+                                    htmlInput: { step: "1", min: "0" },
                                 }}
                                 errorObject={errors?.theoreticalTrainingCreditScope}
                             />
@@ -922,10 +1088,11 @@ const CompletionCertificate: React.FC = () => {
                                 variant="outlined"
                                 {...register("treatmentUnitsCreditScope", {
                                     required: "Dieses Feld ist ein Pflichtfeld",
-                                    validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
+                                    validate: (value) =>
+                                        Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                 })}
                                 slotProps={{
-                                    htmlInput: { step: "1", min: "0" }
+                                    htmlInput: { step: "1", min: "0" },
                                 }}
                                 errorObject={errors?.treatmentUnitsCreditScope}
                             />
@@ -944,10 +1111,11 @@ const CompletionCertificate: React.FC = () => {
                                 variant="outlined"
                                 {...register("supervisionUnitsCreditScope", {
                                     required: "Dieses Feld ist ein Pflichtfeld",
-                                    validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
+                                    validate: (value) =>
+                                        Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                 })}
                                 slotProps={{
-                                    htmlInput: { step: "1", min: "0" }
+                                    htmlInput: { step: "1", min: "0" },
                                 }}
                                 errorObject={errors?.supervisionUnitsCreditScope}
                             />
@@ -963,10 +1131,11 @@ const CompletionCertificate: React.FC = () => {
                                 variant="outlined"
                                 {...register("individualSupervisionCreditScope", {
                                     required: "Dieses Feld ist ein Pflichtfeld",
-                                    validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
+                                    validate: (value) =>
+                                        Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                 })}
                                 slotProps={{
-                                    htmlInput: { step: "1", min: "0" }
+                                    htmlInput: { step: "1", min: "0" },
                                 }}
                                 errorObject={errors?.individualSupervisionCreditScope}
                             />
@@ -984,10 +1153,11 @@ const CompletionCertificate: React.FC = () => {
                                 variant="outlined"
                                 {...register("selfExperienceCreditScope", {
                                     required: "Dieses Feld ist ein Pflichtfeld",
-                                    validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
+                                    validate: (value) =>
+                                        Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                 })}
                                 slotProps={{
-                                    htmlInput: { step: "1", min: "0" }
+                                    htmlInput: { step: "1", min: "0" },
                                 }}
                                 errorObject={errors?.selfExperienceCreditScope}
                             />
@@ -1003,10 +1173,11 @@ const CompletionCertificate: React.FC = () => {
                                 variant="outlined"
                                 {...register("freePeakCreditScope", {
                                     required: "Dieses Feld ist ein Pflichtfeld",
-                                    validate: (value) => Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
+                                    validate: (value) =>
+                                        Number.isInteger(Number(value)) || "Es sind nur Ganzzahlen zulässig",
                                 })}
                                 slotProps={{
-                                    htmlInput: { step: "1", min: "0" }
+                                    htmlInput: { step: "1", min: "0" },
                                 }}
                                 errorObject={errors?.freePeakCreditScope}
                             />
@@ -1018,4 +1189,4 @@ const CompletionCertificate: React.FC = () => {
     );
 };
 
-export default CompletionCertificate; 
+export default CompletionCertificate;

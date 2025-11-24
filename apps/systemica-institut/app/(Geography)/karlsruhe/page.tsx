@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,7 +13,7 @@ import systemicaKarlsruheImg from "@/public/images/photos/systemica-karlsruhe.we
 import SectionFooter from "@/components/custom/SectionFooter";
 import sabinaHaaseImg from "@/public/images/people/sabina-haase-bigger.png";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Systemica Institut Karlsruhe | Psychotherapie Ausbildung & Ambulanz",
     description:
         "Systemica Institut Karlsruhe in der Ettlingerstraße 59: Approbationsausbildung in systemisch-integrativer Psychotherapie, moderne Räume mit Blick auf den Zoologischen Stadtgarten, zentrale Lage am Hauptbahnhof.",
@@ -62,8 +62,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const Karlsruhe = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff]">
             <MenuCTA content={2} />
 
@@ -91,6 +95,7 @@ const Karlsruhe = () => {
                 imageAltText="Sabina Haase portrait"
             />
         </div>
+        </>
     );
 };
 

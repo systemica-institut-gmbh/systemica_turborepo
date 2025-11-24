@@ -93,22 +93,19 @@ EMAIL_PORT=465
 EMAIL_USER=email-configuration@psyomat.de
 EMAIL_PASSWORD=your-email-password
 EMAIL_FROM=Systemica Ambulanz <email-configuration@psyomat.de>
-EMAIL_TO=kontakt@systemica-ambulanz.de
 ```
+
+Per-form routing is configured inside `utils/lib.ts` via `submissionEmailMap`, mirroring the Institut app. Update that map when a form should deliver to a different inbox.
 
 ### Local Development
 When running `pnpm dev`, Next.js automatically loads `.env.development`.
 
 ### Docker Development
-`docker-compose.local.yml` loads environment variables from `.env.development`:
+`docker-compose.local.yml` loads everything from `.env.development` via `env_file`, matching our K8s ConfigMap:
 ```yaml
 env_file:
   - apps/systemica-ambulanz/.env.development
-environment:
-  - NODE_ENV=development  # Set by docker-compose
 ```
-
-**Note**: `NODE_ENV` is set by docker-compose/Kubernetes, NOT in `.env` files.
 
 ## 🔍 Common Issues
 

@@ -1,11 +1,11 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Einheitliche Gebührenordnung - Modernes Vergütungssystem | Systemica Institut",
     description:
         "Die Wissenschaftliche Kommission für ein modernes Vergütungssystem (KOMV) entwickelt Reformvorschläge für die ärztlichen Vergütungssysteme EBM und GOÄ. Erfahren Sie mehr über die geplanten Änderungen.",
@@ -53,13 +53,18 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const EinheitlicheGebuehrenordnung = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff] md:[&_p]:text-lg">
             <MenuCTA />
 
             <BlogTemplate blog={blog} />
         </div>
+        </>
     );
 };
 

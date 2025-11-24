@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Link from "next/link";
 
@@ -29,7 +29,7 @@ import CustomFormAndCard from "@/components/custom/CustomFormAndCard";
 import NavLink from "@/components/custom/NavLink";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Fachpsychotherapeutische Weiterbildung - Systemisch-integrativ | Systemica Institut",
     description:
         "Systemisch-integrative fachpsychotherapeutische Weiterbildung bei Systemica. Erwachsene, Kinder & Jugendliche oder Neuropsychologie. Voll- oder Teilzeit möglich.",
@@ -102,8 +102,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const FachpsychotherapeutischeWeiterbildung = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="grid gap-2 bg-[#fff]">
             <HeaderCarousel cards={carouselCards} />
 
@@ -247,6 +251,7 @@ const FachpsychotherapeutischeWeiterbildung = () => {
                 submissionEmail={submissionEmailMap.fachpsychotherapie}
             />
         </div>
+        </>
     );
 };
 

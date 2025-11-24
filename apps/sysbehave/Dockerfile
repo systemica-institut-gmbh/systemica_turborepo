@@ -13,8 +13,9 @@ FROM base AS deps
 # Copy only dependency files first (better caching)
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 
-# Copy all packages that ui-shadcn depends on
+# Copy all packages required by sysbehave
 COPY packages/shared ./packages/shared/
+COPY packages/analytics ./packages/analytics/
 COPY packages/ui-shadcn ./packages/ui-shadcn/
 COPY packages/utils ./packages/utils/
 COPY packages/eslint-config ./packages/eslint-config/
@@ -29,6 +30,9 @@ RUN pnpm install
 
 # Build packages in dependency order
 WORKDIR /app/packages/shared
+RUN pnpm run build
+
+WORKDIR /app/packages/analytics/plausible
 RUN pnpm run build
 
 WORKDIR /app/packages/utils
@@ -68,6 +72,7 @@ WORKDIR /app
 # Copy only necessary files for production
 COPY --from=deps /app/package.json /app/pnpm-workspace.yaml ./
 COPY --from=deps /app/packages/shared ./packages/shared/
+COPY --from=deps /app/packages/analytics ./packages/analytics/
 COPY --from=deps /app/packages/ui-shadcn ./packages/ui-shadcn/
 COPY --from=deps /app/packages/utils ./packages/utils/
 COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/

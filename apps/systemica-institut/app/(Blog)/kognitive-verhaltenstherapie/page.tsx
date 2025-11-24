@@ -1,10 +1,10 @@
 import MenuCTA from "@/components/header/menuCta";
 import BlogTemplate from "../BlogTemplate";
 import { blog } from "./data";
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Kognitive Verhaltenstherapie - Definition und Anwendung | Systemica Institut",
     description:
         "Kognitive Verhaltenstherapie (KVT) ist eine Erweiterung der verhaltensorientierten Sichtweise. Erfahren Sie alles über Kognitionen, Techniken und therapeutische Anwendung der KVT.",
@@ -90,12 +90,17 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const KognitiveVerhaltenstherapie = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="bg-[#fff] md:[&_p]:text-lg">
             <MenuCTA />
             <BlogTemplate blog={blog} />
         </div>
+        </>
     );
 };
 

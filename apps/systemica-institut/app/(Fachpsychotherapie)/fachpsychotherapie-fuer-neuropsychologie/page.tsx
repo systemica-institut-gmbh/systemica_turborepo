@@ -1,5 +1,5 @@
-import { Metadata } from "next";
-import { createMetadata } from "@repo/seo/nextjs";
+
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Image from "next/image";
 
@@ -12,7 +12,7 @@ import MenuCTA from "@/components/header/menuCta";
 import Heading from "@/components/custom/Heading";
 import { submissionEmailMap } from "@/utils/lib";
 
-export const metadata: Metadata = createMetadata({
+const seoData = createSEO({
     title: "Fachpsychotherapie für Neuropsychologie - Systemische Methoden | Systemica Institut",
     description:
         "Anerkennungsfähiges Jahr im Gebiet Systemische Therapie für Neuropsychologische Psychotherapie. Kooperation mit externer Weiterbildungsstätte möglich.",
@@ -64,8 +64,12 @@ export const metadata: Metadata = createMetadata({
     ],
 });
 
+export const metadata = seoData.metadata;
+
 const FachpsychotherapieFuerNeuropsychologie = () => {
     return (
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
         <div className="grid gap-2 bg-[#fff]">
             <HeaderCarousel cards={carouselCards} />
 
@@ -127,6 +131,7 @@ const FachpsychotherapieFuerNeuropsychologie = () => {
                 />
             </div>
         </div>
+        </>
     );
 };
 
