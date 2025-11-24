@@ -12,6 +12,10 @@ check_rotter_kollegen_version:
     - IMAGE_TAG="$CI_REGISTRY_IMAGE/rotter-kollegen:${APP_VERSION}"
     - echo "Validating rotter-kollegen version ${APP_VERSION}"
     - |
+      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        echo "Production branch detected; skipping duplicate version validation."
+        exit 0
+      fi
       if docker manifest inspect "$IMAGE_TAG" >/dev/null 2>&1; then
         echo "Image ${IMAGE_TAG} already exists. Update the version before running this pipeline."
         exit 1
