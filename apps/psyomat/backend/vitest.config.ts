@@ -18,7 +18,6 @@ export default defineConfig({
     resolve: {
         alias: {
             "@": path.resolve(__dirname, "./"),
-            "@package/utils": path.resolve(__dirname, "../../packages/utils/src"),
         },
     },
 });
