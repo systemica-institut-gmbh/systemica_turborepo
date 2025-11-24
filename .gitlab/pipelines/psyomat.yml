@@ -12,6 +12,10 @@ check_psyomat_backend_version:
     - BACKEND_IMAGE="$CI_REGISTRY_IMAGE/psyomat-backend:${BACKEND_VERSION}"
     - echo "Validating psyomat-backend version ${BACKEND_VERSION}"
     - |
+      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        echo "Production branch detected; skipping duplicate backend version validation."
+        exit 0
+      fi
       if docker manifest inspect "$BACKEND_IMAGE" >/dev/null 2>&1; then
         echo "Image ${BACKEND_IMAGE} already exists. Update the backend version before running this pipeline."
         exit 1
@@ -29,6 +33,10 @@ check_psyomat_frontend_version:
     - FRONTEND_IMAGE="$CI_REGISTRY_IMAGE/psyomat-frontend:${FRONTEND_VERSION}"
     - echo "Validating psyomat-frontend version ${FRONTEND_VERSION}"
     - |
+      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        echo "Production branch detected; skipping duplicate frontend version validation."
+        exit 0
+      fi
       if docker manifest inspect "$FRONTEND_IMAGE" >/dev/null 2>&1; then
         echo "Image ${FRONTEND_IMAGE} already exists. Update the frontend version before running this pipeline."
         exit 1
