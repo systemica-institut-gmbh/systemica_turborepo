@@ -20,7 +20,7 @@ export function ServiceCard({
 }: ServiceCardProps) {
     return (
         <div
-            className={`flex w-full max-w-6xl flex-col gap-8 lg:flex-row lg:items-center lg:gap-16 xl:gap-24 ${
+            className={`flex w-full max-w-6xl flex-col gap-8 lg:flex-row ${subtitle ? "lg:items-start" : "lg:items-center"} lg:gap-16 xl:gap-24 ${
                 imagePosition === "right" ? "lg:flex-row-reverse" : ""
             }`}
         >
@@ -39,7 +39,7 @@ export function ServiceCard({
             {/* Text Content Section */}
             <div className="flex w-full lg:w-1/2 lg:self-stretch">
                 {subtitle ? (
-                    <div className="flex w-full flex-col gap-6 justify-center">
+                    <div className="flex w-full flex-col gap-6">
                         <p
                             className="font-poppins text-[16px] font-light uppercase leading-[16px]"
                             style={{ color: "rgb(225, 113, 65)", letterSpacing: "0.3em" }}
