@@ -93,8 +93,9 @@ EMAIL_PORT=465
 EMAIL_USER=email-configuration@psyomat.de
 EMAIL_PASSWORD=your-email-password
 EMAIL_FROM=Systemica Ambulanz <email-configuration@psyomat.de>
-EMAIL_TO=kontakt@systemica-ambulanz.de
 ```
+
+Per-form routing is configured inside `utils/lib.ts` via `submissionEmailMap`, mirroring the Institut app. Update that map when a form should deliver to a different inbox.
 
 ### Local Development
 When running `pnpm dev`, Next.js automatically loads `.env.development`.

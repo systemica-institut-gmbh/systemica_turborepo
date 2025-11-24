@@ -1090,6 +1090,9 @@ importers:
       '@repo/analytics-plausible':
         specifier: workspace:*
         version: link:../../packages/analytics/plausible
+      '@repo/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
       axios:
         specifier: ^1.9.0
         version: 1.10.0
@@ -1127,18 +1130,6 @@ importers:
         specifier: workspace:*
         version: link:../../packages/systemica-components
     devDependencies:
-      '@repo/eslint-config':
-        specifier: workspace:*
-        version: link:../../packages/eslint-config
-      '@repo/seo':
-        specifier: workspace:*
-        version: link:../../packages/seo
-      '@repo/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
-      '@tailwindcss/postcss':
-        specifier: ^4.1.11
-        version: 4.1.11
       '@types/node':
         specifier: ^22.15.4
         version: 22.16.4

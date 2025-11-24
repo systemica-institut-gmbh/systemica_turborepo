@@ -10,12 +10,16 @@ export const sendSMTPMail = async (
     userFormAnswers: UserFormAnswers,
     attachments?: EmailAttachment[]
 ) => {
-    let transporter = nodemailer.createTransport({
+    const port = parseInt(process.env.EMAIL_PORT || "465", 10);
+    const secure =
+        process.env.EMAIL_SECURE === "true" ? true : process.env.EMAIL_SECURE === "false" ? false : port === 465;
+
+    const transporter = nodemailer.createTransport({
         host: process.env.EMAIL_HOST || "stalwart.rrfo.de",
-        port: parseInt(process.env.EMAIL_PORT || "465"),
-        secure: true, // Use SSL for port 465
+        port,
+        secure,
         auth: {
-            user: process.env.EMAIL_USER || "email-configuration@psyomat.de",
+            user: process.env.EMAIL_USER || "",
             pass: process.env.EMAIL_PASSWORD || "",
         },
     });
@@ -23,9 +27,7 @@ export const sendSMTPMail = async (
     // Test connection first
     try {
         await transporter.verify();
-        console.log("✅ SMTP connection verified successfully");
     } catch (error) {
-        console.error("❌ SMTP connection failed:", error);
         return null;
     }
 
@@ -37,10 +39,10 @@ export const sendSMTPMail = async (
         contentType: att.contentType,
     }));
 
-    let mailOptions = {
-        from: process.env.EMAIL_FROM || "Systemica Institut <email-configuration@psyomat.de>",
+    const mailOptions = {
+        from: process.env.EMAIL_FROM as string,
         to: submissionEmail,
-        subject: subject,
+        subject,
         html: userResponse,
         attachments: processedAttachments ?? [],
     };
@@ -48,10 +50,8 @@ export const sendSMTPMail = async (
     try {
         let info = await transporter.sendMail(mailOptions);
         transporter.close();
-        console.log("📬 Email sent successfully:", info);
         return info?.messageId;
     } catch (error) {
-        console.error("❌ Email sending failed:", error);
         transporter.close();
         return null;
     }
