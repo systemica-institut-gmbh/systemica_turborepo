@@ -17,6 +17,7 @@ module.exports = {
             },
             colors: {
                 'sage-green': 'hsl(var(--sage-green))',
+                'light-teal': 'hsl(var(--sage-green))', // Same as sage-green for services page background
                 'dark-teal': 'hsl(var(--dark-teal))',
                 'coral': 'hsl(var(--coral))',
                 'coral-dark': 'hsl(var(--coral-dark))',
