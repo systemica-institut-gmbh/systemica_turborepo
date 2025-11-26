@@ -40,52 +40,24 @@ export function ServiceCard({
             <div className="flex w-full lg:w-1/2 lg:self-stretch">
                 {subtitle ? (
                     <div className="flex w-full flex-col gap-6">
-                        <p
-                            className="font-poppins text-[16px] font-light uppercase leading-[16px]"
-                            style={{ color: "rgb(225, 113, 65)", letterSpacing: "0.3em" }}
-                        >
+                        <p className="text-subtitle text-orange-accent">
                             {subtitle}
                         </p>
-                        <h2
-                            className="font-playfair"
-                            style={{
-                                fontSize: "54px",
-                                lineHeight: "65px",
-                                fontWeight: 400,
-                                color: "rgb(32, 53, 65)",
-                            }}
-                        >
+                        <h2 className="text-hero text-dark-teal">
                             {title}
                         </h2>
-                        <p
-                            className="font-poppins text-[16px] font-light leading-[24px]"
-                            style={{ color: "rgb(75, 85, 99)" }}
-                        >
+                        <p className="text-body text-text-body">
                             {description}
                         </p>
                     </div>
                 ) : (
                     <div className="flex w-full gap-4 lg:self-stretch">
-                        <div
-                            className="w-1 flex-shrink-0"
-                            style={{ backgroundColor: "rgb(225, 113, 65)" }}
-                        />
+                        <div className="w-1 flex-shrink-0 bg-orange-accent" />
                         <div className="flex flex-col gap-6 justify-center">
-                            <h3
-                                className="font-playfair font-semibold"
-                                style={{
-                                    fontSize: "32px",
-                                    lineHeight: "42px",
-                                    fontWeight: 600,
-                                    color: "rgb(32, 53, 65)",
-                                }}
-                            >
+                            <h3 className="text-heading-lg text-dark-teal">
                                 {title}
                             </h3>
-                            <p
-                                className="font-poppins text-[16px] font-light leading-[24px]"
-                                style={{ color: "rgb(75, 85, 99)" }}
-                            >
+                            <p className="text-body text-text-body">
                                 {description}
                             </p>
                         </div>

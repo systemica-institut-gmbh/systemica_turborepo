@@ -15,6 +15,14 @@ module.exports = {
                 playfair: ["var(--font-playfair)"],
                 poppins: ["var(--font-poppins)"],
             },
+            colors: {
+                'sage-green': 'hsl(var(--sage-green))',
+                'dark-teal': 'hsl(var(--dark-teal))',
+                'coral': 'hsl(var(--coral))',
+                'coral-dark': 'hsl(var(--coral-dark))',
+                'orange-accent': 'hsl(var(--orange-accent))',
+                'text-body': 'hsl(var(--text-body))',
+            },
         },
     },
 };

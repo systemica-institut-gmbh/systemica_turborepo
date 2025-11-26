@@ -14,37 +14,34 @@ function WelcomeSection() {
 
                     {/* Text on Right */}
                     <div className="bg-primary text-primary-foreground flex flex-col justify-center gap-6 px-8 py-16 lg:px-16 lg:py-20">
-                        <p
-                            className="font-poppins text-[16px] font-light uppercase leading-[16px]"
-                            style={{ color: "rgb(225, 113, 65)", letterSpacing: "0.3em" }}
-                        >
+                        <p className="text-subtitle text-orange-accent">
                             Willkommen
                         </p>
-                        <p className="font-playfair text-[28px] leading-[36px] font-medium text-white mb-4">
+                        <p className="text-heading-md text-white mb-4">
                             Schön, dass Ihr erster Schritt in Richtung Heilung zu uns geführt hat.
                         </p>
-                        <p className="font-poppins text-[16px] leading-[24px] font-light text-white">
+                        <p className="text-body text-white">
                             Wir bieten Ihnen Psychotherapie, Beratung und Coaching für Privatversicherte und
                             Selbstzahler:innen. So finden Sie bei uns:
                         </p>
                         <ul className="flex flex-col gap-4">
                             <li className="flex gap-3">
-                                <span className="flex-shrink-0 mt-1" style={{ color: "rgb(225, 113, 65)" }}>✓</span>
-                                <p className="font-poppins text-[16px] leading-[24px] font-light text-white">
+                                <span className="flex-shrink-0 mt-1 text-orange-accent">✓</span>
+                                <p className="text-body text-white">
                                     Einen Ort voller psychotherapeutischer Kompetenz und Empathie. Feinfühliges Gespür
                                     und fachliches Wissen gehen bei uns Hand in Hand.
                                 </p>
                             </li>
                             <li className="flex gap-3">
-                                <span className="flex-shrink-0 mt-1" style={{ color: "rgb(225, 113, 65)" }}>✓</span>
-                                <p className="font-poppins text-[16px] leading-[24px] font-light text-white">
+                                <span className="flex-shrink-0 mt-1 text-orange-accent">✓</span>
+                                <p className="text-body text-white">
                                     Einen Ort, an dem Sie ankommen und Sie selbst sein dürfen. Wir nehmen uns die
                                     notwendige Zeit für Sie.
                                 </p>
                             </li>
                             <li className="flex gap-3">
-                                <span className="flex-shrink-0 mt-1" style={{ color: "rgb(225, 113, 65)" }}>✓</span>
-                                <p className="font-poppins text-[16px] leading-[24px] font-light text-white">
+                                <span className="flex-shrink-0 mt-1 text-orange-accent">✓</span>
+                                <p className="text-body text-white">
                                     Ein Ort der Zuversicht und langfristigen Heilung. Mit individuell auf Sie
                                     abgestimmter Behandlung und persönlicher Begleitung.
                                 </p>

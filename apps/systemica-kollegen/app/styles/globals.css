@@ -51,6 +51,14 @@
     --chart-4: 213 16% 25%;        /* #363F4A */
     --chart-5: 180 20% 85%;
 
+    /* Custom Brand Colors */
+    --sage-green: 162 19% 82%;     /* #C5D5D0 - Footer/Section background */
+    --dark-teal: 200 23% 19%;      /* #203541 - Headings */
+    --coral: 14 68% 63%;           /* #E07856 - Accent/CTA buttons */
+    --coral-dark: 14 60% 56%;      /* #d66a48 - Accent/CTA hover */
+    --orange-accent: 18 60% 56%;   /* rgb(225, 113, 65) - E17141 - Accent color */
+    --text-body: 218 11% 34%;      /* rgb(75, 85, 99) - gray-600 */
+
     /* SIDEBAR */
     --sidebar: 180 38% 92%;        /* #E2F2F2 */
     --sidebar-foreground: 0 2% 15%;
@@ -125,6 +133,14 @@
     --chart-4: 0 2% 35%;
     --chart-5: 0 2% 25%;
 
+    /* Custom Brand Colors (Dark Mode) */
+    --sage-green: 162 19% 82%;     /* #C5D5D0 - Footer/Section background */
+    --dark-teal: 200 23% 19%;      /* #203541 - Headings */
+    --coral: 14 68% 63%;           /* #E07856 - Accent/CTA buttons */
+    --coral-dark: 14 60% 56%;      /* #d66a48 - Accent/CTA hover */
+    --orange-accent: 18 60% 56%;   /* rgb(225, 113, 65) - E17141 - Accent color */
+    --text-body: 218 11% 34%;      /* rgb(75, 85, 99) - gray-600 */
+
     /* Dark sidebar */
     --sidebar: 0 2% 6%;
     --sidebar-foreground: 331 15% 92%;
@@ -184,6 +200,61 @@
   button:not([class*="bg-secondary"]):not([class*="bg-destructive"]):not([class*="bg-accent"]):not([class*="ghost"]):not([class*="outline"]):not([class*="link"]):hover,
   [role="button"]:not([class*="bg-secondary"]):not([class*="bg-destructive"]):not([class*="bg-accent"]):not([class*="ghost"]):not([class*="outline"]):not([class*="link"]):hover {
     background-color: hsl(181 100% 14%) !important;
+  }
+
+  /* Typography Utility Classes */
+  .text-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+  }
+
+  .text-hero {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    line-height: 65px;
+    font-weight: 500;
+  }
+
+  .text-heading-lg {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    line-height: 42px;
+    font-weight: 600;
+  }
+
+  .text-heading-md {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 500;
+  }
+
+  .text-body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 300;
+  }
+
+  .text-body-relaxed {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    line-height: 28px;
+    font-weight: 300;
+  }
+
+  .text-hero-main {
+    font-size: 50px;
+    line-height: 55px;
+  }
+
+  .text-button {
+    font-size: 18px;
+    line-height: 31px;
   }
 }
 

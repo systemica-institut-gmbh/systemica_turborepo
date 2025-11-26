@@ -27,22 +27,10 @@ function TreatmentsSection() {
             <div className="container mx-auto px-4 sm:px-6 lg:px-16 xl:px-24">
                 {/* Section Header */}
                 <div className="mb-16 text-center">
-                    <p
-                        className="font-poppins mb-6 text-[16px] font-light uppercase leading-[16px]"
-                        style={{ color: "rgb(225, 113, 65)", letterSpacing: "0.3em" }}
-                    >
+                    <p className="text-subtitle text-orange-accent mb-6">
                         Unser Behandlungsspektrum
                     </p>
-                    <h2
-                        className="font-playfair font-bold"
-                        style={{
-                            fontSize: "54px",
-                            lineHeight: "65px",
-                            fontWeight: 500,
-                            fontStyle: "normal",
-                            color: "rgb(32, 53, 65)",
-                        }}
-                    >
+                    <h2 className="text-hero text-dark-teal">
                         Unser Behandlungsspektrum
                     </h2>
                 </div>
@@ -54,7 +42,7 @@ function TreatmentsSection() {
                         {treatmentsColumn1.map((treatment, index) => (
                             <div key={index} className="flex items-start gap-4">
                                 {/* Checkmark Icon */}
-                                <div className="flex-shrink-0" style={{ color: "rgb(225, 113, 65)" }}>
+                                <div className="flex-shrink-0 text-orange-accent">
                                     <svg
                                         width="24"
                                         height="24"
@@ -72,10 +60,7 @@ function TreatmentsSection() {
                                     </svg>
                                 </div>
                                 {/* Treatment Text */}
-                                <p
-                                    className="font-poppins text-[16px] font-light leading-[24px]"
-                                    style={{ color: "rgb(32, 53, 65)" }}
-                                >
+                                <p className="text-body text-dark-teal">
                                     {treatment}
                                 </p>
                             </div>
@@ -87,7 +72,7 @@ function TreatmentsSection() {
                         {treatmentsColumn2.map((treatment, index) => (
                             <div key={index} className="flex items-start gap-4">
                                 {/* Checkmark Icon */}
-                                <div className="flex-shrink-0" style={{ color: "rgb(225, 113, 65)" }}>
+                                <div className="flex-shrink-0 text-orange-accent">
                                     <svg
                                         width="24"
                                         height="24"
@@ -105,10 +90,7 @@ function TreatmentsSection() {
                                     </svg>
                                 </div>
                                 {/* Treatment Text */}
-                                <p
-                                    className="font-poppins text-[16px] font-light leading-[24px]"
-                                    style={{ color: "rgb(32, 53, 65)" }}
-                                >
+                                <p className="text-body text-dark-teal">
                                     {treatment}
                                 </p>
                             </div>
@@ -120,7 +102,7 @@ function TreatmentsSection() {
                         {treatmentsColumn3.map((treatment, index) => (
                             <div key={index} className="flex items-start gap-4">
                                 {/* Checkmark Icon */}
-                                <div className="flex-shrink-0" style={{ color: "rgb(225, 113, 65)" }}>
+                                <div className="flex-shrink-0 text-orange-accent">
                                     <svg
                                         width="24"
                                         height="24"
@@ -138,10 +120,7 @@ function TreatmentsSection() {
                                     </svg>
                                 </div>
                                 {/* Treatment Text */}
-                                <p
-                                    className="font-poppins text-[16px] font-light leading-[24px]"
-                                    style={{ color: "rgb(32, 53, 65)" }}
-                                >
+                                <p className="text-body text-dark-teal">
                                     {treatment}
                                 </p>
                             </div>

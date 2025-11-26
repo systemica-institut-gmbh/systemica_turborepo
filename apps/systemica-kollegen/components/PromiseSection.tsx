@@ -38,21 +38,10 @@ function PromiseSection() {
             <div className="container mx-auto px-4 sm:px-6 lg:px-16 xl:px-24">
                 {/* Section Header */}
                 <div className="mb-24 text-center">
-                    <p
-                        className="font-poppins mb-6 text-[16px] font-light uppercase leading-[16px]"
-                        style={{ color: "rgb(225, 113, 65)", letterSpacing: "0.3em" }}
-                    >
+                    <p className="text-subtitle text-orange-accent mb-6">
                         Unser Versprechen an sie
                     </p>
-                    <h2
-                        className="font-playfair font-medium"
-                        style={{
-                            fontSize: "54px",
-                            lineHeight: "65px",
-                            fontWeight: 500,
-                            color: "rgb(32, 53, 65)",
-                        }}
-                    >
+                    <h2 className="text-hero text-dark-teal">
                         Ihre Vorteile bei Systemica & Kolleg:innen
                     </h2>
                 </div>
@@ -65,20 +54,12 @@ function PromiseSection() {
                             className="flex min-h-[300px] flex-col items-start gap-8 bg-gray-50 p-12 transition-shadow duration-300 hover:shadow-lg"
                         >
                             {/* Title */}
-                            <h3
-                                className="font-playfair"
-                                style={{
-                                    fontSize: "32px",
-                                    lineHeight: "42px",
-                                    fontWeight: 600,
-                                    color: "rgb(32, 53, 65)",
-                                }}
-                            >
+                            <h3 className="text-heading-lg text-dark-teal">
                                 {promise.title}
                             </h3>
 
                             {/* Description */}
-                            <p className="font-poppins text-[16px] font-light leading-[24px] text-gray-700">
+                            <p className="text-body text-gray-700">
                                 {promise.description}
                             </p>
                         </div>

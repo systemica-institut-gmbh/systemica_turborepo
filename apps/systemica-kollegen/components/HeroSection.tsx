@@ -23,14 +23,14 @@ function HeroSection() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                         <div className="max-w-xl pl-12">
                             {/* Text Content on Left Side */}
-                            <h1 className="font-[family-name:var(--font-marcellus)] text-[hsl(var(--primary-text))] mb-4 uppercase" style={{ fontSize: '50px', lineHeight: '55px' }}>
+                            <h1 className="font-[family-name:var(--font-marcellus)] text-[hsl(var(--primary-text))] text-hero-main mb-4 uppercase">
                                 Gemeinsam neue Schritte gehen & Räume für heilsame Erfahrungen entdecken.
                             </h1>
                             <p className="text-lg md:text-xl text-[hsl(var(--secondary-text))] mb-8">
                                 Ihre Privatpraxis für Psychologische Psychotherapie. Systemica & Kolleg:innen.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4">
-                                <button className="px-6 py-3 bg-[hsl(var(--primary))] text-white uppercase font-[family-name:var(--font-poppins)] hover:bg-[hsl(var(--secondary))] transition-colors" style={{ fontSize: '18px', lineHeight: '31px' }}>
+                                <button className="px-6 py-3 bg-[hsl(var(--primary))] text-white uppercase font-[family-name:var(--font-poppins)] text-button hover:bg-[hsl(var(--secondary))] transition-colors">
                                     Termin vereinbaren
                                 </button>
                             </div>
