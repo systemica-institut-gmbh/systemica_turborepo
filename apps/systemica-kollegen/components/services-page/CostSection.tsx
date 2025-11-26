@@ -12,38 +12,36 @@ export function CostSection() {
 
     const costItems: CostItem[] = [
         {
-            title: "PRIVATE HEALTH INSURANCE:",
+            title: "Private Krankenversicherung und Beihilfe",
             content: [
-                "Private health insurance companies and public service health insurance providers typically cover the costs of psychotherapy. However, the extent of reimbursement depends on your individual policy terms. Therefore, please contact your private health insurance company or public service health insurance provider to inquire about the specific conditions before beginning treatment.",
-                "I will gladly assist you with the application process and answer any further questions you may have in person. Please note, however, that full coverage by your insurance cannot be guaranteed.",
+                "In der Regel übernehmen Private Krankenkassen sowie die Beihilfe von Bund und Ländern die Kosten einer psychotherapeutischen Behandlung vollständig. Je nach gewähltem Versicherungstarif gibt es jedoch Unterschiede bei der Anzahl der Sitzungen oder Genehmigungsvorbehalte. Bitte erfragen Sie daher vorab bei Ihrem Kostenträger in welchem Umfang die Kosten für Psychotherapeut:innen erstattet werden.",
+                "Gerne unterstützen wir Sie bei der Antragsstellung und beantworten im persönlichen Austausch gegebenenfalls auftauchende weitere Fragen. Bitte beachten Sie auch, dass wir Ihnen eine vollständige Kostenübernahme durch Ihren Kostenträger nicht garantieren können.",
             ],
         },
         {
-            title: "SELF-PAYERS:",
+            title: "Selbstzahler:innen",
             content: [
-                "As a self-payer, you have the flexibility to begin therapy immediately without waiting for insurance approval. This ensures complete confidentiality as no information needs to be shared with insurance providers.",
-                "The fees are based on the official fee schedule for psychotherapists and physicians (GOPf/GOÄ). We will discuss the specific costs during our initial consultation.",
+                "Sie können unsere Leistungen auch als Selbstzahler:in in Anspruch nehmen. In diesem Fall Die Behandlung kann direkt beginnen und niemand erhält Information über die Aufnahme einer psychotherapeutischen Behandlung. Das kann beispielsweise bei einer bevorstehenden Verbeamtung, einem beabsichtigten Wechsel Ihrer Versicherung oder auch dem Abschluss von Versicherungen (bspw. zur Berufsunfähigkeit) von Vorteil sein.",
+                "Die Kosten richten sich ebenfalls nach der Gebührenordnung für Psychotherapeuten (GOP) und sind nach § 33 EStG grundsätzlich von der Steuer absetzbar.",
             ],
         },
         {
-            title: "STATUTORY HEALTH INSURANCE:",
+            title: "Gesetzliche Krankenversicherung und Kostenerstattungsverfahren",
             content: [
-                "Unfortunately, we cannot directly bill statutory health insurance companies. However, you may be eligible for reimbursement through the cost coverage procedure (Kostenerstattungsverfahren).",
-                "We are happy to provide you with detailed information about this option and support you in the application process.",
+                "Leider können wir unsere Behandlungsleistungen nicht über die elektronische Gesundheitskarte mit den gesetzlichen Krankenkassen abrechnen. Es gibt jedoch die Möglichkeit ein sogenanntes Kostenerstattungsverfahren bei Ihrer gesetzlichen Krankenkasse zu beantragen. In diesem Fall müssen Sie nachweisen, dass Sie erfolglos auf der Suche nach einer kassenzugelassenen Psychotherapeut:in sind und innerhalb einer angemessenen Zeit keine Behandlung stattfinden kann. In diesen Fällen erstatten die gesetzlichen Krankenkassen teilweise oder vollständig die Kosten einer privaten Psychotherapie bei uns.",
             ],
         },
         {
-            title: "COUPLES THERAPY AND COUNSELING / COACHING:",
+            title: "Paartherapie, Beratung & Coaching",
             content: [
-                "Couples therapy and counseling/coaching services are typically not covered by health insurance and must be paid privately.",
-                "The fees are calculated according to the official fee schedule (GOPf/GOÄ), and we will discuss the exact costs with you in advance.",
+                "Paartherapie, Beratung und Coaching berechnen wir analog zu einer psychotherapeutischen Sitzung, wobei abweichend von einer Heilbehandlung auch ein Zuschlag in der Höhe der geltenden Mehrwertsteuer notwendig wird.",
             ],
         },
         {
-            title: "CANCELLATION FEE:",
+            title: "Ausfallhonorar",
             content: [
-                "If you need to cancel an appointment, please do so at least 24 hours in advance. Cancellations made with less than 24 hours' notice may be subject to a cancellation fee.",
-                "We understand that unexpected situations can arise and will handle each case individually.",
+                "In unseren Praxen vereinbaren wir feste Behandlungstermine, die ausschließlich für Sie reserviert sind. So können wir uns die Zeit nehmen, uns ganz auf Sie und Ihr Anliegen zu konzentrieren.",
+                "Falls Sie Termine nicht wahrnehmen können, bitten wir Sie, diese mindestens 48 Stunden vorher abzusagen. Für Terminversäumnisse und kurzfristige Absagen weniger als 48 Stunden vor dem vereinbarten Termin stellen wir ein Ausfallhonorar in Höhe von mindestens 100,00 € für Behandlungssitzungen in Rechnung, da uns ein Verdienstausfall entsteht. Das Ausfallhonorar wird nicht durch andere Kostenträger erstattet und muss leider persönlich von Ihnen getragen werden.",
             ],
         },
     ];
@@ -57,37 +55,37 @@ export function CostSection() {
             <div className="container mx-auto px-4 sm:px-6 lg:px-16 xl:px-24">
                 <div className="mx-auto max-w-6xl">
                     {/* Section Title */}
-                    <h2 className="text-hero font-playfair text-dark-teal mb-8">
-                        COST
-                    </h2>
+                    <h2 className="text-hero font-playfair text-dark-teal mb-8">KOSTEN</h2>
 
                     {/* Description */}
+                    <p className="text-body text-dark-teal mb-4">
+                        Die Abrechnung unserer Leistungen richtet sich nach der Gebührenordnung für Psychotherapeuten (GOP) in Verbindung mit aktuellen konsentierten Abrechnungsempfehlungen für psychotherapeutische Leistungen zwischen der Bundespsychotherapeutenkammer und dem Verband der Privaten Krankenversicherungen und den Beihilfeträgern von Bund und Ländern.
+                    </p>
                     <p className="text-body text-dark-teal mb-8">
-                        The billing for therapy sessions and additional services (e.g. diagnostics, written reports) is based on the{" "}
-                        <span className="underline">fee schedule for psychotherapists and physicians</span> (GOPf/GOÄ).
+                        Selbstverständlich unterstützen wir Sie gerne bei der Beantragung der Kostenübernahme bei Ihrem Kostenträger.
                     </p>
 
                     {/* Billing Options Subheading */}
-                    <h3 className="text-heading-md font-playfair text-dark-teal mb-6">
-                        Billing options:
-                    </h3>
+                    <h3 className="text-heading-md font-playfair text-dark-teal mb-4 px-6 lg:px-8">Abrechnungs­möglichkeiten:</h3>
 
                     {/* Accordion Items */}
                     <div className="space-y-4">
                         {costItems.map((item, index) => (
                             <div
                                 key={index}
-                                className="border border-gray-200 bg-light-teal overflow-hidden"
+                                className={`overflow-hidden border border-gray-200 ${
+                                    openIndex === index ? 'bg-white' : 'bg-light-teal'
+                                }`}
                             >
                                 {/* Accordion Header */}
                                 <button
                                     onClick={() => toggleAccordion(index)}
-                                    className="flex w-full items-center justify-between p-6 text-left lg:p-8"
+                                    className="flex w-full items-center justify-between px-6 py-4 text-left lg:px-8 lg:py-5 !bg-transparent"
                                 >
-                                    <span className="text-body font-medium text-dark-teal uppercase">
+                                    <span className="text-body text-dark-teal font-semibold uppercase">
                                         {item.title}
                                     </span>
-                                    <span className="flex-shrink-0 ml-4">
+                                    <span className="ml-4 flex-shrink-0">
                                         <svg
                                             width="24"
                                             height="24"
@@ -126,8 +124,8 @@ export function CostSection() {
 
                                 {/* Accordion Content */}
                                 {openIndex === index && (
-                                    <div className="px-6 pb-6 lg:px-8 lg:pb-8">
-                                        <div className="space-y-4 border-t border-gray-200 pt-6">
+                                    <div className="px-6 pb-4 lg:px-8 lg:pb-5">
+                                        <div className="space-y-4">
                                             {item.content.map((paragraph, pIndex) => (
                                                 <p key={pIndex} className="text-body text-dark-teal">
                                                     {paragraph}
