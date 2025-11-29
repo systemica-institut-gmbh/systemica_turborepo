@@ -3,4 +3,5 @@ export const navigationLinks = [
     { title: "Leistungen & Kosten", url: "/leistungen" },
     { title: "Team", url: "/team" },
     { title: "Kontakt", url: "/kontakt" },
+    { title: "Terminvereinbarung", url: "/terminvereinbarung" },
 ];
