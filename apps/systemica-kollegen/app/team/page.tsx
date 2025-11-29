@@ -102,23 +102,45 @@ export default function TeamPage() {
                     <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {/* Dr. Carmen Beilfuß */}
-                            <div className="bg-[hsl(var(--sage-green))] p-6 md:p-8">
-                                <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-4">
-                                    Dr. Carmen Beilfuß
-                                </h3>
-                                <p className="text-body text-secondary-text">
-                                    Head of the mental health outpatient clinic
-                                </p>
+                            <div className="bg-[hsl(var(--sage-green))] overflow-hidden">
+                                <div className="aspect-[4/5] relative bg-gray-200">
+                                    {/* Profile Image Placeholder */}
+                                    <div className="absolute inset-0 flex items-center justify-center text-[hsl(var(--dark-teal))] font-[family-name:var(--font-poppins)]">
+                                        Foto
+                                    </div>
+                                </div>
+                                <div className="p-6 md:p-8">
+                                    <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        Dr. Carmen Beilfuß
+                                    </h3>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-4">
+                                        Psychologische Psychotherapeutin
+                                    </p>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        Ambulanzleitung
+                                    </p>
+                                </div>
                             </div>
 
                             {/* Dipl.-Psych. Eva Fuchs */}
-                            <div className="bg-[hsl(var(--sage-green))] p-6 md:p-8">
-                                <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-4">
-                                    Dipl.-Psych. Eva Fuchs
-                                </h3>
-                                <p className="text-body text-secondary-text">
-                                    Clinical psychologist
-                                </p>
+                            <div className="bg-[hsl(var(--sage-green))] overflow-hidden">
+                                <div className="aspect-[4/5] relative bg-gray-200">
+                                    {/* Profile Image Placeholder */}
+                                    <div className="absolute inset-0 flex items-center justify-center text-[hsl(var(--dark-teal))] font-[family-name:var(--font-poppins)]">
+                                        Foto
+                                    </div>
+                                </div>
+                                <div className="p-6 md:p-8">
+                                    <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        Dipl.-Psych. Eva Fuchs
+                                    </h3>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-4">
+                                        Psychologische Psychotherapeutin
+                                    </p>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        Klinische Psychologin
+                                    </p>
+                                </div>
                             </div>
 
                             {/* Orange Accent Card 1 */}
@@ -129,90 +151,178 @@ export default function TeamPage() {
                             </div>
 
                             {/* M.Sc. Rehabilitation Psychology Christiane Herrmann */}
-                            <div className="bg-[hsl(var(--sage-green))] p-6 md:p-8">
-                                <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-4">
-                                    M.Sc. Rehabilitation Psychology Christiane Herrmann
-                                </h3>
-                                <p className="text-body text-secondary-text">
-                                    Clinical psychologist
-                                </p>
+                            <div className="bg-[hsl(var(--sage-green))] overflow-hidden">
+                                <div className="aspect-[4/5] relative bg-gray-200">
+                                    {/* Profile Image Placeholder */}
+                                    <div className="absolute inset-0 flex items-center justify-center text-[hsl(var(--dark-teal))] font-[family-name:var(--font-poppins)]">
+                                        Foto
+                                    </div>
+                                </div>
+                                <div className="p-6 md:p-8">
+                                    <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        Christiane Herrmann
+                                    </h3>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-4">
+                                        M.Sc. Rehabilitationspsychologie
+                                    </p>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        Klinische Psychologin
+                                    </p>
+                                </div>
                             </div>
 
                             {/* M.Sc. Rehabilitation Psych. Sebastian Turski */}
-                            <div className="bg-[hsl(var(--sage-green))] p-6 md:p-8">
-                                <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-4">
-                                    M.Sc. Rehabilitation Psych. Sebastian Turski
-                                </h3>
-                                <p className="text-body text-secondary-text">
-                                    Clinical psychologist
-                                </p>
+                            <div className="bg-[hsl(var(--sage-green))] overflow-hidden">
+                                <div className="aspect-[4/5] relative bg-gray-200">
+                                    {/* Profile Image Placeholder */}
+                                    <div className="absolute inset-0 flex items-center justify-center text-[hsl(var(--dark-teal))] font-[family-name:var(--font-poppins)]">
+                                        Foto
+                                    </div>
+                                </div>
+                                <div className="p-6 md:p-8">
+                                    <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        Sebastian Turski
+                                    </h3>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-4">
+                                        M.Sc. Rehabilitationspsychologie
+                                    </p>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        Klinischer Psychologe
+                                    </p>
+                                </div>
                             </div>
 
                             {/* M.Sc. Rehabilitation Psych. Stephanie Berg */}
-                            <div className="bg-[hsl(var(--sage-green))] p-6 md:p-8">
-                                <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-4">
-                                    M.Sc. Rehabilitation Psych. Stephanie Berg
-                                </h3>
-                                <p className="text-body text-secondary-text">
-                                    Clinical psychologist
-                                </p>
+                            <div className="bg-[hsl(var(--sage-green))] overflow-hidden">
+                                <div className="aspect-[4/5] relative bg-gray-200">
+                                    {/* Profile Image Placeholder */}
+                                    <div className="absolute inset-0 flex items-center justify-center text-[hsl(var(--dark-teal))] font-[family-name:var(--font-poppins)]">
+                                        Foto
+                                    </div>
+                                </div>
+                                <div className="p-6 md:p-8">
+                                    <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        Stephanie Berg
+                                    </h3>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-4">
+                                        M.Sc. Rehabilitationspsychologie
+                                    </p>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        Klinische Psychologin
+                                    </p>
+                                </div>
                             </div>
 
                             {/* M.Sc. Psych. Franziska Klein */}
-                            <div className="bg-[hsl(var(--sage-green))] p-6 md:p-8">
-                                <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-4">
-                                    M.Sc. Psych. Franziska Klein
-                                </h3>
-                                <p className="text-body text-secondary-text">
-                                    Clinical psychologist
-                                </p>
+                            <div className="bg-[hsl(var(--sage-green))] overflow-hidden">
+                                <div className="aspect-[4/5] relative bg-gray-200">
+                                    {/* Profile Image Placeholder */}
+                                    <div className="absolute inset-0 flex items-center justify-center text-[hsl(var(--dark-teal))] font-[family-name:var(--font-poppins)]">
+                                        Foto
+                                    </div>
+                                </div>
+                                <div className="p-6 md:p-8">
+                                    <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        Franziska Klein
+                                    </h3>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-4">
+                                        M.Sc. Psychologie
+                                    </p>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        Klinische Psychologin
+                                    </p>
+                                </div>
                             </div>
 
                             {/* M.Sc. Psych. Elena Stader */}
-                            <div className="bg-[hsl(var(--sage-green))] p-6 md:p-8">
-                                <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-4">
-                                    M.Sc. Psych. Elena Stader
-                                </h3>
-                                <p className="text-body text-secondary-text">
-                                    Clinical psychologist
-                                </p>
+                            <div className="bg-[hsl(var(--sage-green))] overflow-hidden">
+                                <div className="aspect-[4/5] relative bg-gray-200">
+                                    {/* Profile Image Placeholder */}
+                                    <div className="absolute inset-0 flex items-center justify-center text-[hsl(var(--dark-teal))] font-[family-name:var(--font-poppins)]">
+                                        Foto
+                                    </div>
+                                </div>
+                                <div className="p-6 md:p-8">
+                                    <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        Elena Stader
+                                    </h3>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-4">
+                                        M.Sc. Psychologie
+                                    </p>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        Klinische Psychologin
+                                    </p>
+                                </div>
                             </div>
 
                             {/* M.Sc. Psych. Nadin Wohlgemuth */}
-                            <div className="bg-[hsl(var(--sage-green))] p-6 md:p-8">
-                                <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-4">
-                                    M.Sc. Psych. Nadin Wohlgemuth
-                                </h3>
-                                <p className="text-body text-secondary-text">
-                                    Clinical psychologist
-                                </p>
+                            <div className="bg-[hsl(var(--sage-green))] overflow-hidden">
+                                <div className="aspect-[4/5] relative bg-gray-200">
+                                    {/* Profile Image Placeholder */}
+                                    <div className="absolute inset-0 flex items-center justify-center text-[hsl(var(--dark-teal))] font-[family-name:var(--font-poppins)]">
+                                        Foto
+                                    </div>
+                                </div>
+                                <div className="p-6 md:p-8">
+                                    <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        Nadin Wohlgemuth
+                                    </h3>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-4">
+                                        M.Sc. Psychologie
+                                    </p>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        Klinische Psychologin
+                                    </p>
+                                </div>
                             </div>
 
                             {/* Orange Accent Card 2 */}
                             <div className="bg-[hsl(var(--orange-accent))] p-6 md:p-8 flex items-center justify-center">
                                 <h3 className="font-[family-name:var(--font-playfair)] text-[24px] leading-[30px] text-white text-center">
-                                    Wir feuen usn, Sie auf den Weg in ein für Sie erfüllendes Leben zu begleiten.
+                                    Wir freuen uns, Sie auf den Weg in ein für Sie erfüllendes Leben zu begleiten.
                                 </h3>
                             </div>
 
-                            {/* Dipl.-Psych.Mareen Eisenblätter */}
-                            <div className="bg-[hsl(var(--sage-green))] p-6 md:p-8">
-                                <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-4">
-                                    Dipl.-Psych.Mareen Eisenblätter
-                                </h3>
-                                <p className="text-body text-secondary-text">
-                                    Clinical psychologist
-                                </p>
+                            {/* Dipl.-Psych. Mareen Eisenblätter */}
+                            <div className="bg-[hsl(var(--sage-green))] overflow-hidden">
+                                <div className="aspect-[4/5] relative bg-gray-200">
+                                    {/* Profile Image Placeholder */}
+                                    <div className="absolute inset-0 flex items-center justify-center text-[hsl(var(--dark-teal))] font-[family-name:var(--font-poppins)]">
+                                        Foto
+                                    </div>
+                                </div>
+                                <div className="p-6 md:p-8">
+                                    <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        Dipl.-Psych. Mareen Eisenblätter
+                                    </h3>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-4">
+                                        Psychologische Psychotherapeutin
+                                    </p>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        Klinische Psychologin
+                                    </p>
+                                </div>
                             </div>
 
                             {/* M.Sc. Psych. Maxi Forth */}
-                            <div className="bg-[hsl(var(--sage-green))] p-6 md:p-8">
-                                <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-4">
-                                    M.Sc. Psych. Maxi Forth
-                                </h3>
-                                <p className="text-body text-secondary-text">
-                                    Clinical psychologist
-                                </p>
+                            <div className="bg-[hsl(var(--sage-green))] overflow-hidden">
+                                <div className="aspect-[4/5] relative bg-gray-200">
+                                    {/* Profile Image Placeholder */}
+                                    <div className="absolute inset-0 flex items-center justify-center text-[hsl(var(--dark-teal))] font-[family-name:var(--font-poppins)]">
+                                        Foto
+                                    </div>
+                                </div>
+                                <div className="p-6 md:p-8">
+                                    <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        Maxi Forth
+                                    </h3>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-4">
+                                        M.Sc. Psychologie
+                                    </p>
+                                    <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        Klinische:r Psycholog:in
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
