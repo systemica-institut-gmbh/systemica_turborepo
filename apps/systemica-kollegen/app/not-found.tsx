@@ -1,0 +1,35 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+
+export default function NotFound() {
+    return (
+        <div className="min-h-screen bg-white">
+            <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 py-20 md:py-32">
+                <div className="max-w-2xl">
+                    {/* Error Heading */}
+                    <h1 className="font-[family-name:var(--font-playfair)] text-[54px] leading-[65px] text-[hsl(var(--dark-teal))] mb-8">
+                        Fehler
+                    </h1>
+
+                    {/* Error Message */}
+                    <p className="text-body text-secondary-text leading-relaxed mb-8">
+                        Das von Ihnen angeforderte Dokument oder die von Ihnen angeforderte Seite konnten wir leider
+                        nicht finden.
+                    </p>
+
+                    {/* Back to Homepage Link */}
+                    <Link
+                        href="/"
+                        className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] flex w-fit items-center hover:underline transition-all"
+                    >
+                        Zurück zur Startseite
+                        <ChevronRight className="ml-1 h-5 w-5" />
+                    </Link>
+                </div>
+            </div>
+        </div>
+    );
+}
