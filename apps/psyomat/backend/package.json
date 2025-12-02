@@ -1,6 +1,6 @@
 {
   "name": "psyomat-backend",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "private": true,
   "scripts": {
     "test": "pnpm test:config && sleep 5 && pnpm test:models && sleep 5 && pnpm test:controllers && sleep 5 && pnpm test:utils && sleep 5 && echo '✅ All test suites completed'",

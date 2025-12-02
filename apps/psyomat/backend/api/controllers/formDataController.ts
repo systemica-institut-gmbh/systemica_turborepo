@@ -378,7 +378,7 @@ export const saveFormData = async (req: FormDataRequest, res: Response) => {
 export const getSubmissions = async (req: Request, res: Response) => {
     try {
         const { authorization } = req.headers;
-        if (authorization === process.env.STATIC_TOKEN) {
+        if (authorization === process.env.TOKEN_KEY) {
             // Extract pagination and filter parameters from query string
             const { pageNumber, pageSize, from, until } = req.query as PaginationQuery;
 
@@ -509,7 +509,7 @@ export const getSubmissions = async (req: Request, res: Response) => {
 export const deleteFormData = async (req: Request, res: Response) => {
     try {
         const { authorization } = req.headers;
-        if (authorization === process.env.STATIC_TOKEN) {
+        if (authorization === process.env.TOKEN_KEY) {
             const id = req.params.id;
 
             // Check if the id is a valid ObjectId

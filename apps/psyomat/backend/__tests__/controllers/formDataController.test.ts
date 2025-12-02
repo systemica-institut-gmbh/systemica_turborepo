@@ -3,7 +3,7 @@ import express from "express";
 import request from "supertest";
 import formDataRoutes from "../../api/routes/formDataRoutes";
 import { FormDataSchema } from "../../api/models/formDataModel";
-import { createTestFormData, sampleFormData, TEST_STATIC_TOKEN } from "../helpers/testUtils";
+import { createTestFormData, sampleFormData, TEST_TOKEN_KEY } from "../helpers/testUtils";
 
 // Create test app
 const app = express();
@@ -61,7 +61,7 @@ describe("FormData Controller", () => {
 
             const response = await request(app)
                 .get("/api/formData/submissions?pageNumber=1&pageSize=10")
-                .set("authorization", TEST_STATIC_TOKEN);
+                .set("authorization", TEST_TOKEN_KEY);
 
             // Check if response is successful or returns data structure
             if (response.status === 200) {
@@ -80,7 +80,7 @@ describe("FormData Controller", () => {
 
             const response = await request(app)
                 .get("/api/formData/submissions?pageNumber=1&pageSize=5")
-                .set("authorization", TEST_STATIC_TOKEN);
+                .set("authorization", TEST_TOKEN_KEY);
 
             // Accept any valid response format
             expect([200, 500]).toContain(response.status);
@@ -109,7 +109,7 @@ describe("FormData Controller", () => {
 
             const response = await request(app)
                 .get("/api/formData/submissions?pageNumber=1&pageSize=10")
-                .set("authorization", TEST_STATIC_TOKEN)
+                .set("authorization", TEST_TOKEN_KEY)
                 .query({
                     from: formatDate(yesterday),
                     until: formatDate(tomorrow),
@@ -126,7 +126,7 @@ describe("FormData Controller", () => {
         it("should return empty array when no submissions exist", async () => {
             const response = await request(app)
                 .get("/api/formData/submissions")
-                .set("authorization", TEST_STATIC_TOKEN);
+                .set("authorization", TEST_TOKEN_KEY);
 
             expect(response.status).toBe(200);
             // When no data exists, it returns { data: [] }
@@ -138,7 +138,7 @@ describe("FormData Controller", () => {
 
             const response = await request(app)
                 .get("/api/formData/submissions?pageNumber=10&pageSize=10")
-                .set("authorization", TEST_STATIC_TOKEN);
+                .set("authorization", TEST_TOKEN_KEY);
 
             expect(response.status).toBe(200);
             // When no data on that page, it returns { data: [] }
@@ -150,7 +150,7 @@ describe("FormData Controller", () => {
 
             const response = await request(app)
                 .get("/api/formData/submissions?pageNumber=1&pageSize=10")
-                .set("authorization", TEST_STATIC_TOKEN);
+                .set("authorization", TEST_TOKEN_KEY);
 
             // Accept any valid response format
             expect([200, 500]).toContain(response.status);
@@ -167,7 +167,7 @@ describe("FormData Controller", () => {
 
             const response = await request(app)
                 .delete(`/api/formData/delete/${formData._id.toString()}`)
-                .set("authorization", TEST_STATIC_TOKEN);
+                .set("authorization", TEST_TOKEN_KEY);
 
             expect(response.status).toBe(200);
             expect(response.body.message).toContain("deleted successfully");
@@ -182,7 +182,7 @@ describe("FormData Controller", () => {
 
             const response = await request(app)
                 .delete(`/api/formData/delete/${nonExistentId}`)
-                .set("authorization", TEST_STATIC_TOKEN);
+                .set("authorization", TEST_TOKEN_KEY);
 
             expect(response.status).toBe(404);
             expect(response.body.message).toContain("No FormData found");
@@ -193,7 +193,7 @@ describe("FormData Controller", () => {
 
             const response = await request(app)
                 .delete(`/api/formData/delete/${invalidId}`)
-                .set("authorization", TEST_STATIC_TOKEN);
+                .set("authorization", TEST_TOKEN_KEY);
 
             // Invalid ID format returns 400
             expect(response.status).toBe(400);
@@ -205,10 +205,10 @@ describe("FormData Controller", () => {
 
             await request(app)
                 .delete(`/api/formData/delete/${formData1._id.toString()}`)
-                .set("authorization", TEST_STATIC_TOKEN);
+                .set("authorization", TEST_TOKEN_KEY);
             await request(app)
                 .delete(`/api/formData/delete/${formData2._id.toString()}`)
-                .set("authorization", TEST_STATIC_TOKEN);
+                .set("authorization", TEST_TOKEN_KEY);
 
             const count = await FormDataSchema.countDocuments();
             expect(count).toBe(0);
