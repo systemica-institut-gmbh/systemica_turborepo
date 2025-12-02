@@ -16,6 +16,7 @@ COPY packages/ui-shadcnblocks ./packages/ui-shadcnblocks/
 COPY packages/tailwind-config ./packages/tailwind-config/
 COPY packages/typescript-config ./packages/typescript-config/
 COPY packages/eslint-config ./packages/eslint-config/
+COPY packages/shared ./packages/shared/
 COPY packages/utils ./packages/utils/
 COPY packages/seo ./packages/seo/
 
@@ -32,7 +33,8 @@ FROM deps AS builder
 COPY apps/systemica-kollegen ./apps/systemica-kollegen/
 
 # Build shared packages used by the app
-RUN pnpm --filter @repo/utils run build && \
+RUN pnpm --filter @repo/shared run build && \
+    pnpm --filter @repo/utils run build && \
     pnpm --filter @repo/ui-shadcn run build && \
     pnpm --filter @repo/ui-shadcnblocks run build && \
     pnpm --filter @repo/seo run build
@@ -50,13 +52,14 @@ WORKDIR /app
 COPY --from=deps /app/package.json /app/pnpm-workspace.yaml /app/pnpm-lock.yaml ./
 
 # Copy required workspace packages and app manifest
-COPY --from=deps /app/packages/ui-shadcn ./packages/ui-shadcn/
-COPY --from=deps /app/packages/ui-shadcnblocks ./packages/ui-shadcnblocks/
+COPY --from=builder /app/packages/ui-shadcn ./packages/ui-shadcn/
+COPY --from=builder /app/packages/ui-shadcnblocks ./packages/ui-shadcnblocks/
 COPY --from=deps /app/packages/tailwind-config ./packages/tailwind-config/
 COPY --from=deps /app/packages/typescript-config ./packages/typescript-config/
 COPY --from=deps /app/packages/eslint-config ./packages/eslint-config/
-COPY --from=deps /app/packages/utils ./packages/utils/
-COPY --from=deps /app/packages/seo ./packages/seo/
+COPY --from=builder /app/packages/shared ./packages/shared/
+COPY --from=builder /app/packages/utils ./packages/utils/
+COPY --from=builder /app/packages/seo ./packages/seo/
 COPY --from=deps /app/apps/systemica-kollegen/package.json ./apps/systemica-kollegen/
 
 # Install production dependencies for the app
