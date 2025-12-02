@@ -20,7 +20,7 @@ export class PublicAffiliationsClient implements IPublicAffiliationsClient {
 
     constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
         this.http = http ? http : window as any;
-        this.baseUrl = baseUrl ?? "https://api.systemica-institut.de";
+        this.baseUrl = baseUrl ?? "https://stagingapi.systemica-institut.de";
     }
 
     getAffiliations(pageNumber?: number | undefined, pageSize?: number | undefined, sortProperty?: string | null | undefined, sortDirection?: SortDirection | undefined, search?: string | null | undefined, ids?: number[] | null | undefined, signal?: AbortSignal): Promise<PaginatedListOfAffiliationDto> {
@@ -89,7 +89,7 @@ export class PublicBookingsClient implements IPublicBookingsClient {
 
     constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
         this.http = http ? http : window as any;
-        this.baseUrl = baseUrl ?? "https://api.systemica-institut.de";
+        this.baseUrl = baseUrl ?? "https://stagingapi.systemica-institut.de";
     }
 
     createBooking(bookingForm: BookingFormDto, signal?: AbortSignal): Promise<void> {
@@ -154,7 +154,7 @@ export class PublicCurriculaClient implements IPublicCurriculaClient {
 
     constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
         this.http = http ? http : window as any;
-        this.baseUrl = baseUrl ?? "https://api.systemica-institut.de";
+        this.baseUrl = baseUrl ?? "https://stagingapi.systemica-institut.de";
     }
 
     getCurricula(signal?: AbortSignal): Promise<CurriculumNameDto[]> {
@@ -301,7 +301,7 @@ export class PublicEventsClient implements IPublicEventsClient {
 
     constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
         this.http = http ? http : window as any;
-        this.baseUrl = baseUrl ?? "https://api.systemica-institut.de";
+        this.baseUrl = baseUrl ?? "https://stagingapi.systemica-institut.de";
     }
 
     getCalendarEvents(locationIds?: number[] | null | undefined, curriculumIds?: number[] | null | undefined, affiliationIds?: number[] | null | undefined, from?: Date | null | undefined, until?: Date | null | undefined, search?: string | null | undefined, signal?: AbortSignal): Promise<CalendarEventDto[]> {
@@ -530,7 +530,7 @@ export class PublicFilesClient implements IPublicFilesClient {
 
     constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
         this.http = http ? http : window as any;
-        this.baseUrl = baseUrl ?? "https://api.systemica-institut.de";
+        this.baseUrl = baseUrl ?? "https://stagingapi.systemica-institut.de";
     }
 
     getFile(id: string, size: number | null, signal?: AbortSignal): Promise<FileResponse> {
@@ -599,7 +599,7 @@ export class PublicHighlightsClient implements IPublicHighlightsClient {
 
     constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
         this.http = http ? http : window as any;
-        this.baseUrl = baseUrl ?? "https://api.systemica-institut.de";
+        this.baseUrl = baseUrl ?? "https://stagingapi.systemica-institut.de";
     }
 
     getHighlights(limit?: number | undefined, signal?: AbortSignal): Promise<HighlightDto[]> {
@@ -661,7 +661,7 @@ export class PublicLocationsClient implements IPublicLocationsClient {
 
     constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
         this.http = http ? http : window as any;
-        this.baseUrl = baseUrl ?? "https://api.systemica-institut.de";
+        this.baseUrl = baseUrl ?? "https://stagingapi.systemica-institut.de";
     }
 
     getLocations(signal?: AbortSignal): Promise<LocationName[]> {
@@ -721,7 +721,7 @@ export class PublicPatientsClient implements IPublicPatientsClient {
 
     constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
         this.http = http ? http : window as any;
-        this.baseUrl = baseUrl ?? "https://api.systemica-institut.de";
+        this.baseUrl = baseUrl ?? "https://stagingapi.systemica-institut.de";
     }
 
     getFormFiles(signal?: AbortSignal): Promise<FormFilesDto> {
@@ -820,7 +820,7 @@ export class PublicPaymentsClient implements IPublicPaymentsClient {
 
     constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
         this.http = http ? http : window as any;
-        this.baseUrl = baseUrl ?? "https://api.systemica-institut.de";
+        this.baseUrl = baseUrl ?? "https://stagingapi.systemica-institut.de";
     }
 
     createInvoiceOrder(orderForm: OrderFormDto, signal?: AbortSignal): Promise<void> {
