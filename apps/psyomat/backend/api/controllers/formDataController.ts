@@ -395,12 +395,12 @@ export const getSubmissions = async (req: Request, res: Response) => {
             if (pageNumber && pageSize) {
                 const offset = (parseInt(pageNumber) - 1) * parseInt(pageSize);
                 // Retrieve paginated and filtered FormData records from the database
-                data = await FormDataSchema.find(filter).skip(offset).limit(parseInt(pageSize)).lean();
+                data = await FormDataSchema.find(filter).skip(offset).limit(parseInt(pageSize));
 
                 const totalCount = await FormDataSchema.countDocuments(filter);
                 data = { rows: data, count: totalCount };
             } else {
-                data = await FormDataSchema.find(filter).lean();
+                data = await FormDataSchema.find(filter);
                 const totalCount = await FormDataSchema.countDocuments(filter);
                 data = { rows: data, count: totalCount };
             }
