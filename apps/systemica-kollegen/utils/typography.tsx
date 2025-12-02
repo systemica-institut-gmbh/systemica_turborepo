@@ -12,6 +12,7 @@ const headingVariants = cva("text-primary-text font-serif font-bold leading-tigh
             h4: "text-base md:text-lg",
             h5: "text-sm md:text-base",
             h6: "text-sm",
+            mobileTitle: "text-[24px] leading-[29px]",
         },
         weight: {
             normal: "font-normal",
@@ -37,6 +38,7 @@ const textVariants = cva("", {
             muted: "text-sm text-muted-foreground",
             paragraph: "text-paragraph text-primary-text",
             medium: "text-md text-primary-text",
+            mobileText: "text-[14px] leading-[18px]",
         },
         weight: {
             normal: "font-normal",

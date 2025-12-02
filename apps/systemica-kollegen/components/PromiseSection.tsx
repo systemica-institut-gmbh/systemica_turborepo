@@ -37,13 +37,9 @@ function PromiseSection() {
         <section className="w-full bg-white py-24 lg:py-28">
             <div className="container mx-auto px-4 sm:px-6 lg:px-16 xl:px-24">
                 {/* Section Header */}
-                <div className="mb-24 text-center">
-                    <p className="text-subtitle text-orange-accent mb-6">
-                        Unser Versprechen an sie
-                    </p>
-                    <h2 className="text-hero text-dark-teal">
-                        Ihre Vorteile bei Systemica & Kolleg:innen
-                    </h2>
+                <div className="mb-16 text-left">
+                    <p className="text-subtitle text-orange-accent mb-6">Unser Versprechen an sie</p>
+                    <h2 className="text-hero text-dark-teal">Ihre Vorteile bei Systemica & Kolleg:innen</h2>
                 </div>
 
                 {/* Grid of 6 Promise Boxes - 3 rows x 2 columns */}
@@ -51,15 +47,15 @@ function PromiseSection() {
                     {promises.map((promise, index) => (
                         <div
                             key={index}
-                            className="flex min-h-[300px] flex-col items-start gap-8 bg-gray-50 p-12 transition-shadow duration-300 hover:shadow-lg"
+                            className="bg-footer-background flex min-h-[300px] flex-col items-start gap-4 lg:gap-8 p-12 transition-shadow duration-300 hover:shadow-lg"
                         >
                             {/* Title */}
-                            <h3 className="text-heading-lg text-dark-teal">
+                            <h3 className="font-playfair text-dark-teal text-[18px] font-semibold leading-[24px] lg:text-[32px] lg:leading-[42px]">
                                 {promise.title}
                             </h3>
 
                             {/* Description */}
-                            <p className="text-body text-gray-700">
+                            <p className="font-poppins text-[14px] font-light leading-[21px] text-gray-700 lg:text-[16px] lg:leading-[24px]">
                                 {promise.description}
                             </p>
                         </div>
