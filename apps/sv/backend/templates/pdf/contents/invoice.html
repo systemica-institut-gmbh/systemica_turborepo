@@ -120,7 +120,11 @@
             <div
                 style="color: var(--text-muted-787878); font-family: D-DIN Condensed; font-size: 12px; font-style: normal; font-weight: 400; padding-top: 20px;">
                 <p style="line-height: 8px;">
-                    {supervisor.standardSalesTax}
+                    {#if supervisor.standardSalesTax}
+                        {supervisor.standardSalesTax}
+                    {:else}
+                        Der Gesamtbetrag enthält gem. §4 Nr. 21 b) bb) UStG. keine Umsatzsteuer.
+                    {/if}
                 </p>
                 <p style="line-height: 8px;">
                     Bitte überweisen Sie den Betrag innerhalb von 30 Tagen unter Angabe der Rechnungsnummer

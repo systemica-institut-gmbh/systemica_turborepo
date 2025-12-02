@@ -36,7 +36,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 
 # Copy workspace packages
 COPY packages/shared ./packages/shared/
-COPY packages/utils ./packages/utils/
+
 COPY packages/typescript-config ./packages/typescript-config/
 COPY packages/eslint-config ./packages/eslint-config/
 
@@ -79,14 +79,13 @@ COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=deps /app/apps/psyomat/backend/package.json ./apps/psyomat/backend/
 
 # Install production dependencies
-RUN pnpm install --production --ignore-scripts && \
-    cd packages/utils && pnpm install --production --ignore-scripts
+RUN pnpm install --production --ignore-scripts
 
 # Copy built application
 COPY --from=builder /app/apps/psyomat/backend/dist ./apps/psyomat/backend/dist/
 
 # Set working directory to the built application
-WORKDIR /app/apps/psyomat/backend/dist/apps/psyomat/backend
+WORKDIR /app/apps/psyomat/backend/dist
 
 # Copy runtime configuration
 COPY --from=builder /app/apps/psyomat/backend/package.json ./

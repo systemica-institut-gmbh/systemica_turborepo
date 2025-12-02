@@ -33,7 +33,7 @@ const options = {
                     type: "apiKey",
                     in: "header",
                     name: "authorization",
-                    description: "Static token for authentication (STATIC_TOKEN from environment)",
+                    description: "Static token for authentication (TOKEN_KEY from environment)",
                 },
             },
             schemas: {

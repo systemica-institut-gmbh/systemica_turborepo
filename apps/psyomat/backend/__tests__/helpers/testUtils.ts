@@ -2,7 +2,7 @@
  * Test data constants
  */
 export const TEST_EMAIL = "test@example.com";
-export const TEST_STATIC_TOKEN = "test-static-token-for-testing";
+export const TEST_TOKEN_KEY = "test-static-token-for-testing";
 
 /**
  * Creates a test contact

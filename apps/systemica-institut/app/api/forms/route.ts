@@ -3,6 +3,7 @@
 import { EmailAttachment, UserFormAnswers } from "@interfaces/index";
 import { sendSMTPMail } from "../utils";
 import { submissionEmailMap } from "@utils/lib";
+import { NextResponse } from "next/server";
 
 export async function POST(req: any) {
     const formData = await req.formData();
@@ -31,5 +32,12 @@ export async function POST(req: any) {
         : submissionEmailMap.default;
 
     const smtpId = await sendSMTPMail(submissionEmail, emailSubject, formAnswers, attachments);
-    return Response.json({ smtpId });
+    if (!smtpId) {
+        return NextResponse.json(
+            { message: "E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es erneut." },
+            { status: 500 }
+        );
+    }
+
+        return NextResponse.json({ smtpId });
 }

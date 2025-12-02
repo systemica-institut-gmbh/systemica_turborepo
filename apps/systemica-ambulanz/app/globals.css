@@ -187,6 +187,16 @@ input[type='checkbox']:checked {
   }
 }
 
+body:has(systemica-patient-onboarding) {
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(systemica-patient-onboarding) main {
+  flex: 1;
+  background: #fff !important;
+}
+
 @keyframes vibrate {
   75%,
   100% {
