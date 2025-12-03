@@ -16,7 +16,7 @@ export const accordionItems = [
       },
       {
         text: 'Team',
-        href: '/team',
+        href: '/psychotherapie-team',
       },
       {
         text: 'Kontaktaufnahme für Überweiser:innen',

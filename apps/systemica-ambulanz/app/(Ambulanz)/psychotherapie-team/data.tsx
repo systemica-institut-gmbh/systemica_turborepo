@@ -39,7 +39,7 @@ export const gridSectionsData: (SectionParagraphType | LeftBorderedSectionType |
                     verfügt. Jede Ambulanz ist dabei gemäß § 117 SGB V für Systemische Therapie ermächtigt, sodass wir
                     mit allen gesetzlichen Krankenkassen abrechnen können und zur Behandlung aller psychischer Störungen
                     mit Krankheitswert zugelassen sind. Sie können unsere Leistungen grundsätzlich ohne Überweisung
-                    durch ärztliche Kolleg:innen in Anspruch nehmen. Unser <Link href={"/team"}>Behandlungsteam</Link>{" "}
+                    durch ärztliche Kolleg:innen in Anspruch nehmen. Unser Behandlungsteam
                     besteht aus Psycholog:innen, die sich nach Ihrem abgeschlossenem Studium dazu entschlossen haben
                     eine weitere postgraduale Ausbildung zur Psychotherapeut:in zu absolvieren. Alle unsere
                     Therapeut:innen verfügen über therapeutische Berufserfahrung im ambulanten und stationären Bereich.
