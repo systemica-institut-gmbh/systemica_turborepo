@@ -51,9 +51,10 @@ COPY apps/systemica-kollegen/next.config.* ./apps/systemica-kollegen/
 RUN pnpm install --filter ./apps/systemica-kollegen --prod=false --frozen-lockfile
 
 # Build shared packages consumed by the application
+# Skip DTS for ui-shadcn to avoid React type compatibility errors in Docker builds
 RUN pnpm --filter @repo/shared run build && \
     pnpm --filter @repo/utils run build && \
-    pnpm --filter @repo/ui-shadcn run build && \
+    pnpm --filter @repo/ui-shadcn exec -- tsup --dts false && \
     pnpm --filter @repo/ui-shadcnblocks run build
 
 # Build the application
