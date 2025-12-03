@@ -60,5 +60,6 @@
     "jodit-react": "^5.2.19",
     "mdn-data": "^2.0.30",
     "next-themes": "^0.4.6"
-  }
+  },
+  "version": "0.0.1"
 }
