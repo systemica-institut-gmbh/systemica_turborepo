@@ -46,7 +46,6 @@ COPY apps/systemica-kollegen/public ./apps/systemica-kollegen/public/
 COPY apps/systemica-kollegen/*.config.* ./apps/systemica-kollegen/
 COPY apps/systemica-kollegen/tsconfig.json ./apps/systemica-kollegen/
 COPY apps/systemica-kollegen/next.config.* ./apps/systemica-kollegen/
-COPY apps/systemica-kollegen/next-env.d.ts ./apps/systemica-kollegen/
 
 # Ensure workspace dependencies for the app are linked
 RUN pnpm install --filter ./apps/systemica-kollegen --prod=false --frozen-lockfile
