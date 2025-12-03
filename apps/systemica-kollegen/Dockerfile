@@ -54,7 +54,7 @@ RUN pnpm install --filter ./apps/systemica-kollegen --prod=false --frozen-lockfi
 # Skip DTS for ui-shadcn to avoid React type compatibility errors in Docker builds
 RUN pnpm --filter @repo/shared run build && \
     pnpm --filter @repo/utils run build && \
-    pnpm --filter @repo/ui-shadcn exec -- tsup --dts false && \
+    pnpm --filter @repo/ui-shadcn exec -- tsup --no-dts && \
     pnpm --filter @repo/ui-shadcnblocks run build
 
 # Build the application
