@@ -37,11 +37,16 @@ ENV PATH="/app/node_modules/.bin:$PATH"
 FROM deps AS builder
 
 # Copy application source
-COPY apps/systemica-kollegen/src ./apps/systemica-kollegen/src/
+COPY apps/systemica-kollegen/app ./apps/systemica-kollegen/app/
+COPY apps/systemica-kollegen/components ./apps/systemica-kollegen/components/
+COPY apps/systemica-kollegen/utils ./apps/systemica-kollegen/utils/
+COPY apps/systemica-kollegen/config ./apps/systemica-kollegen/config/
+COPY apps/systemica-kollegen/data ./apps/systemica-kollegen/data/
 COPY apps/systemica-kollegen/public ./apps/systemica-kollegen/public/
 COPY apps/systemica-kollegen/*.config.* ./apps/systemica-kollegen/
 COPY apps/systemica-kollegen/tsconfig.json ./apps/systemica-kollegen/
 COPY apps/systemica-kollegen/next.config.* ./apps/systemica-kollegen/
+COPY apps/systemica-kollegen/next-env.d.ts ./apps/systemica-kollegen/
 
 # Ensure workspace dependencies for the app are linked
 RUN pnpm install --filter ./apps/systemica-kollegen --prod=false --frozen-lockfile
