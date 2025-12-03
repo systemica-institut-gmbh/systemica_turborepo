@@ -168,19 +168,12 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
         return (
             <NavigationMenuItem key={item.title}>
                 <NavigationMenuTrigger
-                    className={
-                        "font-playfair group bg-inherit text-[16px] font-light capitalize leading-[19px] tracking-normal hover:bg-inherit"
-                    }
+                    className={cn(
+                        "font-playfair group bg-inherit text-[16px] font-light capitalize leading-[19px] tracking-normal hover:bg-inherit",
+                        isActive && "text-orange-accent font-bold"
+                    )}
                 >
-                    <span className={"relative"}>
-                        {item.title}
-                        <span
-                            className={cn(
-                                "absolute bottom-0 left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full",
-                                isActive && "w-full"
-                            )}
-                        />
-                    </span>
+                    {item.title}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent
                     className={
@@ -200,15 +193,18 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
     // Special handling for "Team" link
     const linkUrl = item.title === "Team" && firstTeamMemberId ? `/team/${firstTeamMemberId}` : item.url;
 
+    const isActive = isItemActive(linkUrl, currentPath);
+
     return (
         <NavigationMenuItem key={item.title}>
             <NavigationMenuLink asChild>
-                <UnderlineLink
-                    href={linkUrl}
-                    glowing={item.title === "Kontakt"}
-                    underlined={isItemActive(linkUrl, currentPath)}
-                >
-                    <span className={"font-playfair text-[16px] font-light capitalize leading-[19px] tracking-normal"}>
+                <UnderlineLink href={linkUrl} glowing={item.title === "Kontakt"} underlined={isActive}>
+                    <span
+                        className={cn(
+                            "font-playfair text-[16px] capitalize leading-[19px] tracking-normal",
+                            isActive ? "text-orange-accent font-bold" : "font-light"
+                        )}
+                    >
                         {item.title}
                     </span>
                 </UnderlineLink>
@@ -230,36 +226,15 @@ const UnderlineLink = ({
     underlined?: boolean;
     onClick?: () => void;
 }) => {
-    const [mounted, setMounted] = React.useState(false);
-
-    React.useEffect(() => {
-        setMounted(true);
-    }, []);
-
     return (
-        <span className={"group relative ml-4"}>
+        <span className="relative ml-4">
             <Link
                 href={href}
-                className="relative inline-block transition-all duration-200"
+                className="relative inline-block no-underline transition-all duration-200"
                 onClick={onClick}
-                style={
-                    mounted
-                        ? {
-                              // Use multiple text-shadows to simulate bold without any layout changes
-                              textShadow: underlined ? "0.5px 0 0 currentColor, -0.5px 0 0 currentColor" : "none",
-                              // Ensure no font-weight changes that could cause layout shift
-                              fontWeight: "inherit",
-                          }
-                        : {}
-                }
             >
                 {glowing && <GlowingDot variant={"secondary"} />}
                 {children as any}
-                <span
-                    className={
-                        "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
-                    }
-                />
             </Link>
         </span>
     );
@@ -291,18 +266,24 @@ const renderMobileMenuItem = (
     }
 
     // For mobile, always use the original URL (no special handling for team)
+    const isActive = isItemActive(item.url, currentPath);
+
     return (
-        <div
-            className={"font-playfair text-[16px] font-light capitalize leading-[19px] tracking-normal"}
-            key={item.title}
-        >
+        <div key={item.title}>
             <UnderlineLink
                 href={item.url}
                 glowing={item.title === "Kontakt"}
-                underlined={isItemActive(item.url, currentPath)}
+                underlined={isActive}
                 onClick={onNavigate}
             >
-                {item.title}
+                <span
+                    className={cn(
+                        "font-playfair text-[16px] capitalize leading-[19px] tracking-normal",
+                        isActive ? "text-orange-accent font-bold" : "font-light"
+                    )}
+                >
+                    {item.title}
+                </span>
             </UnderlineLink>
         </div>
     );
