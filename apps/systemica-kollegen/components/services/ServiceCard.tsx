@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { Heading, Text } from "../ui/typography";
 
 interface ServiceCardProps {
     title: string;
@@ -8,6 +9,7 @@ interface ServiceCardProps {
     imageAlt: string;
     imagePosition?: "left" | "right";
     subtitle?: string;
+    titleLevel?: "h1" | "h2" | "h3";
 }
 
 export function ServiceCard({
@@ -17,6 +19,7 @@ export function ServiceCard({
     imageAlt,
     imagePosition = "left",
     subtitle,
+    titleLevel,
 }: ServiceCardProps) {
     return (
         <div
@@ -40,26 +43,26 @@ export function ServiceCard({
             <div className="flex w-full lg:w-1/2 lg:self-stretch">
                 {subtitle ? (
                     <div className="flex w-full flex-col gap-6">
-                        <p className="text-subtitle text-orange-accent">
+                        <Text variant="subtitle">
                             {subtitle}
-                        </p>
-                        <h2 className="text-hero text-dark-teal">
+                        </Text>
+                        <Heading level={titleLevel || "h2"} className="text-hero text-dark-teal">
                             {title}
-                        </h2>
-                        <p className="text-body text-text-body">
+                        </Heading>
+                        <Text variant="body" className="text-text-body">
                             {description}
-                        </p>
+                        </Text>
                     </div>
                 ) : (
                     <div className="flex w-full gap-4 lg:self-stretch">
                         <div className="w-1 flex-shrink-0 bg-orange-accent" />
                         <div className="flex flex-col gap-6 justify-center">
-                            <h3 className="text-heading-lg text-dark-teal">
+                            <Heading level={titleLevel || "h3"} className="text-heading-lg text-dark-teal">
                                 {title}
-                            </h3>
-                            <p className="text-body text-text-body">
+                            </Heading>
+                            <Text variant="body" className="text-text-body">
                                 {description}
-                            </p>
+                            </Text>
                         </div>
                     </div>
                 )}

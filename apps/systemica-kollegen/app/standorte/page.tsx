@@ -4,6 +4,7 @@ import { locationsData } from "@/config/location";
 import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import Link from "next/link";
+import { Heading, Text } from "@/components/ui/typography";
 
 const title = "Unsere Standorte - Systemica Kollegen";
 const description =
@@ -52,26 +53,27 @@ export default function StandortePage() {
     return (
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
-            <div className="grid w-full space-y-14 overflow-x-hidden pt-12 md:space-y-24 md:px-24 md:pt-16 lg:pt-20">
+            <div className="grid space-y-14 overflow-x-hidden pt-12 md:space-y-24 md:pt-16 lg:container lg:mx-auto lg:px-4 lg:pt-20 xl:px-16 2xl:px-24">
+                <div className="mx-6 sm:mx-8 lg:mx-0 space-y-14 md:space-y-24">
                 {/* Hero Section */}
                 <div className="grid grid-cols-1 overflow-x-hidden lg:grid-cols-6 lg:gap-0">
                     <div className="space-y-8 lg:col-span-3 lg:pr-8">
-                        <h1 className="font-[family-name:var(--font-playfair)] text-[54px] leading-[65px] mb-4 text-left">
+                        <Heading level="h1" className="font-[family-name:var(--font-playfair)] mb-4 text-left">
                             Standorte
-                        </h1>
+                        </Heading>
 
                         <div className="space-y-6">
-                            <p className="text-body text-secondary-text">
+                            <Text variant="body">
                                 Unsere Standorte sind zentral und sowohl sehr gut mit öffentlichen Verkehrsmitteln als auch mit PKW erreichbar. Bei Anreise mit Ihrem eigenen Fahrzeug empfehlen wir Ihnen die umliegenden Parkhäuser. Unsere Praxen sind modern ausgestattet und ruhig gelegen, um auf Heilung und Regeneration zu fokussieren.
-                            </p>
+                            </Text>
 
-                            <p className="text-body text-secondary-text">
+                            <Text variant="body">
                                 Für die erste Kontaktaufnahme können Sie unser Kontaktformular benutzen oder uns telefonisch kontaktieren. Alternativ können Sie uns auch eine E-Mail mit Ihrer Kontaktanfrage schreiben. Die Terminvergabe erfolgt standortübergreifend – so erhalten Sie zeitnah den passenden Termin an Ihrem Wunschstandort.
-                            </p>
+                            </Text>
 
-                            <p className="text-body text-secondary-text">
+                            <Text variant="body">
                                 Selbstverständlich bieten wir auf Wunsch auch die Möglichkeit zu Videosprechstunden an.
-                            </p>
+                            </Text>
                         </div>
                     </div>
 
@@ -94,13 +96,13 @@ export default function StandortePage() {
                 <div className="space-y-10">
                     <div className="grid grid-cols-1 lg:grid-cols-6">
                         <div className="lg:col-span-3">
-                            <h2 className="font-[family-name:var(--font-playfair)] text-[32px] leading-[42px] mb-4">
+                            <Heading level="h2" className="font-[family-name:var(--font-playfair)] text-[32px] leading-[42px] mb-4">
                                 Zu den Standorten
-                            </h2>
-                            <p className="text-body text-secondary-text">
+                            </Heading>
+                            <Text variant="body">
                                 Entdecken Sie Details zur Anfahrt, sowie standortbezogene Angebote,
                                 Behandlungsschwerpunkte und Öffnungszeiten.
-                            </p>
+                            </Text>
                         </div>
                     </div>
 
@@ -113,24 +115,24 @@ export default function StandortePage() {
                             };
                             return (
                                 <div key={location.id} className="space-y-4">
-                                    <h3 className="font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]">
+                                    <Heading level="h3" className="font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]">
                                         Systemica Kollegen in {location.name}
-                                    </h3>
+                                    </Heading>
                                     <div className="space-y-1">
                                         {location.address.map((line, index) => (
-                                            <p key={index} className="text-body text-secondary-text">
+                                            <Text key={index} variant="body">
                                                 {line}
-                                            </p>
+                                            </Text>
                                         ))}
                                     </div>
                                     <div className="space-y-2 mt-4">
-                                        <p className="text-body text-secondary-text">
+                                        <Text variant="body">
                                             <span className="font-semibold">Für den Standort {location.name}:</span>
-                                        </p>
-                                        <p className="text-body text-secondary-text">
+                                        </Text>
+                                        <Text variant="body">
                                             Tel XXXXX
-                                        </p>
-                                        <p className="text-body text-secondary-text">
+                                        </Text>
+                                        <Text variant="body">
                                             Mail{" "}
                                             <a
                                                 href={`mailto:${locationEmails[location.id]}`}
@@ -138,12 +140,13 @@ export default function StandortePage() {
                                             >
                                                 {locationEmails[location.id]}
                                             </a>
-                                        </p>
+                                        </Text>
                                     </div>
                                 </div>
                             );
                         })}
                     </div>
+                </div>
                 </div>
             </div>
         </>

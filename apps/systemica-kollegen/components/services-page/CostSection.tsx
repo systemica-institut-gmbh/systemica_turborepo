@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { Heading, Text } from "../ui/typography";
 
 interface CostItem {
     title: string;
@@ -52,21 +53,21 @@ export function CostSection() {
 
     return (
         <section className="w-full bg-white py-16 lg:py-20">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-16 xl:px-24">
-                <div className="mx-auto max-w-6xl">
+            <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
+                <div className="mx-6 sm:mx-8 lg:mx-auto max-w-6xl">
                     {/* Section Title */}
-                    <h2 className="text-hero font-playfair text-dark-teal mb-8">KOSTEN</h2>
+                    <Heading level="h2" className="text-hero font-playfair text-dark-teal mb-8">KOSTEN</Heading>
 
                     {/* Description */}
-                    <p className="text-body text-dark-teal mb-4">
+                    <Text variant="body" className="text-dark-teal mb-4">
                         Die Abrechnung unserer Leistungen richtet sich nach der Gebührenordnung für Psychotherapeuten (GOP) in Verbindung mit aktuellen konsentierten Abrechnungsempfehlungen für psychotherapeutische Leistungen zwischen der Bundespsychotherapeutenkammer und dem Verband der Privaten Krankenversicherungen und den Beihilfeträgern von Bund und Ländern.
-                    </p>
-                    <p className="text-body text-dark-teal mb-8">
+                    </Text>
+                    <Text variant="body" className="text-dark-teal mb-8">
                         Selbstverständlich unterstützen wir Sie gerne bei der Beantragung der Kostenübernahme bei Ihrem Kostenträger.
-                    </p>
+                    </Text>
 
                     {/* Billing Options Subheading */}
-                    <h3 className="text-heading-md font-playfair text-dark-teal mb-4 px-6 lg:px-8">Abrechnungs­möglichkeiten:</h3>
+                    <Heading level="h3" className="text-heading-md font-playfair text-dark-teal mb-4 px-6 lg:px-8">Abrechnungs­möglichkeiten:</Heading>
 
                     {/* Accordion Items */}
                     <div className="space-y-4">
@@ -82,9 +83,9 @@ export function CostSection() {
                                     onClick={() => toggleAccordion(index)}
                                     className="flex w-full items-center justify-between px-6 py-4 text-left lg:px-8 lg:py-5 !bg-transparent"
                                 >
-                                    <span className="text-body text-dark-teal font-semibold uppercase">
+                                    <Text as="span" variant="body" weight="semibold" className="text-dark-teal uppercase">
                                         {item.title}
-                                    </span>
+                                    </Text>
                                     <span className="ml-4 flex-shrink-0">
                                         <svg
                                             width="24"
@@ -127,9 +128,9 @@ export function CostSection() {
                                     <div className="px-6 pb-4 lg:px-8 lg:pb-5">
                                         <div className="space-y-4">
                                             {item.content.map((paragraph, pIndex) => (
-                                                <p key={pIndex} className="text-body text-dark-teal">
+                                                <Text key={pIndex} variant="body" className="text-dark-teal">
                                                     {paragraph}
-                                                </p>
+                                                </Text>
                                             ))}
                                         </div>
                                     </div>

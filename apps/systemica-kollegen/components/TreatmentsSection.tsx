@@ -1,4 +1,5 @@
 import React from "react";
+import { Heading, Text } from "./ui/typography";
 
 function TreatmentsSection() {
     const treatmentsColumn1 = [
@@ -24,25 +25,25 @@ function TreatmentsSection() {
 
     return (
         <section className="w-full bg-white py-24 lg:py-28">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-16 xl:px-24">
+            <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
                 {/* Section Header */}
-                <div className="mb-16 text-center">
-                    <p className="text-subtitle text-orange-accent mb-6">
+                <div className="mx-6 mb-16 text-center sm:mx-8 lg:mx-0">
+                    <Text variant="subtitle" className="mb-6">
                         Unser Behandlungsspektrum
-                    </p>
-                    <h2 className="text-hero text-dark-teal">
+                    </Text>
+                    <Heading level="h1" className="text-hero text-dark-teal">
                         Unser Behandlungsspektrum
-                    </h2>
+                    </Heading>
                 </div>
 
                 {/* Three Column List with Checkmarks */}
-                <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className="mx-6 grid max-w-6xl grid-cols-1 gap-x-12 gap-y-6 sm:mx-8 md:grid-cols-2 lg:mx-auto lg:grid-cols-3">
                     {/* Column 1 */}
                     <div className="space-y-6">
                         {treatmentsColumn1.map((treatment, index) => (
                             <div key={index} className="flex items-start gap-4">
                                 {/* Checkmark Icon */}
-                                <div className="flex-shrink-0 text-orange-accent">
+                                <div className="text-orange-accent flex-shrink-0">
                                     <svg
                                         width="24"
                                         height="24"
@@ -60,9 +61,9 @@ function TreatmentsSection() {
                                     </svg>
                                 </div>
                                 {/* Treatment Text */}
-                                <p className="text-body text-dark-teal">
+                                <Text variant="body" className="text-dark-teal">
                                     {treatment}
-                                </p>
+                                </Text>
                             </div>
                         ))}
                     </div>
@@ -72,7 +73,7 @@ function TreatmentsSection() {
                         {treatmentsColumn2.map((treatment, index) => (
                             <div key={index} className="flex items-start gap-4">
                                 {/* Checkmark Icon */}
-                                <div className="flex-shrink-0 text-orange-accent">
+                                <div className="text-orange-accent flex-shrink-0">
                                     <svg
                                         width="24"
                                         height="24"
@@ -90,9 +91,9 @@ function TreatmentsSection() {
                                     </svg>
                                 </div>
                                 {/* Treatment Text */}
-                                <p className="text-body text-dark-teal">
+                                <Text variant="body" className="text-dark-teal">
                                     {treatment}
-                                </p>
+                                </Text>
                             </div>
                         ))}
                     </div>
@@ -102,7 +103,7 @@ function TreatmentsSection() {
                         {treatmentsColumn3.map((treatment, index) => (
                             <div key={index} className="flex items-start gap-4">
                                 {/* Checkmark Icon */}
-                                <div className="flex-shrink-0 text-orange-accent">
+                                <div className="text-orange-accent flex-shrink-0">
                                     <svg
                                         width="24"
                                         height="24"
@@ -120,9 +121,9 @@ function TreatmentsSection() {
                                     </svg>
                                 </div>
                                 {/* Treatment Text */}
-                                <p className="text-body text-dark-teal">
+                                <Text variant="body" className="text-dark-teal">
                                     {treatment}
-                                </p>
+                                </Text>
                             </div>
                         ))}
                     </div>

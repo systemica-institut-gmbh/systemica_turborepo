@@ -8,8 +8,8 @@ import { Heading, Text } from "@/components/ui/typography";
 export default function NotFound() {
     return (
         <div className="min-h-screen bg-white">
-            <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 py-20 md:py-32">
-                <div className="max-w-2xl">
+            <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24 py-20 md:py-32">
+                <div className="max-w-2xl mx-6 sm:mx-8 lg:mx-0">
                     {/* Error Heading */}
                     <Heading level="h1" className="font-[family-name:var(--font-playfair)] text-[54px] leading-[65px] text-[hsl(var(--dark-teal))] mb-8">
                         Fehler

@@ -1,51 +1,50 @@
 import React from "react";
 import Image from "next/image";
+import { Text, Heading } from "./ui/typography";
 
 function WelcomeSection() {
     return (
         <section className="w-full lg:py-28">
             {/* Mobile: Stacked full-width, Desktop: Container with grid */}
             {/* Image - Full screen on mobile, part of grid on desktop */}
-            <div className="relative h-screen w-screen left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] lg:hidden">
+            <div className="relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-screen w-screen lg:hidden">
                 <Image src="/welcome-image.jpeg" alt="Welcome" fill className="object-cover" />
             </div>
 
             {/* Desktop Layout with Grid */}
-            <div className="hidden lg:block lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
+            <div className="hidden lg:container lg:mx-auto lg:block lg:px-4 xl:px-16 2xl:px-24">
                 <div className="grid min-h-[650px] grid-cols-2">
                     <div className="relative h-full w-full">
                         <Image src="/welcome-image.jpeg" alt="Welcome" fill className="object-cover" />
                     </div>
 
-                    <div className="bg-primary text-primary-foreground flex flex-col justify-center gap-6 px-16 py-20">
-                        <p className="text-subtitle text-orange-accent">
-                            Willkommen
-                        </p>
-                        <p className="text-heading-md text-white mb-4">
+                    <div className="bg-light-teal text-dark-teal flex flex-col justify-center gap-6 px-16 py-20">
+                        <Text variant="subtitle">Willkommen</Text>
+                        <p className="text-dark-teal mb-4 font-[family-name:var(--font-playfair)] text-[36px] font-semibold leading-[47px]">
                             Schön, dass Ihr erster Schritt in Richtung Heilung zu uns geführt hat.
                         </p>
-                        <p className="text-body text-white">
+                        <p className="text-body text-dark-teal">
                             Wir bieten Ihnen Psychotherapie, Beratung und Coaching für Privatversicherte und
                             Selbstzahler:innen. So finden Sie bei uns:
                         </p>
                         <ul className="flex flex-col gap-4">
                             <li className="flex gap-3">
-                                <span className="flex-shrink-0 mt-1 text-orange-accent">✓</span>
-                                <p className="text-body text-white">
+                                <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
+                                <p className="text-body text-dark-teal">
                                     Einen Ort voller psychotherapeutischer Kompetenz und Empathie. Feinfühliges Gespür
                                     und fachliches Wissen gehen bei uns Hand in Hand.
                                 </p>
                             </li>
                             <li className="flex gap-3">
-                                <span className="flex-shrink-0 mt-1 text-orange-accent">✓</span>
-                                <p className="text-body text-white">
+                                <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
+                                <p className="text-body text-dark-teal">
                                     Einen Ort, an dem Sie ankommen und Sie selbst sein dürfen. Wir nehmen uns die
                                     notwendige Zeit für Sie.
                                 </p>
                             </li>
                             <li className="flex gap-3">
-                                <span className="flex-shrink-0 mt-1 text-orange-accent">✓</span>
-                                <p className="text-body text-white">
+                                <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
+                                <p className="text-body text-dark-teal">
                                     Ein Ort der Zuversicht und langfristigen Heilung. Mit individuell auf Sie
                                     abgestimmter Behandlung und persönlicher Begleitung.
                                 </p>
@@ -56,37 +55,35 @@ function WelcomeSection() {
             </div>
 
             {/* Mobile Text Content */}
-            <div className="bg-primary text-primary-foreground flex flex-col justify-center gap-4 px-6 py-12 sm:px-8 lg:hidden">
-                <p className="text-[14px] leading-[18px] text-orange-accent">
-                    Willkommen
-                </p>
-                <p className="text-[24px] leading-[29px] text-white mb-2">
+            <div className="bg-light-teal text-primary-foreground flex flex-col justify-center gap-4 px-6 py-12 sm:px-8 lg:hidden">
+                <Text variant="subtitle">Willkommen</Text>
+                <p className="text-dark-teal mb-2 font-[family-name:var(--font-playfair)] text-[24px] font-semibold leading-[29px]">
                     Schön, dass Ihr erster Schritt in Richtung Heilung zu uns geführt hat.
                 </p>
-                <p className="text-[14px] leading-[18px] text-white">
-                    Wir bieten Ihnen Psychotherapie, Beratung und Coaching für Privatversicherte und
-                    Selbstzahler:innen. So finden Sie bei uns:
+                <p className="text-dark-teal text-[14px] leading-[18px]">
+                    Wir bieten Ihnen Psychotherapie, Beratung und Coaching für Privatversicherte und Selbstzahler:innen.
+                    So finden Sie bei uns:
                 </p>
                 <ul className="flex flex-col gap-3">
                     <li className="flex gap-3">
-                        <span className="flex-shrink-0 mt-1 text-orange-accent">✓</span>
-                        <p className="text-[14px] leading-[18px] text-white">
-                            Einen Ort voller psychotherapeutischer Kompetenz und Empathie. Feinfühliges Gespür
-                            und fachliches Wissen gehen bei uns Hand in Hand.
+                        <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
+                        <p className="text-dark-teal text-[14px] leading-[18px]">
+                            Einen Ort voller psychotherapeutischer Kompetenz und Empathie. Feinfühliges Gespür und
+                            fachliches Wissen gehen bei uns Hand in Hand.
                         </p>
                     </li>
                     <li className="flex gap-3">
-                        <span className="flex-shrink-0 mt-1 text-orange-accent">✓</span>
-                        <p className="text-[14px] leading-[18px] text-white">
-                            Einen Ort, an dem Sie ankommen und Sie selbst sein dürfen. Wir nehmen uns die
-                            notwendige Zeit für Sie.
+                        <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
+                        <p className="text-dark-teal text-[14px] leading-[18px]">
+                            Einen Ort, an dem Sie ankommen und Sie selbst sein dürfen. Wir nehmen uns die notwendige
+                            Zeit für Sie.
                         </p>
                     </li>
                     <li className="flex gap-3">
-                        <span className="flex-shrink-0 mt-1 text-orange-accent">✓</span>
-                        <p className="text-[14px] leading-[18px] text-white">
-                            Ein Ort der Zuversicht und langfristigen Heilung. Mit individuell auf Sie
-                            abgestimmter Behandlung und persönlicher Begleitung.
+                        <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
+                        <p className="text-dark-teal text-[14px] leading-[18px]">
+                            Ein Ort der Zuversicht und langfristigen Heilung. Mit individuell auf Sie abgestimmter
+                            Behandlung und persönlicher Begleitung.
                         </p>
                     </li>
                 </ul>

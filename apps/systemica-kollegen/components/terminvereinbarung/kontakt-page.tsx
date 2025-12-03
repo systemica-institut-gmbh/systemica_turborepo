@@ -2,6 +2,7 @@
 
 import { AlertCircle, Mail, MessagesSquare, Phone, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { Text } from "@/components/ui/typography";
 
 import { Card, CardContent } from "@repo/ui-shadcn/card";
 import { Input } from "@repo/ui-shadcn/input";
@@ -189,7 +190,8 @@ export default function KontaktPage() {
     };
 
     return (
-        <div className={"grid w-full space-y-14 overflow-x-hidden pt-12 pb-24 md:space-y-24 md:px-24 md:pt-16 md:pb-32 lg:pt-20"}>
+        <div className={"grid space-y-14 overflow-x-hidden pt-12 pb-24 md:space-y-24 md:pt-16 md:pb-32 lg:container lg:mx-auto lg:px-4 lg:pt-20 xl:px-16 2xl:px-24"}>
+            <div className="mx-6 sm:mx-8 lg:mx-0">
             <div className="space-y-12">
                 <div className="space-y-10">
                     {/* Header */}
@@ -466,9 +468,9 @@ export default function KontaktPage() {
                                                 </a>
                                                 <div className="min-w-0 flex-1">
                                                     <div className="mb-2 flex items-center gap-2">
-                                                        <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] font-bold text-primary-text">
+                                                        <Text variant="medium" weight="bold" className="font-[family-name:var(--font-poppins)]">
                                                             {info.title}
-                                                        </p>
+                                                        </Text>
                                                         {info.badge && (
                                                             <span className="bg-primary/10 text-primary px-2 py-1 text-sm font-medium">
                                                                 {info.badge}
@@ -509,6 +511,7 @@ export default function KontaktPage() {
                         </div>
                     </div>
                 </div>
+            </div>
             </div>
         </div>
     );

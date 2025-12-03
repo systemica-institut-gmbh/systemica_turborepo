@@ -1,4 +1,5 @@
 import React from "react";
+import { Heading, Text } from "../ui/typography";
 
 interface ServiceGridCardProps {
     title: string;
@@ -12,20 +13,20 @@ function ServiceGridCard({ title, description, subtitle, isFirst = false, showAp
     return (
         <div className={`bg-light-teal p-8 lg:p-10 ${isFirst ? "lg:col-span-2" : ""}`}>
             {subtitle && (
-                <p className="text-subtitle text-orange-accent mb-6">
+                <Text variant="subtitle" className="mb-6">
                     {subtitle}
-                </p>
+                </Text>
             )}
-            <h3 className={`mb-4 font-playfair text-dark-teal lg:mb-6 ${isFirst ? "text-[36px] leading-[43px]" : "text-heading-md"}`}>
+            <Heading level="h3" className={`mb-4 font-playfair text-dark-teal lg:mb-6 ${isFirst ? "text-[36px] leading-[43px]" : "text-heading-md"}`}>
                 {title}
-            </h3>
-            <p className="text-body text-text-body">
+            </Heading>
+            <Text variant="body" className="text-text-body">
                 {description}
-            </p>
+            </Text>
             {showAppointmentText && (
-                <p className="text-body text-orange-accent mt-4">
+                <Text variant="accent" className="mt-4">
                     Termin vereinbaren
-                </p>
+                </Text>
             )}
         </div>
     );
@@ -68,8 +69,8 @@ export function ServicesGrid() {
 
     return (
         <section className="w-full bg-white py-16 lg:py-20">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-16 xl:px-24">
-                <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-6">
+            <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
+                <div className="mx-6 sm:mx-8 lg:mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-6">
                     {services.map((service, index) => (
                         <ServiceGridCard
                             key={index}

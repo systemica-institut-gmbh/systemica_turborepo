@@ -1,10 +1,11 @@
 import Image from "next/image";
+import { Heading, Text } from "./ui/typography";
 
 export function Footer() {
     return (
-        <footer className="w-full bg-sage-green">
-            <div className="container mx-auto px-8 py-16 sm:px-10 lg:px-20 lg:py-20 xl:px-28">
-                <div className="mb-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+        <footer className="bg-light-teal w-full">
+            <div className="py-16 lg:container lg:mx-auto lg:px-4 lg:py-20 xl:px-16 2xl:px-24">
+                <div className="mb-16 grid grid-cols-1 gap-8 mx-6 sm:mx-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-12 lg:mx-0">
                     {/* Brand & Contact Column */}
                     <div>
                         <div className="mb-8">
@@ -17,21 +18,37 @@ export function Footer() {
                             />
                         </div>
                         <div className="space-y-6">
-                            <h3 className="font-playfair text-[24px] font-semibold leading-[31px] text-dark-teal">
+                            <Heading
+                                level="h4"
+                                weight="semibold"
+                                className="font-playfair text-dark-teal text-[24px] leading-[31px]"
+                            >
                                 contact
-                            </h3>
+                            </Heading>
                             <div className="space-y-2 text-gray-700">
-                                <p className="font-poppins text-[16px] font-light leading-[24px]">
+                                <Text
+                                    variant="medium"
+                                    weight="normal"
+                                    className="font-poppins text-[16px] leading-[24px]"
+                                >
                                     Telephone: +49 (0)391 59778118
-                                </p>
-                                <p className="font-poppins text-[16px] font-light leading-[24px]">
+                                </Text>
+                                <Text
+                                    variant="medium"
+                                    weight="normal"
+                                    className="font-poppins text-[16px] leading-[24px]"
+                                >
                                     Email: info@die-ambulanz-magdeburg.de
-                                </p>
-                                <p className="font-poppins mt-4 text-[16px] font-light leading-[24px]">
+                                </Text>
+                                <Text
+                                    variant="medium"
+                                    weight="normal"
+                                    className="font-poppins mt-4 text-[16px] leading-[24px]"
+                                >
                                     Monday-Tuesday 9am - 12pm
-                                </p>
+                                </Text>
                             </div>
-                            <button className="font-poppins bg-coral px-8 py-2 text-[16px] font-light leading-[24px] text-white transition-colors hover:bg-coral-dark">
+                            <button className="font-poppins bg-coral hover:bg-coral-dark px-8 py-2 text-[16px] font-light leading-[24px] text-white transition-colors">
                                 Schedule a meeting
                             </button>
                         </div>
@@ -39,9 +56,13 @@ export function Footer() {
 
                     {/* Overview Column */}
                     <div>
-                        <h3 className="font-playfair mb-6 text-[24px] font-semibold leading-[31px] text-dark-teal">
+                        <Heading
+                            level="h4"
+                            weight="semibold"
+                            className="font-playfair text-dark-teal mb-6 text-[24px] leading-[31px]"
+                        >
                             Overview
-                        </h3>
+                        </Heading>
                         <nav className="space-y-5">
                             <a
                                 href="#welcome"
@@ -63,7 +84,7 @@ export function Footer() {
                             </a>
                             <a
                                 href="#offers"
-                                className="font-poppins block text-[16px] font-light leading-[24px] text-coral transition-colors hover:text-coral-dark"
+                                className="font-poppins text-coral hover:text-coral-dark block text-[16px] font-light leading-[24px] transition-colors"
                             >
                                 Additional offers
                             </a>
@@ -90,23 +111,35 @@ export function Footer() {
 
                     {/* Address Column */}
                     <div>
-                        <h3 className="font-playfair mb-6 text-[24px] font-semibold leading-[31px] text-dark-teal">
+                        <Heading
+                            level="h4"
+                            weight="semibold"
+                            className="font-playfair text-dark-teal mb-6 text-[24px] leading-[31px]"
+                        >
                             Address
-                        </h3>
+                        </Heading>
                         <address className="not-italic text-gray-700">
-                            <p className="font-poppins text-[16px] font-light leading-[24px]">
+                            <Text variant="medium" weight="normal" className="font-poppins text-[16px] leading-[24px]">
                                 Systemica & Kolleg:innen,
-                            </p>
-                            <p className="font-poppins text-[16px] font-light leading-[24px]">Münsterplatz 40,</p>
-                            <p className="font-poppins text-[16px] font-light leading-[24px]">89073 Ulm</p>
+                            </Text>
+                            <Text variant="medium" weight="normal" className="font-poppins text-[16px] leading-[24px]">
+                                Münsterplatz 40,
+                            </Text>
+                            <Text variant="medium" weight="normal" className="font-poppins text-[16px] leading-[24px]">
+                                89073 Ulm
+                            </Text>
                         </address>
                     </div>
                 </div>
 
                 {/* Copyright */}
-                <div className="font-poppins text-[16px] font-light leading-[24px] text-gray-700">
+                <Text
+                    variant="medium"
+                    weight="normal"
+                    className="font-poppins text-[16px] leading-[24px] text-gray-700 mx-6 sm:mx-8 lg:mx-0"
+                >
                     © 2025 Systemica & Kolleg:innen
-                </div>
+                </Text>
             </div>
         </footer>
     );

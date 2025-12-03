@@ -1,4 +1,5 @@
 import React from "react";
+import { Heading, Text } from "@/components/ui/typography";
 import { cn } from "@repo/utils";
 
 interface TeamMember {
@@ -68,15 +69,17 @@ function MobileTeamSidebar({
                         </div>
 
                         <div className="min-w-0 flex-1">
-                            <h3
+                            <Heading
+                                level="h3"
+                                weight="medium"
                                 className={cn(
-                                    "text-md truncate font-medium leading-tight",
+                                    "text-md truncate leading-tight",
                                     currentMemberId === member.id ? "text-primary" : "text-primary-text"
                                 )}
                             >
                                 {member.namen || member.name}
-                            </h3>
-                            <p className="text-secondary-text/70 text-md mt-1 truncate">{member.location}</p>
+                            </Heading>
+                            <Text variant="medium" className="text-secondary-text/70 mt-1 truncate">{member.location}</Text>
                         </div>
                     </div>
                 </button>

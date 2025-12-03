@@ -5,6 +5,7 @@ import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import { BackgroundBox } from "@/components/BackgroundBox";
 import { teamMembers } from "@/config/team-members";
+import { Heading, Text } from "@/components/ui/typography";
 
 const title = "Ambulance & Team - Systemica Kollegen";
 const description =
@@ -56,52 +57,55 @@ export default function TeamPage() {
             <div className="min-h-screen bg-white -mx-[calc((100vw-100%)/2)] px-[calc((100vw-100%)/2)]">
                 {/* Main Title */}
                 <div className="text-center pt-12 pb-16 md:pt-16 md:pb-20">
-                    <h1 className="font-[family-name:var(--font-playfair)] text-[54px] leading-[65px] text-[hsl(var(--dark-teal))]">
+                    <Heading level="h1" className="font-[family-name:var(--font-playfair)] text-[54px] leading-[65px] text-[hsl(var(--dark-teal))]">
                         Ambulance & Team
-                    </h1>
+                    </Heading>
                 </div>
 
                 {/* Content Container */}
-                <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 space-y-8 pb-20">
+                <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24 space-y-8 pb-20">
+                    <div className="mx-6 sm:mx-8 lg:mx-0 space-y-8">
                     {/* First Section - Who is this, anyway? */}
                     <div className="bg-[hsl(var(--sage-green))] p-8 md:p-12 lg:p-16">
-                        <p className="text-subtitle text-[hsl(var(--orange-accent))] mb-6">
+                        <Text variant="subtitle" className="mb-6">
                             Wer sind wir eigentlich?
-                        </p>
+                        </Text>
 
                         <div className="space-y-4">
-                            <h2 className="font-[family-name:var(--font-playfair)] text-[32px] leading-[42px] text-[hsl(var(--dark-teal))]">
+                            <Heading level="h2" className="font-[family-name:var(--font-playfair)] text-[32px] leading-[42px] text-[hsl(var(--dark-teal))]">
                                 Systemica & Kolleg:innen
-                            </h2>
+                            </Heading>
                         </div>
 
-                        <p className="text-body text-secondary-text mt-8 leading-relaxed">
+                        <Text variant="body" className="mt-8">
                             Uns verbindet die Liebe zur Psychotherapie sowohl in der Praxis als auch der Lehre. Wir sind ein Team von Psychotherapeut:innen, das Menschen auf ihrem Weg zu mehr Klarheit, Handlungsfähigkeit und innerer Verbundenheit begleitet. Unsere Arbeit ist fachlich fundiert und zugleich menschlich und zugewandt. Wir begegnen Ihnen mit Respekt, Transparenz und echter Neugier. Therapie verstehen wir als gemeinsame Arbeit auf Augenhöhe. Wir achten auf das Tempo, das zu Ihnen passt, und treffen Entscheidungen nachvollziehbar und gemeinsam. Wir berücksichtigen stets den ganzen Menschen: Gedanken, Gefühle, Körperempfinden, Verhalten und Beziehungen.
-                        </p>
-                        <p className="text-body text-secondary-text mt-4 leading-relaxed">
+                        </Text>
+                        <Text variant="body" className="mt-4">
                             Bei uns bekommen Sie Psychotherapeut:innen, die methodenintegrativ arbeiten, mit dem obersten Ziel: Ihrem Heilerfolg.
-                        </p>
+                        </Text>
                     </div>
 
                     {/* Second Section - Work Together */}
                     <div className="bg-[hsl(var(--sage-green))] p-8 md:p-12 lg:p-16">
-                        <p className="text-subtitle text-[hsl(var(--orange-accent))] mb-6">
+                        <Text variant="subtitle" className="mb-6">
                             Gemeinsam Psychotherapie gestalten
-                        </p>
+                        </Text>
 
-                        <h2 className="font-[family-name:var(--font-playfair)] text-[32px] leading-[42px] text-[hsl(var(--dark-teal))] mb-8">
+                        <Heading level="h2" className="font-[family-name:var(--font-playfair)] text-[32px] leading-[42px] text-[hsl(var(--dark-teal))] mb-8">
                             Unser Einsatz für Ihren Heilerfolg
-                        </h2>
+                        </Heading>
 
-                        <p className="text-body text-secondary-text leading-relaxed">
+                        <Text variant="body">
                             Bei uns erleben Sie eine Symbiose aus wissenschaftlich und evidenzbasierter Psychotherapie in Verbindung mit methodenintegrativem therapeutischem Handeln. Wir arbeiten eng mit dem Systemica Institut, einer Aus-, Fort- und Weiterbildungsstätte für systemisch-integrative Psychotherapie, zusammen. So sind wir alle als Ambulanzleitung am Systemica Institut tätig und verbinden dabei Praxis mit Theorie. Das ist unsere Garantie für beste Fachlichkeit.
-                        </p>
+                        </Text>
+                    </div>
                     </div>
                 </div>
 
                 {/* Team Members Grid */}
                 <div className="bg-white -mx-[calc((100vw-100%)/2)] px-[calc((100vw-100%)/2)] py-16 md:py-20">
-                    <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+                    <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
+                        <div className="mx-6 sm:mx-8 lg:mx-0">
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {teamMembers.map((member, index) => {
                                 // Add accent cards at specific positions
@@ -114,15 +118,15 @@ export default function TeamPage() {
                                         href={`/team/${member.id}`}
                                         className="bg-[hsl(var(--sage-green))] p-6 md:p-8 hover:shadow-lg transition-shadow duration-300 block"
                                     >
-                                        <h3 className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
+                                        <Heading level="h3" className="font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))] mb-2">
                                             {member.namen}
-                                        </h3>
-                                        <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[hsl(var(--orange-accent))] mb-2">
+                                        </Heading>
+                                        <Text variant="accent" className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] mb-2">
                                             {member.name}
-                                        </p>
-                                        <p className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px] text-secondary-text">
+                                        </Text>
+                                        <Text variant="caption" className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px]">
                                             {member.title}
-                                        </p>
+                                        </Text>
                                     </Link>
                                 );
 
@@ -130,9 +134,9 @@ export default function TeamPage() {
                                 if (index === 1) {
                                     cards.push(
                                         <div key="accent-1" className="bg-[hsl(var(--orange-accent))] p-6 md:p-8 flex items-center justify-center">
-                                            <h3 className="font-[family-name:var(--font-playfair)] text-[24px] leading-[30px] text-white text-center">
+                                            <Heading level="h3" className="font-[family-name:var(--font-playfair)] text-[24px] leading-[30px] text-white text-center">
                                                 Mit Offenheit, Empathie und Vertrauen stehen wir Ihnen als Psychotherapeut:innen zur Seite
-                                            </h3>
+                                            </Heading>
                                         </div>
                                     );
                                 }
@@ -141,15 +145,16 @@ export default function TeamPage() {
                                 if (index === 7) {
                                     cards.push(
                                         <div key="accent-2" className="bg-[hsl(var(--orange-accent))] p-6 md:p-8 flex items-center justify-center">
-                                            <h3 className="font-[family-name:var(--font-playfair)] text-[24px] leading-[30px] text-white text-center">
+                                            <Heading level="h3" className="font-[family-name:var(--font-playfair)] text-[24px] leading-[30px] text-white text-center">
                                                 Wir freuen uns, Sie auf den Weg in ein für Sie erfüllendes Leben zu begleiten.
-                                            </h3>
+                                            </Heading>
                                         </div>
                                     );
                                 }
 
                                 return cards;
                             })}
+                        </div>
                         </div>
                     </div>
                 </div>

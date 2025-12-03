@@ -1,4 +1,5 @@
 import React from "react";
+import { Heading, Text } from "./ui/typography";
 
 function PromiseSection() {
     const promises = [
@@ -35,29 +36,41 @@ function PromiseSection() {
 
     return (
         <section className="w-full bg-white py-24 lg:py-28">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-16 xl:px-24">
+            <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
                 {/* Section Header */}
-                <div className="mb-16 text-left">
-                    <p className="text-subtitle text-orange-accent mb-6">Unser Versprechen an sie</p>
-                    <h2 className="text-hero text-dark-teal">Ihre Vorteile bei Systemica & Kolleg:innen</h2>
+                <div className="mb-16 text-left mx-6 sm:mx-8 lg:text-center lg:mx-0">
+                    <Text variant="subtitle" className="mb-6">
+                        Unser Versprechen an sie
+                    </Text>
+                    <Heading level="h1" className="text-hero text-dark-teal font-[family-name:var(--font-playfair)]">
+                        Ihre Vorteile bei Systemica & Kolleg:innen
+                    </Heading>
                 </div>
 
                 {/* Grid of 6 Promise Boxes - 3 rows x 2 columns */}
-                <div className="grid-rows-auto grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-3 md:gap-6">
+                <div className="grid-rows-auto grid grid-cols-1 gap-4 mx-6 sm:mx-8 md:grid-cols-2 md:grid-rows-3 md:gap-6 lg:mx-0">
                     {promises.map((promise, index) => (
                         <div
                             key={index}
-                            className="bg-footer-background flex min-h-[300px] flex-col items-start gap-4 lg:gap-8 p-12 transition-shadow duration-300 hover:shadow-lg"
+                            className="bg-light-teal flex min-h-[300px] flex-col items-start gap-4 p-12 transition-shadow duration-300 hover:shadow-lg lg:gap-8"
                         >
                             {/* Title */}
-                            <h3 className="font-playfair text-dark-teal text-[18px] font-semibold leading-[24px] lg:text-[32px] lg:leading-[42px]">
+                            <Heading
+                                level="h3"
+                                weight="semibold"
+                                className="text-dark-teal text-[18px] leading-[24px] lg:text-[32px] lg:leading-[42px]"
+                            >
                                 {promise.title}
-                            </h3>
+                            </Heading>
 
                             {/* Description */}
-                            <p className="font-poppins text-[14px] font-light leading-[21px] text-gray-700 lg:text-[16px] lg:leading-[24px]">
+                            <Text
+                                variant="body"
+                                weight="light"
+                                className="font-poppins text-[14px] leading-[21px] text-gray-700 lg:text-[16px] lg:leading-[24px]"
+                            >
                                 {promise.description}
-                            </p>
+                            </Text>
                         </div>
                     ))}
                 </div>

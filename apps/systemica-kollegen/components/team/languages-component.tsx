@@ -24,15 +24,16 @@ function MemberLanguages({ languages }: MemberLanguagesProps) {
                 {languages.map((language, index) => {
                     const countryCode = languageToCountryCode[language];
                     return (
-                        <p
+                        <Text
                             key={index}
-                            className={"text-md text-secondary-text md:text-paragraph flex items-center gap-2"}
+                            variant="body"
+                            className={"flex items-center gap-2"}
                         >
                             {language}
                             {countryCode && (
                                 <ReactCountryFlag countryCode={countryCode} svg className={"w-5"} title={language} />
                             )}
-                        </p>
+                        </Text>
                     );
                 })}
             </div>

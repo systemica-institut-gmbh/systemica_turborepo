@@ -54,9 +54,9 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                 <div className="-mt-4 md:hidden">
                     {!showMemberDetail ? (
                         <>
-                            <h1 className="text-primary-text mb-4 font-serif text-xl font-bold leading-tight tracking-tight">
+                            <Heading level="h1" className="mb-4">
                                 Teammitglieder
-                            </h1>
+                            </Heading>
                             <MobileTeamSidebar
                                 members={teamMembers}
                                 currentMemberId={selectedMemberId}

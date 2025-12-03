@@ -43,9 +43,9 @@ export function ServicesSection() {
 
     return (
         <section className="w-full bg-white py-24 lg:py-28">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-16 xl:px-24">
+            <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
                 {/* Service Items with Alternating Layout */}
-                <div className="flex flex-col items-center space-y-24 lg:space-y-32">
+                <div className="flex flex-col items-center space-y-24 mx-6 sm:mx-8 lg:space-y-32 lg:mx-0">
                     {services.map((service, index) => (
                         <ServiceCard
                             key={index}
@@ -55,6 +55,7 @@ export function ServicesSection() {
                             imageAlt={service.imageAlt}
                             imagePosition={index % 2 === 0 ? "right" : "left"}
                             subtitle={"subtitle" in service ? service.subtitle : undefined}
+                            titleLevel={index === 0 ? "h1" : undefined}
                         />
                     ))}
                 </div>
