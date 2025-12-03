@@ -23,7 +23,12 @@ export async function createTestContact(ContactSchema: any, overrides: any = {})
  * Creates test form data
  */
 export async function createTestFormData(FormDataSchema: any, overrides: any = {}) {
+    // Get the next serial number
+    const maxSerialNumber = await FormDataSchema.findOne().sort({ serialNumber: -1 });
+    const serialNumber = maxSerialNumber && maxSerialNumber.serialNumber ? maxSerialNumber.serialNumber + 1 : 1;
+
     return await FormDataSchema.create({
+        serialNumber,
         resultData: [
             {
                 DATETIME: new Date().toISOString(),

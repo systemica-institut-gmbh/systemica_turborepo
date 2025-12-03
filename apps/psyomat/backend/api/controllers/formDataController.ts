@@ -111,8 +111,12 @@ export const saveFormData = async (req: FormDataRequest, res: Response) => {
     try {
         const { resultData } = req.body;
 
+        const maxSerialNumber = await FormDataSchema.findOne().sort({ serialNumber: -1 });
+        const serialNumber = maxSerialNumber && maxSerialNumber.serialNumber? maxSerialNumber.serialNumber + 1 : 1;
+
         await FormDataSchema.create({
-            resultData: resultData,
+            serialNumber,
+            resultData,
         });
 
         const completionSection = resultData?.find((item: any) => item.section === "abschluss");
@@ -354,7 +358,7 @@ export const saveFormData = async (req: FormDataRequest, res: Response) => {
  *                 hasPreviousPage: false
  *                 hasNextPage: true
  *               responses:
- *                 - ID: "507f1f77bcf86cd799439011"
+ *                 - ID: "1"
  *                   DATETIME: "2025-01-01T10:00:00.000Z"
  *                   sections:
  *                     - section: "personalInfo"
@@ -378,71 +382,72 @@ export const saveFormData = async (req: FormDataRequest, res: Response) => {
 export const getSubmissions = async (req: Request, res: Response) => {
     try {
         const { authorization } = req.headers;
-        if (authorization === process.env.TOKEN_KEY) {
-            // Extract pagination and filter parameters from query string
-            const { pageNumber, pageSize, from, until } = req.query as PaginationQuery;
 
-            // Define filter object based on from and until parameters
-            const filter: any = {};
-            if (from && until) {
-                filter.createdAt = {
-                    $gte: parseDateString(from),
-                    $lte: new Date(parseDateString(until).getTime() + 24 * 60 * 60 * 1000), // Adjust until date to include records up to end of day
-                };
-            }
-
-            let data: any = [];
-            if (pageNumber && pageSize) {
-                const offset = (parseInt(pageNumber) - 1) * parseInt(pageSize);
-                // Retrieve paginated and filtered FormData records from the database
-                data = await FormDataSchema.find(filter).skip(offset).limit(parseInt(pageSize));
-
-                const totalCount = await FormDataSchema.countDocuments(filter);
-                data = { rows: data, count: totalCount };
-            } else {
-                data = await FormDataSchema.find(filter);
-                const totalCount = await FormDataSchema.countDocuments(filter);
-                data = { rows: data, count: totalCount };
-            }
-
-            if (data?.rows?.length > 0) {
-                // Calculate metadata for pagination
-                const totalCount = data.count;
-                const totalPages = Math.ceil(totalCount / parseInt(pageSize || "10"));
-                const hasPreviousPage = parseInt(pageNumber || "1") > 1;
-                const hasNextPage = parseInt(pageNumber || "1") < totalPages;
-
-                // Construct metadata object
-                const metadata = {
-                    pageNumber: parseInt(pageNumber || "1"),
-                    totalPages: totalPages,
-                    totalCount: totalCount,
-                    hasPreviousPage: hasPreviousPage,
-                    hasNextPage: hasNextPage,
-                };
-
-                const transformedResponses =
-                    data?.rows?.map((row: any) => {
-                        const { DATETIME, ...rest } = row?.resultData[0] || {};
-                        return {
-                            ID: row._id,
-                            DATETIME: DATETIME,
-                            sections: [{ ...rest }, ...row?.resultData.slice(1)],
-                        };
-                    }) || [];
-
-                // Return the paginated and filtered data along with metadata as a JSON response
-                return res.status(200).json({
-                    metadata: metadata,
-                    responses: transformedResponses,
-                });
-            } else {
-                return res.status(200).json({
-                    data: [],
-                });
-            }
-        } else {
+         if (authorization !== process.env.TOKEN_KEY) {
             return res.status(401).send({ message: "Unauthorized" });
+        }
+
+        // Extract pagination and filter parameters from query string
+        const { pageNumber, pageSize, from, until } = req.query as PaginationQuery;
+
+        // Define filter object based on from and until parameters
+        const filter: any = {};
+        if (from && until) {
+            filter.createdAt = {
+                $gte: parseDateString(from),
+                $lte: new Date(parseDateString(until).getTime() + 24 * 60 * 60 * 1000), // Adjust until date to include records up to end of day
+            };
+        }
+
+        let data: any = [];
+        if (pageNumber && pageSize) {
+            const offset = (parseInt(pageNumber) - 1) * parseInt(pageSize);
+            // Retrieve paginated and filtered FormData records from the database
+            data = await FormDataSchema.find(filter).skip(offset).limit(parseInt(pageSize));
+
+            const totalCount = await FormDataSchema.countDocuments(filter);
+            data = { rows: data, count: totalCount };
+        } else {
+            data = await FormDataSchema.find(filter);
+            const totalCount = await FormDataSchema.countDocuments(filter);
+            data = { rows: data, count: totalCount };
+        }
+
+        if (data?.rows?.length > 0) {
+            // Calculate metadata for pagination
+            const totalCount = data.count;
+            const totalPages = Math.ceil(totalCount / parseInt(pageSize || "10"));
+            const hasPreviousPage = parseInt(pageNumber || "1") > 1;
+            const hasNextPage = parseInt(pageNumber || "1") < totalPages;
+
+            // Construct metadata object
+            const metadata = {
+                pageNumber: parseInt(pageNumber || "1"),
+                totalPages: totalPages,
+                totalCount: totalCount,
+                hasPreviousPage: hasPreviousPage,
+                hasNextPage: hasNextPage,
+            };
+
+            const transformedResponses =
+                data?.rows?.map((row: any) => {
+                    const { DATETIME, ...rest } = row?.resultData[0] || {};
+                    return {
+                        ID: row.serialNumber || row._id,
+                        DATETIME: DATETIME,
+                        sections: [{ ...rest }, ...row?.resultData.slice(1)],
+                    };
+                }) || [];
+
+            // Return the paginated and filtered data along with metadata as a JSON response
+            return res.status(200).json({
+                metadata: metadata,
+                responses: transformedResponses,
+            });
+        } else {
+            return res.status(200).json({
+                data: [],
+            });
         }
     } catch (err: any) {
         return res.status(500).send({ message: err.message });
@@ -454,7 +459,7 @@ export const getSubmissions = async (req: Request, res: Response) => {
  * /api/formData/delete/{id}:
  *   delete:
  *     summary: Delete form data by ID
- *     description: Deletes a specific form data record by its ID
+ *     description: Deletes a specific form data record by its ID. Accepts either serialNumber (integer) for new records or MongoDB ObjectId (24 hex characters) for legacy records.
  *     tags: [Form Data]
  *     security:
  *       - TokenAuth: []
@@ -464,9 +469,14 @@ export const getSubmissions = async (req: Request, res: Response) => {
  *         required: true
  *         schema:
  *           type: string
- *           pattern: '^[0-9a-fA-F]{24}$'
- *         description: MongoDB ObjectId of the form data to delete
- *         example: "507f1f77bcf86cd799439011"
+ *         description: Either serialNumber (e.g., "1", "42") or MongoDB ObjectId (e.g., "507f1f77bcf86cd799439011")
+ *         examples:
+ *           serialNumber:
+ *             value: "1"
+ *             summary: Serial number (new records)
+ *           objectId:
+ *             value: "507f1f77bcf86cd799439011"
+ *             summary: MongoDB ObjectId (legacy records)
  *     responses:
  *       200:
  *         description: Form data deleted successfully
@@ -475,15 +485,15 @@ export const getSubmissions = async (req: Request, res: Response) => {
  *             schema:
  *               $ref: '#/components/schemas/DeleteResponse'
  *             example:
- *               message: "FormData with id=507f1f77bcf86cd799439011 was deleted successfully"
+ *               message: "FormData with ID=1 was deleted successfully"
  *       400:
- *         description: Invalid ObjectId format
+ *         description: Invalid ID format
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  *             example:
- *               message: "Invalid ObjectId format: invalid-id"
+ *               message: "Invalid ID format: invalid-id. Must be either a serialNumber (integer) or MongoDB ObjectId (24 hex characters)."
  *       401:
  *         description: Unauthorized - Invalid or missing authorization token
  *         content:
@@ -497,7 +507,7 @@ export const getSubmissions = async (req: Request, res: Response) => {
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  *             example:
- *               message: "No FormData found with id=507f1f77bcf86cd799439011"
+ *               message: "No FormData found with ID=1"
  *       500:
  *         description: Internal server error
  *         content:
@@ -509,30 +519,54 @@ export const getSubmissions = async (req: Request, res: Response) => {
 export const deleteFormData = async (req: Request, res: Response) => {
     try {
         const { authorization } = req.headers;
-        if (authorization === process.env.TOKEN_KEY) {
-            const id = req.params.id;
 
-            // Check if the id is a valid ObjectId
-            if (!id || id.length !== 24 || !/^[0-9a-fA-F]{24}$/.test(id)) {
-                return res.status(400).send({
-                    message: `Invalid ObjectId format: ${id}`,
-                });
-            }
-
-            const deletedCount = await FormDataSchema.deleteOne({ _id: id });
-
-            if (deletedCount.deletedCount === 0) {
-                return res.status(404).send({
-                    message: `No FormData found with id=${id}`,
-                });
-            }
-
-            return res.status(200).send({
-                message: `FormData with id=${id} was deleted successfully`,
-            });
-        } else {
+        if (authorization !== process.env.TOKEN_KEY) {
             return res.status(401).send({ message: "Unauthorized" });
         }
+
+        const id = req.params.id;
+
+        if (!id) {
+            return res.status(400).send({
+                message: "ID parameter is required",
+            });
+        }
+
+        let existing;
+        let deleteQuery;
+
+        // Check if it's a MongoDB ObjectId (24 hex characters) - for old data
+        if (/^[0-9a-fA-F]{24}$/.test(id)) {
+            deleteQuery = { _id: id };
+            existing = await FormDataSchema.findById(id);
+        }
+        // Check if it's a positive integer (serialNumber) - for new data
+        else if (/^[0-9]+$/.test(id)) {
+            const serialNumber = parseInt(id, 10);
+            deleteQuery = { serialNumber };
+            existing = await FormDataSchema.findOne({ serialNumber });
+        }
+        // Invalid format
+        else {
+            return res.status(400).send({
+                message: `Invalid ID format: ${id}. Must be either a serialNumber (integer) or MongoDB ObjectId (24 hex characters).`,
+            });
+        }
+
+        // Check if record exists
+        if (!existing) {
+            return res.status(404).send({
+                message: `No FormData found with ID=${id}`,
+            });
+        }
+
+        // Delete the record
+        await FormDataSchema.deleteOne(deleteQuery);
+
+        return res.status(200).send({
+            message: `FormData with ID=${id} was deleted successfully`,
+        });
+
     } catch (err: any) {
         return res.status(500).send({ message: err.message });
     }

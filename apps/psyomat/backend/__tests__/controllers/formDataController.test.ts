@@ -155,6 +155,11 @@ describe("FormData Controller", () => {
             // Accept any valid response format
             expect([200, 500]).toContain(response.status);
 
+            // If successful, verify the response uses serialNumber as ID
+            if (response.status === 200 && response.body.responses) {
+                expect(response.body.responses[0].ID).toBe(formData.serialNumber);
+            }
+
             // Verify form data was saved
             const saved = await FormDataSchema.findById(formData._id);
             expect(saved).toBeDefined();
@@ -166,7 +171,7 @@ describe("FormData Controller", () => {
             const formData = await createTestFormData(FormDataSchema);
 
             const response = await request(app)
-                .delete(`/api/formData/delete/${formData._id.toString()}`)
+                .delete(`/api/formData/delete/${formData.serialNumber}`)
                 .set("authorization", TEST_TOKEN_KEY);
 
             expect(response.status).toBe(200);
@@ -178,7 +183,7 @@ describe("FormData Controller", () => {
         });
 
         it("should return error for non-existent ID", async () => {
-            const nonExistentId = "507f1f77bcf86cd799439011";
+            const nonExistentId = "99999";
 
             const response = await request(app)
                 .delete(`/api/formData/delete/${nonExistentId}`)
@@ -204,10 +209,10 @@ describe("FormData Controller", () => {
             const formData2 = await createTestFormData(FormDataSchema);
 
             await request(app)
-                .delete(`/api/formData/delete/${formData1._id.toString()}`)
+                .delete(`/api/formData/delete/${formData1.serialNumber}`)
                 .set("authorization", TEST_TOKEN_KEY);
             await request(app)
-                .delete(`/api/formData/delete/${formData2._id.toString()}`)
+                .delete(`/api/formData/delete/${formData2.serialNumber}`)
                 .set("authorization", TEST_TOKEN_KEY);
 
             const count = await FormDataSchema.countDocuments();

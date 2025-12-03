@@ -3,6 +3,7 @@ import { mongoose } from "@repo/shared";
 import encrypt from "mongoose-encryption";
 
 export interface IFormData {
+    serialNumber: number;
     resultData: any[];
     createdAt?: Date;
     updatedAt?: Date;
@@ -10,6 +11,11 @@ export interface IFormData {
 
 const formDataSchema = new Schema<IFormData>(
     {
+        serialNumber: {
+            type: Number,
+            required: true,
+            unique: true,
+        },
         resultData: {
             required: true,
             type: Schema.Types.Mixed, // Store as Mixed to handle complex JSON data
