@@ -9,11 +9,12 @@ const headingVariants = cva("text-primary-text tracking-tight", {
             h1: "text-[32px] leading-[42px] lg:text-[54px] lg:leading-[65px] font-medium font-[family-name:var(--font-playfair)]",
             h2: "text-lg md:text-xl lg:text-2xl leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h3: "text-md md:text-lg lg:text-[32px] lg:leading-[42px] leading-tight font-semibold font-[family-name:var(--font-playfair)]",
-            h4: "text-base md:text-lg leading-tight font-bold font-[family-name:var(--font-playfair)]",
+            h4: "text-base md:text-lg text-dark-teal mb-6 text-[24px] leading-[31px]leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h5: "text-sm md:text-base leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h6: "text-sm leading-tight font-bold font-[family-name:var(--font-playfair)]",
         },
         weight: {
+            light: "font-light",
             normal: "font-normal",
             medium: "font-medium",
             semibold: "font-semibold",
@@ -30,7 +31,7 @@ const headingVariants = cva("text-primary-text tracking-tight", {
 const textVariants = cva("", {
     variants: {
         variant: {
-            body: "text-[16px] leading-[24px] text-secondary-text font-light",
+            body: "font-poppins text-[14px] leading-[21px] text-gray-700 lg:text-[16px] lg:leading-[24px] font-light",
             caption: "text-sm text-secondary-text leading-normal",
             small: "text-xs text-secondary-text leading-normal",
             lead: "text-lg text-secondary-text leading-relaxed",
@@ -62,17 +63,15 @@ interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement>, Variant
     level?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 }
 
-const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(
-    ({ className, level, weight, as, children, ...props }, ref) => {
-        const Component = (as || level || "h2") as React.ElementType;
+function Heading({ className, level, weight, as, children, ...props }: HeadingProps) {
+    const Component = (as || level || "h2") as React.ElementType;
 
-        return (
-            <Component ref={ref} className={cn(headingVariants({ level, weight, className }))} {...props}>
-                {children}
-            </Component>
-        );
-    }
-);
+    return (
+        <Component className={cn(headingVariants({ level, weight, className }))} {...props}>
+            {children}
+        </Component>
+    );
+}
 Heading.displayName = "Heading";
 
 // Text Component
@@ -80,15 +79,13 @@ interface TextProps extends React.HTMLAttributes<HTMLElement>, VariantProps<type
     as?: React.ElementType;
 }
 
-const Text = React.forwardRef<HTMLElement, TextProps>(
-    ({ className, variant, weight, as: Component = "p", children, ...props }, ref) => {
-        return (
-            <Component ref={ref} className={cn(textVariants({ variant, weight, className }))} {...props}>
-                {children}
-            </Component>
-        );
-    }
-);
+function Text({ className, variant, weight, as: Component = "p", children, ...props }: TextProps) {
+    return (
+        <Component className={cn(textVariants({ variant, weight, className }))} {...props}>
+            {children}
+        </Component>
+    );
+}
 Text.displayName = "Text";
 
 export { Heading, Text, headingVariants, textVariants };

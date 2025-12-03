@@ -58,13 +58,9 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     const firstTeamMemberId = teamMembers?.[0]?.id;
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50">
+        <header className="fixed left-0 right-0 top-0 z-50">
             {/* Desktop Menu */}
-            <nav
-                className={cn(
-                    "bg-primary text-primary-foreground hidden w-full lg:flex"
-                )}
-            >
+            <nav className={cn("bg-light-teal text-dark-teal hidden w-full lg:flex")}>
                 <div className={"container"}>
                     <div className={"flex w-full items-center justify-between md:px-24"}>
                         <Link className={"group hidden flex-shrink-0 p-5 md:block"} href={"/"}>
@@ -92,11 +88,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             </nav>
 
             {/* Mobile Menu */}
-            <div
-                className={cn(
-                    "bg-primary text-primary-foreground container block w-full lg:hidden"
-                )}
-            >
+            <div className={cn("bg-light-teal text-dark-teal container block w-full lg:hidden")}>
                 <div className={"flex items-center justify-between md:px-24"}>
                     <Link className={"group hidden flex-shrink-0 p-4 md:block"} href={"/"}>
                         {logo}
@@ -111,9 +103,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                             </Button>
                         </SheetTrigger>
                         <SheetContent
-                            className={
-                                "bg-primary border-primary text-primary-foreground z-[70] w-full overflow-y-auto"
-                            }
+                            className={"bg-light-teal border-primary text-dark-teal z-[70] w-full overflow-y-auto"}
                         >
                             <MobileSheetContent
                                 logo={logo}
@@ -177,7 +167,11 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
         const isActive = item.items.some((subItem) => subItem.url === currentPath);
         return (
             <NavigationMenuItem key={item.title}>
-                <NavigationMenuTrigger className={"text-md group bg-inherit font-normal capitalize tracking-normal hover:bg-inherit"}>
+                <NavigationMenuTrigger
+                    className={
+                        "font-playfair group bg-inherit text-[16px] font-light capitalize leading-[19px] tracking-normal hover:bg-inherit"
+                    }
+                >
                     <span className={"relative"}>
                         {item.title}
                         <span
@@ -214,7 +208,9 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
                     glowing={item.title === "Kontakt"}
                     underlined={isItemActive(linkUrl, currentPath)}
                 >
-                    <span className={"capitalize tracking-normal"}>{item.title}</span>
+                    <span className={"font-playfair text-[16px] font-light capitalize leading-[19px] tracking-normal"}>
+                        {item.title}
+                    </span>
                 </UnderlineLink>
             </NavigationMenuLink>
         </NavigationMenuItem>
@@ -258,7 +254,7 @@ const UnderlineLink = ({
                 }
             >
                 {glowing && <GlowingDot variant={"secondary"} />}
-                {children}
+                {children as any}
                 <span
                     className={
                         "absolute bottom-[-20px] left-0 h-[1px] w-0 bg-current transition-all duration-300 group-hover:w-full"
@@ -278,7 +274,11 @@ const renderMobileMenuItem = (
     if (item.items) {
         return (
             <AccordionItem key={item.title} value={item.title} className={"border-b-0"}>
-                <AccordionTrigger className={"text-paragraph py-0 font-normal capitalize tracking-normal hover:no-underline"}>
+                <AccordionTrigger
+                    className={
+                        "font-playfair py-0 text-[16px] font-light capitalize leading-[21px] tracking-normal hover:no-underline md:leading-[19px]"
+                    }
+                >
                     {item.title}
                 </AccordionTrigger>
                 <AccordionContent className={"mt-2"}>
@@ -292,7 +292,10 @@ const renderMobileMenuItem = (
 
     // For mobile, always use the original URL (no special handling for team)
     return (
-        <div className={"text-paragraph capitalize tracking-normal"} key={item.title}>
+        <div
+            className={"font-playfair text-[16px] font-light capitalize leading-[19px] tracking-normal"}
+            key={item.title}
+        >
             <UnderlineLink
                 href={item.url}
                 glowing={item.title === "Kontakt"}
