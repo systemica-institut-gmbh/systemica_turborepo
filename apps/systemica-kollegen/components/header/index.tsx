@@ -58,7 +58,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     const firstTeamMemberId = teamMembers?.[0]?.id;
 
     return (
-        <header className="fixed left-0 right-0 top-0 z-50">
+        <header className="relative z-50">
             {/* Desktop Menu */}
             <nav className={cn("bg-light-teal text-dark-teal hidden w-full lg:flex")}>
                 <div className={"container"}>
