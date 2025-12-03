@@ -1,26 +1,37 @@
-"use server";
-
-const fs = require("fs");
-const path = require("path");
+import fs from "fs";
+import path from "path";
 const nodemailer = require("nodemailer");
 
 import { UserFormAnswers } from "@/interfaces";
 
-export const sendSMTPMail = async (userFormAnswers: UserFormAnswers) => {
-    let transporter = nodemailer.createTransport({
+export type EmailAttachment = {
+    filename: string;
+    content: Buffer;
+    contentType: string;
+};
+
+export const sendSMTPMail = async (
+    submissionEmail: string,
+    subject: string,
+    userFormAnswers: UserFormAnswers,
+    attachments: EmailAttachment[] = []
+) => {
+    const port = parseInt(process.env.EMAIL_PORT || "465", 10);
+    const secure =
+        process.env.EMAIL_SECURE === "true" ? true : process.env.EMAIL_SECURE === "false" ? false : port === 465;
+
+    const transporter = nodemailer.createTransport({
         host: process.env.EMAIL_HOST || "stalwart.rrfo.de",
-        port: parseInt(process.env.EMAIL_PORT || "465"),
-        secure: true, // Use SSL for port 465
+        port,
+        secure,
         auth: {
             user: process.env.EMAIL_USER || "email-configuration@psyomat.de",
             pass: process.env.EMAIL_PASSWORD || "",
         },
     });
 
-    // Test connection first
     try {
         await transporter.verify();
-        console.log("✅ SMTP connection verified successfully");
     } catch (error) {
         console.error("❌ SMTP connection failed:", error);
         return null;
@@ -28,16 +39,17 @@ export const sendSMTPMail = async (userFormAnswers: UserFormAnswers) => {
 
     const userResponse = generateResponseHtml(userFormAnswers);
 
-    try {
-        let info = await transporter.sendMail({
-            from: process.env.EMAIL_FROM || "Systemica Ambulanz <email-configuration@psyomat.de>",
-            to: process.env.EMAIL_TO || "kontakt@systemica-ambulanz.de",
-            subject: userFormAnswers.subject,
-            html: userResponse,
-        });
+    const mailOptions = {
+        from: process.env.EMAIL_FROM || "Systemica Ambulanz <kontakt@systemica-ambulanz.de>",
+        to: submissionEmail,
+        subject,
+        html: userResponse,
+        attachments,
+    };
 
+    try {
+        const info = await transporter.sendMail(mailOptions);
         transporter.close();
-        console.log("📬 Email sent successfully:", info);
         return info?.messageId;
     } catch (error) {
         console.error("❌ Email sending failed:", error);

@@ -2,7 +2,7 @@
  * Test data constants
  */
 export const TEST_EMAIL = "test@example.com";
-export const TEST_STATIC_TOKEN = "test-static-token-for-testing";
+export const TEST_TOKEN_KEY = "test-static-token-for-testing";
 
 /**
  * Creates a test contact
@@ -23,7 +23,12 @@ export async function createTestContact(ContactSchema: any, overrides: any = {})
  * Creates test form data
  */
 export async function createTestFormData(FormDataSchema: any, overrides: any = {}) {
+    // Get the next serial number
+    const maxSerialNumber = await FormDataSchema.findOne().sort({ serialNumber: -1 });
+    const serialNumber = maxSerialNumber && maxSerialNumber.serialNumber ? maxSerialNumber.serialNumber + 1 : 1;
+
     return await FormDataSchema.create({
+        serialNumber,
         resultData: [
             {
                 DATETIME: new Date().toISOString(),

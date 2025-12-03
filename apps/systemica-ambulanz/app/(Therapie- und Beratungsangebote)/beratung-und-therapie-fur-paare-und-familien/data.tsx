@@ -98,7 +98,7 @@ export const gridSectionsData: (SectionParagraphType | SectionCardType | Section
             </>,
             <>
                 <NavLink
-                    href={"/"}
+                    href={"/kontaktaufnahme-fur-uberweiserinnen"}
                     text="Unverbindlich anfragen"
                     icon={rightArrow}
                     color="text-[#005859]"

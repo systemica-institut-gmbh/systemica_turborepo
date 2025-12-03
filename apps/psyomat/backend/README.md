@@ -91,7 +91,7 @@ Create `.env.development` and `.env.test` files (see `.env.example` for template
 - `SIGNING_KEY` - Signing key for encryption
 - `ALLOW_ORIGINS` - JSON array of allowed CORS origins (flexible in development)
 - `FRONTEND_URL` - Frontend URL for emails/redirects
-- `STATIC_TOKEN` - Static token for API access
+- `TOKEN_KEY` - Static token for API access
 
 **Email Configuration:**
 - `EMAIL_FROM` - From address for emails
@@ -143,7 +143,7 @@ Access the interactive Swagger UI documentation at `/api-docs` when the server i
 4. **Swagger docs**: Access at `http://localhost:4006/api-docs` endpoint
 5. **PDF generation**: Ensure Puppeteer/Playwright dependencies are installed
 6. **CORS in development**: All origins are allowed automatically in dev mode
-7. **Static token**: Set `STATIC_TOKEN` for API access authentication
+7. **Static token**: Set `TOKEN_KEY` for API access authentication
 
 ## 📊 Performance & Security
 

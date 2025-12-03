@@ -75,11 +75,11 @@ const ContactForm = ({
     };
 
     const isInputValid = (input: any) => {
-        if (!input.required && !input.value) return true;
-        if (input.required && !input.value) return false;
+        if (!input.required && (input.value === undefined || input.value === null || input.value === "")) return true;
+        if (input.required && (input.value === undefined || input.value === null || input.value === "" || (Array.isArray(input.value) && input.value.length === 0))) return false;
 
-        if (input.type === "email" && !isValidEmail(input.value)) return false;
-        if (input.type === "number" && !isValidPhone(input.value)) return false;
+        if (input.type === "email" && typeof input.value === "string" && !isValidEmail(input.value)) return false;
+        if (input.type === "number" && typeof input.value === "string" && !isValidPhone(input.value)) return false;
 
         return true;
     };
@@ -107,7 +107,7 @@ const ContactForm = ({
 
         if (isSubmitting) return;
 
-        if (formInputs.some((group) => group.fields.some((input) => input.required && !input.value))) return;
+        if (formInputs.some((group) => group.fields.some((input) => input.required && (input.value === undefined || input.value === null || input.value === "" || (Array.isArray(input.value) && input.value.length === 0))))) return;
 
         if (captchaError) return;
 

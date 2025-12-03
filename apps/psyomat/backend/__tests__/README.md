@@ -79,7 +79,7 @@ __tests__/
 - `createTestFormData()`: Creates test form data with optional overrides
 - `sampleFormData`: Complete form submission sample data
 - `sampleContactData`: Contact form sample data
-- `TEST_STATIC_TOKEN`: Authorization token for protected endpoints
+- `TEST_TOKEN_KEY`: Authorization token for protected endpoints
 
 ```typescript
 // Create complete test environment
@@ -180,7 +180,7 @@ Ensure the following variables are set in `.env.test`:
 DB_URL=mongodb://localhost:27017/psyomat_test
 ENCRYPTION_KEY=your-32-byte-base64-encryption-key
 SIGNING_KEY=your-64-byte-base64-signing-key
-STATIC_TOKEN=test-static-token-for-testing
+TOKEN_KEY=test-static-token-for-testing
 FRONTEND_URL=http://localhost:3000/
 EMAIL_FROM="Test Psyomat <test@test.com>"
 EMAIL_HOST=smtp.test.com
@@ -200,8 +200,8 @@ EMAIL_PASSWORD=testpassword
 
 ### Form Data Routes (`/api/formData`)
 - ✅ `POST /save` - Save form data and generate PDF
-- ✅ `GET /submissions` - Get paginated submissions (requires STATIC_TOKEN)
-- ✅ `DELETE /delete/:id` - Delete form data (requires STATIC_TOKEN)
+- ✅ `GET /submissions` - Get paginated submissions (requires TOKEN_KEY)
+- ✅ `DELETE /delete/:id` - Delete form data (requires TOKEN_KEY)
 
 ## 📚 Functionality Tested
 
@@ -218,7 +218,7 @@ EMAIL_PASSWORD=testpassword
 3. Email delivery with PDF attachment (mocked)
 4. Pagination and filtering
 5. Date range queries
-6. Authorization with STATIC_TOKEN
+6. Authorization with TOKEN_KEY
 7. Form data deletion
 
 ### Result Calculation

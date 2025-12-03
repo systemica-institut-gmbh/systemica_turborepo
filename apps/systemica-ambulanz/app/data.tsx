@@ -84,7 +84,7 @@ export const homeShadedSection: HomeSectionType[] = [
     links: [
       {
         text: 'Team',
-        href: '/team',
+        href: '/psychotherapie-team',
       },
     ],
     image: systemicaTrioImg,

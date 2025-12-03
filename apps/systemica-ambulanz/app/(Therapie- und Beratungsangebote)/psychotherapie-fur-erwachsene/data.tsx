@@ -90,7 +90,7 @@ export const gridSectionsData: (
       <>
         Im Regelfall dauert eine psychotherapeutische Sitzung ca.
         50min. Es können jedoch auch Doppelsitzungen gemacht werden.
-        Unser <Link href='/team'>Behandlungsteam</Link> unterliegt
+        Unser <Link href='/psychotherapie-team'>Behandlungsteam</Link> unterliegt
         selbstverständlich der therapeutischen Schweigepflicht.
       </>,
       <>
@@ -247,7 +247,7 @@ export const gridSectionsData: (
         einen Termin bei unseren Therapeut:innen. Andernfalls würden
         wir Sie auf eine Warteliste aufnehmen. Sie werden dann zu
         einem späteren Zeitpunkt von unserem{' '}
-        <Link href='/team'>Behandlungsteam</Link> kontaktiert, um
+        <Link href='/psychotherapie-team'>Behandlungsteam</Link> kontaktiert, um
         einen Termin für das erste Kennenlernen zu vereinbaren.
       </>,
     ],

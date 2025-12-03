@@ -164,8 +164,10 @@ export const formScoreData = (assessmentScoreData: AssessmentData[]): FormScoreR
 
     //HonestyHumility==============================================================
 
-    const hexacoData = assessmentScoreData.find((item: AssessmentData) => item.section === "hexaco");
-    const hexacoDataSafe = hexacoData?.data || {};
+    const hexacoDataList = assessmentScoreData.filter((item: AssessmentData) => item.section === "hexaco");
+    const hexacoDataSafe = hexacoDataList.reduce((acc, item) => {
+        return { ...acc, ...item.data };
+    }, {} as Record<string, any>);
 
     const honestyHumilitySincerity =
         (getReverseValue(getActualValue(hexacoDataSafe["HEXACO 1"] || "")) +

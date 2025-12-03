@@ -5,6 +5,7 @@ describe("FormData Model", () => {
     describe("Schema Validation", () => {
         it("should create form data with required fields", async () => {
             const formData = await FormDataSchema.create({
+                serialNumber: 1,
                 resultData: [
                     { section: "therapieform", data: { TF_1: "answer" } },
                     { section: "hexaco", data: { HH_1: "answer" } },
@@ -12,6 +13,7 @@ describe("FormData Model", () => {
             });
 
             expect(formData).toBeDefined();
+            expect(formData.serialNumber).toBe(1);
             expect(formData.resultData).toHaveLength(2);
             expect(formData.createdAt).toBeInstanceOf(Date);
             expect(formData.updatedAt).toBeInstanceOf(Date);
@@ -23,6 +25,7 @@ describe("FormData Model", () => {
 
         it("should accept empty array for resultData", async () => {
             const formData = await FormDataSchema.create({
+                serialNumber: 2,
                 resultData: [],
             });
 
@@ -46,6 +49,7 @@ describe("FormData Model", () => {
             ];
 
             const formData = await FormDataSchema.create({
+                serialNumber: 3,
                 resultData: complexData,
             });
 
@@ -66,6 +70,7 @@ describe("FormData Model", () => {
             ];
 
             const formData = await FormDataSchema.create({
+                serialNumber: 4,
                 resultData: sensitiveData,
             });
 
@@ -85,6 +90,7 @@ describe("FormData Model", () => {
             ];
 
             const formData = await FormDataSchema.create({
+                serialNumber: 5,
                 resultData: testData,
             });
 
@@ -97,6 +103,7 @@ describe("FormData Model", () => {
     describe("CRUD Operations", () => {
         it("should find form data by ID", async () => {
             const formData = await FormDataSchema.create({
+                serialNumber: 6,
                 resultData: [{ section: "test", data: {} }],
             });
 
@@ -108,6 +115,7 @@ describe("FormData Model", () => {
 
         it("should update form data", async () => {
             const formData = await FormDataSchema.create({
+                serialNumber: 7,
                 resultData: [{ section: "test", data: { value: "original" } }],
             });
 
@@ -121,6 +129,7 @@ describe("FormData Model", () => {
 
         it("should delete form data", async () => {
             const formData = await FormDataSchema.create({
+                serialNumber: 8,
                 resultData: [{ section: "test", data: {} }],
             });
 
@@ -132,8 +141,8 @@ describe("FormData Model", () => {
         });
 
         it("should count form data entries", async () => {
-            await FormDataSchema.create({ resultData: [{ section: "test1", data: {} }] });
-            await FormDataSchema.create({ resultData: [{ section: "test2", data: {} }] });
+            await FormDataSchema.create({ serialNumber: 9, resultData: [{ section: "test1", data: {} }] });
+            await FormDataSchema.create({ serialNumber: 10, resultData: [{ section: "test2", data: {} }] });
 
             const count = await FormDataSchema.countDocuments();
 
@@ -142,6 +151,7 @@ describe("FormData Model", () => {
 
         it("should find form data by date range", async () => {
             const formData = await FormDataSchema.create({
+                serialNumber: 11,
                 resultData: [{ section: "test", data: {} }],
             });
 
@@ -160,6 +170,7 @@ describe("FormData Model", () => {
     describe("Data Types", () => {
         it("should handle various data types in resultData", async () => {
             const formData = await FormDataSchema.create({
+                serialNumber: 12,
                 resultData: [
                     { section: "arrays", data: { items: ["item1", "item2", "item3"] } },
                     { section: "numbers", data: { score1: 85, score2: 92.5 } },
@@ -177,6 +188,7 @@ describe("FormData Model", () => {
     describe("Timestamps", () => {
         it("should set createdAt and updatedAt automatically", async () => {
             const formData = await FormDataSchema.create({
+                serialNumber: 13,
                 resultData: [{ section: "test", data: {} }],
             });
 
@@ -186,6 +198,7 @@ describe("FormData Model", () => {
 
         it("should update updatedAt on modification", async () => {
             const formData = await FormDataSchema.create({
+                serialNumber: 14,
                 resultData: [{ section: "test", data: { value: "original" } }],
             });
 
@@ -209,7 +222,7 @@ describe("FormData Model", () => {
                 section: `section${i}`,
                 data: { question: `answer${i}` },
             }));
-            const formData = await FormDataSchema.create({ resultData: largeData });
+            const formData = await FormDataSchema.create({ serialNumber: 15, resultData: largeData });
             expect(formData.resultData).toHaveLength(100);
         });
     });

@@ -1,0 +1,146 @@
+include:
+  - local: .gitlab/pipelines/_base.yml
+
+check_systemica_kollegen_version:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/systemica-kollegen/package.json
+  script:
+    - APP_VERSION=$(jq -r '.version' apps/systemica-kollegen/package.json)
+    - IMAGE_TAG="$CI_REGISTRY_IMAGE/systemica-kollegen:${APP_VERSION}"
+    - echo "Validating systemica-kollegen version ${APP_VERSION}"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "production" ]; then
+        echo "Production branch detected; skipping duplicate version validation."
+        exit 0
+      fi
+      if docker manifest inspect "$IMAGE_TAG" >/dev/null 2>&1; then
+        echo "Image ${IMAGE_TAG} already exists. Update the version before running this pipeline."
+        exit 1
+      fi
+    - echo "Image ${IMAGE_TAG} not found; proceeding with build jobs."
+
+build_systemica_kollegen_staging:
+  stage: build
+  needs:
+    - job: check_systemica_kollegen_version
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/systemica-kollegen/package.json
+  script:
+    - APP_VERSION=$(jq -r '.version' apps/systemica-kollegen/package.json)
+    - echo "Building systemica-kollegen v${APP_VERSION}"
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/systemica-kollegen:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/systemica-kollegen/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/systemica-kollegen:latest" \
+          -t "$CI_REGISTRY_IMAGE/systemica-kollegen:${APP_VERSION}" \
+          -t "$CI_REGISTRY_IMAGE/systemica-kollegen:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/systemica-kollegen/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/systemica-kollegen:${APP_VERSION}" \
+          -t "$CI_REGISTRY_IMAGE/systemica-kollegen:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/systemica-kollegen:${APP_VERSION}"
+    - docker push "$CI_REGISTRY_IMAGE/systemica-kollegen:latest"
+
+build_systemica_kollegen_production:
+  stage: build
+  needs:
+    - job: check_systemica_kollegen_version
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/systemica-kollegen/package.json
+  script:
+    - APP_VERSION=$(jq -r '.version' apps/systemica-kollegen/package.json)
+    - IMAGE_TAG="$CI_REGISTRY_IMAGE/systemica-kollegen:${APP_VERSION}"
+    - echo "Checking for existing systemica-kollegen image ${IMAGE_TAG}"
+    - |
+      if docker manifest inspect "$IMAGE_TAG" >/dev/null 2>&1; then
+        echo "Image ${IMAGE_TAG} already exists; skipping build."
+        exit 0
+      fi
+    - echo "Image ${IMAGE_TAG} not found; building systemica-kollegen"
+    - export NODE_OPTIONS="--network-family-autoselection-attempt-timeout=500"
+    - |
+      if docker pull "$CI_REGISTRY_IMAGE/systemica-kollegen:latest"; then
+        echo "Latest image found. Using it as a cache source."
+        docker build -f apps/systemica-kollegen/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --cache-from "$CI_REGISTRY_IMAGE/systemica-kollegen:latest" \
+          -t "$CI_REGISTRY_IMAGE/systemica-kollegen:${APP_VERSION}" \
+          -t "$CI_REGISTRY_IMAGE/systemica-kollegen:latest" \
+          .
+      else
+        echo "No latest image available. Building without cache."
+        docker build -f apps/systemica-kollegen/Dockerfile \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t "$CI_REGISTRY_IMAGE/systemica-kollegen:${APP_VERSION}" \
+          -t "$CI_REGISTRY_IMAGE/systemica-kollegen:latest" \
+          .
+      fi
+    - docker push "$CI_REGISTRY_IMAGE/systemica-kollegen:${APP_VERSION}"
+    - docker push "$CI_REGISTRY_IMAGE/systemica-kollegen:latest"
+
+deploy_systemica_kollegen_staging:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      changes:
+        - apps/systemica-kollegen/package.json
+  before_script:
+    - apt-get update && apt-get install -y git curl jq
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - APP_VERSION=$(jq -r '.version' apps/systemica-kollegen/package.json)
+    - echo "Deploying systemica-kollegen v${APP_VERSION} to staging"
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/systemica-kollegen/overlays/staging
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/systemica-kollegen:${APP_VERSION}\"" -i deployment-patch.yaml
+    - git add deployment-patch.yaml
+    - git commit -m "staging deployment systemica-kollegen v${APP_VERSION}"
+    - git push origin main
+
+deploy_systemica_kollegen_production:
+  stage: deploy
+  image: ubuntu:22.04
+  resource_group: gitops-main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "production"'
+      changes:
+        - apps/systemica-kollegen/package.json
+  before_script:
+    - apt-get update && apt-get install -y git curl jq
+    - git config --global user.email "${PIPELINE_EMAIL}"
+    - git config --global user.name "${PIPELINE_USERNAME}"
+    - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/local/bin/yq
+    - chmod +x /usr/local/bin/yq
+  script:
+    - APP_VERSION=$(jq -r '.version' apps/systemica-kollegen/package.json)
+    - echo "Deploying systemica-kollegen v${APP_VERSION} to production"
+    - git clone https://${PIPELINE_USERNAME}:${GITLAB_ACCESS_TOKEN2}@gitlab.rrfo.de/rrfoorg/devops/gitops.git
+    - cd gitops
+    - git checkout main
+    - cd k8s/blueprint_turborepo/systemica-kollegen/overlays/production
+    - yq eval ".spec.template.spec.containers[0].image = \"${CI_REGISTRY_IMAGE}/systemica-kollegen:${APP_VERSION}\"" -i deployment-patch.yaml
+    - git add deployment-patch.yaml
+    - git commit -m "production deployment systemica-kollegen v${APP_VERSION}"
+    - git push origin main

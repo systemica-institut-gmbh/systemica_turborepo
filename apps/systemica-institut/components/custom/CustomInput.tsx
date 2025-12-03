@@ -1,5 +1,5 @@
 import { FormInputType } from "@interfaces/index";
-import { Chip, FormControl, InputLabel, MenuItem, OutlinedInput, Select, TextField } from "@mui/material";
+import { Chip, FormControl, InputLabel, MenuItem, Select, TextField } from "@mui/material";
 
 const CustomInput = ({
     input,
@@ -18,12 +18,22 @@ const CustomInput = ({
             return (
                 <div className={input.classNames}>
                     <FormControl variant="outlined" className={allClassNames}>
-                        <InputLabel htmlFor={input.name}>{input.placeholder}</InputLabel>
+                        <InputLabel 
+                            htmlFor={input.name}
+                            sx={{
+                                color: 'rgba(0, 0, 0, 0.6)',
+                                '&.Mui-focused': {
+                                    color: 'rgba(0, 0, 0, 0.6)',
+                                },
+                            }}
+                        >
+                            {input.placeholder}
+                        </InputLabel>
                         <Select
                             multiple={input.multipleSelect}
-                            value={typeof input.value === "string" ? [] : (input.value as unknown as string[])}
+                            value={(input.multipleSelect ? (Array.isArray(input.value) ? input.value : []) : (Array.isArray(input.value) ? (input.value[0] || "") : (typeof input.value === "string" ? input.value : ""))) as any}
                             onChange={onChange}
-                            input={<OutlinedInput label={input.placeholder} />}
+                            label={input.placeholder}
                             renderValue={
                                 input.multipleSelect
                                     ? (selected: string[]) => (
@@ -50,7 +60,7 @@ const CustomInput = ({
                                 },
                             }}
                         >
-                            {input.options?.map((option) => (
+                            {input.options?.filter(opt => opt !== "").map((option) => (
                                 <MenuItem key={option} value={option}>
                                     {option}
                                 </MenuItem>

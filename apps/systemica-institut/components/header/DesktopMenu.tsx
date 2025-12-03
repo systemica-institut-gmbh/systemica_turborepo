@@ -16,7 +16,7 @@ const DesktopMenu = ({ setActiveMenu }: { setActiveMenu: Dispatch<SetStateAction
                         className="group flex items-center gap-1 text-[#f4f5f5]"
                         onMouseOver={() => setActiveMenu(link.hoverContent ?? null)}
                     >
-                        <span className="relative h-fit w-fit font-normal">
+                        <span className="relative h-fit w-fit">
                             {link.label}
                             {link.label === "Portal" && <PingAnimation />}
                         </span>

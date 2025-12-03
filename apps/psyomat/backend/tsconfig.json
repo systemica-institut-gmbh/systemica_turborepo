@@ -14,9 +14,6 @@
     "resolveJsonModule": true,
     "outDir": "./dist",
     "baseUrl": "../../../",
-    "paths": {
-      "@package/utils/*": ["packages/utils/src/*"]
-    }
   },
   "include": [
     "**/*.ts",

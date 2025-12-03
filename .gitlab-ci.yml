@@ -30,6 +30,18 @@ systemica_ambulanz_pipeline:
               - apps/systemica-ambulanz/package.json
         - when: never
 
+systemica_kollegen_pipeline:
+    stage: trigger
+    trigger:
+        include:
+            - local: .gitlab/pipelines/systemica-kollegen.yml
+        strategy: depend
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "production"'
+          changes:
+              - apps/systemica-kollegen/package.json
+        - when: never
+
 docs_pipeline:
     stage: trigger
     trigger:
