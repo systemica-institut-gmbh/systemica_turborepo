@@ -9,7 +9,13 @@ interface ServiceGridCardProps {
     showAppointmentText?: boolean;
 }
 
-function ServiceGridCard({ title, description, subtitle, isFirst = false, showAppointmentText = false }: ServiceGridCardProps) {
+function ServiceGridCard({
+    title,
+    description,
+    subtitle,
+    isFirst = false,
+    showAppointmentText = false,
+}: ServiceGridCardProps) {
     return (
         <div className={`bg-light-teal p-8 lg:p-10 ${isFirst ? "lg:col-span-2" : ""}`}>
             {subtitle && (
@@ -17,7 +23,10 @@ function ServiceGridCard({ title, description, subtitle, isFirst = false, showAp
                     {subtitle}
                 </Text>
             )}
-            <Heading level="h3" className={`mb-4 font-playfair text-dark-teal lg:mb-6 ${isFirst ? "text-[36px] leading-[43px]" : "text-heading-md"}`}>
+            <Heading
+                level="h3"
+                className={`font-playfair text-dark-teal mb-4 lg:mb-6 ${isFirst ? "text-[36px] leading-[43px]" : "text-heading-md"}`}
+            >
                 {title}
             </Heading>
             <Text variant="body" className="text-text-body">
@@ -69,19 +78,17 @@ export function ServicesGrid() {
 
     return (
         <section className="w-full bg-white py-16 lg:py-20">
-            <div className="container">
-                <div className="mx-6 sm:mx-8 lg:mx-0 grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-6 lg:px-4 xl:px-16 2xl:px-24">
-                    {services.map((service, index) => (
-                        <ServiceGridCard
-                            key={index}
-                            title={service.title}
-                            description={service.description}
-                            subtitle={"subtitle" in service ? service.subtitle : undefined}
-                            isFirst={"isFirst" in service ? service.isFirst : false}
-                            showAppointmentText={"showAppointmentText" in service ? service.showAppointmentText : false}
-                        />
-                    ))}
-                </div>
+            <div className="mx-6 grid grid-cols-1 gap-6 sm:mx-8 lg:mx-0 lg:grid-cols-2 lg:gap-6 lg:px-4 xl:px-16 2xl:px-24">
+                {services.map((service, index) => (
+                    <ServiceGridCard
+                        key={index}
+                        title={service.title}
+                        description={service.description}
+                        subtitle={"subtitle" in service ? service.subtitle : undefined}
+                        isFirst={"isFirst" in service ? service.isFirst : false}
+                        showAppointmentText={"showAppointmentText" in service ? service.showAppointmentText : false}
+                    />
+                ))}
             </div>
         </section>
     );
