@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Heading, Text } from "./ui/typography";
 
 export function Footer() {
@@ -36,11 +37,13 @@ export function Footer() {
                                     Monday-Tuesday 9am - 12pm
                                 </Text>
                             </div>
-                            <button className="font-poppins bg-coral hover:bg-coral-dark w-full px-8 py-2 font-light leading-[24px] text-white transition-colors">
-                                <Text variant="body" weight="light" className="text-white">
-                                    Termin vereinbaren
-                                </Text>
-                            </button>
+                            <Link href="/terminvereinbarung" className="block w-full">
+                                <button className="font-poppins bg-coral hover:bg-coral-dark w-full px-8 py-2 font-light leading-[24px] text-white transition-colors">
+                                    <Text variant="body" weight="light" className="text-white">
+                                        Termin vereinbaren
+                                    </Text>
+                                </button>
+                            </Link>
                         </div>
                     </div>
 

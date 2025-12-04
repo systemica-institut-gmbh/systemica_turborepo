@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Heading, Text } from "./ui/typography";
 
 function HeroSection() {
@@ -28,9 +29,11 @@ function HeroSection() {
                             Ihre Privatpraxis für Psychologische Psychotherapie. Systemica & Kolleg:innen.
                         </Text>
                         <div className="flex flex-col gap-4 sm:flex-row">
-                            <button className="md:text-button bg-[hsl(var(--primary))] px-6 py-3 font-[family-name:var(--font-poppins)] text-sm text-white transition-colors hover:bg-[hsl(var(--secondary))]">
-                                Termin vereinbaren
-                            </button>
+                            <Link href="/terminvereinbarung">
+                                <button className="md:text-button w-fit bg-[hsl(var(--primary))] px-4 py-2 font-[family-name:var(--font-poppins)] text-sm text-white transition-colors hover:bg-[hsl(var(--secondary))] md:px-6 md:py-3">
+                                    Termin vereinbaren
+                                </button>
+                            </Link>
                         </div>
                     </div>
                 </div>
