@@ -169,8 +169,8 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
             <NavigationMenuItem key={item.title}>
                 <NavigationMenuTrigger
                     className={cn(
-                        "font-playfair group bg-inherit text-[16px] font-light capitalize leading-[19px] tracking-normal hover:bg-inherit",
-                        isActive && "text-orange-accent font-bold"
+                        "font-playfair group bg-inherit text-[16px] font-bold capitalize leading-[19px] tracking-normal hover:bg-inherit",
+                        isActive && "text-orange-accent"
                     )}
                 >
                     {item.title}
@@ -190,19 +190,16 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
         );
     }
 
-    // Special handling for "Team" link
-    const linkUrl = item.title === "Team" && firstTeamMemberId ? `/team/${firstTeamMemberId}` : item.url;
-
-    const isActive = isItemActive(linkUrl, currentPath);
+    const isActive = isItemActive(item.url, currentPath);
 
     return (
         <NavigationMenuItem key={item.title}>
             <NavigationMenuLink asChild>
-                <UnderlineLink href={linkUrl} glowing={item.title === "Kontakt"} underlined={isActive}>
+                <UnderlineLink href={item.url} glowing={item.title === "Kontakt"} underlined={isActive}>
                     <span
                         className={cn(
-                            "font-playfair text-[16px] capitalize leading-[19px] tracking-normal",
-                            isActive ? "text-orange-accent font-bold" : "font-light"
+                            "font-playfair text-[16px] font-bold capitalize leading-[19px] tracking-normal",
+                            isActive && "text-orange-accent"
                         )}
                     >
                         {item.title}
@@ -251,7 +248,7 @@ const renderMobileMenuItem = (
             <AccordionItem key={item.title} value={item.title} className={"border-b-0"}>
                 <AccordionTrigger
                     className={
-                        "font-playfair py-0 text-[16px] font-light capitalize leading-[21px] tracking-normal hover:no-underline md:leading-[19px]"
+                        "font-playfair py-0 text-[16px] font-bold capitalize leading-[21px] tracking-normal hover:no-underline md:leading-[19px]"
                     }
                 >
                     {item.title}
@@ -279,7 +276,7 @@ const renderMobileMenuItem = (
                 <span
                     className={cn(
                         "font-playfair text-[16px] capitalize leading-[19px] tracking-normal",
-                        isActive ? "text-orange-accent font-bold" : "font-light"
+                        isActive ? "text-orange-accent font-bold" : "font-bold"
                     )}
                 >
                     {item.title}

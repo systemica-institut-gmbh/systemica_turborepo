@@ -1,6 +1,8 @@
 export const navigationLinks = [
-    { title: "WILLKOMMEN", url: "/" },
-    { title: "KONTAKT", url: "/kontakt" },
-    { title: "LEISTUNGEN UND KOSTEN", url: "/leistungen" },
-    { title: "TEAM", url: "/team" },
+    { title: "Willkommen", url: "/" },
+    { title: "Leistungen & Kosten", url: "/leistungen" },
+    { title: "Team", url: "/team" },
+    // { title: "Standorte", url: "/standorte" },
+    { title: "Kontakt", url: "/kontakt" },
+    // { title: "Terminvereinbarung", url: "/terminvereinbarung" },
 ];
