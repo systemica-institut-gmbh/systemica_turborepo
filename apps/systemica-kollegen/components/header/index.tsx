@@ -62,8 +62,8 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             {/* Desktop Menu */}
             <nav className={cn("bg-light-teal text-dark-teal hidden w-full lg:flex")}>
                 <div className={"container"}>
-                    <div className={"flex w-full items-center justify-between md:px-24"}>
-                        <Link className={"group hidden flex-shrink-0 p-5 md:block"} href={"/"}>
+                    <div className={"flex w-full items-center justify-between lg:px-4 xl:px-16 2xl:px-24"}>
+                        <Link className={"group hidden flex-shrink-0 py-5 md:block"} href={"/"}>
                             {logo}
                         </Link>
                         <div className={"flex overflow-hidden p-4"}>
@@ -89,11 +89,11 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
 
             {/* Mobile Menu */}
             <div className={cn("bg-light-teal text-dark-teal container block w-full lg:hidden")}>
-                <div className={"flex items-center justify-between md:px-24"}>
-                    <Link className={"group hidden flex-shrink-0 p-4 md:block"} href={"/"}>
+                <div className={"flex items-center justify-between lg:px-4 xl:px-16 2xl:px-24"}>
+                    <Link className={"group hidden flex-shrink-0 py-4 md:block"} href={"/"}>
                         {logo}
                     </Link>
-                    <Link className={"group flex-shrink-0 p-5 md:hidden"} href={"/"}>
+                    <Link className={"group flex-shrink-0 py-5 md:hidden"} href={"/"}>
                         {logo3}
                     </Link>
                     <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
@@ -132,7 +132,7 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate, firstTeamMemberId }:
         <>
             <SheetHeader>
                 <SheetTitle>
-                    <div className={"h-fit w-fit p-4"}>
+                    <div className={"h-fit w-fit py-4"}>
                         <Link className={"group flex-shrink-0"} href={"/"} onClick={onNavigate}>
                             {logo}
                         </Link>

@@ -190,8 +190,8 @@ export default function KontaktPage() {
     };
 
     return (
-        <div className={"grid space-y-14 overflow-x-hidden pt-12 pb-24 md:space-y-24 md:pt-16 md:pb-32 lg:container lg:mx-auto lg:px-4 lg:pt-20 xl:px-16 2xl:px-24"}>
-            <div className="mx-6 sm:mx-8 lg:mx-0">
+        <div className={"grid space-y-14 overflow-x-hidden pt-12 pb-24 md:space-y-24 md:pt-16 md:pb-32 container lg:pt-20"}>
+            <div className="mx-6 sm:mx-8 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
             <div className="space-y-12">
                 <div className="space-y-10">
                     {/* Header */}

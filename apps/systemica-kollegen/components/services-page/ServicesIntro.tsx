@@ -4,8 +4,8 @@ import { Heading, Text } from "../ui/typography";
 export function ServicesIntro() {
     return (
         <section className="w-full bg-white pb-16 lg:pb-20">
-            <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                <div className="mx-6 sm:mx-8 lg:mx-auto max-w-5xl bg-light-teal px-8 py-12 lg:px-16 lg:py-16">
+            <div className="container">
+                <div className="mx-6 sm:mx-8 lg:mx-0 max-w-5xl bg-light-teal px-8 py-12 lg:px-16 lg:py-16 xl:px-16 2xl:px-24">
                     <Text variant="subtitle" className="mb-6">
                         WELL TAKEN CARE OF ALL AROUND
                     </Text>

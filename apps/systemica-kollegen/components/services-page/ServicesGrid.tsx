@@ -69,8 +69,8 @@ export function ServicesGrid() {
 
     return (
         <section className="w-full bg-white py-16 lg:py-20">
-            <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                <div className="mx-6 sm:mx-8 lg:mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-6">
+            <div className="container">
+                <div className="mx-6 sm:mx-8 lg:mx-0 grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-6 lg:px-4 xl:px-16 2xl:px-24">
                     {services.map((service, index) => (
                         <ServiceGridCard
                             key={index}

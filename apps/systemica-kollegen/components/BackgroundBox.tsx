@@ -4,8 +4,8 @@ import { Heading, Text } from "./ui/typography";
 function BackgroundBox() {
     return (
         <section className="w-full bg-white py-16 lg:py-20">
-            <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                <div className="mx-6 max-w-6xl sm:mx-8 lg:mx-auto">
+            <div className="container">
+                <div className="mx-6 max-w-6xl sm:mx-8 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     <div className="min-h-[300px] border border-gray-200 bg-white p-12 shadow-sm lg:p-16 xl:p-20">
                         <Text variant="subtitle" className="mb-6">
                             Unser Hintergrund, unsere Haltung

@@ -25,9 +25,9 @@ function TreatmentsSection() {
 
     return (
         <section className="w-full bg-white py-24 lg:py-28">
-            <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
+            <div className="container">
                 {/* Section Header */}
-                <div className="mx-6 mb-16 text-center sm:mx-8 lg:mx-0">
+                <div className="mx-6 mb-16 text-center sm:mx-8 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     <Text variant="subtitle" className="mb-6">
                         Unser Behandlungsspektrum
                     </Text>
@@ -37,7 +37,7 @@ function TreatmentsSection() {
                 </div>
 
                 {/* Three Column List with Checkmarks */}
-                <div className="mx-6 grid max-w-6xl grid-cols-1 gap-x-12 gap-y-6 sm:mx-8 md:grid-cols-2 lg:mx-auto lg:grid-cols-3">
+                <div className="mx-6 grid max-w-6xl grid-cols-1 gap-x-12 gap-y-6 sm:mx-8 md:grid-cols-2 lg:mx-0 lg:grid-cols-3 lg:px-4 xl:px-16 2xl:px-24">
                     {/* Column 1 */}
                     <div className="space-y-6">
                         {treatmentsColumn1.map((treatment, index) => (

@@ -20,8 +20,8 @@ function HeroSection() {
 
             {/* Content Container - Aligned with Grid */}
             <div className="relative z-10 w-full h-full flex items-center">
-                <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                    <div className="max-w-xl mx-6 sm:mx-8 lg:mx-0">
+                <div className="container">
+                    <div className="max-w-xl mx-6 sm:mx-8 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                         {/* Text Content on Left Side */}
                         <Heading level="h1" className="font-[family-name:var(--font-marcellus)] text-[32px] leading-[35px] md:text-5xl md:leading-[55px] lg:text-hero-main mb-3 md:mb-4 uppercase">
                             Gemeinsam neue Schritte gehen & Räume für heilsame Erfahrungen entdecken.
