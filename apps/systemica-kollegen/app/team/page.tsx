@@ -66,8 +66,8 @@ export default function TeamPage() {
                 </div>
 
                 {/* Content Container */}
-                <div className="space-y-8 pb-20 lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                    <div className="mx-6 space-y-8 sm:mx-8 lg:mx-0">
+                <div className="space-y-8 pb-20 lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
+                    <div className="space-y-8 lg:mx-0">
                         {/* First Section - Who is this, anyway? */}
                         <div className="bg-light-teal p-8 md:p-12 lg:p-16">
                             <Text variant="subtitle" className="mb-6">
@@ -126,8 +126,8 @@ export default function TeamPage() {
 
                 {/* Team Members Grid */}
                 <div className="-mx-[calc((100vw-100%)/2)] bg-white px-[calc((100vw-100%)/2)] py-16 md:py-20">
-                    <div className="lg:container lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                        <div className="mx-6 sm:mx-8 lg:mx-0">
+                    <div className="lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
+                        <div className="lg:mx-0">
                             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                                 {teamMembers.map((member, index) => {
                                     // Add accent cards at specific positions
