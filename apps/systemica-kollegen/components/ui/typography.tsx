@@ -67,7 +67,8 @@ interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement>, Variant
 }
 
 function Heading({ className, level, weight, as, children, ...props }: HeadingProps) {
-    const Component = (as || level || "h2") as React.ElementType;
+    // Map 'hero' level to 'h1' HTML tag
+    const Component = (as || (level === "hero" ? "h1" : level) || "h2") as React.ElementType;
 
     return (
         <Component className={cn(headingVariants({ level, weight, className }))} {...props}>
