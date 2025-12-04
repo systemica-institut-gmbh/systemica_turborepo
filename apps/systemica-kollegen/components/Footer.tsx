@@ -1,8 +1,25 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@repo/utils";
 import { Heading, Text } from "./ui/typography";
 
 export function Footer() {
+    const pathname = usePathname();
+
+    const isItemActive = (itemUrl: string) => {
+        if (pathname === itemUrl) return true;
+        if (itemUrl === "/team" && pathname.startsWith("/team/")) {
+            return true;
+        }
+        if (pathname.startsWith(`${itemUrl}/`)) {
+            return true;
+        }
+        return false;
+    };
+
     return (
         <footer className="bg-light-teal w-full">
             <div className="container py-16 lg:py-20">
@@ -57,27 +74,90 @@ export function Footer() {
                             Overview
                         </Heading>
                         <nav className="space-y-5">
-                            <Text variant="body" weight="light">
-                                Welcome
-                            </Text>
-                            <Text variant="body" weight="light">
-                                Outpatient psychotherapy
-                            </Text>
-                            <Text variant="body" weight="light">
-                                Ambulance & Team
-                            </Text>
-                            <Text variant="body" weight="light">
-                                Additional offers
-                            </Text>
-                            <Text variant="body" weight="light">
-                                contact
-                            </Text>
-                            <Text variant="body" weight="light">
-                                imprint
-                            </Text>
-                            <Text variant="body" weight="light">
-                                Data protection
-                            </Text>
+                            <Link href="/" className="block">
+                                <Text
+                                    variant="body"
+                                    weight="light"
+                                    className={cn(
+                                        "transition-colors hover:text-orange-accent",
+                                        isItemActive("/") && "text-orange-accent"
+                                    )}
+                                >
+                                    Willkommen
+                                </Text>
+                            </Link>
+                            <Link href="/leistungen" className="block">
+                                <Text
+                                    variant="body"
+                                    weight="light"
+                                    className={cn(
+                                        "transition-colors hover:text-orange-accent",
+                                        isItemActive("/leistungen") && "text-orange-accent"
+                                    )}
+                                >
+                                    Leistungen & Kosten
+                                </Text>
+                            </Link>
+                            <Link href="/team" className="block">
+                                <Text
+                                    variant="body"
+                                    weight="light"
+                                    className={cn(
+                                        "transition-colors hover:text-orange-accent",
+                                        isItemActive("/team") && "text-orange-accent"
+                                    )}
+                                >
+                                    Team
+                                </Text>
+                            </Link>
+                            <Link href="/kontakt" className="block">
+                                <Text
+                                    variant="body"
+                                    weight="light"
+                                    className={cn(
+                                        "transition-colors hover:text-orange-accent",
+                                        isItemActive("/kontakt") && "text-orange-accent"
+                                    )}
+                                >
+                                    Kontakt
+                                </Text>
+                            </Link>
+                            <Link href="/terminvereinbarung" className="block">
+                                <Text
+                                    variant="body"
+                                    weight="light"
+                                    className={cn(
+                                        "transition-colors hover:text-orange-accent",
+                                        isItemActive("/terminvereinbarung") && "text-orange-accent"
+                                    )}
+                                >
+                                    Terminvereinbarung
+                                </Text>
+                            </Link>
+                            <Link href="/imprint" className="block">
+                                <Text
+                                    variant="body"
+                                    weight="light"
+                                    className={cn(
+                                        "transition-colors hover:text-orange-accent",
+                                        isItemActive("/imprint") && "text-orange-accent"
+                                    )}
+                                >
+                                    imprint
+                                </Text>
+                            </Link>
+                            <Link href="/data-protection" className="block">
+                                <Text
+                                    variant="body"
+                                    weight="light"
+                                    className={cn(
+                                        "transition-colors hover:text-orange-accent",
+                                        isItemActive("/data-protection") && "text-orange-accent"
+                                    )}
+                                >
+                                    Data protection
+                                </Text>
+                            </Link>
                         </nav>
                     </div>
 
