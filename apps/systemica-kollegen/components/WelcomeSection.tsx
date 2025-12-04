@@ -4,7 +4,7 @@ import { Text, Heading } from "./ui/typography";
 
 function WelcomeSection() {
     return (
-        <section className="w-full lg:py-28">
+        <section className="w-full pt-12 lg:py-28">
             {/* Mobile: Stacked full-width, Desktop: Container with grid */}
             {/* Image - Full screen on mobile, part of grid on desktop */}
             <div className="relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-screen w-screen lg:hidden">

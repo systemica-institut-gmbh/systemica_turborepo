@@ -37,7 +37,7 @@ function PromiseSection() {
     return (
         <section className="w-full bg-white py-24 lg:py-28">
             {/* Section Header */}
-            <div className="mx-6 mb-16 text-left sm:mx-8 lg:mx-0 lg:px-4 lg:text-center xl:px-16 2xl:px-24">
+            <div className="mb-16 text-left lg:mx-0 lg:px-4 lg:text-center xl:px-16 2xl:px-24">
                 <Text variant="subtitle" className="mb-6">
                     Unser Versprechen an sie
                 </Text>
@@ -47,7 +47,7 @@ function PromiseSection() {
             </div>
 
             {/* Grid of 6 Promise Boxes - 3 rows x 2 columns */}
-            <div className="grid-rows-auto mx-6 grid grid-cols-1 gap-4 sm:mx-8 md:grid-cols-2 md:grid-rows-3 md:gap-6 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+            <div className="grid-rows-auto grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-3 md:gap-6 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                 {promises.map((promise, index) => (
                     <div
                         key={index}
