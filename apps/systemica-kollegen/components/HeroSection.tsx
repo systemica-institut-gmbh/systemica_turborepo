@@ -15,7 +15,7 @@ function HeroSection() {
             {/* Content Container - Aligned with Grid */}
             <div className="relative z-10 flex h-full w-full items-center">
                 <div className="container">
-                    <div className="mx-6 max-w-4xl sm:mx-8 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+                    <div className="max-w-4xl lg:pl-4 lg:pr-0 xl:pl-16 2xl:pl-24">
                         {/* Text Content on Left Side */}
                         <Heading
                             level="hero"
