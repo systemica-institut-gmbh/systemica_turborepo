@@ -12,8 +12,8 @@ function WelcomeSection() {
             </div>
 
             {/* Desktop Layout with Grid */}
-            <div className="container hidden lg:block">
-                <div className="grid min-h-[650px] grid-cols-2">
+            <div className="hidden lg:block">
+                <div className="grid min-h-[650px] grid-cols-2 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     <div className="relative h-full w-full">
                         <Image src="/welcome-image.jpeg" alt="Welcome" fill className="object-cover" />
                     </div>
