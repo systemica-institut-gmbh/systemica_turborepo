@@ -43,22 +43,20 @@ export function ServicesSection() {
 
     return (
         <section className="w-full bg-white py-24 lg:py-28">
-            {/* Service Items with Alternating Layout */}
-            <div className="lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
-                <div className="flex flex-col items-center space-y-24 lg:space-y-32 lg:px-0">
-                    {services.map((service, index) => (
-                        <ServiceCard
-                            key={index}
-                            title={service.title}
-                            description={service.description}
-                            imageSrc={service.imageSrc}
-                            imageAlt={service.imageAlt}
-                            imagePosition={index % 2 === 0 ? "right" : "left"}
-                            subtitle={"subtitle" in service ? service.subtitle : undefined}
-                            titleLevel={index === 0 ? "h1" : undefined}
-                        />
-                    ))}
-                </div>
+            <div className="flex flex-col items-center space-y-24 lg:space-y-32">
+                {services.map((service, index) => (
+                    <ServiceCard
+                        key={index}
+                        title={service.title}
+                        description={service.description}
+                        imageSrc={service.imageSrc}
+                        imageAlt={service.imageAlt}
+                        imagePosition={index % 2 === 0 ? "right" : "left"}
+                        subtitle={"subtitle" in service ? service.subtitle : undefined}
+                        titleLevel={index === 0 ? "h1" : undefined}
+                        isFirstCard={index === 0}
+                    />
+                ))}
             </div>
         </section>
     );
