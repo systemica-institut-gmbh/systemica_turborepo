@@ -55,38 +55,42 @@ function WelcomeSection() {
             </div>
 
             {/* Mobile Text Content */}
-            <div className="bg-light-teal text-primary-foreground flex flex-col justify-center gap-4 px-6 py-12 sm:px-8 lg:hidden">
-                <Text variant="subtitle">Willkommen</Text>
-                <p className="text-dark-teal mb-2 font-[family-name:var(--font-playfair)] text-[24px] font-semibold leading-[29px]">
-                    Schön, dass Ihr erster Schritt in Richtung Heilung zu uns geführt hat.
-                </p>
-                <p className="text-dark-teal text-[14px] leading-[18px]">
-                    Wir bieten Ihnen Psychotherapie, Beratung und Coaching für Privatversicherte und Selbstzahler:innen.
-                    So finden Sie bei uns:
-                </p>
-                <ul className="flex flex-col gap-3">
-                    <li className="flex gap-3">
-                        <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
-                        <p className="text-dark-teal text-[14px] leading-[18px]">
-                            Einen Ort voller psychotherapeutischer Kompetenz und Empathie. Feinfühliges Gespür und
-                            fachliches Wissen gehen bei uns Hand in Hand.
+            <div className="bg-light-teal relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] w-screen py-12 lg:hidden">
+                <div className="container">
+                    <div className="text-primary-foreground flex flex-col justify-center gap-4">
+                        <Text variant="subtitle">Willkommen</Text>
+                        <p className="text-dark-teal mb-2 font-[family-name:var(--font-playfair)] text-[24px] font-semibold leading-[29px]">
+                            Schön, dass Ihr erster Schritt in Richtung Heilung zu uns geführt hat.
                         </p>
-                    </li>
-                    <li className="flex gap-3">
-                        <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
                         <p className="text-dark-teal text-[14px] leading-[18px]">
-                            Einen Ort, an dem Sie ankommen und Sie selbst sein dürfen. Wir nehmen uns die notwendige
-                            Zeit für Sie.
+                            Wir bieten Ihnen Psychotherapie, Beratung und Coaching für Privatversicherte und Selbstzahler:innen.
+                            So finden Sie bei uns:
                         </p>
-                    </li>
-                    <li className="flex gap-3">
-                        <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
-                        <p className="text-dark-teal text-[14px] leading-[18px]">
-                            Ein Ort der Zuversicht und langfristigen Heilung. Mit individuell auf Sie abgestimmter
-                            Behandlung und persönlicher Begleitung.
-                        </p>
-                    </li>
-                </ul>
+                        <ul className="flex flex-col gap-3">
+                            <li className="flex gap-3">
+                                <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
+                                <p className="text-dark-teal text-[14px] leading-[18px]">
+                                    Einen Ort voller psychotherapeutischer Kompetenz und Empathie. Feinfühliges Gespür und
+                                    fachliches Wissen gehen bei uns Hand in Hand.
+                                </p>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
+                                <p className="text-dark-teal text-[14px] leading-[18px]">
+                                    Einen Ort, an dem Sie ankommen und Sie selbst sein dürfen. Wir nehmen uns die notwendige
+                                    Zeit für Sie.
+                                </p>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-orange-accent mt-1 flex-shrink-0">✓</span>
+                                <p className="text-dark-teal text-[14px] leading-[18px]">
+                                    Ein Ort der Zuversicht und langfristigen Heilung. Mit individuell auf Sie abgestimmter
+                                    Behandlung und persönlicher Begleitung.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </section>
     );
