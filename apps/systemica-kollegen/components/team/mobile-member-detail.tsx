@@ -15,7 +15,7 @@ interface TeamMember {
 
 function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => void }) {
     const getOptimizedImageSrc = (memberId: string) => {
-        return `/providers/dominik-rotter`;
+        return `/providers/${memberId}`;
     };
 
     const getMemberImageAltText = (member: TeamMember) => {

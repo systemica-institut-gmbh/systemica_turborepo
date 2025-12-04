@@ -38,7 +38,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
     };
 
     const getOptimizedImageSrc = (memberId: string) => {
-        return `/providers/dominik-rotter`;
+        return `/providers/${memberId}`;
     };
 
     const getMemberImageAltText = (member: any) => {

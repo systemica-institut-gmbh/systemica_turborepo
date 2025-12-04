@@ -21,7 +21,7 @@ function MobileTeamSidebar({
     onMemberClick: (memberId: string) => void;
 }) {
     const getOptimizedImageSrc = (memberId: string) => {
-        return `/providers/dominik-rotter`;
+        return `/providers/${memberId}`;
     };
     // Helper function to create proper alt text for team member images
     const getMemberImageAltText = (member: TeamMember) => {
