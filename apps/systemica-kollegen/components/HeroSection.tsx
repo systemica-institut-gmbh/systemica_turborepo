@@ -4,33 +4,31 @@ import { Heading, Text } from "./ui/typography";
 
 function HeroSection() {
     return (
-        <section className="relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] h-screen overflow-hidden">
+        <section className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] h-screen w-screen overflow-hidden">
             {/* Background Image */}
             <div className="absolute inset-0 z-0">
-                <Image
-                    src="/home/home.jpg"
-                    alt="Hero Background"
-                    fill
-                    className="object-cover object-right"
-                    priority
-                />
+                <Image src="/home/home.jpg" alt="Hero Background" fill className="object-cover object-right" priority />
                 {/* Soft watercolor-like overlay */}
                 <div className="absolute inset-0 bg-gradient-to-r from-white/40 via-white/20 to-transparent" />
             </div>
 
             {/* Content Container - Aligned with Grid */}
-            <div className="relative z-10 w-full h-full flex items-center">
+            <div className="relative z-10 flex h-full w-full items-center">
                 <div className="container">
-                    <div className="max-w-xl mx-6 sm:mx-8 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+                    <div className="mx-6 max-w-4xl sm:mx-8 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                         {/* Text Content on Left Side */}
-                        <Heading level="h1" className="font-[family-name:var(--font-marcellus)] text-[32px] leading-[35px] md:text-5xl md:leading-[55px] lg:text-hero-main mb-3 md:mb-4 uppercase">
+                        <Heading
+                            level="hero"
+                            weight="semibold"
+                            className="lg:text-hero-main mb-6 font-[family-name:var(--font-marcellus)] text-[32px] uppercase leading-[35px] md:mb-8 md:text-5xl md:leading-[55px]"
+                        >
                             Gemeinsam neue Schritte gehen & Räume für heilsame Erfahrungen entdecken.
                         </Heading>
-                        <Text variant="lead" className="text-[18px] leading-[23px] md:text-xl md:leading-relaxed mb-6 md:mb-8">
+                        <Text variant="herodescription" className="mb-8 md:mb-12">
                             Ihre Privatpraxis für Psychologische Psychotherapie. Systemica & Kolleg:innen.
                         </Text>
-                        <div className="flex flex-col sm:flex-row gap-4">
-                            <button className="px-6 py-3 bg-[hsl(var(--primary))] text-white uppercase font-[family-name:var(--font-poppins)] text-sm md:text-button hover:bg-[hsl(var(--secondary))] transition-colors">
+                        <div className="flex flex-col gap-4 sm:flex-row">
+                            <button className="md:text-button bg-[hsl(var(--primary))] px-6 py-3 font-[family-name:var(--font-poppins)] text-sm text-white transition-colors hover:bg-[hsl(var(--secondary))]">
                                 Termin vereinbaren
                             </button>
                         </div>

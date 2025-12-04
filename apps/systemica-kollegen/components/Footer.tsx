@@ -38,7 +38,7 @@ export function Footer() {
                             </div>
                             <button className="font-poppins bg-coral hover:bg-coral-dark w-full px-8 py-2 font-light leading-[24px] text-white transition-colors">
                                 <Text variant="body" weight="light" className="text-white">
-                                    Schedule a meeting
+                                    Termin vereinbaren
                                 </Text>
                             </button>
                         </div>
@@ -102,7 +102,11 @@ export function Footer() {
                 </div>
 
                 {/* Copyright */}
-                <Text variant="body" weight="light" className="mx-6 text-center sm:mx-8 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+                <Text
+                    variant="body"
+                    weight="light"
+                    className="mx-6 text-center sm:mx-8 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24"
+                >
                     © 2025 Systemica & Kolleg:innen
                 </Text>
             </div>

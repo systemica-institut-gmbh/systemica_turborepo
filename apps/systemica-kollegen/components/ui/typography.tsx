@@ -7,6 +7,7 @@ const headingVariants = cva("text-primary-text tracking-tight", {
     variants: {
         level: {
             h1: "text-[32px] leading-[42px] lg:text-[54px] lg:leading-[65px] font-medium font-[family-name:var(--font-playfair)]",
+            hero: "text-[32px] leading-[35px] lg:text-[50px] lg:leading-[55px] font-medium font-[family-name:var(--font-playfair)]",
             h2: "text-lg md:text-xl lg:text-2xl leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h3: "text-md md:text-lg lg:text-[32px] lg:leading-[42px] leading-tight font-semibold font-[family-name:var(--font-playfair)]",
             h4: "text-base md:text-lg text-dark-teal mb-6 text-[24px] leading-[31px]leading-tight font-bold font-[family-name:var(--font-playfair)]",
@@ -42,6 +43,8 @@ const textVariants = cva("", {
                 "text-[10px] leading-[10px] md:text-[14px] md:leading-[14px] text-orange-accent font-[family-name:var(--font-poppins)] font-light uppercase tracking-[0.35em]",
             accent: "text-[10px] leading-[10px] md:text-[14px] md:leading-[14px] text-orange-accent font-[family-name:var(--font-poppins)] font-light uppercase tracking-[0.35em]",
             primary: "text-[16px] leading-[24px] text-primary",
+            herodescription:
+                "text-[18px] leading-[23px] md:text-[26px] md:leading-[34px] text-secondary-text font-light",
         },
         weight: {
             light: "font-light",
@@ -60,7 +63,7 @@ const textVariants = cva("", {
 // Heading Component
 interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement>, VariantProps<typeof headingVariants> {
     as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-    level?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+    level?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hero";
 }
 
 function Heading({ className, level, weight, as, children, ...props }: HeadingProps) {
