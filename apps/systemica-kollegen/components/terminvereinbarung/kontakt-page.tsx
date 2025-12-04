@@ -2,7 +2,7 @@
 
 import { AlertCircle, Mail, MessagesSquare, Phone, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { Text } from "@/components/ui/typography";
+import { Heading, Text } from "@/components/ui/typography";
 
 import { Card, CardContent } from "@repo/ui-shadcn/card";
 import { Input } from "@repo/ui-shadcn/input";
@@ -192,15 +192,21 @@ export default function KontaktPage() {
                     <div className="space-y-10">
                         {/* Header */}
                         <div className="space-y-8 text-left">
-                            <h1 className="mb-4 font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]">
+                            <Heading
+                                level="h1"
+                                className="mb-4 font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
+                            >
                                 Terminvereinbarung
-                            </h1>
-                            <p className="max-w-2xl font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                            </Heading>
+                            <Text
+                                variant="body"
+                                className="max-w-2xl font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]"
+                            >
                                 Uns ist wichtig, dass Sie bereits am Telefon mit Psychotherapeut:innen sprechen, um eine
                                 Ersteinschätzung zu erhalten. Sollten wir aufgrund laufender Behandlungen telefonisch
                                 nicht unmittelbar erreichbar sein, bitten wir Sie darum, uns eine Nachricht auf dem
                                 Anrufbeantworter zu hinterlassen. Wir melden uns zeitnah bei Ihnen zurück.
-                            </p>
+                            </Text>
                         </div>
 
                         <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
@@ -212,9 +218,11 @@ export default function KontaktPage() {
                                         <div className="space-y-8">
                                             <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                                                 <div className="space-y-2">
-                                                    <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                                                        Vorname *
-                                                    </label>
+                                                    <Text variant="body">
+                                                        <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                            Vorname *
+                                                        </label>
+                                                    </Text>
                                                     <Input
                                                         id="vorname"
                                                         value={formData.vorname}
@@ -240,9 +248,11 @@ export default function KontaktPage() {
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                                                        Nachname *
-                                                    </label>
+                                                    <Text variant="body">
+                                                        <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                            Nachname *
+                                                        </label>
+                                                    </Text>
                                                     <Input
                                                         id="nachname"
                                                         value={formData.nachname}
@@ -275,9 +285,11 @@ export default function KontaktPage() {
                                         <div className="space-y-8">
                                             <div className="grid grid-cols-1 gap-8">
                                                 <div className="space-y-2">
-                                                    <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                                                        Telefon *
-                                                    </label>
+                                                    <Text variant="body">
+                                                        <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                            Telefon *
+                                                        </label>
+                                                    </Text>
                                                     <Input
                                                         id="telefon"
                                                         type="tel"
@@ -304,9 +316,11 @@ export default function KontaktPage() {
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                                                        E-Mail *
-                                                    </label>
+                                                    <Text variant="body">
+                                                        <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                            E-Mail *
+                                                        </label>
+                                                    </Text>
                                                     <Input
                                                         id="email"
                                                         type="email"
@@ -334,9 +348,11 @@ export default function KontaktPage() {
                                             </div>
 
                                             <div className="space-y-2">
-                                                <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                                                    Ihr Kostenträger *
-                                                </label>
+                                                <Text variant="body">
+                                                    <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                        Ihr Kostenträger *
+                                                    </label>
+                                                </Text>
                                                 <div className="relative">
                                                     <select
                                                         id="kostentraeger"
@@ -381,9 +397,11 @@ export default function KontaktPage() {
                                             </div>
 
                                             <div className="space-y-2">
-                                                <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                                                    Gewünschter Standort *
-                                                </label>
+                                                <Text variant="body">
+                                                    <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                        Gewünschter Standort *
+                                                    </label>
+                                                </Text>
                                                 <div className="relative">
                                                     <select
                                                         id="standort"
@@ -430,9 +448,11 @@ export default function KontaktPage() {
                                         <div className="space-y-8">
                                             <div className="space-y-8">
                                                 <div className="space-y-2">
-                                                    <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                                                        Ihre Nachricht an uns
-                                                    </label>
+                                                    <Text variant="body">
+                                                        <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                            Ihre Nachricht an uns
+                                                        </label>
+                                                    </Text>
                                                     <Textarea
                                                         id="nachricht"
                                                         value={formData.nachricht}
