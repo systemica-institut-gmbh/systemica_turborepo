@@ -1,10 +1,8 @@
 import React from "react";
 import { Metadata } from "next";
-import Link from "next/link";
 import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
 import { BackgroundBox } from "@/components/BackgroundBox";
-import { teamMembers } from "@/config/team-members";
 import { Heading, Text } from "@/components/ui/typography";
 
 const title = "Ambulance & Team - Systemica Kollegen";
@@ -102,75 +100,117 @@ export default function TeamPage() {
                     </div>
                 </div>
 
-                {/* Team Members Grid */}
+                {/* Address Section */}
                 <div className="-mx-[calc((100vw-100%)/2)] bg-white px-[calc((100vw-100%)/2)] py-16 md:py-20">
                     <div className="lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
                         <div className="lg:mx-0">
+                            {/* Address Heading */}
+                            <div className="pb-12 text-center md:pb-16">
+                                <Heading
+                                    level="h2"
+                                    className="font-[family-name:var(--font-playfair)] text-[42px] leading-[52px] text-[hsl(var(--dark-teal))]"
+                                >
+                                    Address
+                                </Heading>
+                            </div>
+
                             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                                {teamMembers.map((member, index) => {
-                                    // Add accent cards at specific positions
-                                    const cards = [];
+                                {/* Ulm Location */}
+                                <div className="bg-light-teal block p-6 md:p-8">
+                                    <Heading
+                                        level="h3"
+                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))]"
+                                    >
+                                        Systemica & Kolleg:innen in Ulm
+                                    </Heading>
+                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
+                                        Systemica & Kolleg:innen, Münsterplatz 40, 89073 Ulm
+                                    </Text>
+                                </div>
 
-                                    // Add team member card
-                                    cards.push(
-                                        <Link
-                                            key={member.id}
-                                            href={`/team/${member.id}`}
-                                            className="bg-light-teal block p-6 transition-shadow duration-300 hover:shadow-lg md:p-8"
-                                        >
-                                            <Heading
-                                                level="h3"
-                                                className="mb-2 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))]"
-                                            >
-                                                {member.name}
-                                            </Heading>
-                                            <Text
-                                                variant="caption"
-                                                className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px]"
-                                            >
-                                                {member.title}
-                                            </Text>
-                                        </Link>
-                                    );
+                                {/* Karlsruhe Location */}
+                                <div className="bg-light-teal block p-6 md:p-8">
+                                    <Heading
+                                        level="h3"
+                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))]"
+                                    >
+                                        Systemica & Kolleg:innen in Karlsruhe
+                                    </Heading>
+                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
+                                        Systemica & Kolleg:innen, Ettlinger Straße 59, 76137 Karlsruhe
+                                    </Text>
+                                </div>
 
-                                    // Add first accent card after 2nd team member (index 1)
-                                    if (index === 1) {
-                                        cards.push(
-                                            <div
-                                                key="accent-1"
-                                                className="flex items-center justify-center bg-[hsl(var(--orange-accent))] p-6 md:p-8"
-                                            >
-                                                <Heading
-                                                    level="h3"
-                                                    className="text-center font-[family-name:var(--font-playfair)] text-[24px] leading-[30px] text-white"
-                                                >
-                                                    Mit Offenheit, Empathie und Vertrauen stehen wir Ihnen als
-                                                    Psychotherapeut:innen zur Seite
-                                                </Heading>
-                                            </div>
-                                        );
-                                    }
+                                {/* Stuttgart Location */}
+                                <div className="bg-light-teal block p-6 md:p-8">
+                                    <Heading
+                                        level="h3"
+                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))]"
+                                    >
+                                        Systemica & Kolleg:innen in Stuttgart
+                                    </Heading>
+                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
+                                        Systemica & Kolleg:innen, Martin-Luther-Straße 22, 70372 Stuttgart
+                                    </Text>
+                                </div>
+                            </div>
 
-                                    // Add second accent card after 8th team member (index 7)
-                                    if (index === 7) {
-                                        cards.push(
-                                            <div
-                                                key="accent-2"
-                                                className="flex items-center justify-center bg-[hsl(var(--orange-accent))] p-6 md:p-8"
-                                            >
-                                                <Heading
-                                                    level="h3"
-                                                    className="text-center font-[family-name:var(--font-playfair)] text-[24px] leading-[30px] text-white"
-                                                >
-                                                    Wir freuen uns, Sie auf den Weg in ein für Sie erfüllendes Leben zu
-                                                    begleiten.
-                                                </Heading>
-                                            </div>
-                                        );
-                                    }
+                            {/* Office Hours Box */}
+                            <div className="mt-6 bg-light-teal p-6 text-center md:p-8">
+                                <Text variant="body" className="font-[family-name:var(--font-poppins)] text-[18px] leading-[28px]">
+                                    Sprechzeiten: Montag – Freitag von 09 – 20 Uhr
+                                </Text>
+                            </div>
 
-                                    return cards;
-                                })}
+                            {/* Contact Information Grid */}
+                            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                                {/* Ulm Contact */}
+                                <div className="bg-light-teal block p-6 md:p-8">
+                                    <Heading
+                                        level="h3"
+                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px] text-[hsl(var(--dark-teal))]"
+                                    >
+                                        Für den Standort Ulm:
+                                    </Heading>
+                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
+                                        Tel XXXXX
+                                    </Text>
+                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
+                                        Mail kontakt.ul@systemica-kollegen.de
+                                    </Text>
+                                </div>
+
+                                {/* Karlsruhe Contact */}
+                                <div className="bg-light-teal block p-6 md:p-8">
+                                    <Heading
+                                        level="h3"
+                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px] text-[hsl(var(--dark-teal))]"
+                                    >
+                                        Für den Standort Karlsruhe:
+                                    </Heading>
+                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
+                                        Tel XXXXX
+                                    </Text>
+                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
+                                        Mail kontakt.ka@systemica-kollegen.de
+                                    </Text>
+                                </div>
+
+                                {/* Stuttgart Contact */}
+                                <div className="bg-light-teal block p-6 md:p-8">
+                                    <Heading
+                                        level="h3"
+                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px] text-[hsl(var(--dark-teal))]"
+                                    >
+                                        Für den Standort Stuttgart:
+                                    </Heading>
+                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
+                                        Tel XXXXX
+                                    </Text>
+                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
+                                        Mail kontakt.s@systemica-kollegen.de
+                                    </Text>
+                                </div>
                             </div>
                         </div>
                     </div>
