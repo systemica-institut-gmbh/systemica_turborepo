@@ -24,7 +24,7 @@ export function Footer() {
     return (
         <footer className="bg-light-teal w-full">
             <div className="container py-16 lg:py-20">
-                <div className="mx-6 mb-16 grid grid-cols-1 gap-8 sm:mx-8 md:grid-cols-2 lg:mx-0 lg:grid-cols-3 lg:gap-12 lg:px-4 xl:px-16 2xl:px-24">
+                <div className="mb-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-12 lg:px-4 xl:px-16 2xl:px-24">
                     {/* Brand & Contact Column */}
                     <div>
                         <div className="mb-8">
@@ -193,7 +193,7 @@ export function Footer() {
                 <Text
                     variant="body"
                     weight="light"
-                    className="mx-6 text-center sm:mx-8 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24"
+                    className="text-center lg:px-4 xl:px-16 2xl:px-24"
                 >
                     © 2025 Systemica & Kolleg:innen
                 </Text>
