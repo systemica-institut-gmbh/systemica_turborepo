@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 import { MemberLanguages } from "@/components/team/languages-component";
-import { Heading, Text } from "@/components/ui/typography";
+import { Heading, Text } from "@/utils/typography";
 
 interface TeamMember {
     id: string;

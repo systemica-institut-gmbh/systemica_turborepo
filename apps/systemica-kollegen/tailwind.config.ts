@@ -12,6 +12,7 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
+                sans: ["var(--font-poppins)", "sans-serif"],
                 playfair: ["var(--font-playfair)"],
                 poppins: ["var(--font-poppins)"],
             },

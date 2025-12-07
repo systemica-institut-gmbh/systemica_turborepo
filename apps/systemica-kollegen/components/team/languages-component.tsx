@@ -1,5 +1,5 @@
 import ReactCountryFlag from "react-country-flag";
-import { Heading, Text } from "@/components/ui/typography";
+import { Heading, Text } from "@/utils/typography";
 
 const languageToCountryCode = {
     Deutsch: "DE",

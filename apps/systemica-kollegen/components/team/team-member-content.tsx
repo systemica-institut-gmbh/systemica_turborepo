@@ -8,7 +8,7 @@ import { getTeamMemberById } from "@/config/team-members-detailed";
 import { MemberLanguages } from "@/components/team/languages-component";
 import { TeamMemberSidebar } from "@/components/team/team-member-sidebar";
 import { teamMembers } from "@/config/team-members";
-import { Heading, Text } from "@/components/ui/typography";
+import { Heading, Text } from "@/utils/typography";
 import MobileMemberDetail from "@/components/team/mobile-member-detail";
 import MobileTeamSidebar from "@/components/team/mobile-team-sidebar";
 

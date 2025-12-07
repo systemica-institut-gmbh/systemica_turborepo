@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Heading, Text } from "@/components/ui/typography";
+import { Heading, Text } from "@/utils/typography";
 import { cn } from "@repo/utils";
 
 interface TeamMember {
@@ -70,10 +70,10 @@ export function TeamMemberSidebar({ members, currentMemberId }: TeamMemberSideba
 
                             <div className={"min-w-0 flex-1"}>
                                 <Heading
-                                    level="h3"
+                                    level="h5"
                                     weight="medium"
                                     className={cn(
-                                        "text-md truncate leading-tight",
+                                        "truncate leading-tight",
                                         currentMemberId === member.id ? "text-primary" : "text-primary-text"
                                     )}
                                 >

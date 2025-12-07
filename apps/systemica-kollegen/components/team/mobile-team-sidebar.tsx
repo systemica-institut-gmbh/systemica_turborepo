@@ -1,5 +1,5 @@
 import React from "react";
-import { Heading, Text } from "@/components/ui/typography";
+import { Heading, Text } from "@/utils/typography";
 import { cn } from "@repo/utils";
 
 interface TeamMember {
