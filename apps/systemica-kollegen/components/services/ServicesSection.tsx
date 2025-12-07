@@ -8,35 +8,35 @@ export function ServicesSection() {
             title: "Psychologisch fundiert, psychotherapeutisch ausgeführt",
             description:
                 "Durch unseren allgemein-psychotherapeutischen Ansatz können wir verschiedene psychische Störungen und Symptome behandeln. Unser Team ist in verschiedenen psychotherapeutischen Verfahren, wie der Verhaltenstherapie, Systemische Therapien, Schematherapie und Hpnotherapie ausgebildet. Wir freuen uns mit Ihnen zusammenzuarbeiten und Ihnen eine professionelle und bewältigungsorientierte Hilfe anzubieten. Im Vordergrund steht dabei für uns eine vertrauensvolle therapeutische Beziehung.",
-            imageSrc: "/service.jpg",
+            imageSrc: "/service.JPG",
             imageAlt: "Unsere Leistungen",
         },
         {
             title: "Einzeltherapie",
             description:
                 "Im Rahmen der Einzeltherapie steht die gezielte und professionelle Behandlung Ihrer psychischen Beschwerden im Vordergrund. Wir nehmen uns die Zeit gemeinsam zu verstehen, welche äußeren und inneren Dynamiken zu Ihrer Belastung beitragen. Wir definieren Ihre individuellen Behandlungsziele und wählen darauf abgestimmte psychotherapeutische Techniken und Methoden aus. Ziel der Therapie ist es, konkrete Strategien zu erarbeiten, um alternative heilsame und neue Fühl-, Denk- und Verhaltensmuster einzunehmen.",
-            imageSrc: "/service.jpg",
+            imageSrc: "/service.JPG",
             imageAlt: "Einzeltherapie",
         },
         {
             title: "Gruppentherapie",
             description:
                 "Gruppentherapie gilt als wirkungsvolle Ergänzung einzeltherapeutischer Sitzungen. So entsteht in der Gruppe in geschützter Rahmen für Austausch, Feedback und gemeinsames Lernen und Wachsen. Die Dynamik in der Gruppe ermöglicht es sich selbst und andere besser zu verstehen und neue heilsame Perspektiven einzunehmen. Wir bieten Ihnen sowohl themenspezifische als auch zieloffene Gruppen an.",
-            imageSrc: "/service.jpg",
+            imageSrc: "/service.JPG",
             imageAlt: "Gruppentherapie",
         },
         {
             title: "Videosprechstunde und Onlinetherapie",
             description:
                 "Zusätzlich zur Möglichkeit Termine in unseren Praxen persönlich wahrzunehmen, bieten wir Ihnen auch Videosprechstunden. Das digitale Format bietet uns wechselseitig mehr Flexibilität und erleichtert – insbesondere bei beruflichen Verpflichtungen oder Mobilitätseinschränkungen – Psychotherapie gut in den Alltag zu integrieren.",
-            imageSrc: "/service.jpg",
+            imageSrc: "/service.JPG",
             imageAlt: "Videosprechstunde und Onlinetherapie",
         },
         {
             title: "Beratung und Coaching",
             description:
                 "Im Laufe des Lebens durchlaufen wir immer wieder schwierige Phasen oder stoßen auf Herausforderungen, in denen eine zusätzliche Unterstützung und Begleitung sinnvoll sein kann. Im Rahmen einer Beratung oder eines Coachings erarbeiten wir mit Ihnen individuelle Lösungen, um Ihre persönliche Entwicklung zu fokussieren. Dadurch gelingt es die Oberhand über Probleme zu gewinnen und mit mehr Klarheit und Orientierung nachhaltig selbstwirksam zu werden.",
-            imageSrc: "/service.jpg",
+            imageSrc: "/service.JPG",
             imageAlt: "Beratung und Coaching",
         },
     ];
