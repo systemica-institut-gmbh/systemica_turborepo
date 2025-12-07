@@ -126,7 +126,7 @@ export function Footer() {
                                     Kontakt
                                 </Text>
                             </Link>
-                            <Link href="/terminvereinbarung" className="block">
+                            {/* <Link href="/terminvereinbarung" className="block">
                                 <Text
                                     variant="body"
                                     weight="light"
@@ -137,7 +137,7 @@ export function Footer() {
                                 >
                                     Terminvereinbarung
                                 </Text>
-                            </Link>
+                            </Link> */}
                             <Link href="/impressum" className="block">
                                 <Text
                                     variant="body"
@@ -190,11 +190,7 @@ export function Footer() {
                 </div>
 
                 {/* Copyright */}
-                <Text
-                    variant="body"
-                    weight="light"
-                    className="text-center lg:px-4 xl:px-16 2xl:px-24"
-                >
+                <Text variant="body" weight="light" className="text-center lg:px-4 xl:px-16 2xl:px-24">
                     © 2025 Systemica & Kolleg:innen
                 </Text>
             </div>
