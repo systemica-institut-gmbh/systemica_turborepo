@@ -103,7 +103,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                             </Button>
                         </SheetTrigger>
                         <SheetContent
-                            className={"bg-light-teal border-primary text-dark-teal z-[70] w-full overflow-y-auto"}
+                            className={"bg-light-teal border-primary text-dark-teal z-[70] w-full overflow-y-auto p-0"}
                         >
                             <MobileSheetContent
                                 logo={logo}
@@ -129,36 +129,40 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate, firstTeamMemberId }:
     const currentPath = usePathname();
 
     return (
-        <>
-            <SheetHeader>
-                <SheetTitle>
-                    <div className={"h-fit w-fit py-4"}>
-                        <Link className={"group flex-shrink-0"} href={"/"} onClick={onNavigate}>
-                            {logo}
-                        </Link>
-                    </div>
-                </SheetTitle>
-            </SheetHeader>
-            <div className={"my-12 flex flex-col gap-6"}>
-                <Accordion type={"single"} collapsible className={"flex w-full flex-col gap-4"}>
-                    {menu?.map((item) => renderMobileMenuItem(item, onNavigate, currentPath, firstTeamMemberId))}
-                </Accordion>
-                {auth && (
-                    <div className={"flex flex-col gap-3"}>
-                        <Button asChild variant={"outline"}>
-                            <a href={auth.login.url} onClick={onNavigate}>
-                                {auth.login.title}
-                            </a>
-                        </Button>
-                        <Button asChild>
-                            <a href={auth.signup.url} onClick={onNavigate}>
-                                {auth.signup.title}
-                            </a>
-                        </Button>
-                    </div>
-                )}
+        <div className="h-full">
+            <div className="px-6 py-4 sm:px-8 lg:px-16 xl:px-24">
+                <SheetHeader className="p-0">
+                    <SheetTitle className="text-left">
+                        <div className={"h-fit w-fit py-4"}>
+                            <Link className={"group flex-shrink-0"} href={"/"} onClick={onNavigate}>
+                                {logo}
+                            </Link>
+                        </div>
+                    </SheetTitle>
+                </SheetHeader>
             </div>
-        </>
+            <div className="px-6 sm:px-8 lg:px-16 xl:px-24">
+                <div className={"my-12 flex flex-col gap-6"}>
+                    <Accordion type={"single"} collapsible className={"flex w-full flex-col gap-4"}>
+                        {menu?.map((item) => renderMobileMenuItem(item, onNavigate, currentPath, firstTeamMemberId))}
+                    </Accordion>
+                    {auth && (
+                        <div className={"flex flex-col gap-3"}>
+                            <Button asChild variant={"outline"}>
+                                <a href={auth.login.url} onClick={onNavigate}>
+                                    {auth.login.title}
+                                </a>
+                            </Button>
+                            <Button asChild>
+                                <a href={auth.signup.url} onClick={onNavigate}>
+                                    {auth.signup.title}
+                                </a>
+                            </Button>
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
     );
 };
 
@@ -216,15 +220,17 @@ const UnderlineLink = ({
     href,
     underlined = false,
     onClick,
+    isMobile = false,
 }: {
     children: React.ReactNode;
     glowing?: boolean;
     href: string;
     underlined?: boolean;
     onClick?: () => void;
+    isMobile?: boolean;
 }) => {
     return (
-        <span className="relative ml-4">
+        <span className={cn("relative", !isMobile && "ml-4")}>
             <Link
                 href={href}
                 className="relative inline-block no-underline transition-all duration-200"
@@ -272,6 +278,7 @@ const renderMobileMenuItem = (
                 glowing={item.title === "Kontakt"}
                 underlined={isActive}
                 onClick={onNavigate}
+                isMobile={true}
             >
                 <span
                     className={cn(
