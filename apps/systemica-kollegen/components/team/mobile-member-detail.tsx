@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 import { MemberLanguages } from "@/components/team/languages-component";
-import { Heading, Text } from "@/utils/typography";
+import { Heading, Text } from "@/components/ui/typography";
 
 interface TeamMember {
     id: string;
@@ -26,9 +26,9 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
 
     return (
         <div className="space-y-6">
-            <button onClick={onBack} className="text-primary flex items-center font-medium">
+            <button onClick={onBack} className="text-primary mt-6 flex items-center gap-1 bg-transparent">
                 <ChevronLeft />
-                Zurueck
+                <Text variant="body">Zurueck</Text>
             </button>
 
             <div className="relative aspect-[3/2.5] w-full">
@@ -101,7 +101,7 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
                                 rel="noopener noreferrer"
                                 className="text-primary mt-2 flex items-center justify-start font-medium hover:opacity-70"
                             >
-                                Standort
+                                <Text variant="body">Standort</Text>
                                 <ChevronRight width={20} height={20} />
                             </Link>
                         </div>
@@ -115,7 +115,7 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
                                 className="text-secondary flex items-center gap-2 hover:opacity-75"
                             >
                                 <Phone width={18} className="text-secondary" />
-                                {member.telephone}
+                                <Text variant="body">{member.telephone}</Text>
                             </Link>
                         </div>
                     </div>
@@ -131,7 +131,7 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
                                 className="text-secondary flex items-center gap-2 hover:opacity-75"
                             >
                                 <Mail width={18} className="text-secondary" />
-                                Email schreiben
+                                <Text variant="body">Email schreiben</Text>
                             </Link>
                         </div>
                     </div>
