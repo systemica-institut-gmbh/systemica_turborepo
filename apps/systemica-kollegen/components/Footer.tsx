@@ -41,6 +41,7 @@ export function Footer() {
                                 level="h4"
                                 weight="semibold"
                                 className="font-playfair text-dark-teal text-[24px] leading-[31px]"
+                                suppressHydrationWarning
                             >
                                 Kontakt
                             </Heading>
@@ -72,6 +73,7 @@ export function Footer() {
                             level="h4"
                             weight="semibold"
                             className="font-playfair text-dark-teal mb-6 text-[24px] leading-[31px]"
+                            suppressHydrationWarning
                         >
                             Übersicht
                         </Heading>
@@ -169,6 +171,7 @@ export function Footer() {
                             level="h4"
                             weight="semibold"
                             className="font-playfair text-dark-teal mb-6 text-[24px] leading-[31px]"
+                            suppressHydrationWarning
                         >
                             Anschrift
                         </Heading>

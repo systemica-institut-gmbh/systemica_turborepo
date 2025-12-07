@@ -10,7 +10,7 @@ const headingVariants = cva("text-primary-text tracking-tight", {
             hero: "text-[32px] leading-[35px] lg:text-[50px] lg:leading-[55px] font-medium font-[family-name:var(--font-playfair)]",
             h2: "text-lg md:text-xl lg:text-2xl leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h3: "text-md md:text-lg lg:text-[32px] lg:leading-[42px] leading-tight font-semibold font-[family-name:var(--font-playfair)]",
-            h4: "text-base md:text-lg text-dark-teal mb-6 text-[24px] leading-[31px]leading-tight font-bold font-[family-name:var(--font-playfair)]",
+            h4: "text-base md:text-lg text-dark-teal mb-6 text-[24px] leading-[31px] leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h5: "text-sm md:text-base leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h6: "text-sm leading-tight font-bold font-[family-name:var(--font-playfair)]",
         },
@@ -64,14 +64,19 @@ const textVariants = cva("", {
 interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement>, VariantProps<typeof headingVariants> {
     as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
     level?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hero";
+    suppressHydrationWarning?: boolean;
 }
 
-function Heading({ className, level, weight, as, children, ...props }: HeadingProps) {
+function Heading({ className, level, weight, as, children, suppressHydrationWarning, ...props }: HeadingProps) {
     // Map 'hero' level to 'h1' HTML tag
     const Component = (as || (level === "hero" ? "h1" : level) || "h2") as React.ElementType;
 
     return (
-        <Component className={cn(headingVariants({ level, weight, className }))} {...props}>
+        <Component
+            className={cn(headingVariants({ level, weight, className }))}
+            suppressHydrationWarning={suppressHydrationWarning}
+            {...props}
+        >
             {children}
         </Component>
     );
