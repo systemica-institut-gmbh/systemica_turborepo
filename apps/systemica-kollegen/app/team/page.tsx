@@ -138,7 +138,7 @@ export default function TeamPage() {
                                         <Link
                                             key={member.id}
                                             href={`/team/${member.id}`}
-                                            className="bg-light-teal block p-6 transition-shadow duration-300 hover:shadow-lg md:p-8"
+                                            className="bg-light-teal block min-h-[200px] p-6 transition-shadow duration-300 hover:shadow-lg md:min-h-[240px] md:p-8"
                                         >
                                             <Heading
                                                 level="h3"
@@ -160,7 +160,7 @@ export default function TeamPage() {
                                         cards.push(
                                             <div
                                                 key="accent-1"
-                                                className="flex items-center justify-center bg-[hsl(var(--orange-accent))] p-6 md:p-8"
+                                                className="flex min-h-[200px] items-center justify-center bg-[hsl(var(--orange-accent))] p-6 md:min-h-[240px] md:p-8"
                                             >
                                                 <Heading
                                                     level="h3"
@@ -178,7 +178,7 @@ export default function TeamPage() {
                                         cards.push(
                                             <div
                                                 key="accent-2"
-                                                className="flex items-center justify-center bg-[hsl(var(--orange-accent))] p-6 md:p-8"
+                                                className="flex min-h-[200px] items-center justify-center bg-[hsl(var(--orange-accent))] p-6 md:min-h-[240px] md:p-8"
                                             >
                                                 <Heading
                                                     level="h3"
