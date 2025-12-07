@@ -42,7 +42,7 @@ export function Footer() {
                                 weight="semibold"
                                 className="font-playfair text-dark-teal text-[24px] leading-[31px]"
                             >
-                                contact
+                                Kontakt
                             </Heading>
                             <div className="space-y-2 text-gray-700">
                                 <Text variant="body" weight="light">
@@ -56,7 +56,7 @@ export function Footer() {
                                 </Text>
                             </div>
                             <button
-                                onClick={() => router.push('/terminvereinbarung')}
+                                onClick={() => router.push("/terminvereinbarung")}
                                 className="font-poppins bg-coral hover:bg-coral-dark w-full px-8 py-2 font-light leading-[24px] text-white transition-colors"
                             >
                                 <Text variant="body" weight="light" className="text-white">
@@ -73,7 +73,7 @@ export function Footer() {
                             weight="semibold"
                             className="font-playfair text-dark-teal mb-6 text-[24px] leading-[31px]"
                         >
-                            Overview
+                            Übersicht
                         </Heading>
                         <nav className="space-y-5">
                             <Link href="/" className="block">
@@ -81,7 +81,7 @@ export function Footer() {
                                     variant="body"
                                     weight="light"
                                     className={cn(
-                                        "transition-colors hover:text-orange-accent",
+                                        "hover:text-orange-accent transition-colors",
                                         isItemActive("/") && "text-orange-accent"
                                     )}
                                 >
@@ -93,7 +93,7 @@ export function Footer() {
                                     variant="body"
                                     weight="light"
                                     className={cn(
-                                        "transition-colors hover:text-orange-accent",
+                                        "hover:text-orange-accent transition-colors",
                                         isItemActive("/leistungen") && "text-orange-accent"
                                     )}
                                 >
@@ -105,7 +105,7 @@ export function Footer() {
                                     variant="body"
                                     weight="light"
                                     className={cn(
-                                        "transition-colors hover:text-orange-accent",
+                                        "hover:text-orange-accent transition-colors",
                                         isItemActive("/team") && "text-orange-accent"
                                     )}
                                 >
@@ -117,7 +117,7 @@ export function Footer() {
                                     variant="body"
                                     weight="light"
                                     className={cn(
-                                        "transition-colors hover:text-orange-accent",
+                                        "hover:text-orange-accent transition-colors",
                                         isItemActive("/kontakt") && "text-orange-accent"
                                     )}
                                 >
@@ -129,35 +129,35 @@ export function Footer() {
                                     variant="body"
                                     weight="light"
                                     className={cn(
-                                        "transition-colors hover:text-orange-accent",
+                                        "hover:text-orange-accent transition-colors",
                                         isItemActive("/terminvereinbarung") && "text-orange-accent"
                                     )}
                                 >
                                     Terminvereinbarung
                                 </Text>
                             </Link>
-                            <Link href="/imprint" className="block">
+                            <Link href="/impressum" className="block">
                                 <Text
                                     variant="body"
                                     weight="light"
                                     className={cn(
-                                        "transition-colors hover:text-orange-accent",
-                                        isItemActive("/imprint") && "text-orange-accent"
+                                        "hover:text-orange-accent transition-colors",
+                                        isItemActive("/impressum") && "text-orange-accent"
                                     )}
                                 >
-                                    imprint
+                                    Impressum
                                 </Text>
                             </Link>
-                            <Link href="/data-protection" className="block">
+                            <Link href="/datenschutz" className="block">
                                 <Text
                                     variant="body"
                                     weight="light"
                                     className={cn(
-                                        "transition-colors hover:text-orange-accent",
-                                        isItemActive("/data-protection") && "text-orange-accent"
+                                        "hover:text-orange-accent transition-colors",
+                                        isItemActive("/datenschutz") && "text-orange-accent"
                                     )}
                                 >
-                                    Data protection
+                                    Datenschutz
                                 </Text>
                             </Link>
                         </nav>
@@ -170,7 +170,7 @@ export function Footer() {
                             weight="semibold"
                             className="font-playfair text-dark-teal mb-6 text-[24px] leading-[31px]"
                         >
-                            Address
+                            Anschrift
                         </Heading>
                         <address className="not-italic text-gray-700">
                             <Text variant="body" weight="light">
