@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { notFound } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState, use } from "react";
 import { ChevronRight, Mail, Phone } from "lucide-react";
@@ -18,7 +18,8 @@ interface ComponentProps {
 
 export default function TeamMemberContent({ params }: ComponentProps) {
     const { id } = use(params);
-    const [showMemberDetail, setShowMemberDetail] = useState(false);
+    const router = useRouter();
+    const [showMemberDetail, setShowMemberDetail] = useState(true);
     const [selectedMemberId, setSelectedMemberId] = useState(id);
 
     const member = getTeamMemberById(id);
@@ -29,12 +30,11 @@ export default function TeamMemberContent({ params }: ComponentProps) {
     }
 
     const handleMemberClick = (memberId: string) => {
-        setSelectedMemberId(memberId);
-        setShowMemberDetail(true);
+        router.push(`/team/${memberId}`);
     };
 
-    const handleBackToSidebar = () => {
-        setShowMemberDetail(false);
+    const handleBackToTeamPage = () => {
+        router.push('/team');
     };
 
     const getOptimizedImageSrc = (memberId: string) => {
@@ -52,20 +52,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
         <div className="mt-4 md:mt-6 md:px-24">
             <div className="mt-4 grid gap-6 lg:grid-cols-9 2xl:gap-8">
                 <div className="-mt-4 md:hidden">
-                    {!showMemberDetail ? (
-                        <>
-                            <Heading level="h1" className="mb-4">
-                                Teammitglieder
-                            </Heading>
-                            <MobileTeamSidebar
-                                members={teamMembers}
-                                currentMemberId={selectedMemberId}
-                                onMemberClick={handleMemberClick}
-                            />
-                        </>
-                    ) : (
-                        selectedMember && <MobileMemberDetail member={selectedMember} onBack={handleBackToSidebar} />
-                    )}
+                    {selectedMember && <MobileMemberDetail member={selectedMember} onBack={handleBackToTeamPage} />}
                 </div>
 
                 <div className="bg-background hidden lg:col-span-2 lg:block">
