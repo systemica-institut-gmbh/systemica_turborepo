@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@repo/utils";
 import { Heading, Text } from "./ui/typography";
 
 export function Footer() {
     const pathname = usePathname();
+    const router = useRouter();
 
     const isItemActive = (itemUrl: string) => {
         if (pathname === itemUrl) return true;
@@ -54,13 +55,14 @@ export function Footer() {
                                     Monday-Tuesday 9am - 12pm
                                 </Text>
                             </div>
-                            <Link href="/terminvereinbarung" className="block w-full">
-                                <button className="font-poppins bg-coral hover:bg-coral-dark w-full px-8 py-2 font-light leading-[24px] text-white transition-colors">
-                                    <Text variant="body" weight="light" className="text-white">
-                                        Termin vereinbaren
-                                    </Text>
-                                </button>
-                            </Link>
+                            <button
+                                onClick={() => router.push('/terminvereinbarung')}
+                                className="font-poppins bg-coral hover:bg-coral-dark w-full px-8 py-2 font-light leading-[24px] text-white transition-colors"
+                            >
+                                <Text variant="body" weight="light" className="text-white">
+                                    Termin vereinbaren
+                                </Text>
+                            </button>
                         </div>
                     </div>
 
