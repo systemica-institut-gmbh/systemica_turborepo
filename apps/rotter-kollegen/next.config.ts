@@ -5,9 +5,14 @@ const nextConfig = {
     // Performance optimizations
     poweredByHeader: false,
 
+    // Skip type checking during builds (handled separately in CI)
+    typescript: {
+        ignoreBuildErrors: true,
+    },
+
     // Compiler optimizations
     compiler: {
-        removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error'] } : false,
+        removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error"] } : false,
     },
 
     images: {

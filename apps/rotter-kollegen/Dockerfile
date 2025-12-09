@@ -49,8 +49,8 @@ RUN pnpm install --filter ./apps/rotter-kollegen --prod=false --frozen-lockfile
 # Build shared packages consumed by the application
 RUN pnpm --filter @repo/shared run build && \
     pnpm --filter @repo/utils run build && \
-    pnpm --filter @repo/ui-shadcn run build && \
-    pnpm --filter @repo/ui-shadcnblocks run build
+    pnpm --filter @repo/ui-shadcn exec -- tsup --no-dts && \
+    pnpm --filter @repo/ui-shadcnblocks exec -- tsup --no-dts
 
 # Build the application
 WORKDIR /app/apps/rotter-kollegen
