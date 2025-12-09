@@ -34,7 +34,7 @@ function ServiceGridCard({
             </Text>
             {showAppointmentText && (
                 <Text variant="accent" className="mt-4">
-                    Termin vereinbaren
+                    Erstgespräch vereinbaren
                 </Text>
             )}
         </div>

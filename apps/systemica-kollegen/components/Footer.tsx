@@ -61,7 +61,7 @@ export function Footer() {
                                 className="font-poppins bg-coral hover:bg-coral-dark w-full px-8 py-2 font-light leading-[24px] text-white transition-colors"
                             >
                                 <Text variant="body" weight="light" className="text-white">
-                                    Termin vereinbaren
+                                    Erstgespräch vereinbaren
                                 </Text>
                             </button>
                         </div>
