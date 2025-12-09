@@ -3,6 +3,7 @@ import { WelcomeSection } from "@/components/WelcomeSection";
 import { PromiseSection } from "@/components/PromiseSection";
 import { ServicesSection } from "@/components/services";
 import { TreatmentsSection } from "@/components/TreatmentsSection";
+import { QuotesSection } from "@/components/QuotesSection";
 import { BackgroundBox } from "@/components/BackgroundBox";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
                 <PromiseSection />
                 <ServicesSection />
                 <TreatmentsSection />
+                {/* <QuotesSection /> */}
                 <BackgroundBox />
             </main>
         </>
