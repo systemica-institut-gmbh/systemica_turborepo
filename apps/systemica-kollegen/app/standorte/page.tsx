@@ -83,7 +83,7 @@ export default function StandortePage() {
                     <div className="lg:col-span-2 lg:mt-0">
                         <div className="relative hidden h-[24rem] w-full lg:block lg:h-[28rem]">
                             <img
-                                src="/welcome-image.jpeg"
+                                src="/Systemica-Kolleginnen-2.jpg"
                                 alt="Standorte von Systemica Kollegen"
                                 className="absolute inset-0 h-full w-full object-cover"
                                 loading="lazy"

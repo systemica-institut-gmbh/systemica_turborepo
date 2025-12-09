@@ -8,14 +8,14 @@ function WelcomeSection() {
             {/* Mobile: Stacked full-width, Desktop: Container with grid */}
             {/* Image - Full screen on mobile, part of grid on desktop */}
             <div className="relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-screen w-screen lg:hidden">
-                <Image src="/welcome-image.jpeg" alt="Welcome" fill className="object-cover" />
+                <Image src="/Systemica-Kolleginnen-1.jpg" alt="Welcome" fill className="object-cover" />
             </div>
 
             {/* Desktop Layout with Grid */}
             <div className="hidden lg:block">
                 <div className="grid min-h-[650px] grid-cols-2 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     <div className="relative h-full w-full">
-                        <Image src="/welcome-image.jpeg" alt="Welcome" fill className="object-cover" />
+                        <Image src="/Systemica-Kolleginnen-1.jpg" alt="Welcome" fill className="object-cover" />
                     </div>
 
                     <div className="bg-light-teal text-dark-teal flex flex-col justify-center gap-6 px-16 py-20">
