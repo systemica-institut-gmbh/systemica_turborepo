@@ -45,7 +45,7 @@ export function ServicesHero() {
     const services = [
         {
             subtitle: "Rundum gut versorgt",
-            title: "Leistungen & Kosten",
+            title: "Unsere Angebote",
             description:
                 "In einem sicheren und wertschätzenden Rahmen unterstützen wir Sie dabei heilsame Erfahrungen zu machen und Strategien zu entwickeln, die zu Ihrer persönlichen Situation und Ihren individuellen Ressourcen passen. Gemeinsam finden wir den passenden Weg für Ihre psychische Gesundheit. Ob Psychotherapie, psychologische Beratung, Coaching oder Paartherapie – wir stimmen jede Form der Begleitung auf Ihre persönlichen Ziele ab, um langfristige Veränderungen zu ermöglichen. Dabei nutze wir wissenschaftlich fundierte und evidenzbasierte Verfahren und Techniken, wie die Systemische Therapie, die Verhaltenstherapie, die Schema- und die Hypnotherapie. Wir legen viel Wert darauf, Ihnen und Ihrem Anliegen Zeit zu widmen und Ihre persönlichen Stärken miteinzubeziehen.",
             isFirst: true,
@@ -78,7 +78,7 @@ export function ServicesHero() {
 
     return (
         <section
-            className="pb-16 pt-12 md:pt-16 lg:pb-20 px-6 lg:px-[calc(50vw-50%+6rem)] relative"
+            className="relative px-6 pb-16 pt-12 md:pt-16 lg:px-[calc(50vw-50%+6rem)] lg:pb-20"
             style={{
                 background: "linear-gradient(to bottom, hsl(180 38% 92%), white)",
                 marginLeft: "calc(-50vw + 50%)",
@@ -88,7 +88,7 @@ export function ServicesHero() {
             }}
         >
             <Heading level="h1" className="text-hero font-playfair text-primary-text mb-12 text-center lg:mb-16">
-                Leistungen & Kosten
+                Unsere Leistungen
             </Heading>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-6">
                 {services.map((service, index) => (
