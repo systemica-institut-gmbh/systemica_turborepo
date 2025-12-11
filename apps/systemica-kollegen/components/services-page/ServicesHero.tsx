@@ -78,12 +78,13 @@ export function ServicesHero() {
 
     return (
         <section
-            className="pb-16 pt-12 md:pt-16 lg:pb-20 px-6 lg:px-[calc(50vw-50%+6rem)]"
+            className="pb-16 pt-12 md:pt-16 lg:pb-20 px-6 lg:px-[calc(50vw-50%+6rem)] relative"
             style={{
                 background: "linear-gradient(to bottom, hsl(180 38% 92%), white)",
                 marginLeft: "calc(-50vw + 50%)",
                 marginRight: "calc(-50vw + 50%)",
                 width: "100vw",
+                boxShadow: "inset 0 8px 12px -8px rgba(0, 0, 0, 0.15)",
             }}
         >
             <Heading level="h1" className="text-hero font-playfair text-primary-text mb-12 text-center lg:mb-16">
