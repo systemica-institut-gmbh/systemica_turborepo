@@ -13,6 +13,7 @@ const headingVariants = cva("text-primary-text tracking-tight", {
             h4: "text-base md:text-lg text-primary-text mb-6 text-[24px] leading-[31px] leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h5: "text-sm md:text-base leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h6: "text-sm leading-tight font-bold font-[family-name:var(--font-playfair)]",
+            orangebox: "text-[18px] leading-[24px] md:text-[24px] md:leading-[30px] font-medium font-[family-name:var(--font-playfair)]",
         },
         weight: {
             light: "font-light",
@@ -63,13 +64,13 @@ const textVariants = cva("", {
 // Heading Component
 interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement>, VariantProps<typeof headingVariants> {
     as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-    level?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hero";
+    level?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hero" | "orangebox";
     suppressHydrationWarning?: boolean;
 }
 
 function Heading({ className, level, weight, as, children, suppressHydrationWarning, ...props }: HeadingProps) {
-    // Map 'hero' level to 'h1' HTML tag
-    const Component = (as || (level === "hero" ? "h1" : level) || "h2") as React.ElementType;
+    // Map 'hero' and 'orangebox' levels to appropriate HTML tags
+    const Component = (as || (level === "hero" ? "h1" : level === "orangebox" ? "h3" : level) || "h2") as React.ElementType;
 
     return (
         <Component

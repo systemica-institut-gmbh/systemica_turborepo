@@ -41,14 +41,13 @@ export function TeamHero() {
             description: (
                 <>
                     <Text variant="body" className="text-primary-text">
-                        Uns verbindet die Liebe zur Psychotherapie sowohl in der Praxis als auch der Lehre. Wir sind
-                        ein Team von Psychotherapeut:innen, das Menschen auf ihrem Weg zu mehr Klarheit,
-                        Handlungsfähigkeit und innerer Verbundenheit begleitet. Unsere Arbeit ist fachlich fundiert
-                        und zugleich menschlich und zugewandt. Wir begegnen Ihnen mit Respekt, Transparenz und echter
-                        Neugier. Therapie verstehen wir als gemeinsame Arbeit auf Augenhöhe. Wir achten auf das Tempo,
-                        das zu Ihnen passt, und treffen Entscheidungen nachvollziehbar und gemeinsam. Wir
-                        berücksichtigen stets den ganzen Menschen: Gedanken, Gefühle, Körperempfinden, Verhalten und
-                        Beziehungen.
+                        Uns verbindet die Liebe zur Psychotherapie sowohl in der Praxis als auch der Lehre. Wir sind ein
+                        Team von Psychotherapeut:innen, das Menschen auf ihrem Weg zu mehr Klarheit, Handlungsfähigkeit
+                        und innerer Verbundenheit begleitet. Unsere Arbeit ist fachlich fundiert und zugleich menschlich
+                        und zugewandt. Wir begegnen Ihnen mit Respekt, Transparenz und echter Neugier. Therapie
+                        verstehen wir als gemeinsame Arbeit auf Augenhöhe. Wir achten auf das Tempo, das zu Ihnen passt,
+                        und treffen Entscheidungen nachvollziehbar und gemeinsam. Wir berücksichtigen stets den ganzen
+                        Menschen: Gedanken, Gefühle, Körperempfinden, Verhalten und Beziehungen.
                     </Text>
                     <Text variant="body" className="text-primary-text mt-4">
                         Bei uns bekommen Sie Psychotherapeut:innen, die methodenintegrativ arbeiten, mit dem obersten
@@ -79,7 +78,7 @@ export function TeamHero() {
             }}
         >
             <Heading level="h1" className="text-hero font-playfair text-primary-text mb-12 text-center lg:mb-16">
-                Ambulance & Team
+                Ambulanz & Team
             </Heading>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-6">
                 {teamInfo.map((info, index) => (
