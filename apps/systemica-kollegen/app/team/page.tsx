@@ -54,74 +54,86 @@ export default function TeamPage() {
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
             <div className="-mx-[calc((100vw-100%)/2)] min-h-screen bg-white px-[calc((100vw-100%)/2)]">
-                {/* Main Title */}
-                <div className="pb-16 pt-12 text-center md:pb-20 md:pt-16">
-                    <Heading
-                        level="h1"
-                        className="text-primary-text font-[family-name:var(--font-playfair)] text-[54px] leading-[65px]"
-                    >
-                        Ambulance & Team
-                    </Heading>
-                </div>
+                {/* Gradient Section - Title and Provider Boxes */}
+                <section
+                    className="relative px-6 lg:px-[calc(50vw-50%+6rem)]"
+                    style={{
+                        background: "linear-gradient(to bottom, hsl(180 38% 92%), white)",
+                        marginLeft: "calc(-50vw + 50%)",
+                        marginRight: "calc(-50vw + 50%)",
+                        width: "100vw",
+                        boxShadow: "inset 0 8px 12px -8px rgba(0, 0, 0, 0.15)",
+                    }}
+                >
+                    {/* Main Title */}
+                    <div className="pb-16 pt-12 text-center md:pb-20 md:pt-16">
+                        <Heading
+                            level="h1"
+                            className="text-primary-text font-[family-name:var(--font-playfair)] text-[54px] leading-[65px]"
+                        >
+                            Ambulance & Team
+                        </Heading>
+                    </div>
 
-                {/* Content Container */}
-                <div className="space-y-8 pb-20 lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                    <div className="space-y-8 lg:mx-0">
-                        {/* First Section - Who is this, anyway? */}
-                        <div className="bg-light-teal p-8 md:p-12 lg:p-16">
-                            <Text variant="subtitle" className="mb-6">
-                                Wer sind wir eigentlich?
-                            </Text>
+                    {/* Content Container */}
+                    <div className="space-y-8 pb-20 lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
+                        <div className="space-y-8 lg:mx-0">
+                            {/* First Section - Who is this, anyway? */}
+                            <div className="bg-white p-8 md:p-12 lg:p-16">
+                                <Text variant="subtitle" className="mb-6">
+                                    Wer sind wir eigentlich?
+                                </Text>
 
-                            <div className="space-y-4">
-                                <Heading
-                                    level="h2"
-                                    className="text-primary-text font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
-                                >
-                                    Systemica & Kolleg:innen
-                                </Heading>
+                                <div className="space-y-4">
+                                    <Heading
+                                        level="h2"
+                                        className="text-primary-text font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
+                                    >
+                                        Systemica & Kolleg:innen
+                                    </Heading>
+                                </div>
+
+                                <Text variant="body" className="mt-8">
+                                    Uns verbindet die Liebe zur Psychotherapie sowohl in der Praxis als auch der Lehre. Wir
+                                    sind ein Team von Psychotherapeut:innen, das Menschen auf ihrem Weg zu mehr Klarheit,
+                                    Handlungsfähigkeit und innerer Verbundenheit begleitet. Unsere Arbeit ist fachlich
+                                    fundiert und zugleich menschlich und zugewandt. Wir begegnen Ihnen mit Respekt,
+                                    Transparenz und echter Neugier. Therapie verstehen wir als gemeinsame Arbeit auf
+                                    Augenhöhe. Wir achten auf das Tempo, das zu Ihnen passt, und treffen Entscheidungen
+                                    nachvollziehbar und gemeinsam. Wir berücksichtigen stets den ganzen Menschen: Gedanken,
+                                    Gefühle, Körperempfinden, Verhalten und Beziehungen.
+                                </Text>
+                                <Text variant="body" className="mt-4">
+                                    Bei uns bekommen Sie Psychotherapeut:innen, die methodenintegrativ arbeiten, mit dem
+                                    obersten Ziel: Ihrem Heilerfolg.
+                                </Text>
                             </div>
 
-                            <Text variant="body" className="mt-8">
-                                Uns verbindet die Liebe zur Psychotherapie sowohl in der Praxis als auch der Lehre. Wir
-                                sind ein Team von Psychotherapeut:innen, das Menschen auf ihrem Weg zu mehr Klarheit,
-                                Handlungsfähigkeit und innerer Verbundenheit begleitet. Unsere Arbeit ist fachlich
-                                fundiert und zugleich menschlich und zugewandt. Wir begegnen Ihnen mit Respekt,
-                                Transparenz und echter Neugier. Therapie verstehen wir als gemeinsame Arbeit auf
-                                Augenhöhe. Wir achten auf das Tempo, das zu Ihnen passt, und treffen Entscheidungen
-                                nachvollziehbar und gemeinsam. Wir berücksichtigen stets den ganzen Menschen: Gedanken,
-                                Gefühle, Körperempfinden, Verhalten und Beziehungen.
-                            </Text>
-                            <Text variant="body" className="mt-4">
-                                Bei uns bekommen Sie Psychotherapeut:innen, die methodenintegrativ arbeiten, mit dem
-                                obersten Ziel: Ihrem Heilerfolg.
-                            </Text>
-                        </div>
+                            {/* Second Section - Work Together */}
+                            <div className="bg-white p-8 md:p-12 lg:p-16">
+                                <Text variant="subtitle" className="mb-6">
+                                    Gemeinsam Psychotherapie gestalten
+                                </Text>
 
-                        {/* Second Section - Work Together */}
-                        <div className="bg-light-teal p-8 md:p-12 lg:p-16">
-                            <Text variant="subtitle" className="mb-6">
-                                Gemeinsam Psychotherapie gestalten
-                            </Text>
+                                <Heading
+                                    level="h2"
+                                    className="text-primary-text mb-8 font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
+                                >
+                                    Unser Einsatz für Ihren Heilerfolg
+                                </Heading>
 
-                            <Heading
-                                level="h2"
-                                className="text-primary-text mb-8 font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
-                            >
-                                Unser Einsatz für Ihren Heilerfolg
-                            </Heading>
-
-                            <Text variant="body">
-                                Bei uns erleben Sie eine Symbiose aus wissenschaftlich und evidenzbasierter
-                                Psychotherapie in Verbindung mit methodenintegrativem therapeutischem Handeln. Wir
-                                arbeiten eng mit dem Systemica Institut, einer Aus-, Fort- und Weiterbildungsstätte für
-                                systemisch-integrative Psychotherapie, zusammen. So sind wir alle als Ambulanzleitung am
-                                Systemica Institut tätig und verbinden dabei Praxis mit Theorie. Das ist unsere Garantie
-                                für beste Fachlichkeit.
-                            </Text>
+                                <Text variant="body">
+                                    Bei uns erleben Sie eine Symbiose aus wissenschaftlich und evidenzbasierter
+                                    Psychotherapie in Verbindung mit methodenintegrativem therapeutischem Handeln. Wir
+                                    arbeiten eng mit dem Systemica Institut, einer Aus-, Fort- und Weiterbildungsstätte für
+                                    systemisch-integrative Psychotherapie, zusammen. So sind wir alle als Ambulanzleitung am
+                                    Systemica Institut tätig und verbinden dabei Praxis mit Theorie. Das ist unsere Garantie
+                                    für beste Fachlichkeit.
+                                </Text>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </section>
 
                 {/* Team Members Grid */}
                 <div className="-mx-[calc((100vw-100%)/2)] bg-white px-[calc((100vw-100%)/2)] py-16 md:py-20">
