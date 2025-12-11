@@ -35,29 +35,29 @@ function PromiseSection() {
     ];
 
     return (
-        <section className="w-full bg-white py-24 lg:py-28">
+        <section className="w-full bg-white py-12 md:py-16 lg:py-20">
             {/* Section Header */}
-            <div className="mb-16 text-left lg:mx-0 lg:px-4 lg:text-center xl:px-16 2xl:px-24">
-                <Text variant="subtitle" className="mb-6">
+            <div className="mb-8 text-left md:mb-10 lg:mx-0 lg:px-4 lg:text-center xl:px-16 2xl:px-24">
+                <Text variant="subtitle" className="mb-3 md:mb-4">
                     Unser Versprechen an sie
                 </Text>
-                <Heading level="h1" className="text-hero text-dark-teal font-[family-name:var(--font-playfair)]">
+                <Heading level="h1" className="text-dark-teal font-[family-name:var(--font-playfair)] text-3xl md:text-4xl lg:text-5xl">
                     Ihre Vorteile bei Systemica & Kolleg:innen
                 </Heading>
             </div>
 
             {/* Grid of 6 Promise Boxes - 3 rows x 2 columns */}
-            <div className="grid-rows-auto grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-3 md:gap-6 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+            <div className="grid-rows-auto grid grid-cols-1 gap-3.5 md:grid-cols-2 md:grid-rows-3 md:gap-5 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                 {promises.map((promise, index) => (
                     <div
                         key={index}
-                        className="bg-light-teal flex min-h-[300px] flex-col items-start gap-4 p-12 transition-shadow duration-300 hover:shadow-lg lg:gap-8"
+                        className="bg-light-teal flex min-h-[180px] flex-col items-start gap-3 p-6 transition-shadow duration-300 hover:shadow-lg md:min-h-[200px] md:p-8 lg:gap-4"
                     >
                         {/* Title */}
                         <Heading
                             level="h3"
                             weight="semibold"
-                            className="text-dark-teal text-[18px] leading-[24px] lg:text-[32px] lg:leading-[42px]"
+                            className="text-dark-teal text-base leading-snug md:text-lg md:leading-normal lg:text-xl lg:leading-relaxed"
                         >
                             {promise.title}
                         </Heading>
@@ -66,7 +66,7 @@ function PromiseSection() {
                         <Text
                             variant="body"
                             weight="light"
-                            className="font-poppins text-[14px] leading-[21px] text-gray-700 lg:text-[16px] lg:leading-[24px]"
+                            className="font-poppins text-sm leading-relaxed text-gray-700 md:text-[15px] md:leading-normal"
                         >
                             {promise.description}
                         </Text>
