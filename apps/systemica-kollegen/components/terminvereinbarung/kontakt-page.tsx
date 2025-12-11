@@ -168,19 +168,19 @@ export default function KontaktPage() {
     const renderContactText = (info: ContactInfo) => {
         if (info.title === "Email") {
             return (
-                <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                    Schreiben Sie uns jederzeit an <span className="font-semibold">kontakt@systemica-kollegen.de</span>
+                <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-primary-text">
+                    Schreiben Sie uns jederzeit an <span className="font-semibold text-primary">kontakt@systemica-kollegen.de</span>
                 </p>
             );
         } else if (info.title === "Telefon") {
             return (
-                <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                    Mo – Fr, 09:00 – 20:00 Uhr unter <span className="font-semibold">0123 XXX XXX</span>
+                <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-primary-text">
+                    Mo – Fr, 09:00 – 20:00 Uhr unter <span className="font-semibold text-primary">0123 XXX XXX</span>
                 </p>
             );
         } else {
             return (
-                <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">{info.combinedText}</p>
+                <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-primary-text">{info.combinedText}</p>
             );
         }
     };
@@ -545,7 +545,7 @@ export default function KontaktPage() {
                                                             <Text
                                                                 variant="medium"
                                                                 weight="bold"
-                                                                className="font-[family-name:var(--font-poppins)]"
+                                                                className="font-[family-name:var(--font-poppins)] text-primary-text"
                                                             >
                                                                 {info.title}
                                                             </Text>
@@ -557,7 +557,7 @@ export default function KontaktPage() {
                                                         </div>
                                                         <a
                                                             href={info.href}
-                                                            className="transition-colors hover:opacity-80"
+                                                            className="text-primary-text transition-colors hover:opacity-80"
                                                         >
                                                             {renderContactText(info)}
                                                         </a>
