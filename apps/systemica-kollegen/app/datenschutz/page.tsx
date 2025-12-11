@@ -28,18 +28,16 @@ const gridSectionsData = [
         paragraphs: [
             <>
                 <div className="mb-4 grid gap-2 md:mb-5">
-                    <div className="grid gap-1 [&_a]:text-secondary-text">
+                    <div className="grid gap-1">
                         <IconLink
                             href={`tel:${seoConfig.businessInfo.telephone.replace(/\s/g, '')}`}
                             icon={Phone}
                             text={seoConfig.businessInfo.telephone}
-                            color="text-secondary"
                         />
                         <IconLink
                             href={`mailto:${seoConfig.businessInfo.email}`}
                             icon={Mail}
                             text={seoConfig.businessInfo.email}
-                            color="text-secondary"
                         />
                     </div>
                     <span>
@@ -47,7 +45,6 @@ const gridSectionsData = [
                             href="/terminvereinbarung"
                             text="Kontaktformular"
                             inline={true}
-                            color="text-secondary"
                             target="_self"
                         />
                     </span>
@@ -321,14 +318,14 @@ const gridSectionsData = [
             <>
                 Der externe Auftragsverarbeiter ist die Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen,
                 E-Mail:{" "}
-                <Link href="mailto:info@hetzner.com" className="text-secondary break-words hover:opacity-70">
+                <Link href="mailto:info@hetzner.com" className="font-medium text-orange-accent break-words transition-colors hover:opacity-70">
                     info@hetzner.com
                 </Link>
                 , Website:{" "}
                 <Link
                     href={"https://www.hetzner.com"}
                     target="_blank"
-                    className="text-secondary break-words hover:opacity-70"
+                    className="font-medium text-orange-accent break-words transition-colors hover:opacity-70"
                 >
                     www.hetzner.com
                 </Link>{" "}
@@ -474,7 +471,6 @@ const gridSectionsData = [
     {
         type: "paragraph",
         title: "IP Anonymisierung",
-        size: "md:text-lg underline",
         paragraphs: [
             <>
                 Auf unseren Webangeboten verwenden wir die Funktion IP Anonymisierung. Dadurch wird Ihre IP-Adresse von
@@ -492,7 +488,6 @@ const gridSectionsData = [
     {
         type: "paragraph",
         title: "Browser Plugin",
-        size: "md:text-lg underline",
         paragraphs: [
             <>
                 Sie können die Speicherung der Cookies durch eine entsprechende Einstellung Ihrer Browser-Software
@@ -503,7 +498,7 @@ const gridSectionsData = [
                 dem folgenden Link verfügbare Browser-Plugin herunterladen und installieren:{" "}
                 <Link
                     href={"https://tools.google.com/dlpage/gaoptout?hl=de"}
-                    className="text-secondary break-words hover:opacity-70"
+                    className="font-medium text-orange-accent break-words transition-colors hover:opacity-70"
                 >
                     https://tools.google.com/dlpage/gaoptout?hl=de
                 </Link>
@@ -514,7 +509,6 @@ const gridSectionsData = [
     {
         type: "paragraph",
         title: "Demografische Merkmale bei Google Analytics",
-        size: "md:text-lg underline",
         paragraphs: [
             <>
                 Unsere Webangebote nutzen die "demografische Merkmale"-Funktion von Google Analytics. Dadurch können
@@ -687,7 +681,7 @@ const gridSectionsData = [
                 Verfügbare Behörden in Europa finden Sie hier:{" "}
                 <Link
                     href={"https://edpb.europa.eu/about-edpb/board/members_en"}
-                    className="text-secondary break-words hover:opacity-70"
+                    className="font-medium text-orange-accent break-words transition-colors hover:opacity-70"
                 >
                     https://edpb.europa.eu/about-edpb/board/members_en
                 </Link>
@@ -851,16 +845,17 @@ export default function DatenschutzerklaerungPage() {
                     <div className="space-y-8">
                     {gridSectionsData.map((section, index) => {
                         if (section.type === "paragraph") {
+                            const isGoogleAnalyticsSubsection =
+                                section.title === "IP Anonymisierung" ||
+                                section.title === "Browser Plugin" ||
+                                section.title === "Demografische Merkmale bei Google Analytics";
+
                             return (
                                 <section key={index} className="space-y-4">
                                     <Heading
-                                        level="h2"
+                                        level={isGoogleAnalyticsSubsection ? "h4" : "h2"}
                                         className={`mb-4 hyphens-auto break-words ${section.size || ""} ${
-                                            section.title === "IP Anonymisierung" ||
-                                            section.title === "Browser Plugin" ||
-                                            section.title === "Demografische Merkmale bei Google Analytics"
-                                                ? "underline"
-                                                : ""
+                                            isGoogleAnalyticsSubsection ? "underline" : ""
                                         }`}
                                     >
                                         {section.title}
@@ -869,7 +864,7 @@ export default function DatenschutzerklaerungPage() {
                                         {section.paragraphs.map((paragraph, pIndex) => (
                                             <Text
                                                 key={pIndex}
-                                                variant="body"
+                                                variant="legal"
                                                 className="hyphens-auto break-words leading-relaxed"
                                                 as="div"
                                             >
