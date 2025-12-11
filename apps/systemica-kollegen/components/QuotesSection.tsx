@@ -84,7 +84,7 @@ export function QuotesSection() {
                                 key={index}
                                 onClick={() => setCurrentIndex(index)}
                                 className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                                    index === currentIndex ? "bg-white" : "bg-orange-500"
+                                    index === currentIndex ? "bg-orange-500" : "bg-white"
                                 }`}
                                 aria-label={`Go to testimonial ${index + 1}`}
                             />
