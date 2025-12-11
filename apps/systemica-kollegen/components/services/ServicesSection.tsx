@@ -42,8 +42,8 @@ export function ServicesSection() {
     ];
 
     return (
-        <section className="w-full bg-white py-24 lg:py-28">
-            <div className="flex flex-col items-center space-y-24 lg:space-y-32">
+        <section className="w-full bg-white py-12 lg:py-16">
+            <div className="flex flex-col items-center space-y-16 lg:space-y-20">
                 {services.map((service, index) => (
                     <ServiceCard
                         key={index}
