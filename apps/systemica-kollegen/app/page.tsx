@@ -15,7 +15,7 @@ export default function Home() {
                 <PromiseSection />
                 <ServicesSection />
                 <TreatmentsSection />
-                {/* <QuotesSection /> */}
+                <QuotesSection />
                 <BackgroundBox />
             </main>
         </>
