@@ -29,7 +29,7 @@ function HeroSection() {
                             Ihre Privatpraxis für Psychologische Psychotherapie. Systemica & Kolleg:innen.
                         </Text>
                         <div className="flex flex-col gap-4 sm:flex-row">
-                            <Link href="/terminvereinbarung">
+                            <Link href="/kontakt#terminvereinbarung">
                                 <button className="md:text-button w-fit bg-[hsl(var(--primary))] px-3 py-1.5 font-[family-name:var(--font-poppins)] text-lg font-normal uppercase tracking-wide text-white transition-colors hover:bg-[hsl(var(--secondary))] md:px-4 md:py-2">
                                     Erstgespräch vereinbaren
                                 </button>

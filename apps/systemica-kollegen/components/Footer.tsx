@@ -66,7 +66,7 @@ export function Footer() {
                                 </Text>
                             </div>
                             <button
-                                onClick={() => router.push("/terminvereinbarung")}
+                                onClick={() => router.push("/kontakt#terminvereinbarung")}
                                 className="font-poppins bg-coral hover:bg-coral-dark w-full px-8 py-2 font-light leading-[24px] text-white transition-colors"
                             >
                                 <Text variant="body" weight="light" className="text-white">

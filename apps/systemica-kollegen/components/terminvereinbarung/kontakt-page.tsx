@@ -21,7 +21,7 @@ const contactInfo: ContactInfo[] = [
         icon: <MessagesSquare className="size-6" />,
         title: "Terminanfrage",
         combinedText: "Nutzen Sie unser Kontaktformular zum Ausfüllen.",
-        href: "/terminvereinbarung",
+        href: "/kontakt",
     },
     {
         icon: <Mail className="size-6" />,

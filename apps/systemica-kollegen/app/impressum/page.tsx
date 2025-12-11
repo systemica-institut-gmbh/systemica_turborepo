@@ -216,7 +216,7 @@ export default function ImpressumPage() {
                                     </div>
                                     <div className="mt-2">
                                         <NavLink
-                                            href="/terminvereinbarung"
+                                            href="/kontakt#terminvereinbarung"
                                             text="Kontaktformular"
                                             inline={true}
                                             target="_self"

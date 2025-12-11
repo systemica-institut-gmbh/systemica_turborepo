@@ -42,7 +42,7 @@ const gridSectionsData = [
                     </div>
                     <span>
                         <NavLink
-                            href="/terminvereinbarung"
+                            href="/kontakt#terminvereinbarung"
                             text="Kontaktformular"
                             inline={true}
                             target="_self"
