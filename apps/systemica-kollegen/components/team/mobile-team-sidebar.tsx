@@ -38,10 +38,10 @@ function MobileTeamSidebar({
                     key={member.id}
                     onClick={() => onMemberClick(member.id)}
                     className={cn(
-                        "block w-full rounded-lg border p-3 text-left transition-all duration-200 hover:shadow-md",
+                        "block w-full rounded-lg border p-3 text-left",
                         currentMemberId === member.id
                             ? "bg-primary/5 border-primary shadow-sm"
-                            : "bg-background border-border hover:border-primary/50"
+                            : "bg-background border-border"
                     )}
                 >
                     <div className="flex items-center gap-3">

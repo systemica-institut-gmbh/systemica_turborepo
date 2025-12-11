@@ -138,7 +138,7 @@ export default function TeamPage() {
                                         <Link
                                             key={member.id}
                                             href={`/team/${member.id}`}
-                                            className="bg-light-teal block min-h-[200px] p-6 transition-shadow duration-300 hover:shadow-lg md:min-h-[240px] md:p-8"
+                                            className="bg-light-teal block min-h-[200px] p-6 md:min-h-[240px] md:p-8"
                                         >
                                             <Heading
                                                 level="h3"

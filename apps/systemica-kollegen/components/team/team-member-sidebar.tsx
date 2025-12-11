@@ -38,10 +38,10 @@ export function TeamMemberSidebar({ members, currentMemberId }: TeamMemberSideba
                         key={member.id}
                         href={`/team/${member.id}`}
                         className={cn(
-                            "block rounded-lg border p-2 transition-all duration-200 hover:shadow-md",
+                            "block rounded-lg border p-2",
                             currentMemberId === member.id
                                 ? "bg-primary/5 border-primary shadow-sm"
-                                : "bg-background border-border hover:border-primary/50"
+                                : "bg-background border-border"
                         )}
                     >
                         <div className={"flex items-center gap-3"}>
