@@ -168,19 +168,22 @@ export default function KontaktPage() {
     const renderContactText = (info: ContactInfo) => {
         if (info.title === "Email") {
             return (
-                <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-primary-text">
-                    Schreiben Sie uns jederzeit an <span className="font-semibold text-primary">kontakt@systemica-kollegen.de</span>
+                <p className="text-primary-text font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                    Schreiben Sie uns jederzeit an{" "}
+                    <span className="text-orange-accent">kontakt@systemica-kollegen.de</span>
                 </p>
             );
         } else if (info.title === "Telefon") {
             return (
-                <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-primary-text">
-                    Mo – Fr, 09:00 – 20:00 Uhr unter <span className="font-semibold text-primary">0123 XXX XXX</span>
+                <p className="text-primary-text font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                    Mo – Fr, 09:00 – 20:00 Uhr unter <span className="text-orange-accent">0123 XXX XXX</span>
                 </p>
             );
         } else {
             return (
-                <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-primary-text">{info.combinedText}</p>
+                <p className="text-primary-text font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                    {info.combinedText}
+                </p>
             );
         }
     };
@@ -545,7 +548,7 @@ export default function KontaktPage() {
                                                             <Text
                                                                 variant="medium"
                                                                 weight="bold"
-                                                                className="font-[family-name:var(--font-poppins)] text-primary-text"
+                                                                className="text-primary-text font-[family-name:var(--font-poppins)]"
                                                             >
                                                                 {info.title}
                                                             </Text>
