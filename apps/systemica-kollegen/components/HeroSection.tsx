@@ -30,7 +30,7 @@ function HeroSection() {
                         </Text>
                         <div className="flex flex-col gap-4 sm:flex-row">
                             <Link href="/terminvereinbarung">
-                                <button className="md:text-button w-fit bg-[hsl(var(--primary))] px-4 py-2 font-[family-name:var(--font-poppins)] text-sm text-white transition-colors hover:bg-[hsl(var(--secondary))] md:px-6 md:py-3">
+                                <button className="md:text-button w-fit bg-[hsl(var(--primary))] px-3 py-1.5 font-[family-name:var(--font-poppins)] text-lg font-normal uppercase tracking-wide text-white transition-colors hover:bg-[hsl(var(--secondary))] md:px-4 md:py-2">
                                     Erstgespräch vereinbaren
                                 </button>
                             </Link>
