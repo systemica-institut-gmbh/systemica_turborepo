@@ -99,20 +99,10 @@ export default function TeamPage() {
                     </div>
                 </div>
 
-                {/* Address Section */}
+                {/* Contact Information Section */}
                 <div className="-mx-[calc((100vw-100%)/2)] bg-white px-[calc((100vw-100%)/2)] py-16 md:py-20">
                     <div className="lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
                         <div className="lg:mx-0">
-                            {/* Address Heading */}
-                            <div className="pb-12 text-center md:pb-16">
-                                <Heading
-                                    level="h2"
-                                    className="text-primary-text font-[family-name:var(--font-playfair)] text-[42px] leading-[52px]"
-                                >
-                                    Address
-                                </Heading>
-                            </div>
-
                             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                                 {/* Ulm Location */}
                                 <div className="bg-light-teal block p-6 md:p-8">
@@ -124,6 +114,12 @@ export default function TeamPage() {
                                     </Heading>
                                     <Text variant="body" className="font-[family-name:var(--font-poppins)]">
                                         Systemica & Kolleg:innen, Münsterplatz 40, 89073 Ulm
+                                    </Text>
+                                    <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
+                                        Telefon: <a href="tel:XXXXX" className="text-coral hover:text-coral-dark transition-colors">XXXXX</a>
+                                    </Text>
+                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
+                                        E-Mail: <a href="mailto:kontakt.ul@systemica-kollegen.de" className="text-coral hover:text-coral-dark transition-colors">kontakt.ul@systemica-kollegen.de</a>
                                     </Text>
                                 </div>
 
@@ -138,6 +134,12 @@ export default function TeamPage() {
                                     <Text variant="body" className="font-[family-name:var(--font-poppins)]">
                                         Systemica & Kolleg:innen, Ettlinger Straße 59, 76137 Karlsruhe
                                     </Text>
+                                    <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
+                                        Telefon: <a href="tel:XXXXX" className="text-coral hover:text-coral-dark transition-colors">XXXXX</a>
+                                    </Text>
+                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
+                                        E-Mail: <a href="mailto:kontakt.ka@systemica-kollegen.de" className="text-coral hover:text-coral-dark transition-colors">kontakt.ka@systemica-kollegen.de</a>
+                                    </Text>
                                 </div>
 
                                 {/* Stuttgart Location */}
@@ -151,6 +153,12 @@ export default function TeamPage() {
                                     <Text variant="body" className="font-[family-name:var(--font-poppins)]">
                                         Systemica & Kolleg:innen, Martin-Luther-Straße 22, 70372 Stuttgart
                                     </Text>
+                                    <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
+                                        Telefon: <a href="tel:XXXXX" className="text-coral hover:text-coral-dark transition-colors">XXXXX</a>
+                                    </Text>
+                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
+                                        E-Mail: <a href="mailto:kontakt.s@systemica-kollegen.de" className="text-coral hover:text-coral-dark transition-colors">kontakt.s@systemica-kollegen.de</a>
+                                    </Text>
                                 </div>
                             </div>
 
@@ -162,57 +170,6 @@ export default function TeamPage() {
                                 >
                                     Sprechzeiten: Montag – Freitag von 09 – 20 Uhr
                                 </Text>
-                            </div>
-
-                            {/* Contact Information Grid */}
-                            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                                {/* Ulm Contact */}
-                                <div className="bg-light-teal block p-6 md:p-8">
-                                    <Heading
-                                        level="h3"
-                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px]"
-                                    >
-                                        Für den Standort Ulm:
-                                    </Heading>
-                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
-                                        Tel XXXXX
-                                    </Text>
-                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                        Mail kontakt.ul@systemica-kollegen.de
-                                    </Text>
-                                </div>
-
-                                {/* Karlsruhe Contact */}
-                                <div className="bg-light-teal block p-6 md:p-8">
-                                    <Heading
-                                        level="h3"
-                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px]"
-                                    >
-                                        Für den Standort Karlsruhe:
-                                    </Heading>
-                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
-                                        Tel XXXXX
-                                    </Text>
-                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                        Mail kontakt.ka@systemica-kollegen.de
-                                    </Text>
-                                </div>
-
-                                {/* Stuttgart Contact */}
-                                <div className="bg-light-teal block p-6 md:p-8">
-                                    <Heading
-                                        level="h3"
-                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px]"
-                                    >
-                                        Für den Standort Stuttgart:
-                                    </Heading>
-                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
-                                        Tel XXXXX
-                                    </Text>
-                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                        Mail kontakt.s@systemica-kollegen.de
-                                    </Text>
-                                </div>
                             </div>
                         </div>
                     </div>
