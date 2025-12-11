@@ -48,7 +48,9 @@ interface HeaderProps {
 
 const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     const [isSheetOpen, setIsSheetOpen] = React.useState(false);
+    const [isVisible, setIsVisible] = React.useState(true);
     const pathname = usePathname();
+    const lastScrollY = React.useRef(0);
 
     const closeSheet = () => {
         setIsSheetOpen(false);
@@ -57,8 +59,33 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     // Get first team member ID for desktop navigation
     const firstTeamMemberId = teamMembers?.[0]?.id;
 
+    React.useEffect(() => {
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY < 10) {
+                // Always show header at the top
+                setIsVisible(true);
+            } else if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+                // Scrolling down - hide header
+                setIsVisible(false);
+            } else if (currentScrollY < lastScrollY.current) {
+                // Scrolling up - show header
+                setIsVisible(true);
+            }
+
+            lastScrollY.current = currentScrollY;
+        };
+
+        window.addEventListener("scroll", handleScroll, { passive: true });
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+    }, []);
+
     return (
-        <header className="relative z-50">
+        <header className={cn("fixed top-0 left-0 right-0 z-50 transition-transform duration-300", !isVisible && "-translate-y-full")}>
             {/* Desktop Menu */}
             <nav className={cn("bg-light-teal text-dark-teal hidden w-full lg:flex")}>
                 <div className={"container"}>
