@@ -2,7 +2,7 @@ import React from "react";
 import { ServicesHero } from "@/components/services-page/ServicesHero";
 import { QuoteSection } from "@/components/services-page/QuoteSection";
 import { CostSection } from "@/components/services-page/CostSection";
-import { TreatmentsSection } from "@/components/TreatmentsSection";
+import { LeistungenTreatmentsSection } from "@/components/services-page/LeistungenTreatmentsSection";
 
 export default function ServicesPage() {
     return (
@@ -10,7 +10,7 @@ export default function ServicesPage() {
             <ServicesHero />
             <QuoteSection />
             <CostSection />
-            <TreatmentsSection />
+            <LeistungenTreatmentsSection />
         </main>
     );
 }
