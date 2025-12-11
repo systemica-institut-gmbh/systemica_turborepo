@@ -49,7 +49,7 @@ export function QuotesSection() {
                         {/* Left Arrow */}
                         <button
                             onClick={goToPrevious}
-                            className="text-orange-500 hover:text-orange-400 transition-colors flex-shrink-0"
+                            className="text-orange-500 hover:text-orange-400 transition-colors flex-shrink-0 bg-transparent border-0 p-0"
                             aria-label="Previous testimonial"
                         >
                             <ChevronLeft size={24} />
@@ -70,7 +70,7 @@ export function QuotesSection() {
                         {/* Right Arrow */}
                         <button
                             onClick={goToNext}
-                            className="text-orange-500 hover:text-orange-400 transition-colors flex-shrink-0"
+                            className="text-orange-500 hover:text-orange-400 transition-colors flex-shrink-0 bg-transparent border-0 p-0"
                             aria-label="Next testimonial"
                         >
                             <ChevronRight size={24} />
