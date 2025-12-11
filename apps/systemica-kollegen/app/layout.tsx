@@ -68,9 +68,7 @@ export default function RootLayout({
                 suppressHydrationWarning
             >
                 <Header menu={navigationLinks} logo={<Logo />} logo2={<Logo2 />} logo3={<Logo3 />} />
-                <div className={"container pb-32"}>
-                    {children}
-                </div>
+                <div className={"container pb-32 pt-[64px] lg:pt-[76px]"}>{children}</div>
                 <div className={"mt-32 md:mt-40"}>
                     <Footer />
                 </div>
