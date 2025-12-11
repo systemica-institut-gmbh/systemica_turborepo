@@ -2,7 +2,6 @@ import React from "react";
 import { Metadata } from "next";
 import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-import { BackgroundBox } from "@/components/BackgroundBox";
 import { Heading, Text } from "@/components/ui/typography";
 
 const title = "Ambulance & Team - Systemica Kollegen";
@@ -218,9 +217,6 @@ export default function TeamPage() {
                         </div>
                     </div>
                 </div>
-
-                {/* Background Box Section */}
-                <BackgroundBox />
             </div>
         </>
     );

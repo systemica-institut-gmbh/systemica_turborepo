@@ -3,7 +3,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-import { BackgroundBox } from "@/components/BackgroundBox";
 import { teamMembers } from "@/config/team-members";
 import { Heading, Text } from "@/components/ui/typography";
 
@@ -197,9 +196,6 @@ export default function TeamPage() {
                         </div>
                     </div>
                 </div>
-
-                {/* Background Box Section */}
-                <BackgroundBox />
             </div>
         </>
     );

@@ -3,7 +3,6 @@ import { ServicesHero } from "@/components/services-page/ServicesHero";
 import { ServicesGrid } from "@/components/services-page/ServicesGrid";
 import { CostSection } from "@/components/services-page/CostSection";
 import { TreatmentsSection } from "@/components/TreatmentsSection";
-import { BackgroundBox } from "@/components/BackgroundBox";
 
 export default function ServicesPage() {
     return (
@@ -12,7 +11,6 @@ export default function ServicesPage() {
             <ServicesGrid />
             <CostSection />
             <TreatmentsSection />
-            <BackgroundBox />
         </main>
     );
 }
