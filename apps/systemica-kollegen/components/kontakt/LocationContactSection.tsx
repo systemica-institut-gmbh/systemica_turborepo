@@ -4,20 +4,25 @@ import { Heading, Text } from "@/components/ui/typography";
 export default function LocationContactSection() {
     return (
         <>
-            <div className="pb-16 pt-12 text-center md:pb-20 md:pt-16">
+            <section
+                className="relative px-6 pb-8 pt-12 md:pt-16 lg:px-[calc(50vw-50%+6rem)] lg:pb-12"
+                style={{
+                    background: "linear-gradient(to bottom, hsl(180 38% 92%), white)",
+                    marginLeft: "calc(-50vw + 50%)",
+                    marginRight: "calc(-50vw + 50%)",
+                    width: "100vw",
+                    boxShadow: "inset 0 8px 12px -8px rgba(0, 0, 0, 0.15)",
+                }}
+            >
                 <Heading
                     level="h1"
-                    className="text-primary-text font-[family-name:var(--font-playfair)] text-[54px] leading-[65px]"
+                    className="text-primary-text font-[family-name:var(--font-playfair)] text-[54px] leading-[65px] mb-12 text-center lg:mb-16"
                 >
                     Kontakt
                 </Heading>
-            </div>
 
-            {/* Content Container */}
-            <div className="space-y-8 pb-20 lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                <div className="space-y-8 lg:mx-0">
-                    {/* First Section - Standorte Info */}
-                    <div className="bg-light-teal p-8 md:p-12 lg:p-16">
+                {/* First Section - Standorte Info */}
+                <div className="bg-white p-8 md:p-12 lg:p-16 mb-8">
                         <Text variant="subtitle" className="mb-6">
                             Standorte
                         </Text>
@@ -47,16 +52,11 @@ export default function LocationContactSection() {
                             Selbstverständlich bieten wir auf Wunsch auch die Möglichkeit zu Videosprechstunden an.
                         </Text>
                     </div>
-                </div>
-            </div>
 
-            {/* Contact Information Section */}
-            <div className="-mx-[calc((100vw-100%)/2)] bg-white px-[calc((100vw-100%)/2)] py-16 md:py-20">
-                <div className="lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                    <div className="lg:mx-0">
-                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {/* Contact Information Section */}
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {/* Ulm Location */}
-                            <div className="bg-light-teal block p-6 md:p-8">
+                            <div className="bg-white block p-6 md:p-8">
                                 <Heading
                                     level="h3"
                                     className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
@@ -87,7 +87,7 @@ export default function LocationContactSection() {
                             </div>
 
                             {/* Karlsruhe Location */}
-                            <div className="bg-light-teal block p-6 md:p-8">
+                            <div className="bg-white block p-6 md:p-8">
                                 <Heading
                                     level="h3"
                                     className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
@@ -118,7 +118,7 @@ export default function LocationContactSection() {
                             </div>
 
                             {/* Stuttgart Location */}
-                            <div className="bg-light-teal block p-6 md:p-8">
+                            <div className="bg-white block p-6 md:p-8">
                                 <Heading
                                     level="h3"
                                     className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
@@ -147,20 +147,18 @@ export default function LocationContactSection() {
                                     </a>
                                 </Text>
                             </div>
-                        </div>
 
-                        {/* Office Hours Box */}
-                        <div className="bg-light-teal mt-6 p-6 text-center md:p-8">
-                            <Text
-                                variant="body"
-                                className="font-[family-name:var(--font-poppins)] text-[18px] leading-[28px]"
-                            >
-                                Sprechzeiten: Montag – Freitag von 09 – 20 Uhr
-                            </Text>
-                        </div>
+                    {/* Office Hours Box */}
+                    <div className="bg-white p-6 text-center md:p-8 lg:col-span-3">
+                        <Text
+                            variant="body"
+                            className="font-[family-name:var(--font-poppins)] text-[18px] leading-[28px]"
+                        >
+                            Sprechzeiten: Montag – Freitag von 09 – 20 Uhr
+                        </Text>
                     </div>
                 </div>
-            </div>
+            </section>
         </>
     );
 }
