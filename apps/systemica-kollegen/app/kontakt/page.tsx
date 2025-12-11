@@ -2,7 +2,8 @@ import React from "react";
 import { Metadata } from "next";
 import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
-import { Heading, Text } from "@/components/ui/typography";
+import LocationContactSection from "@/components/kontakt/LocationContactSection";
+import KontaktPage from "@/components/terminvereinbarung/kontakt-page";
 
 const title = "Ambulance & Team - Systemica Kollegen";
 const description =
@@ -52,163 +53,12 @@ export default function TeamPage() {
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
             <div className="-mx-[calc((100vw-100%)/2)] min-h-screen bg-white px-[calc((100vw-100%)/2)]">
-                {/* Main Title */}
-                <div className="pb-16 pt-12 text-center md:pb-20 md:pt-16">
-                    <Heading
-                        level="h1"
-                        className="text-primary-text font-[family-name:var(--font-playfair)] text-[54px] leading-[65px]"
-                    >
-                        Kontakt
-                    </Heading>
-                </div>
+                {/* Location and Contact Information Section */}
+                <LocationContactSection />
 
-                {/* Content Container */}
-                <div className="space-y-8 pb-20 lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                    <div className="space-y-8 lg:mx-0">
-                        {/* First Section - Who is this, anyway? */}
-                        <div className="bg-light-teal p-8 md:p-12 lg:p-16">
-                            <Text variant="subtitle" className="mb-6">
-                                Standorte
-                            </Text>
-
-                            <div className="space-y-4">
-                                <Heading
-                                    level="h2"
-                                    className="text-primary-text font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
-                                >
-                                    Loren ipsum dolor sit amet
-                                </Heading>
-                            </div>
-
-                            <Text variant="body" className="mt-8">
-                                Unsere Standorte sind zentral und sowohl sehr gut mit öffentlichen Verkehrsmitteln als
-                                auch mit PKW erreichbar. Bei Anreise mit Ihrem eigenen Fahrzeug empfehlen wir Ihnen die
-                                umliegenden Parkhäuser. Unsere Praxen sind modern ausgestattet und ruhig gelegen, um auf
-                                Heilung und Regeneration zu fokussieren.
-                            </Text>
-                            <Text variant="body" className="mt-4">
-                                Für die erste Kontaktaufnahme können Sie unser Kontaktformular benutzen oder uns
-                                telefonisch kontaktieren. Alternativ können Sie uns auch eine E-Mail mit Ihrer
-                                Kontaktanfrage schreiben. Die Terminvergabe erfolgt standortübergreifend – so erhalten
-                                Sie zeitnah den passenden Termin an Ihrem Wunschstandort.
-                            </Text>
-                            <Text variant="body" className="mt-4">
-                                Selbstverständlich bieten wir auf Wunsch auch die Möglichkeit zu Videosprechstunden an.
-                            </Text>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Contact Information Section */}
-                <div className="-mx-[calc((100vw-100%)/2)] bg-white px-[calc((100vw-100%)/2)] py-16 md:py-20">
-                    <div className="lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
-                        <div className="lg:mx-0">
-                            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                                {/* Ulm Location */}
-                                <div className="bg-light-teal block p-6 md:p-8">
-                                    <Heading
-                                        level="h3"
-                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
-                                    >
-                                        Systemica & Kolleg:innen in Ulm
-                                    </Heading>
-                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
-                                        Systemica & Kolleg:innen, Münsterplatz 40, 89073 Ulm
-                                    </Text>
-                                    <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
-                                        Telefon:{" "}
-                                        <a
-                                            href="tel:XXXXX"
-                                            className="text-coral hover:text-coral-dark transition-colors"
-                                        >
-                                            XXXXX
-                                        </a>
-                                    </Text>
-                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                        E-Mail:{" "}
-                                        <a
-                                            href="mailto:kontakt.ul@systemica-kollegen.de"
-                                            className="text-coral hover:text-coral-dark transition-colors"
-                                        >
-                                            kontakt.ul@systemica-kollegen.de
-                                        </a>
-                                    </Text>
-                                </div>
-
-                                {/* Karlsruhe Location */}
-                                <div className="bg-light-teal block p-6 md:p-8">
-                                    <Heading
-                                        level="h3"
-                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
-                                    >
-                                        Systemica & Kolleg:innen in Karlsruhe
-                                    </Heading>
-                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
-                                        Systemica & Kolleg:innen, Ettlinger Straße 59, 76137 Karlsruhe
-                                    </Text>
-                                    <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
-                                        Telefon:{" "}
-                                        <a
-                                            href="tel:XXXXX"
-                                            className="text-coral hover:text-coral-dark transition-colors"
-                                        >
-                                            XXXXX
-                                        </a>
-                                    </Text>
-                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                        E-Mail:{" "}
-                                        <a
-                                            href="mailto:kontakt.ka@systemica-kollegen.de"
-                                            className="text-coral hover:text-coral-dark transition-colors"
-                                        >
-                                            kontakt.ka@systemica-kollegen.de
-                                        </a>
-                                    </Text>
-                                </div>
-
-                                {/* Stuttgart Location */}
-                                <div className="bg-light-teal block p-6 md:p-8">
-                                    <Heading
-                                        level="h3"
-                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
-                                    >
-                                        Systemica & Kolleg:innen in Stuttgart
-                                    </Heading>
-                                    <Text variant="body" className="font-[family-name:var(--font-poppins)]">
-                                        Systemica & Kolleg:innen, Martin-Luther-Straße 22, 70372 Stuttgart
-                                    </Text>
-                                    <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
-                                        Telefon:{" "}
-                                        <a
-                                            href="tel:XXXXX"
-                                            className="text-coral hover:text-coral-dark transition-colors"
-                                        >
-                                            XXXXX
-                                        </a>
-                                    </Text>
-                                    <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                        E-Mail:{" "}
-                                        <a
-                                            href="mailto:kontakt.s@systemica-kollegen.de"
-                                            className="text-coral hover:text-coral-dark transition-colors"
-                                        >
-                                            kontakt.s@systemica-kollegen.de
-                                        </a>
-                                    </Text>
-                                </div>
-                            </div>
-
-                            {/* Office Hours Box */}
-                            <div className="bg-light-teal mt-6 p-6 text-center md:p-8">
-                                <Text
-                                    variant="body"
-                                    className="font-[family-name:var(--font-poppins)] text-[18px] leading-[28px]"
-                                >
-                                    Sprechzeiten: Montag – Freitag von 09 – 20 Uhr
-                                </Text>
-                            </div>
-                        </div>
-                    </div>
+                {/* Terminvereinbarung Section */}
+                <div id="terminvereinbarung">
+                    <KontaktPage />
                 </div>
             </div>
         </>
