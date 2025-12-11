@@ -7,7 +7,7 @@ const IconLink = ({
     text,
     href,
     icon: Icon,
-    color = "text-secondary-text",
+    color = "text-orange-accent",
     className,
 }: {
     text: string;
@@ -17,9 +17,9 @@ const IconLink = ({
     className?: string;
 }) => {
     return (
-        <Link href={href} className={cn("flex items-center gap-2 transition-colors hover:opacity-75", className)}>
-            <Icon className="text-secondary h-4 w-4 flex-shrink-0" />
-            <Text variant="body" className={cn("text-secondary leading-normal", color)}>
+        <Link href={href} className={cn("flex items-center gap-2 transition-colors hover:opacity-70", className)}>
+            <Icon className="text-orange-accent h-4 w-4 flex-shrink-0" />
+            <Text variant="legal" weight="medium" className={cn(color, "leading-normal")}>
                 {text}
             </Text>
         </Link>

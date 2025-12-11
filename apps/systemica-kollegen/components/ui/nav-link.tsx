@@ -7,7 +7,7 @@ const NavLink = ({
     text = "Navigation",
     href,
     inline = false,
-    color = "text-[#005859]",
+    color = "text-orange-accent",
     target = "_blank",
     className,
 }: {
@@ -24,7 +24,7 @@ const NavLink = ({
             target={target}
             className={cn("inline-flex items-center gap-2 font-medium transition-colors hover:opacity-70", className)}
         >
-            <Text variant="body" weight="medium" className={cn("inline items-center", color)}>
+            <Text variant="legal" weight="medium" className={cn("inline items-center", color)}>
                 {text}
                 {inline && <ExternalLink className="ml-1 inline h-3 w-3 flex-shrink-0" />}
             </Text>

@@ -46,6 +46,7 @@ const textVariants = cva("", {
             primary: "text-[16px] leading-[24px] text-primary",
             herodescription:
                 "text-[18px] leading-[23px] md:text-[26px] md:leading-[34px] text-primary-text font-light",
+            legal: "font-poppins text-[14px] leading-[21px] text-primary-text lg:text-[16px] lg:leading-[24px] font-normal",
         },
         weight: {
             light: "font-light",

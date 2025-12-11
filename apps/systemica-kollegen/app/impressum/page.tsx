@@ -189,9 +189,9 @@ export default function ImpressumPage() {
                                 Sitz der Gesellschaft
                             </Heading>
                             <div className="flex flex-col gap-1">
-                                <Text variant="body">Systemica Institut GmbH</Text>
-                                <Text variant="body">Einsteinstraße 35</Text>
-                                <Text variant="body">89077 Ulm</Text>
+                                <Text variant="legal">Systemica Institut GmbH</Text>
+                                <Text variant="legal">Einsteinstraße 35</Text>
+                                <Text variant="legal">89077 Ulm</Text>
                             </div>
                         </section>
 
@@ -207,13 +207,11 @@ export default function ImpressumPage() {
                                             href={`tel:${seoConfig.businessInfo.telephone.replace(/\s/g, "")}`}
                                             icon={Phone}
                                             text={seoConfig.businessInfo.telephone}
-                                            color="text-secondary"
                                         />
                                         <IconLink
                                             href={`mailto:${seoConfig.businessInfo.email}`}
                                             icon={Mail}
                                             text={seoConfig.businessInfo.email}
-                                            color="text-secondary"
                                         />
                                     </div>
                                     <div className="mt-2">
@@ -221,18 +219,17 @@ export default function ImpressumPage() {
                                             href="/terminvereinbarung"
                                             text="Kontaktformular"
                                             inline={true}
-                                            color="text-secondary"
                                             target="_self"
                                         />
                                     </div>
                                 </div>
 
-                                <Text variant="body">
+                                <Text variant="legal">
                                     Systemica Kollegen, eine Marke der Systemica Institut GmbH, steht als Privatambulanz
                                     für Psychotherapie, Beratung und Coaching zur Verfügung.
                                 </Text>
 
-                                <Text variant="body">
+                                <Text variant="legal">
                                     Handelsregister Ulm, HRB: 739461
                                     <br />
                                     Umsatzsteuer-Identifikationsnummer: DE328932264
@@ -247,7 +244,7 @@ export default function ImpressumPage() {
                             <Heading level="h2" className="mb-4">
                                 Berufsbezeichnung
                             </Heading>
-                            <Text variant="body">
+                            <Text variant="legal">
                                 In unseren Institutsambulanzen arbeiten approbierte Psychologische Psychotherapeut:innen
                                 oder Fachpsychotherapeut:innen. Titel anerkannt oder verliehen in der Bundesrepublik
                                 Deutschland.
@@ -260,9 +257,9 @@ export default function ImpressumPage() {
                                 Bankverbindung
                             </Heading>
                             <div className="flex flex-col gap-1">
-                                <Text variant="body">Systemica Institut GmbH</Text>
-                                <Text variant="body">IBAN DE36 1001 0123 6698 6915 65</Text>
-                                <Text variant="body">BIC/SWIFT QNTODEB2XXX</Text>
+                                <Text variant="legal">Systemica Institut GmbH</Text>
+                                <Text variant="legal">IBAN DE36 1001 0123 6698 6915 65</Text>
+                                <Text variant="legal">BIC/SWIFT QNTODEB2XXX</Text>
                             </div>
                         </section>
 
@@ -272,15 +269,15 @@ export default function ImpressumPage() {
                                 Berufskammer
                             </Heading>
                             <div className="space-y-4">
-                                <Text variant="body">
+                                <Text variant="legal">
                                     Landeskammer für Psychologische Psychotherapeuten und Kinder- und
                                     Jugendlichenpsychotherapeuten (Landespsychotherapeutenkammer) Baden-Württemberg
                                 </Text>
 
                                 <div className="flex flex-col gap-1">
-                                    <Text variant="body">Körperschaft des öffentlichen Rechts</Text>
-                                    <Text variant="body">Jägerstr. 40</Text>
-                                    <Text variant="body">70174 Stuttgart</Text>
+                                    <Text variant="legal">Körperschaft des öffentlichen Rechts</Text>
+                                    <Text variant="legal">Jägerstr. 40</Text>
+                                    <Text variant="legal">70174 Stuttgart</Text>
                                 </div>
 
                                 <div className="grid gap-1">
@@ -288,13 +285,11 @@ export default function ImpressumPage() {
                                         href="tel:+497116744700"
                                         icon={Phone}
                                         text="0711 67 44 70 0"
-                                        color="text-secondary-text"
                                     />
                                     <IconLink
                                         href="mailto:info@lpk-bw.de"
                                         icon={Mail}
                                         text="info@lpk-bw.de"
-                                        color="text-secondary-text"
                                     />
                                 </div>
                             </div>
@@ -310,21 +305,18 @@ export default function ImpressumPage() {
                                     href="https://www.lpk-bw.de/sites/default/files/kammer/satzungen/berufsordnung-lpk-bw.pdf"
                                     text="Berufsordnung der Landespsychotherapeutenkammer Baden-Württemberg"
                                     inline={true}
-                                    color="text-secondary"
                                 />
 
                                 <NavLink
                                     href="https://www.landesrecht-bw.de/jportal/?quelle=jlink&query=HeilBKG+BW+%C2%A7+32&psml=bsbawueprod.psml&max=true"
                                     text="Heilberufe-Kammergesetz Baden-Württemberg"
                                     inline={true}
-                                    color="text-secondary"
                                 />
 
                                 <NavLink
                                     href="https://www.gesetze-im-internet.de/psychthg_2020/BJNR160410019.html"
                                     text="Psychotherapeutengesetz (PsychThG)"
                                     inline={true}
-                                    color="text-secondary"
                                 />
                             </div>
                         </section>
@@ -335,17 +327,18 @@ export default function ImpressumPage() {
                                 Streitschlichtung
                             </Heading>
                             <div className="space-y-4">
-                                <Text variant="body">
+                                <Text variant="legal">
                                     Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit:{" "}
                                     <Link
                                         href="https://ec.europa.eu/consumers/odr"
-                                        className="text-secondary hover:opacity-70"
+                                        className="font-medium text-orange-accent transition-colors hover:opacity-70"
+                                        target="_blank"
                                     >
                                         https://ec.europa.eu/consumers/odr
                                     </Link>
                                 </Text>
 
-                                <Text variant="body">
+                                <Text variant="legal">
                                     Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
                                     Verbraucherschlichtungsstelle teilzunehmen.
                                 </Text>
@@ -357,7 +350,7 @@ export default function ImpressumPage() {
                             <Heading level="h2" className="mb-4">
                                 Haftung für Inhalte
                             </Heading>
-                            <Text variant="body">
+                            <Text variant="legal">
                                 Als Diensteanbieter sind wir gemäss § 7 Abs. 1 TMG für eigene Inhalte auf dieser Website
                                 nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als
                                 Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte Informationen
@@ -375,7 +368,7 @@ export default function ImpressumPage() {
                             <Heading level="h2" className="mb-4">
                                 Haftung für Links
                             </Heading>
-                            <Text variant="body">
+                            <Text variant="legal">
                                 Unser Angebot enthält Links zu externen Websiten Dritter, auf deren jeweilige Inhalte
                                 wir keinen Einfluss haben. Entsprechend übernehmen wir für jegliche Inhalte, die über
                                 einen Link zu einer anderen Website geöffnet werden, keinerlei Haftung oder Gewähr.
@@ -394,7 +387,7 @@ export default function ImpressumPage() {
                             <Heading level="h2" className="mb-4">
                                 Urheberrecht
                             </Heading>
-                            <Text variant="body">
+                            <Text variant="legal">
                                 Alle Inhalte und Werke dieser Website unterliegen dem deutschen Urheberrecht. Die
                                 Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der
                                 Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung. Soweit die Inhalte auf
