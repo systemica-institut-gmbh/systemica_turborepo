@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { Heading, Text } from "../ui/typography";
 
 interface ServiceGridCardProps {
@@ -33,9 +34,11 @@ function ServiceGridCard({
                 {description}
             </Text>
             {showAppointmentText && (
-                <Text variant="accent" className="mt-4">
-                    Erstgespräch vereinbaren
-                </Text>
+                <Link href="/kontakt#terminvereinbarung" className="inline-block mt-4">
+                    <Text variant="accent">
+                        Erstgespräch vereinbaren
+                    </Text>
+                </Link>
             )}
         </div>
     );
