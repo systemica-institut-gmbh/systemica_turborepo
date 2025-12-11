@@ -61,7 +61,7 @@ export default function LocationContactSection() {
                                     level="h3"
                                     className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
                                 >
-                                    Systemica & Kolleg:innen in Ulm
+                                    Ulm
                                 </Heading>
                                 <Text variant="body" className="font-[family-name:var(--font-poppins)]">
                                     Systemica & Kolleg:innen, Münsterplatz 40, 89073 Ulm
@@ -92,7 +92,7 @@ export default function LocationContactSection() {
                                     level="h3"
                                     className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
                                 >
-                                    Systemica & Kolleg:innen in Karlsruhe
+                                    Karlsruhe
                                 </Heading>
                                 <Text variant="body" className="font-[family-name:var(--font-poppins)]">
                                     Systemica & Kolleg:innen, Ettlinger Straße 59, 76137 Karlsruhe
@@ -123,7 +123,7 @@ export default function LocationContactSection() {
                                     level="h3"
                                     className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
                                 >
-                                    Systemica & Kolleg:innen in Stuttgart
+                                    Stuttgart
                                 </Heading>
                                 <Text variant="body" className="font-[family-name:var(--font-poppins)]">
                                     Systemica & Kolleg:innen, Martin-Luther-Straße 22, 70372 Stuttgart
