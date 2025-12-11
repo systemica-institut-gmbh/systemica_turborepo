@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Metadata } from "next";
 import { createSEO, JsonLd } from "@repo/seo/nextjs";
 import { seoConfig } from "@/config/seo";
@@ -58,6 +59,17 @@ export default function TeamPage() {
 
                 {/* Team Members Grid */}
                 <TeamGrid />
+
+                {/* Full Width Photo Section */}
+                <section className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] md:h-[500px] lg:h-[600px] -mb-64 md:-mb-80">
+                    <Image
+                        src="/home/home.jpg"
+                        alt="Systemica Kollegen"
+                        fill
+                        className="object-cover block"
+                        priority={false}
+                    />
+                </section>
             </div>
         </>
     );
