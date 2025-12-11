@@ -58,7 +58,7 @@ export default function TeamPage() {
                         level="h1"
                         className="text-primary-text font-[family-name:var(--font-playfair)] text-[54px] leading-[65px]"
                     >
-                        Kontact
+                        Kontakt
                     </Heading>
                 </div>
 
@@ -116,10 +116,22 @@ export default function TeamPage() {
                                         Systemica & Kolleg:innen, Münsterplatz 40, 89073 Ulm
                                     </Text>
                                     <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
-                                        Telefon: <a href="tel:XXXXX" className="text-coral hover:text-coral-dark transition-colors">XXXXX</a>
+                                        Telefon:{" "}
+                                        <a
+                                            href="tel:XXXXX"
+                                            className="text-coral hover:text-coral-dark transition-colors"
+                                        >
+                                            XXXXX
+                                        </a>
                                     </Text>
                                     <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                        E-Mail: <a href="mailto:kontakt.ul@systemica-kollegen.de" className="text-coral hover:text-coral-dark transition-colors">kontakt.ul@systemica-kollegen.de</a>
+                                        E-Mail:{" "}
+                                        <a
+                                            href="mailto:kontakt.ul@systemica-kollegen.de"
+                                            className="text-coral hover:text-coral-dark transition-colors"
+                                        >
+                                            kontakt.ul@systemica-kollegen.de
+                                        </a>
                                     </Text>
                                 </div>
 
@@ -135,10 +147,22 @@ export default function TeamPage() {
                                         Systemica & Kolleg:innen, Ettlinger Straße 59, 76137 Karlsruhe
                                     </Text>
                                     <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
-                                        Telefon: <a href="tel:XXXXX" className="text-coral hover:text-coral-dark transition-colors">XXXXX</a>
+                                        Telefon:{" "}
+                                        <a
+                                            href="tel:XXXXX"
+                                            className="text-coral hover:text-coral-dark transition-colors"
+                                        >
+                                            XXXXX
+                                        </a>
                                     </Text>
                                     <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                        E-Mail: <a href="mailto:kontakt.ka@systemica-kollegen.de" className="text-coral hover:text-coral-dark transition-colors">kontakt.ka@systemica-kollegen.de</a>
+                                        E-Mail:{" "}
+                                        <a
+                                            href="mailto:kontakt.ka@systemica-kollegen.de"
+                                            className="text-coral hover:text-coral-dark transition-colors"
+                                        >
+                                            kontakt.ka@systemica-kollegen.de
+                                        </a>
                                     </Text>
                                 </div>
 
@@ -154,10 +178,22 @@ export default function TeamPage() {
                                         Systemica & Kolleg:innen, Martin-Luther-Straße 22, 70372 Stuttgart
                                     </Text>
                                     <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
-                                        Telefon: <a href="tel:XXXXX" className="text-coral hover:text-coral-dark transition-colors">XXXXX</a>
+                                        Telefon:{" "}
+                                        <a
+                                            href="tel:XXXXX"
+                                            className="text-coral hover:text-coral-dark transition-colors"
+                                        >
+                                            XXXXX
+                                        </a>
                                     </Text>
                                     <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                        E-Mail: <a href="mailto:kontakt.s@systemica-kollegen.de" className="text-coral hover:text-coral-dark transition-colors">kontakt.s@systemica-kollegen.de</a>
+                                        E-Mail:{" "}
+                                        <a
+                                            href="mailto:kontakt.s@systemica-kollegen.de"
+                                            className="text-coral hover:text-coral-dark transition-colors"
+                                        >
+                                            kontakt.s@systemica-kollegen.de
+                                        </a>
                                     </Text>
                                 </div>
                             </div>
