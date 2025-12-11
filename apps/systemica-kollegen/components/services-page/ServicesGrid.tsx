@@ -25,11 +25,11 @@ function ServiceGridCard({
             )}
             <Heading
                 level="h3"
-                className={`font-playfair text-dark-teal mb-4 lg:mb-6 ${isFirst ? "text-[36px] leading-[43px]" : "text-heading-md"}`}
+                className={`font-playfair text-primary-text mb-4 lg:mb-6 ${isFirst ? "text-[36px] leading-[43px]" : "text-heading-md text-primary-text"}`}
             >
                 {title}
             </Heading>
-            <Text variant="body" className="text-text-body">
+            <Text variant="body" className="text-primary-text">
                 {description}
             </Text>
             {showAppointmentText && (

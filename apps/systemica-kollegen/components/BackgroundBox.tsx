@@ -9,10 +9,10 @@ function BackgroundBox() {
                     <Text variant="subtitle" className="mb-6">
                         Unser Hintergrund, unsere Haltung
                     </Text>
-                    <Heading level="h1" className="text-hero text-dark-teal mb-8">
+                    <Heading level="h1" className="text-hero text-primary-text mb-8">
                         Die Menschen hinter Ihrer Behandlung
                     </Heading>
-                    <Text variant="body" className="text-dark-teal">
+                    <Text variant="body" className="text-primary-text">
                         Systemica & Kolleg:innen ist eine von privaten Kassen und Beihilfe zugelassene Privatpraxis für
                         Psychologische Psychotherapie. Uns verbindet, dass wir als Ambulanzleitung am Systemica
                         Institut, einer Aus-, Fort- und Weiterbildungsstätte für Psychotherapeut:innen, tätig sind.

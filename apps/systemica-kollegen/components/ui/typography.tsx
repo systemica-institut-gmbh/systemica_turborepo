@@ -10,7 +10,7 @@ const headingVariants = cva("text-primary-text tracking-tight", {
             hero: "text-[32px] leading-[35px] lg:text-[50px] lg:leading-[55px] font-medium font-[family-name:var(--font-playfair)]",
             h2: "text-lg md:text-xl lg:text-2xl leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h3: "text-md md:text-lg lg:text-[32px] lg:leading-[42px] leading-tight font-semibold font-[family-name:var(--font-playfair)]",
-            h4: "text-base md:text-lg text-dark-teal mb-6 text-[24px] leading-[31px] leading-tight font-bold font-[family-name:var(--font-playfair)]",
+            h4: "text-base md:text-lg text-primary-text mb-6 text-[24px] leading-[31px] leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h5: "text-sm md:text-base leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h6: "text-sm leading-tight font-bold font-[family-name:var(--font-playfair)]",
         },
@@ -32,10 +32,10 @@ const headingVariants = cva("text-primary-text tracking-tight", {
 const textVariants = cva("", {
     variants: {
         variant: {
-            body: "font-poppins text-[14px] leading-[21px] text-gray-700 lg:text-[16px] lg:leading-[24px] font-light",
-            caption: "text-sm text-secondary-text leading-normal",
-            small: "text-xs text-secondary-text leading-normal",
-            lead: "text-lg text-secondary-text leading-relaxed",
+            body: "font-poppins text-[14px] leading-[21px] text-primary-text lg:text-[16px] lg:leading-[24px] font-light",
+            caption: "text-sm text-primary-text leading-normal",
+            small: "text-xs text-primary-text leading-normal",
+            lead: "text-lg text-primary-text leading-relaxed",
             muted: "text-sm text-muted-foreground leading-normal",
             paragraph: "text-paragraph text-primary-text leading-relaxed font-light",
             medium: "text-[16px] leading-[24px] text-primary-text",
@@ -44,7 +44,7 @@ const textVariants = cva("", {
             accent: "text-[10px] leading-[10px] md:text-[14px] md:leading-[14px] text-orange-accent font-[family-name:var(--font-poppins)] font-light uppercase tracking-[0.35em]",
             primary: "text-[16px] leading-[24px] text-primary",
             herodescription:
-                "text-[18px] leading-[23px] md:text-[26px] md:leading-[34px] text-secondary-text font-light",
+                "text-[18px] leading-[23px] md:text-[26px] md:leading-[34px] text-primary-text font-light",
         },
         weight: {
             light: "font-light",

@@ -8,10 +8,10 @@ export function ServicesIntro() {
                 <Text variant="subtitle" className="mb-6">
                     WELL TAKEN CARE OF ALL AROUND
                 </Text>
-                <Heading level="h2" className="text-heading-md font-playfair text-dark-teal mb-6 lg:mb-8">
+                <Heading level="h2" className="text-heading-md font-playfair text-primary-text mb-6 lg:mb-8">
                     with our additional offers
                 </Heading>
-                <Text variant="body" className="text-text-body">
+                <Text variant="body" className="text-primary-text">
                     As part of our outpatient psychotherapy services, you will receive comprehensive support from us,
                     characterized by a high level of expertise, personal attention, and one of the most modern treatment
                     programs. We also offer additional services – wherever they are beneficial to the therapeutic

@@ -25,6 +25,8 @@ module.exports = {
                 'coral-dark': 'hsl(var(--coral-dark))',
                 'orange-accent': 'hsl(var(--orange-accent))',
                 'text-body': 'hsl(var(--text-body))',
+                'primary-text': 'hsl(var(--primary-text))',
+                'secondary-text': 'hsl(var(--secondary-text))',
             },
         },
     },

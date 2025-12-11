@@ -53,10 +53,10 @@ function TreatmentsSection() {
             {/* Mobile: Single column layout with consistent gap-6 spacing */}
             <div className="flex flex-col gap-6 lg:mx-0 lg:hidden lg:px-4 xl:px-16 2xl:px-24">
                 <Text variant="subtitle">Unser Behandlungsspektrum</Text>
-                <Heading level="h1" className="text-hero text-dark-teal">
+                <Heading level="h1" className="text-hero text-primary-text">
                     Unser Behandlungsspektrum
                 </Heading>
-                <Text variant="body" weight="light" className="text-gray-700">
+                <Text variant="body" weight="light" className="text-primary-text">
                     Ambulante Psychotherapie ist unsere Kernkompetenz – hier behandeln wir alle
                     psychischen Störungen mit Krankheitswert. Ergänzend bieten wir Ihnen
                     psychologisch fundierte Beratung und Paartherapie, sowie Coaching aus
@@ -75,7 +75,7 @@ function TreatmentsSection() {
                     {allTreatments.map((treatment, index) => (
                         <div key={index} className="flex items-start gap-4">
                             <CheckmarkIcon />
-                            <Text variant="body" className="text-dark-teal">
+                            <Text variant="body" className="text-primary-text">
                                 {treatment}
                             </Text>
                         </div>
@@ -87,7 +87,7 @@ function TreatmentsSection() {
             <div className="hidden lg:block">
                 <div className="mb-16 flex flex-col gap-6 text-center lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     <Text variant="subtitle">Unser Behandlungsspektrum</Text>
-                    <Heading level="h1" className="text-hero text-dark-teal">
+                    <Heading level="h1" className="text-hero text-primary-text">
                         Unser Behandlungsspektrum
                     </Heading>
                 </div>
@@ -95,7 +95,7 @@ function TreatmentsSection() {
                 <div className="grid grid-cols-[1.5fr_1fr_1fr] gap-12 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     {/* Left Column: Text and Button */}
                     <div className="flex flex-col justify-between">
-                        <Text variant="body" weight="light" className="text-gray-700">
+                        <Text variant="body" weight="light" className="text-primary-text">
                             Ambulante Psychotherapie ist unsere Kernkompetenz – hier behandeln wir
                             alle psychischen Störungen mit Krankheitswert. Ergänzend bieten wir Ihnen
                             psychologisch fundierte Beratung und Paartherapie, sowie Coaching aus
@@ -118,7 +118,7 @@ function TreatmentsSection() {
                             {column1Treatments.map((treatment, index) => (
                                 <div key={index} className="flex items-start gap-4">
                                     <CheckmarkIcon />
-                                    <Text variant="body" className="text-dark-teal">
+                                    <Text variant="body" className="text-primary-text">
                                         {treatment}
                                     </Text>
                                 </div>
@@ -130,7 +130,7 @@ function TreatmentsSection() {
                             {column2Treatments.map((treatment, index) => (
                                 <div key={index} className="flex items-start gap-4">
                                     <CheckmarkIcon />
-                                    <Text variant="body" className="text-dark-teal">
+                                    <Text variant="body" className="text-primary-text">
                                         {treatment}
                                     </Text>
                                 </div>

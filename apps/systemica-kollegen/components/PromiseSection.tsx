@@ -41,7 +41,7 @@ function PromiseSection() {
                 <Text variant="subtitle" className="mb-3 md:mb-4">
                     Unser Versprechen an sie
                 </Text>
-                <Heading level="h1" className="text-dark-teal font-[family-name:var(--font-playfair)] text-3xl md:text-4xl lg:text-5xl">
+                <Heading level="h1" className="text-primary-text font-[family-name:var(--font-playfair)] text-3xl md:text-4xl lg:text-5xl">
                     Ihre Vorteile bei Systemica & Kolleg:innen
                 </Heading>
             </div>
@@ -57,7 +57,7 @@ function PromiseSection() {
                         <Heading
                             level="h3"
                             weight="semibold"
-                            className="text-dark-teal text-base leading-snug md:text-lg md:leading-normal lg:text-xl lg:leading-relaxed"
+                            className="text-primary-text text-base leading-snug md:text-lg md:leading-normal lg:text-xl lg:leading-relaxed"
                         >
                             {promise.title}
                         </Heading>
@@ -66,7 +66,7 @@ function PromiseSection() {
                         <Text
                             variant="body"
                             weight="light"
-                            className="font-poppins text-sm leading-relaxed text-gray-700 md:text-[15px] md:leading-normal"
+                            className="font-poppins text-sm leading-relaxed text-primary-text md:text-[15px] md:leading-normal"
                         >
                             {promise.description}
                         </Text>

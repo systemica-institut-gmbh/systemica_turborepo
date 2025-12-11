@@ -40,12 +40,12 @@ export function Footer() {
                             <Heading
                                 level="h4"
                                 weight="semibold"
-                                className="font-playfair text-dark-teal text-[24px] leading-[31px]"
+                                className="font-playfair text-primary-text text-[24px] leading-[31px]"
                                 suppressHydrationWarning
                             >
                                 Kontakt
                             </Heading>
-                            <div className="space-y-2 text-gray-700">
+                            <div className="space-y-2 text-primary-text">
                                 <Text variant="body" weight="light">
                                     Telephone: +49 (0)391 59778118
                                 </Text>
@@ -72,7 +72,7 @@ export function Footer() {
                         <Heading
                             level="h4"
                             weight="semibold"
-                            className="font-playfair text-dark-teal mb-6 text-[24px] leading-[31px]"
+                            className="font-playfair text-primary-text mb-6 text-[24px] leading-[31px]"
                             suppressHydrationWarning
                         >
                             Übersicht
@@ -170,12 +170,12 @@ export function Footer() {
                         <Heading
                             level="h4"
                             weight="semibold"
-                            className="font-playfair text-dark-teal mb-6 text-[24px] leading-[31px]"
+                            className="font-playfair text-primary-text mb-6 text-[24px] leading-[31px]"
                             suppressHydrationWarning
                         >
                             Anschrift
                         </Heading>
-                        <address className="not-italic text-gray-700">
+                        <address className="not-italic text-primary-text">
                             <Text variant="body" weight="light">
                                 Systemica & Kolleg:innen,
                             </Text>

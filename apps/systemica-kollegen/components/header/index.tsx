@@ -87,7 +87,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     return (
         <header className={cn("fixed top-0 left-0 right-0 z-50 transition-transform duration-300", !isVisible && "-translate-y-full")}>
             {/* Desktop Menu */}
-            <nav className={cn("bg-light-teal text-dark-teal hidden w-full lg:flex")}>
+            <nav className={cn("bg-light-teal text-primary-text hidden w-full lg:flex")}>
                 <div className={"container"}>
                     <div className={"flex w-full items-center justify-between lg:px-4 xl:px-16 2xl:px-24"}>
                         <Link className={"group hidden flex-shrink-0 py-5 md:block"} href={"/"}>
@@ -115,7 +115,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             </nav>
 
             {/* Mobile Menu */}
-            <div className={cn("bg-light-teal text-dark-teal container block w-full lg:hidden")}>
+            <div className={cn("bg-light-teal text-primary-text container block w-full lg:hidden")}>
                 <div className={"flex items-center justify-between lg:px-4 xl:px-16 2xl:px-24"}>
                     <Link className={"group hidden flex-shrink-0 py-4 md:block"} href={"/"}>
                         {logo}
@@ -130,7 +130,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                             </Button>
                         </SheetTrigger>
                         <SheetContent
-                            className={"bg-light-teal border-primary text-dark-teal z-[70] w-full overflow-y-auto p-0"}
+                            className={"bg-light-teal border-primary text-primary-text z-[70] w-full overflow-y-auto p-0"}
                         >
                             <MobileSheetContent
                                 logo={logo}

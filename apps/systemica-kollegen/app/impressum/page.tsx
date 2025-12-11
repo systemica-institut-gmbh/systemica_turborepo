@@ -174,7 +174,7 @@ export default function ImpressumPage() {
                     <Heading
                         level="h1"
                         weight="bold"
-                        className="font-playfair text-4xl text-gray-900 md:text-5xl"
+                        className="font-playfair text-4xl text-primary-text md:text-5xl"
                     >
                         Impressum
                     </Heading>

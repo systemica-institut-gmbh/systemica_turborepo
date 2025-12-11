@@ -22,7 +22,7 @@
     --card: 0 0% 100%; /* White cards */
     --card-foreground: 0 2% 15%; /* Dark text */
 
-    --primary-text: 213 16% 25%;   /* #363F4A */
+    --primary-text: 200 34% 19%;   /* rgb(32, 53, 65) - #204155 */
     --primary-text-foreground: 180 38% 92%; /* #E2F2F2 */
 
     --secondary-text: 215 7% 47%;  /* #6F7680 */
@@ -58,7 +58,7 @@
     --coral: 14 68% 63%;           /* #E07856 - Accent/CTA buttons */
     --coral-dark: 14 60% 56%;      /* #d66a48 - Accent/CTA hover */
     --orange-accent: 18 60% 56%;   /* rgb(225, 113, 65) - E17141 - Accent color */
-    --text-body: 218 11% 34%;      /* rgb(75, 85, 99) - gray-600 */
+    --text-body: 200 34% 19%;      /* rgb(32, 53, 65) - #204155 - Same as primary-text */
 
     /* SIDEBAR */
     --sidebar: 180 38% 92%;        /* #E2F2F2 */
@@ -104,7 +104,7 @@
     --card: 0 2% 10%; /* Dark card background */
     --card-foreground: 331 15% 92%; /* Light text */
 
-    --primary-text: 213 16% 25%;
+    --primary-text: 200 34% 19%;   /* rgb(32, 53, 65) - #204155 */
     --primary-text-foreground: 180 38% 92%;
 
     --secondary-text: 215 7% 47%;
@@ -141,7 +141,7 @@
     --coral: 14 68% 63%;           /* #E07856 - Accent/CTA buttons */
     --coral-dark: 14 60% 56%;      /* #d66a48 - Accent/CTA hover */
     --orange-accent: 18 60% 56%;   /* rgb(225, 113, 65) - E17141 - Accent color */
-    --text-body: 218 11% 34%;      /* rgb(75, 85, 99) - gray-600 */
+    --text-body: 200 34% 19%;      /* rgb(32, 53, 65) - #204155 - Same as primary-text */
 
     /* Dark sidebar */
     --sidebar: 0 2% 6%;

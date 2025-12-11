@@ -55,24 +55,24 @@ export function CostSection() {
         <section className="w-full bg-white py-16 lg:py-20">
             <div className="lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                 {/* Section Title */}
-                <Heading level="h2" className="text-hero font-playfair text-dark-teal mb-8">
+                <Heading level="h2" className="text-hero font-playfair text-primary-text mb-8">
                     KOSTEN
                 </Heading>
 
                 {/* Description */}
-                <Text variant="body" className="text-dark-teal mb-4">
+                <Text variant="body" className="text-primary-text mb-4">
                     Die Abrechnung unserer Leistungen richtet sich nach der Gebührenordnung für Psychotherapeuten (GOP)
                     in Verbindung mit aktuellen konsentierten Abrechnungsempfehlungen für psychotherapeutische
                     Leistungen zwischen der Bundespsychotherapeutenkammer und dem Verband der Privaten
                     Krankenversicherungen und den Beihilfeträgern von Bund und Ländern.
                 </Text>
-                <Text variant="body" className="text-dark-teal mb-8">
+                <Text variant="body" className="text-primary-text mb-8">
                     Selbstverständlich unterstützen wir Sie gerne bei der Beantragung der Kostenübernahme bei Ihrem
                     Kostenträger.
                 </Text>
 
                 {/* Billing Options Subheading */}
-                <Heading level="h3" className="text-heading-md font-playfair text-dark-teal mb-8">
+                <Heading level="h3" className="text-heading-md font-playfair text-primary-text mb-8">
                     Abrechnungs­möglichkeiten:
                 </Heading>
 
@@ -90,7 +90,7 @@ export function CostSection() {
                                 onClick={() => toggleAccordion(index)}
                                 className="flex w-full items-center justify-between !bg-transparent px-6 py-4 text-left lg:px-8 lg:py-5"
                             >
-                                <Text as="span" variant="body" weight="semibold" className="text-dark-teal uppercase">
+                                <Text as="span" variant="body" weight="semibold" className="text-primary-text uppercase">
                                     {item.title}
                                 </Text>
                                 <span className="ml-4 flex-shrink-0">
@@ -135,7 +135,7 @@ export function CostSection() {
                                 <div className="px-6 pb-4 lg:px-8 lg:pb-5">
                                     <div className="space-y-4">
                                         {item.content.map((paragraph, pIndex) => (
-                                            <Text key={pIndex} variant="body" className="text-dark-teal">
+                                            <Text key={pIndex} variant="body" className="text-primary-text">
                                                 {paragraph}
                                             </Text>
                                         ))}

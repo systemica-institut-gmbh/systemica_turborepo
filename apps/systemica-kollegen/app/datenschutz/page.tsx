@@ -28,7 +28,7 @@ const gridSectionsData = [
         paragraphs: [
             <>
                 <div className="mb-4 grid gap-2 md:mb-5">
-                    <div className="grid gap-1 [&_a]:text-[#6f7680]">
+                    <div className="grid gap-1 [&_a]:text-secondary-text">
                         <IconLink
                             href={`tel:${seoConfig.businessInfo.telephone.replace(/\s/g, '')}`}
                             icon={Phone}
@@ -101,28 +101,28 @@ const gridSectionsData = [
                 Zugriff Dritter ist unmöglich.
             </>,
             <>
-                <span className="font-bold text-[#363f4a]">Personenbezogene Daten</span> sind alle Informationen über
+                <span className="font-bold text-primary-text">Personenbezogene Daten</span> sind alle Informationen über
                 eine identifizierte oder identifizierbare Person. Nennenswerte Beispiele für personenbezogene Daten sind
                 Gesundheitsdaten, berufliche Aufzeichnungen wie Fachwissen oder Qualifikationen, berufliche Position,
                 Bildungshintergrund, Geolokalisierung einer Person und Anmeldedaten.
             </>,
             <>
-                <span className="font-bold text-[#363f4a]">Datenverantwortlicher</span> ist die Stelle, die für die
+                <span className="font-bold text-primary-text">Datenverantwortlicher</span> ist die Stelle, die für die
                 Verarbeitung personenbezogener Daten verantwortlich ist und die die Zwecke und Mittel der
                 Verarbeitungstätigkeiten bestimmt.
             </>,
             <>
-                <span className="font-bold text-[#363f4a]">Auftragsverarbeiter</span> sind Stelle(n), die
+                <span className="font-bold text-primary-text">Auftragsverarbeiter</span> sind Stelle(n), die
                 personenbezogene Daten im Auftrag des Verantwortlichen verarbeiten.
             </>,
             <>
-                <span className="font-bold text-[#363f4a]">Datenverarbeitung</span> ist ein (teil-)automatisierter oder
+                <span className="font-bold text-primary-text">Datenverarbeitung</span> ist ein (teil-)automatisierter oder
                 manueller Vorgang der im Zusammenhang mit personenbezogenen Daten geschieht, beispielsweise die Nutzung,
                 Offenlegung durch Übermittlung, Verbreitung oder anderweitiges Zurverfügungstellen, Abgleich oder
                 Kombination, Einschränkung oder Löschung dieser.
             </>,
             <>
-                <span className="font-bold text-[#363f4a]">Aufsichtsbehörde</span> ist die offizielle Stelle, die für
+                <span className="font-bold text-primary-text">Aufsichtsbehörde</span> ist die offizielle Stelle, die für
                 die Anwendung des Datenschutzrechts in dem Land, in dem wir tätig sind, zuständig ist. Es handelt sich
                 um die Stelle, die Beschwerden bearbeitet, die von einer betroffenen Person oder einer Einrichtung,
                 Organisation oder Vereinigung eingereicht werden.
@@ -155,7 +155,7 @@ const gridSectionsData = [
                             <span>Relevante personenbezogene Daten im Rahmen einer Kontaktanbahnung können sein:</span>
                             <ul className="mt-2 list-disc pl-5">
                                 <li>
-                                    <span className="font-bold text-[#363f4a]">Persönliche Daten</span> wie Anrede,
+                                    <span className="font-bold text-primary-text">Persönliche Daten</span> wie Anrede,
                                     Titel, Vor- und Zuname, Adresse, Emailadresse und Telefonnummer, sowie alle weiteren
                                     persönlichen Angaben die Sie mit uns teilen.
                                 </li>
@@ -170,16 +170,16 @@ const gridSectionsData = [
                             </span>
                             <ul className="mt-2 list-disc pl-5">
                                 <li>
-                                    <span className="font-bold text-[#363f4a]">Persönliche Daten</span> wie Vor- und
+                                    <span className="font-bold text-primary-text">Persönliche Daten</span> wie Vor- und
                                     Zuname, Geburtdatum, Emailadresse, Straße, Hausnummer, Postleitzahl, Ort, Land und
                                     Verfügbarkeiten
                                 </li>
                                 <li>
-                                    <span className="font-bold text-[#363f4a]">Kontaktdaten wie</span> Mobiltelefon und
+                                    <span className="font-bold text-primary-text">Kontaktdaten wie</span> Mobiltelefon und
                                     Festnetz
                                 </li>
                                 <li>
-                                    <span className="font-bold text-[#363f4a]">Gesundheitsdaten</span> wie
+                                    <span className="font-bold text-primary-text">Gesundheitsdaten</span> wie
                                     Versicherungsstatus und Behandlungsstatus
                                 </li>
                             </ul>
@@ -194,16 +194,16 @@ const gridSectionsData = [
                             </span>
                             <ul className="mt-2 list-disc pl-5">
                                 <li>
-                                    <span className="font-bold text-[#363f4a]">Persönliche Daten</span> wie Vor- und
+                                    <span className="font-bold text-primary-text">Persönliche Daten</span> wie Vor- und
                                     Zuname, Geburtdatum, Emailadresse, Straße, Hausnummer, Postleitzahl, Ort, Land und
                                     Verfügbarkeiten
                                 </li>
                                 <li>
-                                    <span className="font-bold text-[#363f4a]">Kontaktdaten wie</span> Mobiltelefon und
+                                    <span className="font-bold text-primary-text">Kontaktdaten wie</span> Mobiltelefon und
                                     Festnetz
                                 </li>
                                 <li>
-                                    <span className="font-bold text-[#363f4a]">Gesundheitsdaten</span> wie
+                                    <span className="font-bold text-primary-text">Gesundheitsdaten</span> wie
                                     Versicherungsstatus, Behandlungsstatus, Problembereiche, Symptome, Diagnosen,
                                     Krankenkassenzugehörigkeit, Größe, Gewicht, Versicherungsangaben (beispielsweise zu
                                     Tarif, Leistung und Beitrag), Suchtmittelkonsum, Medikamentendosierung und
@@ -218,7 +218,7 @@ const gridSectionsData = [
                             <span>Relevante personenbezogene Daten im Rahmen des Websitebesuchs können sein:</span>
                             <ul className="mt-2 list-disc pl-5">
                                 <li>
-                                    <span className="font-bold text-[#363f4a]">Kommunikationsdaten</span> wie
+                                    <span className="font-bold text-primary-text">Kommunikationsdaten</span> wie
                                     Browsertyp, Browserversion, Betriebssystem, Referrer-URL, Hostname des zugreifenden
                                     Rechners, Uhrzeit der Serveranfrage und IP-Adresse
                                 </li>
@@ -841,7 +841,7 @@ export default function DatenschutzerklaerungPage() {
             <div className="-mx-[calc((100vw-100%)/2)] min-h-screen bg-white px-[calc((100vw-100%)/2)]">
                 {/* Main Title */}
                 <div className="pb-16 pt-12 text-center md:pb-20 md:pt-16">
-                    <Heading level="h1" weight="bold" className="font-playfair text-4xl text-gray-900 md:text-5xl">
+                    <Heading level="h1" weight="bold" className="font-playfair text-4xl text-primary-text md:text-5xl">
                         Datenschutzerklärung
                     </Heading>
                 </div>

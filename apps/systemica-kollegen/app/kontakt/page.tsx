@@ -57,7 +57,7 @@ export default function TeamPage() {
                 <div className="pb-16 pt-12 text-center md:pb-20 md:pt-16">
                     <Heading
                         level="h1"
-                        className="font-[family-name:var(--font-playfair)] text-[54px] leading-[65px] text-[hsl(var(--dark-teal))]"
+                        className="text-primary-text font-[family-name:var(--font-playfair)] text-[54px] leading-[65px]"
                     >
                         Kontact
                     </Heading>
@@ -75,7 +75,7 @@ export default function TeamPage() {
                             <div className="space-y-4">
                                 <Heading
                                     level="h2"
-                                    className="font-[family-name:var(--font-playfair)] text-[32px] leading-[42px] text-[hsl(var(--dark-teal))]"
+                                    className="text-primary-text font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
                                 >
                                     Loren ipsum dolor sit amet
                                 </Heading>
@@ -108,7 +108,7 @@ export default function TeamPage() {
                             <div className="pb-12 text-center md:pb-16">
                                 <Heading
                                     level="h2"
-                                    className="font-[family-name:var(--font-playfair)] text-[42px] leading-[52px] text-[hsl(var(--dark-teal))]"
+                                    className="text-primary-text font-[family-name:var(--font-playfair)] text-[42px] leading-[52px]"
                                 >
                                     Address
                                 </Heading>
@@ -119,7 +119,7 @@ export default function TeamPage() {
                                 <div className="bg-light-teal block p-6 md:p-8">
                                     <Heading
                                         level="h3"
-                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))]"
+                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
                                     >
                                         Systemica & Kolleg:innen in Ulm
                                     </Heading>
@@ -132,7 +132,7 @@ export default function TeamPage() {
                                 <div className="bg-light-teal block p-6 md:p-8">
                                     <Heading
                                         level="h3"
-                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))]"
+                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
                                     >
                                         Systemica & Kolleg:innen in Karlsruhe
                                     </Heading>
@@ -145,7 +145,7 @@ export default function TeamPage() {
                                 <div className="bg-light-teal block p-6 md:p-8">
                                     <Heading
                                         level="h3"
-                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))]"
+                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
                                     >
                                         Systemica & Kolleg:innen in Stuttgart
                                     </Heading>
@@ -156,8 +156,11 @@ export default function TeamPage() {
                             </div>
 
                             {/* Office Hours Box */}
-                            <div className="mt-6 bg-light-teal p-6 text-center md:p-8">
-                                <Text variant="body" className="font-[family-name:var(--font-poppins)] text-[18px] leading-[28px]">
+                            <div className="bg-light-teal mt-6 p-6 text-center md:p-8">
+                                <Text
+                                    variant="body"
+                                    className="font-[family-name:var(--font-poppins)] text-[18px] leading-[28px]"
+                                >
                                     Sprechzeiten: Montag – Freitag von 09 – 20 Uhr
                                 </Text>
                             </div>
@@ -168,7 +171,7 @@ export default function TeamPage() {
                                 <div className="bg-light-teal block p-6 md:p-8">
                                     <Heading
                                         level="h3"
-                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px] text-[hsl(var(--dark-teal))]"
+                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px]"
                                     >
                                         Für den Standort Ulm:
                                     </Heading>
@@ -184,7 +187,7 @@ export default function TeamPage() {
                                 <div className="bg-light-teal block p-6 md:p-8">
                                     <Heading
                                         level="h3"
-                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px] text-[hsl(var(--dark-teal))]"
+                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px]"
                                     >
                                         Für den Standort Karlsruhe:
                                     </Heading>
@@ -200,7 +203,7 @@ export default function TeamPage() {
                                 <div className="bg-light-teal block p-6 md:p-8">
                                     <Heading
                                         level="h3"
-                                        className="mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px] text-[hsl(var(--dark-teal))]"
+                                        className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[24px] leading-[32px]"
                                     >
                                         Für den Standort Stuttgart:
                                     </Heading>

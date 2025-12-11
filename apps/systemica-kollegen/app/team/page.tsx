@@ -59,7 +59,7 @@ export default function TeamPage() {
                 <div className="pb-16 pt-12 text-center md:pb-20 md:pt-16">
                     <Heading
                         level="h1"
-                        className="font-[family-name:var(--font-playfair)] text-[54px] leading-[65px] text-[hsl(var(--dark-teal))]"
+                        className="text-primary-text font-[family-name:var(--font-playfair)] text-[54px] leading-[65px]"
                     >
                         Ambulance & Team
                     </Heading>
@@ -77,7 +77,7 @@ export default function TeamPage() {
                             <div className="space-y-4">
                                 <Heading
                                     level="h2"
-                                    className="font-[family-name:var(--font-playfair)] text-[32px] leading-[42px] text-[hsl(var(--dark-teal))]"
+                                    className="text-primary-text font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
                                 >
                                     Systemica & Kolleg:innen
                                 </Heading>
@@ -107,7 +107,7 @@ export default function TeamPage() {
 
                             <Heading
                                 level="h2"
-                                className="mb-8 font-[family-name:var(--font-playfair)] text-[32px] leading-[42px] text-[hsl(var(--dark-teal))]"
+                                className="text-primary-text mb-8 font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
                             >
                                 Unser Einsatz für Ihren Heilerfolg
                             </Heading>
@@ -142,7 +142,7 @@ export default function TeamPage() {
                                         >
                                             <Heading
                                                 level="h3"
-                                                className="mb-2 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px] text-[hsl(var(--dark-teal))]"
+                                                className="text-primary-text mb-2 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
                                             >
                                                 {member.name}
                                             </Heading>
