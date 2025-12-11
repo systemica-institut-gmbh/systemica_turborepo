@@ -9,7 +9,7 @@ interface CostItem {
 }
 
 export function CostSection() {
-    const [openIndex, setOpenIndex] = useState<number | null>(0);
+    const [openIndex, setOpenIndex] = useState<number | null>(null);
 
     const costItems: CostItem[] = [
         {
