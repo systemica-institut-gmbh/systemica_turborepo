@@ -56,7 +56,7 @@ export function CostSection() {
             <div className="lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                 {/* Section Title */}
                 <Heading level="h2" className="text-hero font-playfair text-primary-text mb-8">
-                    KOSTEN
+                    Kosten
                 </Heading>
 
                 {/* Description */}
@@ -70,11 +70,6 @@ export function CostSection() {
                     Selbstverständlich unterstützen wir Sie gerne bei der Beantragung der Kostenübernahme bei Ihrem
                     Kostenträger.
                 </Text>
-
-                {/* Billing Options Subheading */}
-                <Heading level="h3" className="text-heading-md font-playfair text-primary-text mb-8">
-                    Abrechnungs­möglichkeiten:
-                </Heading>
 
                 {/* Accordion Items */}
                 <div className="space-y-4">
@@ -90,7 +85,12 @@ export function CostSection() {
                                 onClick={() => toggleAccordion(index)}
                                 className="flex w-full items-center justify-between !bg-transparent px-6 py-4 text-left lg:px-8 lg:py-5"
                             >
-                                <Text as="span" variant="body" weight="semibold" className="text-primary-text uppercase">
+                                <Text
+                                    as="span"
+                                    variant="body"
+                                    weight="semibold"
+                                    className="text-primary-text"
+                                >
                                     {item.title}
                                 </Text>
                                 <span className="ml-4 flex-shrink-0">
