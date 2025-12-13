@@ -1,16 +1,12 @@
 "use client";
 import * as React from "react";
-import { notFound, useRouter } from "next/navigation";
+import { notFound } from "next/navigation";
+import { use } from "react";
 import Link from "next/link";
-import { useState, use } from "react";
 import { ChevronRight, Mail, Phone } from "lucide-react";
 import { getTeamMemberById } from "@/config/team-members-detailed";
 import { MemberLanguages } from "@/components/team/languages-component";
-import { TeamMemberSidebar } from "@/components/team/team-member-sidebar";
-import { teamMembers } from "@/config/team-members";
 import { Heading, Text } from "@/utils/typography";
-import MobileMemberDetail from "@/components/team/mobile-member-detail";
-import MobileTeamSidebar from "@/components/team/mobile-team-sidebar";
 
 interface ComponentProps {
     params: Promise<{ id: string }>;
@@ -18,24 +14,11 @@ interface ComponentProps {
 
 export default function TeamMemberContent({ params }: ComponentProps) {
     const { id } = use(params);
-    const router = useRouter();
-    const [showMemberDetail, setShowMemberDetail] = useState(true);
-    const [selectedMemberId, setSelectedMemberId] = useState(id);
-
     const member = getTeamMemberById(id);
-    const selectedMember = getTeamMemberById(selectedMemberId);
 
     if (!member) {
         notFound();
     }
-
-    const handleMemberClick = (memberId: string) => {
-        router.push(`/team/${memberId}`);
-    };
-
-    const handleBackToTeamPage = () => {
-        router.push('/team');
-    };
 
     const getOptimizedImageSrc = (memberId: string) => {
         return `/providers/${memberId}`;
@@ -49,204 +32,207 @@ export default function TeamMemberContent({ params }: ComponentProps) {
     };
 
     return (
-        <div className="mt-4 md:mt-6 md:px-24">
-            <div className="mt-4 grid gap-6 lg:grid-cols-9 2xl:gap-8">
-                <div className="-mt-4 md:hidden">
-                    {selectedMember && <MobileMemberDetail member={selectedMember} onBack={handleBackToTeamPage} />}
+        <>
+            {/* Hero Section - Full Width Portrait Image */}
+            <section className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen overflow-hidden">
+                <div className="relative h-[50vh] w-full md:h-[60vh]">
+                    <picture>
+                        <source
+                            type="image/avif"
+                            srcSet={`${getOptimizedImageSrc(member.id)}-w320.avif 320w,
+                                    ${getOptimizedImageSrc(member.id)}-w384.avif 384w,
+                                    ${getOptimizedImageSrc(member.id)}-w480.avif 480w,
+                                    ${getOptimizedImageSrc(member.id)}-w640.avif 640w,
+                                    ${getOptimizedImageSrc(member.id)}-w768.avif 768w,
+                                    ${getOptimizedImageSrc(member.id)}-w960.avif 960w,
+                                    ${getOptimizedImageSrc(member.id)}-w1200.avif 1200w,
+                                    ${getOptimizedImageSrc(member.id)}-w1600.avif 1600w`}
+                            sizes="100vw"
+                        />
+                        <source
+                            type="image/webp"
+                            srcSet={`${getOptimizedImageSrc(member.id)}-w320.webp 320w,
+                                    ${getOptimizedImageSrc(member.id)}-w384.webp 384w,
+                                    ${getOptimizedImageSrc(member.id)}-w480.webp 480w,
+                                    ${getOptimizedImageSrc(member.id)}-w640.webp 640w,
+                                    ${getOptimizedImageSrc(member.id)}-w768.webp 768w,
+                                    ${getOptimizedImageSrc(member.id)}-w960.webp 960w,
+                                    ${getOptimizedImageSrc(member.id)}-w1200.webp 1200w,
+                                    ${getOptimizedImageSrc(member.id)}-w1600.webp 1600w`}
+                            sizes="100vw"
+                        />
+                        <img
+                            src={`${getOptimizedImageSrc(member.id)}-w1200.webp`}
+                            alt={getMemberImageAltText(member)}
+                            className="h-full w-full object-cover object-top"
+                            loading="eager"
+                        />
+                    </picture>
                 </div>
+            </section>
 
-                <div className="bg-background hidden lg:col-span-2 lg:block">
-                    <TeamMemberSidebar members={teamMembers} currentMemberId={id} />
-                </div>
-                <div className="hidden md:block lg:col-span-7 xl:col-span-4">
-                    <Heading as="h1" level="h1">
-                        {member.name}
-                    </Heading>
-
-                    <div className="mt-10 flex flex-col gap-10">
-                        <div className="text-md md:text-paragraph text-secondary-text">
-                            <Text as="p" variant="body">
+            {/* Main Content */}
+            <main className="min-h-screen w-full bg-white pb-12">
+                <div className="space-y-12 md:space-y-16 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+                    {/* Name and Title Section */}
+                    <section className="space-y-6">
+                        <Heading
+                            level="h1"
+                            className="font-[family-name:var(--font-playfair)] text-[36px] font-semibold leading-[47px] text-primary-text md:text-[42px] md:leading-[52px]"
+                        >
+                            {member.name}
+                        </Heading>
+                        <div className="space-y-1">
+                            <Text variant="body" className="text-primary-text">
                                 {member.academicDegree}
                             </Text>
                             {member.title.includes(",") ? (
                                 member.title.split(",").map((title, index) => (
-                                    <Text as="p" key={index} variant="body">
+                                    <Text as="p" key={index} variant="body" className="text-primary-text">
                                         {title.trim()}
                                     </Text>
                                 ))
                             ) : (
-                                <Text as="p" variant="body">
+                                <Text variant="body" className="text-primary-text">
                                     {member.title}
                                 </Text>
                             )}
                         </div>
-                        <div className="grid gap-10 sm:grid-cols-2 sm:gap-0">
-                            <div className="flex flex-col">
-                                <Text variant="lead" weight="bold" className="text-primary-text font-serif">
-                                    Standort
-                                </Text>
-                                <div className="mt-5">
-                                    {member.locations.map((location, index) => (
-                                        <Text
-                                            as="p"
-                                            key={index}
-                                            variant="body"
-                                            className="md:text-paragraph items-center justify-start"
-                                        >
-                                            {location}
-                                        </Text>
-                                    ))}
-                                </div>
-                                <Link
-                                    href={`/standort/${member.locationId}`}
-                                    rel="noopener noreferrer"
-                                    className="md:text-paragraph text-primary flex items-center justify-start font-medium hover:opacity-70"
-                                >
-                                    Standort
-                                    <ChevronRight width={20} height={20} />
-                                </Link>
-                            </div>
+                    </section>
 
-                            <div className="md:text-paragraph flex flex-col gap-5">
-                                <Text variant="lead" weight="bold" className="text-primary-text font-serif">
-                                    Telefon
-                                </Text>
-                                <Link
-                                    href={`tel:${member.telephone}`}
-                                    className="text-secondary flex items-center gap-2 hover:opacity-75"
-                                >
-                                    <Phone width={18} className="text-secondary" />
-                                    {member.telephone}
-                                </Link>
+                    {/* Contact Grid Section */}
+                    <section className="grid gap-12 md:grid-cols-2">
+                        {/* Standort */}
+                        <div className="flex flex-col gap-4">
+                            <Heading level="h3" className="text-primary-text">
+                                Standort
+                            </Heading>
+                            <div className="space-y-1">
+                                {member.locations.map((location, index) => (
+                                    <Text as="p" key={index} variant="body" className="text-primary-text">
+                                        {location}
+                                    </Text>
+                                ))}
                             </div>
+                            <Link
+                                href={`/standort/${member.locationId}`}
+                                rel="noopener noreferrer"
+                                className="text-primary flex items-center font-medium hover:opacity-70"
+                            >
+                                Standort
+                                <ChevronRight width={20} height={20} />
+                            </Link>
                         </div>
-                        <div className="grid gap-10 sm:grid-cols-2 sm:gap-0">
+
+                        {/* Telefon */}
+                        <div className="flex flex-col gap-4">
+                            <Heading level="h3" className="text-primary-text">
+                                Telefon
+                            </Heading>
+                            <Link
+                                href={`tel:${member.telephone}`}
+                                className="text-primary flex items-center gap-2 hover:opacity-75"
+                            >
+                                <Phone width={18} className="text-primary" />
+                                <Text variant="body">{member.telephone}</Text>
+                            </Link>
+                        </div>
+
+                        {/* Sprachen */}
+                        <div className="flex flex-col gap-4">
                             <MemberLanguages languages={member.languages} />
-                            <div className="md:text-paragraph flex flex-col gap-5">
-                                <Text variant="lead" weight="bold" className="text-primary-text font-serif">
-                                    E-Mail
-                                </Text>
-                                <Link
-                                    href={`mailto:${member.mail}`}
-                                    className="text-secondary flex items-center gap-2 hover:opacity-75"
-                                >
-                                    <Mail width={18} className="text-secondary" />
-                                    Email schreiben
-                                </Link>
-                            </div>
                         </div>
-                        <div className="relative hidden h-[437.5px] w-[332px] md:block xl:hidden">
-                            <picture>
-                                <source
-                                    type="image/avif"
-                                    srcSet={`${getOptimizedImageSrc(member.id)}-w320.avif 320w,
-                                            ${getOptimizedImageSrc(member.id)}-w384.avif 384w,
-                                            ${getOptimizedImageSrc(member.id)}-w480.avif 480w,
-                                            ${getOptimizedImageSrc(member.id)}-w640.avif 640w`}
-                                    sizes="437.5px"
-                                />
-                                <source
-                                    type="image/webp"
-                                    srcSet={`${getOptimizedImageSrc(member.id)}-w320.webp 320w,
-                                            ${getOptimizedImageSrc(member.id)}-w384.webp 384w,
-                                            ${getOptimizedImageSrc(member.id)}-w480.webp 480w,
-                                            ${getOptimizedImageSrc(member.id)}-w640.webp 640w`}
-                                    sizes="437.5px"
-                                />
-                                <img
-                                    src={`${getOptimizedImageSrc(member.id)}-w480.webp`}
-                                    alt={getMemberImageAltText(member)}
-                                    className="absolute inset-0 h-full w-full object-cover"
-                                    loading="lazy"
-                                />
-                            </picture>
+
+                        {/* E-Mail */}
+                        <div className="flex flex-col gap-4">
+                            <Heading level="h3" className="text-primary-text">
+                                E-Mail
+                            </Heading>
+                            <Link
+                                href={`mailto:${member.mail}`}
+                                className="text-primary flex items-center gap-2 hover:opacity-75"
+                            >
+                                <Mail width={18} className="text-primary" />
+                                <Text variant="body">Email schreiben</Text>
+                            </Link>
                         </div>
-                        <div className="space-y-10">
-                            <div className="space-y-5">
-                                <Heading level="h2">Beschreibung</Heading>
-                                <Text variant="body">{member.description}</Text>
-                            </div>
-                            <div className="space-y-5">
-                                <Heading level="h2">Qualifikationen</Heading>
-                                <ul className="[&>li::marker]:text-primary list-disc space-y-2 pl-4 sm:pl-5">
-                                    {member.qualifications.map((qualification, index) => (
-                                        <li key={index} className="marker:text-primary">
-                                            <Text variant="body" className="flex items-start gap-2">
-                                                {qualification}
-                                            </Text>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <div className="space-y-5">
-                                <Heading level="h2">Schwerpunkte</Heading>
-                                <ul className="list-disc space-y-2 pl-4 sm:pl-5">
-                                    {member.focusAreas.map((area, index) => (
-                                        <li key={index} className="marker:text-primary">
-                                            <Text variant="body" className="flex items-start gap-2">
-                                                {area}
-                                            </Text>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <div className="space-y-5">
-                                <Heading level="h2">Ausbildung</Heading>
-                                <ul className="list-disc space-y-2 pl-4 sm:pl-5">
-                                    {member.education.map((item, index) => (
-                                        <li key={index} className="marker:text-primary">
-                                            <Text variant="body" className="flex items-start gap-2">
-                                                {item}
-                                            </Text>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <div className="space-y-5">
-                                <Heading level="h2">Mitgliedschaften</Heading>
-                                <ul className="list-disc space-y-2 pl-4 sm:pl-5">
-                                    {member.memberships.map((membership, index) => (
-                                        <li key={index} className="marker:text-primary">
-                                            <Text variant="body" className="flex items-start gap-2">
-                                                {membership}
-                                            </Text>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                    </section>
+
+                    {/* Description Section */}
+                    <section className="space-y-6">
+                        <Heading level="h2" className="text-primary-text">
+                            Beschreibung
+                        </Heading>
+                        <Text variant="body" className="text-primary-text">
+                            {member.description}
+                        </Text>
+                    </section>
+
+                    {/* Qualifications Section */}
+                    <section className="space-y-6">
+                        <Heading level="h2" className="text-primary-text">
+                            Qualifikationen
+                        </Heading>
+                        <ul className="list-disc space-y-2 pl-5">
+                            {member.qualifications.map((qualification, index) => (
+                                <li key={index} className="marker:text-primary">
+                                    <Text variant="body" className="text-primary-text">
+                                        {qualification}
+                                    </Text>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+
+                    {/* Focus Areas Section */}
+                    <section className="space-y-6">
+                        <Heading level="h2" className="text-primary-text">
+                            Schwerpunkte
+                        </Heading>
+                        <ul className="list-disc space-y-2 pl-5">
+                            {member.focusAreas.map((area, index) => (
+                                <li key={index} className="marker:text-primary">
+                                    <Text variant="body" className="text-primary-text">
+                                        {area}
+                                    </Text>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+
+                    {/* Education Section */}
+                    <section className="space-y-6">
+                        <Heading level="h2" className="text-primary-text">
+                            Ausbildung
+                        </Heading>
+                        <ul className="list-disc space-y-2 pl-5">
+                            {member.education.map((item, index) => (
+                                <li key={index} className="marker:text-primary">
+                                    <Text variant="body" className="text-primary-text">
+                                        {item}
+                                    </Text>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+
+                    {/* Memberships Section */}
+                    <section className="space-y-6">
+                        <Heading level="h2" className="text-primary-text">
+                            Mitgliedschaften
+                        </Heading>
+                        <ul className="list-disc space-y-2 pl-5">
+                            {member.memberships.map((membership, index) => (
+                                <li key={index} className="marker:text-primary">
+                                    <Text variant="body" className="text-primary-text">
+                                        {membership}
+                                    </Text>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
                 </div>
-                <div className="ml-auto hidden px-4 xl:col-span-3 xl:block">
-                    <div className="relative h-[437.5px] w-[332px]">
-                        <picture>
-                            <source
-                                type="image/avif"
-                                srcSet={`${getOptimizedImageSrc(member.id)}-w320.avif 320w,
-                                        ${getOptimizedImageSrc(member.id)}-w384.avif 384w,
-                                        ${getOptimizedImageSrc(member.id)}-w480.avif 480w,
-                                        ${getOptimizedImageSrc(member.id)}-w640.avif 640w`}
-                                sizes="437.5px"
-                            />
-                            <source
-                                type="image/webp"
-                                srcSet={`${getOptimizedImageSrc(member.id)}-w320.webp 320w,
-                                        ${getOptimizedImageSrc(member.id)}-w384.webp 384w,
-                                        ${getOptimizedImageSrc(member.id)}-w480.webp 480w,
-                                        ${getOptimizedImageSrc(member.id)}-w640.webp 640w`}
-                                sizes="437.5px"
-                            />
-                            <img
-                                src={`${getOptimizedImageSrc(member.id)}-w480.webp`}
-                                alt={getMemberImageAltText(member)}
-                                className="absolute inset-0 h-full w-full object-cover"
-                                loading="eager"
-                                fetchPriority="high"
-                            />
-                        </picture>
-                    </div>
-                </div>
-            </div>
-        </div>
+            </main>
+        </>
     );
 }

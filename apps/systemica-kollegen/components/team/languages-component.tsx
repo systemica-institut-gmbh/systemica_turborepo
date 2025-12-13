@@ -16,18 +16,18 @@ interface MemberLanguagesProps {
 
 function MemberLanguages({ languages }: MemberLanguagesProps) {
     return (
-        <div className={"flex flex-col gap-5"}>
-            <Text variant="lead" weight="bold" className={"text-primary-text font-serif"}>
+        <div className={"flex flex-col gap-4"}>
+            <Heading level="h3" className={"text-primary-text"}>
                 Sprachen
-            </Text>
-            <div>
+            </Heading>
+            <div className="space-y-1">
                 {languages.map((language, index) => {
                     const countryCode = languageToCountryCode[language];
                     return (
                         <Text
                             key={index}
                             variant="body"
-                            className={"flex items-center gap-2"}
+                            className={"flex items-center gap-2 text-primary-text"}
                         >
                             {language}
                             {countryCode && (
