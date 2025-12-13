@@ -20,12 +20,17 @@ function HeroSection() {
                         {/* Text Content on Left Side */}
                         <Heading
                             level="h1"
-                            weight="bold"
-                            className="mb-6 font-[family-name:var(--font-playfair)] text-[60px] font-bold uppercase leading-[64px] md:mb-8"
+                            className="text-primary-text hyphen:auto font-[family-name:var(--font-playfair)] uppercase"
                         >
-                            Gemeinsam neue Schritte gehen & Räume für heilsame Erfahrungen entdecken.
+                            Gemeinsam neue Schritte
+                            <br />
+                            gehen & Räume für
+                            <br />
+                            heilsame Erfahrungen
+                            <br />
+                            entdecken.
                         </Heading>
-                        <Heading level="h2" weight="light" className="mb-8 md:mb-12">
+                        <Heading level="h2" weight="light" className="mb-8 hyphens-none md:mb-12">
                             Ihre Privatpraxis für Psychologische Psychotherapie. Systemica & Kolleg:innen.
                         </Heading>
                         <div className="flex flex-col gap-4 sm:flex-row">
