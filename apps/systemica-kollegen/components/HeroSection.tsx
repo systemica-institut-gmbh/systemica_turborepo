@@ -19,15 +19,15 @@ function HeroSection() {
                     <div className="max-w-4xl lg:pl-4 lg:pr-0 xl:pl-16 2xl:pl-24">
                         {/* Text Content on Left Side */}
                         <Heading
-                            level="hero"
-                            weight="semibold"
-                            className="lg:text-hero-main mb-6 font-[family-name:var(--font-marcellus)] text-[32px] uppercase leading-[35px] md:mb-8 md:text-5xl md:leading-[55px]"
+                            level="h1"
+                            weight="bold"
+                            className="mb-6 font-[family-name:var(--font-playfair)] text-[60px] font-bold uppercase leading-[64px] md:mb-8"
                         >
                             Gemeinsam neue Schritte gehen & Räume für heilsame Erfahrungen entdecken.
                         </Heading>
-                        <Text variant="herodescription" className="mb-8 md:mb-12">
+                        <Heading level="h2" weight="light" className="mb-8 md:mb-12">
                             Ihre Privatpraxis für Psychologische Psychotherapie. Systemica & Kolleg:innen.
-                        </Text>
+                        </Heading>
                         <div className="flex flex-col gap-4 sm:flex-row">
                             <Link href="/kontakt#terminvereinbarung">
                                 <button className="md:text-button w-fit bg-[hsl(var(--primary))] px-3 py-1.5 font-[family-name:var(--font-poppins)] text-lg font-normal uppercase tracking-wide text-white transition-colors hover:bg-[hsl(var(--secondary))] md:px-4 md:py-2">
