@@ -37,8 +37,8 @@ function PromiseSection() {
     return (
         <section className="w-full bg-white py-12 md:py-16 lg:py-20">
             {/* Section Header */}
-            <div className="mb-8 text-left md:mb-10 lg:mx-0 lg:px-4 lg:text-center xl:px-16 2xl:px-24">
-                <Text variant="subtitle" className="mb-3 md:mb-4">
+            <div className="mb-8 flex flex-col gap-6 text-left md:mb-10 lg:mx-0 lg:mb-16 lg:px-4 lg:text-center xl:px-16 2xl:px-24">
+                <Text variant="subtitle">
                     Unser Versprechen an sie
                 </Text>
                 <Heading level="h1" className="text-primary-text font-[family-name:var(--font-playfair)] text-3xl md:text-4xl lg:text-5xl">
