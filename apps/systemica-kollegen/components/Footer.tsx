@@ -50,14 +50,14 @@ export function Footer() {
                             </Heading>
                             <div className="space-y-3 text-primary-text">
                                 <div className="flex items-center gap-2">
-                                    <Phone className="h-4 w-4 flex-shrink-0" />
-                                    <Text variant="body" weight="light">
+                                    <Phone className="h-4 w-4 flex-shrink-0 !text-orange-accent" />
+                                    <Text variant="body" weight="light" className="!text-orange-accent">
                                         +49 (0)391 59778118
                                     </Text>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <Mail className="h-4 w-4 flex-shrink-0" />
-                                    <Text variant="body" weight="light">
+                                    <Mail className="h-4 w-4 flex-shrink-0 !text-orange-accent" />
+                                    <Text variant="body" weight="light" className="!text-orange-accent">
                                         info@die-ambulanz-magdeburg.de
                                     </Text>
                                 </div>

@@ -96,14 +96,6 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
                                     </Text>
                                 ))}
                             </div>
-                            <Link
-                                href={`/standort/${member.locationId}`}
-                                rel="noopener noreferrer"
-                                className="text-primary mt-2 flex items-center justify-start font-medium hover:opacity-70"
-                            >
-                                <Text variant="body">Standort</Text>
-                                <ChevronRight width={20} height={20} />
-                            </Link>
                         </div>
 
                         <div className="flex flex-col gap-3">
@@ -112,10 +104,10 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
                             </Text>
                             <Link
                                 href={`tel:${member.telephone}`}
-                                className="text-secondary flex items-center gap-2 hover:opacity-75"
+                                className="!text-orange-accent flex items-center gap-2 hover:opacity-75"
                             >
-                                <Phone width={18} className="text-secondary" />
-                                <Text variant="body">{member.telephone}</Text>
+                                <Phone width={18} className="text-orange-accent" />
+                                <Text variant="body" className="!text-orange-accent">{member.telephone}</Text>
                             </Link>
                         </div>
                     </div>
@@ -128,10 +120,10 @@ function MobileMemberDetail({ member, onBack }: { member: any; onBack: () => voi
                             </Text>
                             <Link
                                 href={`mailto:${member.mail}`}
-                                className="text-secondary flex items-center gap-2 hover:opacity-75"
+                                className="!text-orange-accent flex items-center gap-2 hover:opacity-75"
                             >
-                                <Mail width={18} className="text-secondary" />
-                                <Text variant="body">Email schreiben</Text>
+                                <Mail width={18} className="text-orange-accent" />
+                                <Text variant="body" className="!text-orange-accent">Email schreiben</Text>
                             </Link>
                         </div>
                     </div>

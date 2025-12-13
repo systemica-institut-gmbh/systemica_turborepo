@@ -114,14 +114,6 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                                     </Text>
                                 ))}
                             </div>
-                            <Link
-                                href={`/standort/${member.locationId}`}
-                                rel="noopener noreferrer"
-                                className="text-primary flex items-center font-medium hover:opacity-70"
-                            >
-                                Standort
-                                <ChevronRight width={20} height={20} />
-                            </Link>
                         </div>
 
                         {/* Telefon */}
@@ -131,10 +123,10 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                             </Heading>
                             <Link
                                 href={`tel:${member.telephone}`}
-                                className="text-primary flex items-center gap-2 hover:opacity-75"
+                                className="!text-orange-accent flex items-center gap-2 hover:opacity-75"
                             >
-                                <Phone width={18} className="text-primary" />
-                                <Text variant="body">{member.telephone}</Text>
+                                <Phone width={18} className="text-orange-accent" />
+                                <Text variant="body" className="!text-orange-accent">{member.telephone}</Text>
                             </Link>
                         </div>
 
@@ -150,10 +142,10 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                             </Heading>
                             <Link
                                 href={`mailto:${member.mail}`}
-                                className="text-primary flex items-center gap-2 hover:opacity-75"
+                                className="!text-orange-accent flex items-center gap-2 hover:opacity-75"
                             >
-                                <Mail width={18} className="text-primary" />
-                                <Text variant="body">Email schreiben</Text>
+                                <Mail width={18} className="text-orange-accent" />
+                                <Text variant="body" className="!text-orange-accent">Email schreiben</Text>
                             </Link>
                         </div>
                     </section>
