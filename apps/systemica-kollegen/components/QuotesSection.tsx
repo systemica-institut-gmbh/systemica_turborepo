@@ -11,6 +11,9 @@ const testimonials = [
     {
         text: "Die Leute sahen nur meine Stärke. Aber ich bin sehr sensibel und auch schwach. Was sich geändert hat? Ich mag meine sensible Seite und verstecke meine Schwächen nicht mehr.",
     },
+    {
+        text: "Die Behandlung war sehr professionell und ich habe mich von Anfang an gut aufgehoben gefühlt. Die Ergebnisse haben meine Erwartungen übertroffen.",
+    },
 ];
 
 export function QuotesSection() {
@@ -80,12 +83,19 @@ export function QuotesSection() {
                     {/* Pagination Dots */}
                     <div className="flex gap-2 justify-center">
                         {testimonials.map((_, index) => (
-                            <button
+                            <span
                                 key={index}
                                 onClick={() => setCurrentIndex(index)}
-                                className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                                    index === currentIndex ? "bg-orange-500" : "bg-white"
-                                }`}
+                                style={{
+                                    backgroundColor: index === currentIndex ? 'hsl(18, 60%, 56%)' : 'white',
+                                }}
+                                className="w-1.5 h-1.5 rounded-full transition-colors cursor-pointer block"
+                                tabIndex={0}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        setCurrentIndex(index);
+                                    }
+                                }}
                                 aria-label={`Go to testimonial ${index + 1}`}
                             />
                         ))}
