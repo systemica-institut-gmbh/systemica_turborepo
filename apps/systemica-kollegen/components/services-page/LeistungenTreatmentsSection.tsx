@@ -21,8 +21,10 @@ function LeistungenTreatmentsSection() {
         "Selbstunsicherheit, reduzierter Selbstwert",
     ];
 
-    // Calculate number of rows needed for even distribution
-    const rowsPerColumn = Math.ceil(treatments.length / 2);
+    // Split treatments into two columns
+    const midpoint = Math.ceil(treatments.length / 2);
+    const leftColumnTreatments = treatments.slice(0, midpoint);
+    const rightColumnTreatments = treatments.slice(midpoint);
 
     const CheckmarkIcon = () => (
         <div className="text-orange-accent flex-shrink-0">
@@ -104,22 +106,31 @@ function LeistungenTreatmentsSection() {
                         </Link>
                     </div>
 
-                    {/* Desktop: Two columns for treatments with aligned rows */}
-                    <div
-                        className="col-span-2 grid grid-cols-2 gap-x-12 gap-y-4"
-                        style={{
-                            gridAutoFlow: 'column',
-                            gridTemplateRows: `repeat(${rowsPerColumn}, auto)`
-                        }}
-                    >
-                        {treatments.map((treatment, index) => (
-                            <div key={index} className="flex items-start gap-4">
-                                <CheckmarkIcon />
-                                <Text variant="body" className="text-primary-text">
-                                    {treatment}
-                                </Text>
-                            </div>
-                        ))}
+                    {/* Desktop: Two columns for treatments flowing naturally */}
+                    <div className="col-span-2 grid grid-cols-2 gap-x-12">
+                        {/* Left Column */}
+                        <div className="space-y-2">
+                            {leftColumnTreatments.map((treatment, index) => (
+                                <div key={index} className="flex items-start gap-4">
+                                    <CheckmarkIcon />
+                                    <Text variant="body" className="text-primary-text">
+                                        {treatment}
+                                    </Text>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Right Column */}
+                        <div className="space-y-2">
+                            {rightColumnTreatments.map((treatment, index) => (
+                                <div key={`right-${index}`} className="flex items-start gap-4">
+                                    <CheckmarkIcon />
+                                    <Text variant="body" className="text-primary-text">
+                                        {treatment}
+                                    </Text>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </div>
