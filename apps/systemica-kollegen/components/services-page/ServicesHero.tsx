@@ -18,27 +18,29 @@ function ServiceGridCard({
     showAppointmentText = false,
 }: ServiceGridCardProps) {
     return (
-        <div className={`bg-white p-8 lg:p-10 ${isFirst ? "lg:col-span-2" : ""}`}>
-            {subtitle && (
-                <Text variant="subtitle" className="mb-6">
-                    {subtitle}
-                </Text>
-            )}
-            <Heading
-                level="h3"
-                className={`font-playfair text-primary-text mb-4 lg:mb-6 ${isFirst ? "text-[36px] leading-[43px]" : "text-heading-md text-primary-text"}`}
-            >
-                {title}
-            </Heading>
-            <Text variant="body" className="text-primary-text">
-                {description}
-            </Text>
-            {showAppointmentText && (
-                <Link href="/kontakt#terminvereinbarung" className="inline-block mt-4">
-                    <Text variant="accent">
-                        Erstgespräch vereinbaren
+        <div className={`flex h-full flex-col bg-white p-8 lg:p-10 ${isFirst ? "lg:col-span-2" : ""}`}>
+            <div>
+                {subtitle && (
+                    <Text variant="subtitle" className="mb-6">
+                        {subtitle}
                     </Text>
-                </Link>
+                )}
+                <Heading
+                    level="h3"
+                    className={`font-playfair text-primary-text mb-4 lg:mb-6 ${isFirst ? "text-[36px] leading-[43px]" : "text-heading-md text-primary-text"}`}
+                >
+                    {title}
+                </Heading>
+                <Text variant="body" className="text-primary-text">
+                    {description}
+                </Text>
+            </div>
+            {showAppointmentText && (
+                <div className="mt-auto pt-6">
+                    <Link href="/kontakt#terminvereinbarung" className="inline-block">
+                        <Text variant="accent">Erstgespräch vereinbaren</Text>
+                    </Link>
+                </div>
             )}
         </div>
     );
@@ -93,7 +95,7 @@ export function ServicesHero() {
             <Heading level="h1" className="text-hero font-playfair text-primary-text mb-12 text-center lg:mb-16">
                 Unsere Leistungen
             </Heading>
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:auto-rows-fr lg:grid-cols-2 lg:gap-6">
                 {services.map((service, index) => (
                     <ServiceGridCard
                         key={index}
