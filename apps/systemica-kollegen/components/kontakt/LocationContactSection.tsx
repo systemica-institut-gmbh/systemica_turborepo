@@ -7,7 +7,7 @@ export default function LocationContactSection() {
             <section
                 className="relative px-6 pb-8 pt-12 md:pt-16 lg:px-[calc(50vw-50%+6rem)] lg:pb-12"
                 style={{
-                    background: "linear-gradient(to bottom, hsl(180 38% 92%), white)",
+                    background: "linear-gradient(to bottom, hsl(180 38% 92%) 0%, hsl(180 38% 92%) 70%, white 100%)",
                     marginLeft: "calc(-50vw + 50%)",
                     marginRight: "calc(-50vw + 50%)",
                     width: "100vw",
