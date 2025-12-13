@@ -70,7 +70,7 @@ export default function LocationContactSection() {
                                     Telefon:{" "}
                                     <a
                                         href="tel:XXXXX"
-                                        className="text-coral hover:text-coral-dark transition-colors"
+                                        className="text-orange-accent hover:opacity-70 transition-opacity"
                                     >
                                         XXXXX
                                     </a>
@@ -79,7 +79,7 @@ export default function LocationContactSection() {
                                     E-Mail:{" "}
                                     <a
                                         href="mailto:kontakt.ul@systemica-kollegen.de"
-                                        className="text-coral hover:text-coral-dark transition-colors"
+                                        className="text-orange-accent hover:opacity-70 transition-opacity"
                                     >
                                         kontakt.ul@systemica-kollegen.de
                                     </a>
@@ -101,7 +101,7 @@ export default function LocationContactSection() {
                                     Telefon:{" "}
                                     <a
                                         href="tel:XXXXX"
-                                        className="text-coral hover:text-coral-dark transition-colors"
+                                        className="text-orange-accent hover:opacity-70 transition-opacity"
                                     >
                                         XXXXX
                                     </a>
@@ -110,7 +110,7 @@ export default function LocationContactSection() {
                                     E-Mail:{" "}
                                     <a
                                         href="mailto:kontakt.ka@systemica-kollegen.de"
-                                        className="text-coral hover:text-coral-dark transition-colors"
+                                        className="text-orange-accent hover:opacity-70 transition-opacity"
                                     >
                                         kontakt.ka@systemica-kollegen.de
                                     </a>
@@ -132,7 +132,7 @@ export default function LocationContactSection() {
                                     Telefon:{" "}
                                     <a
                                         href="tel:XXXXX"
-                                        className="text-coral hover:text-coral-dark transition-colors"
+                                        className="text-orange-accent hover:opacity-70 transition-opacity"
                                     >
                                         XXXXX
                                     </a>
@@ -141,7 +141,7 @@ export default function LocationContactSection() {
                                     E-Mail:{" "}
                                     <a
                                         href="mailto:kontakt.s@systemica-kollegen.de"
-                                        className="text-coral hover:text-coral-dark transition-colors"
+                                        className="text-orange-accent hover:opacity-70 transition-opacity"
                                     >
                                         kontakt.s@systemica-kollegen.de
                                     </a>
