@@ -35,7 +35,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
         <>
             {/* Hero Section - Full Width Portrait Image */}
             <section className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen overflow-hidden">
-                <div className="relative h-[50vh] w-full md:h-[60vh]">
+                <div className="relative h-screen w-full">
                     <picture>
                         <source
                             type="image/avif"
@@ -72,7 +72,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
             </section>
 
             {/* Main Content */}
-            <main className="min-h-screen w-full bg-white pb-12">
+            <main className="min-h-screen w-full bg-white pb-12 pt-12 md:pt-16 lg:pt-20">
                 <div className="space-y-12 md:space-y-16 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     {/* Name and Title Section */}
                     <section className="space-y-6">
