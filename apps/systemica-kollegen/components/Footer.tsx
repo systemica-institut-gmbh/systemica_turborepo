@@ -63,7 +63,7 @@ export function Footer() {
                                     </Text>
                                 </div>
                                 <Text variant="body" weight="light">
-                                    Monday-Tuesday 9am - 12pm
+                                    Sie erreichen uns Montag bis Freitag von 09 – 20 Uhr
                                 </Text>
                             </div>
                             <Button
