@@ -62,7 +62,7 @@ export function Footer() {
                                         info@die-ambulanz-magdeburg.de
                                     </Text>
                                 </div>
-                                <Text variant="body" weight="light">
+                                <Text variant="body" weight="light" suppressHydrationWarning>
                                     Sie erreichen uns Montag bis Freitag von 09 – 20 Uhr
                                 </Text>
                             </div>
