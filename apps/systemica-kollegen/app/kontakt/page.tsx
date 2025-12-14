@@ -6,10 +6,10 @@ import { seoConfig } from "@/config/seo";
 import LocationContactSection from "@/components/kontakt/LocationContactSection";
 import KontaktPage from "@/components/terminvereinbarung/kontakt-page";
 
-const title = "Ambulance & Team - Systemica Kollegen";
+const title = "Kontakt & Terminvereinbarung - Systemica Kollegen";
 const description =
-    "Das ambulante Fachteam der Systemica Kollegen. Die ambulante Praxis des ISFT-Instituts bietet umfassende psychotherapeutische Unterstützung.";
-const canonical = `${seoConfig.siteUrl}/team`;
+    "Kontaktieren Sie Systemica Kollegen für private Psychotherapie. Vereinbaren Sie einen Termin an unseren Standorten in Ulm, Karlsruhe oder Stuttgart.";
+const canonical = `${seoConfig.siteUrl}/kontakt`;
 
 const seoData = createSEO({
     title,
@@ -38,10 +38,25 @@ const seoData = createSEO({
         },
         {
             "@context": "https://schema.org",
+            "@type": "ContactPage",
+            "@id": `${canonical}#contactpage`,
+            url: canonical,
+            name: title,
+            description: description,
+            mainEntity: {
+                "@type": "Organization",
+                "@id": `${seoConfig.siteUrl}#organization`,
+                name: seoConfig.businessInfo.name,
+                telephone: seoConfig.businessInfo.telephone,
+                email: seoConfig.businessInfo.email,
+            },
+        },
+        {
+            "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
-                { "@type": "ListItem", position: 2, name: "Team", item: canonical },
+                { "@type": "ListItem", position: 2, name: "Kontakt", item: canonical },
             ],
         },
     ],
@@ -49,7 +64,7 @@ const seoData = createSEO({
 
 export const metadata = seoData.metadata;
 
-export default function TeamPage() {
+export default function ContactPage() {
     return (
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}

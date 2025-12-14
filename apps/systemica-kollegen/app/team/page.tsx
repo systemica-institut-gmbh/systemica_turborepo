@@ -35,6 +35,28 @@ const seoData = createSEO({
             url: canonical,
             name: title,
             description: description,
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": `${seoConfig.siteUrl}#website`,
+                url: seoConfig.siteUrl,
+                name: seoConfig.siteName,
+            },
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "MedicalBusiness",
+            "@id": `${seoConfig.siteUrl}#medicalbusiness`,
+            name: seoConfig.businessInfo.name,
+            description: description,
+            url: seoConfig.siteUrl,
+            telephone: seoConfig.businessInfo.telephone,
+            email: seoConfig.businessInfo.email,
+            medicalSpecialty: ["Psychotherapie", "Klinische Psychologie", "Systemische Therapie"],
+            paymentAccepted: ["Private Krankenversicherung", "Selbstzahler:innen"],
+            employee: {
+                "@type": "ItemList",
+                itemListElement: "Team of licensed psychotherapists and clinical psychologists",
+            },
         },
         {
             "@context": "https://schema.org",

@@ -48,6 +48,23 @@ function generateSEOData(id: string) {
         structuredData: [
             {
                 "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": `${canonical}#webpage`,
+                url: canonical,
+                name: title,
+                description: description,
+                isPartOf: {
+                    "@type": "WebSite",
+                    "@id": `${seoConfig.siteUrl}#website`,
+                    url: seoConfig.siteUrl,
+                    name: seoConfig.siteName,
+                },
+                about: {
+                    "@id": `${canonical}#person`,
+                },
+            },
+            {
+                "@context": "https://schema.org",
                 "@type": "Person",
                 "@id": `${canonical}#person`,
                 name: member.namen,
@@ -55,7 +72,10 @@ function generateSEOData(id: string) {
                 description: description,
                 url: canonical,
                 worksFor: {
+                    "@type": "Organization",
                     "@id": `${seoConfig.siteUrl}#organization`,
+                    name: seoConfig.businessInfo.name,
+                    url: seoConfig.siteUrl,
                 },
                 workLocation: {
                     "@type": "Place",
@@ -76,6 +96,23 @@ function generateSEOData(id: string) {
                     },
                 ],
                 knowsAbout: ["Psychotherapie", "Beratung", "Coaching"],
+                knowsLanguage: ["de"],
+                alumniOf: {
+                    "@type": "EducationalOrganization",
+                    name: "Psychology and Psychotherapy Education",
+                },
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "MedicalBusiness",
+                "@id": `${seoConfig.siteUrl}#medicalbusiness`,
+                name: seoConfig.businessInfo.name,
+                employee: {
+                    "@type": "Person",
+                    "@id": `${canonical}#person`,
+                    name: member.namen,
+                    jobTitle: member.title,
+                },
             },
             {
                 "@context": "https://schema.org",

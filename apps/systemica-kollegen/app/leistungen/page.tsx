@@ -1,28 +1,99 @@
 import React from "react";
 import Image from "next/image";
+import { createSEO, JsonLd } from "@repo/seo/nextjs";
+import { seoConfig } from "@/config/seo";
 import { ServicesHero } from "@/components/services-page/ServicesHero";
 import { QuoteSection } from "@/components/services-page/QuoteSection";
 import { CostSection } from "@/components/services-page/CostSection";
 import { LeistungenTreatmentsSection } from "@/components/services-page/LeistungenTreatmentsSection";
 
+const title = "Leistungen - Systemica Kollegen";
+const description =
+    "Private Psychotherapie als Einzel- oder Gruppentherapie. Wir unterstützen Sie bei Depressionen, Angst- und Panikstörungen, Stress und Burnout, Schlaf- und Anpassungsstörungen sowie Trauer.";
+const canonical = `${seoConfig.siteUrl}/leistungen`;
+
+const seoData = createSEO({
+    title,
+    description,
+    canonical,
+    openGraph: {
+        title,
+        description,
+        type: "website",
+        url: canonical,
+    },
+    twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        site: seoConfig.twitter.site,
+    },
+    structuredData: [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${canonical}#webpage`,
+            url: canonical,
+            name: title,
+            description: description,
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "MedicalBusiness",
+            "@id": `${seoConfig.siteUrl}#medicalbusiness`,
+            name: seoConfig.businessInfo.name,
+            description: description,
+            url: seoConfig.siteUrl,
+            telephone: seoConfig.businessInfo.telephone,
+            email: seoConfig.businessInfo.email,
+            medicalSpecialty: ["Psychotherapie", "Klinische Psychologie", "Systemische Therapie"],
+            serviceType: [
+                "Einzeltherapie",
+                "Gruppentherapie",
+                "Depression Behandlung",
+                "Angststörungen Behandlung",
+                "Panikstörungen Behandlung",
+                "Stressbewältigung",
+                "Burnout Behandlung",
+                "Schlafstörungen Behandlung",
+                "Trauerbegleitung"
+            ],
+            paymentAccepted: ["Private Krankenversicherung", "Selbstzahler:innen"],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
+                { "@type": "ListItem", position: 2, name: "Leistungen", item: canonical },
+            ],
+        },
+    ],
+});
+
+export const metadata = seoData.metadata;
+
 export default function ServicesPage() {
     return (
-        <main className="min-h-screen">
-            <ServicesHero />
-            <QuoteSection />
-            <CostSection />
-            <LeistungenTreatmentsSection />
+        <>
+            {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
+            <main className="min-h-screen">
+                <ServicesHero />
+                <QuoteSection />
+                <CostSection />
+                <LeistungenTreatmentsSection />
 
-            {/* Full Width Photo Section */}
-            <section className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] md:h-[500px] lg:h-[600px] -mb-64 md:-mb-80">
-                <Image
-                    src="/home/home.jpg"
-                    alt="Systemica Kollegen"
-                    fill
-                    className="object-cover block"
-                    priority={false}
-                />
-            </section>
-        </main>
+                {/* Full Width Photo Section */}
+                <section className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] md:h-[500px] lg:h-[600px] -mb-64 md:-mb-80">
+                    <Image
+                        src="/home/home.jpg"
+                        alt="Systemica Kollegen"
+                        fill
+                        className="object-cover block"
+                        priority={false}
+                    />
+                </section>
+            </main>
+        </>
     );
 }
