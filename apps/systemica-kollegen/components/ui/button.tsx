@@ -23,7 +23,7 @@ export function Button({
 
     const variantStyles = {
         primary: "bg-[hsl(var(--primary))] text-white hover:bg-[hsl(var(--secondary))]",
-        coral: "bg-coral text-white hover:bg-coral-dark",
+        coral: "bg-[hsl(var(--primary))] text-white hover:bg-[hsl(var(--secondary))]",
         ghost: "bg-transparent text-primary-text hover:bg-accent",
         outline: "bg-transparent border-2 border-current text-primary-text hover:bg-accent",
     };
@@ -37,13 +37,7 @@ export function Button({
 
     const widthStyles = fullWidth ? "w-full" : "w-fit";
 
-    const combinedClassName = cn(
-        baseStyles,
-        variantStyles[variant],
-        sizeStyles[size],
-        widthStyles,
-        className
-    );
+    const combinedClassName = cn(baseStyles, variantStyles[variant], sizeStyles[size], widthStyles, className);
 
     return (
         <button ref={ref} className={combinedClassName} {...props}>
