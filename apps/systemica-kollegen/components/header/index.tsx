@@ -93,7 +93,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                         <Link className={"group hidden flex-shrink-0 py-5 md:block"} href={"/"}>
                             {logo}
                         </Link>
-                        <div className={"flex overflow-hidden p-4"}>
+                        <div className={"flex p-4 pr-8"}>
                             <NavigationMenu>
                                 <NavigationMenuList className={"gap-6"}>
                                     {menu?.map((item) => renderMenuItem(item, pathname, firstTeamMemberId))}
