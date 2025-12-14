@@ -33,8 +33,8 @@ const contactInfo: ContactInfo[] = [
     {
         icon: <Phone className="size-6" />,
         title: "Telefon",
-        combinedText: "Sie erreichen uns von Mo – Fr von 09:00 – 20:00 Uhr unter der 0123 XXX XXX.",
-        href: "tel:+49123456789",
+        combinedText: "Sie erreichen uns von Mo – Fr von 09:00 – 20:00 Uhr unter der 0731 718 862 50.",
+        href: "tel:+4973171886250",
     },
 ];
 
@@ -177,7 +177,7 @@ export default function KontaktPage() {
         } else if (info.title === "Telefon") {
             return (
                 <p className="text-primary-text font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                    Mo – Fr, 09:00 – 20:00 Uhr unter <span className="text-orange-accent">0123 XXX XXX</span>
+                    Mo – Fr, 09:00 – 20:00 Uhr unter <span className="text-orange-accent">0731 718 862 50</span>
                 </p>
             );
         } else {

@@ -23,7 +23,7 @@ export const teamMembers: TeamMember[] = [
         title: "Psychologischer Psychotherapeut",
         location: "Ulm",
         phone: "0731 718 862 50",
-        email: "d.rotter@rotter-kollegen.de",
+        email: "d.rotter@systemica-kollegen.de",
         languages: ["Deutsch", "Englisch"],
         description: "Psychotherapie bedeutet für mich Anderen dabei zu helfen, heilsame Erfahrungen zu machen und individuelle Freiheiten und eigene Ressourcen zu gewinnen und (wieder-) zu entdecken.",
         qualifications: [
@@ -69,7 +69,7 @@ export const teamMembers: TeamMember[] = [
         title: "Psychologischer Psychotherapeut",
         location: "Stuttgart",
         phone: "0731 718 862 50",
-        email: "t.jahn@rotter-kollegen.de",
+        email: "t.jahn@systemica-kollegen.de",
         languages: ["Deutsch", "Englisch"],
         description: "Psychotherapie bedeutet für mich, Menschen wertschätzend zu begegnen, diese zu begleiten, um Herausforderungen aus einer anderen Perspektive zu sehen und dabei zu unterstützen neue Lösungswege zu finden. Gleichzeitig Halt und Stabilität zu geben, bei Bedarf aus alten Routinen auszubrechen und die Möglichkeit zu eröffnen, heilsame Erfahrungen zu machen. Vorrangig mit dem Ziel (wieder-)entdeckte Ressourcen eigenständig nutzbar zu machen, um gestärkt in die Gegenwart und Zukunft gehen zu können.",
         qualifications: [
@@ -113,7 +113,7 @@ export const teamMembers: TeamMember[] = [
         title: "Systemischer Experte",
         location: "Karlsruhe",
         phone: "0731 718 862 50",
-        email: "f.neuchel@rotter-kollegen.de",
+        email: "f.neuchel@systemica-kollegen.de",
         languages: ["Deutsch", "Englisch"],
         description: "Psychotherapie bedeutet für mich Menschen zu begleiten, alternative Möglichkeitsräume und Lösungsansätze zu explorieren, in welchem Sie neue und heilsame Fühl-, Denk-, und Verhaltensmuster erfahren dürfen. Als Hilfe zur Selbsthilfe, die so kurz wie möglich und so lange wie nötig, ganz im Sinne ihres Anliegens und Auftrages, andauern wird.",
         qualifications: [

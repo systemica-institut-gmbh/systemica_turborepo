@@ -53,13 +53,13 @@ export function Footer() {
                                 <div className="flex items-center gap-2">
                                     <Phone className="!text-orange-accent h-4 w-4 flex-shrink-0" />
                                     <Text variant="body" weight="light" className="!text-orange-accent">
-                                        +49 (0)391 59778118
+                                        0731 718 862 50
                                     </Text>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <Mail className="!text-orange-accent h-4 w-4 flex-shrink-0" />
                                     <Text variant="body" weight="light" className="!text-orange-accent">
-                                        info@die-ambulanz-magdeburg.de
+                                        kontakt@systemica-kollegen.de
                                     </Text>
                                 </div>
                                 <Text variant="body" weight="light" suppressHydrationWarning>

@@ -69,10 +69,10 @@ export default function LocationContactSection() {
                                 <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
                                     Telefon:{" "}
                                     <a
-                                        href="tel:XXXXX"
+                                        href="tel:+4973171886250"
                                         className="!text-orange-accent hover:opacity-70 transition-opacity"
                                     >
-                                        XXXXX
+                                        0731 718 862 50
                                     </a>
                                 </Text>
                                 <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
@@ -100,10 +100,10 @@ export default function LocationContactSection() {
                                 <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
                                     Telefon:{" "}
                                     <a
-                                        href="tel:XXXXX"
+                                        href="tel:+4973171886250"
                                         className="!text-orange-accent hover:opacity-70 transition-opacity"
                                     >
-                                        XXXXX
+                                        0731 718 862 50
                                     </a>
                                 </Text>
                                 <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
@@ -131,10 +131,10 @@ export default function LocationContactSection() {
                                 <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
                                     Telefon:{" "}
                                     <a
-                                        href="tel:XXXXX"
+                                        href="tel:+4973171886250"
                                         className="!text-orange-accent hover:opacity-70 transition-opacity"
                                     >
-                                        XXXXX
+                                        0731 718 862 50
                                     </a>
                                 </Text>
                                 <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">

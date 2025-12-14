@@ -166,7 +166,7 @@ export default function StandortePage() {
                                             <span className="font-semibold">Für den Standort {location.name}:</span>
                                         </Text>
                                         <Text variant="body">
-                                            Tel XXXXX
+                                            Tel 0731 718 862 50
                                         </Text>
                                         <Text variant="body">
                                             Mail{" "}
