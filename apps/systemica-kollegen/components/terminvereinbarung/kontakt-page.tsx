@@ -3,6 +3,7 @@
 import { AlertCircle, Mail, MessagesSquare, Phone, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Heading, Text } from "@/components/ui/typography";
+import { Button } from "@/components/ui/button";
 
 import { Card, CardContent } from "@repo/ui-shadcn/card";
 import { Input } from "@repo/ui-shadcn/input";
@@ -473,10 +474,12 @@ export default function KontaktPage() {
                                         </div>
 
                                         {/* Submit Button */}
-                                        <button
+                                        <Button
                                             onClick={handleSubmit}
                                             disabled={isSubmitting}
-                                            className="text-button mb-24 mt-6 w-full bg-[hsl(var(--primary))] px-6 py-3 font-[family-name:var(--font-poppins)] text-white transition-colors hover:bg-[hsl(var(--secondary))] disabled:cursor-not-allowed disabled:opacity-50"
+                                            variant="primary"
+                                            fullWidth
+                                            className="mb-24 mt-6"
                                             aria-describedby="submit-status"
                                         >
                                             {isSubmitting ? (
@@ -487,7 +490,7 @@ export default function KontaktPage() {
                                             ) : (
                                                 "Jetzt Kontakt aufnehmen"
                                             )}
-                                        </button>
+                                        </Button>
 
                                         {/* Success/Error Messages */}
                                         {submitStatus === "success" && (

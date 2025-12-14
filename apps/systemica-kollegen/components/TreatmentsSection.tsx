@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Heading, Text } from "./ui/typography";
+import { Button } from "./ui/button";
 
 function TreatmentsSection() {
     const treatmentsColumn1 = [
@@ -64,11 +65,9 @@ function TreatmentsSection() {
                     gerne.
                 </Text>
                 <Link href="/leistungen" className="block">
-                    <button className="bg-coral hover:bg-coral-dark font-poppins w-full px-8 py-2 font-light leading-[24px] text-white transition-colors">
-                        <Text variant="body" weight="light" className="text-white">
-                            Unsere Leistungen
-                        </Text>
-                    </button>
+                    <Button variant="coral" size="md" fullWidth>
+                        Unsere Leistungen
+                    </Button>
                 </Link>
                 {/* Mobile treatment list with uniform spacing */}
                 <div className="space-y-2">
@@ -103,11 +102,9 @@ function TreatmentsSection() {
                             Sie gerne.
                         </Text>
                         <Link href="/leistungen" className="mt-auto inline-block w-fit">
-                            <button className="bg-coral hover:bg-coral-dark font-poppins px-8 py-3 font-light text-white transition-colors">
-                                <Text variant="body" weight="light" className="text-white">
-                                    Unsere Leistungen
-                                </Text>
-                            </button>
+                            <Button variant="coral" size="md">
+                                Unsere Leistungen
+                            </Button>
                         </Link>
                     </div>
 

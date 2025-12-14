@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Heading, Text } from "../ui/typography";
+import { Button } from "../ui/button";
 
 function LeistungenTreatmentsSection() {
     const treatments = [
@@ -60,11 +61,9 @@ function LeistungenTreatmentsSection() {
                     psychischen Schwierigkeiten und Problemen angemessen weiterhelfen:
                 </Text>
                 <Link href="/kontakt#terminvereinbarung" className="block">
-                    <button className="bg-coral hover:bg-coral-dark font-poppins w-full px-8 py-2 font-light leading-[24px] text-white transition-colors">
-                        <Text variant="body" weight="light" className="text-white">
-                            Erstgespräch vereinbaren
-                        </Text>
-                    </button>
+                    <Button variant="coral" size="md" fullWidth>
+                        Erstgespräch vereinbaren
+                    </Button>
                 </Link>
                 {/* Mobile treatment list with uniform spacing */}
                 <div className="space-y-2">
@@ -98,11 +97,9 @@ function LeistungenTreatmentsSection() {
                             weiterhelfen:
                         </Text>
                         <Link href="/kontakt#terminvereinbarung" className="inline-block w-fit">
-                            <button className="bg-coral hover:bg-coral-dark font-poppins px-8 py-3 font-light text-white transition-colors">
-                                <Text variant="body" weight="light" className="text-white">
-                                    Erstgespräch vereinbaren
-                                </Text>
-                            </button>
+                            <Button variant="coral" size="md">
+                                Erstgespräch vereinbaren
+                            </Button>
                         </Link>
                     </div>
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@repo/utils";
 import { Heading, Text } from "./ui/typography";
+import { Button } from "./ui/button";
 import { Phone, Mail } from "lucide-react";
 
 export function Footer() {
@@ -48,15 +49,15 @@ export function Footer() {
                             >
                                 Kontakt
                             </Heading>
-                            <div className="space-y-3 text-primary-text">
+                            <div className="text-primary-text space-y-3">
                                 <div className="flex items-center gap-2">
-                                    <Phone className="h-4 w-4 flex-shrink-0 !text-orange-accent" />
+                                    <Phone className="!text-orange-accent h-4 w-4 flex-shrink-0" />
                                     <Text variant="body" weight="light" className="!text-orange-accent">
                                         +49 (0)391 59778118
                                     </Text>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <Mail className="h-4 w-4 flex-shrink-0 !text-orange-accent" />
+                                    <Mail className="!text-orange-accent h-4 w-4 flex-shrink-0" />
                                     <Text variant="body" weight="light" className="!text-orange-accent">
                                         info@die-ambulanz-magdeburg.de
                                     </Text>
@@ -65,14 +66,14 @@ export function Footer() {
                                     Monday-Tuesday 9am - 12pm
                                 </Text>
                             </div>
-                            <button
+                            <Button
                                 onClick={() => router.push("/kontakt#terminvereinbarung")}
-                                className="font-poppins bg-coral hover:bg-coral-dark w-full px-8 py-2 font-light leading-[24px] text-white transition-colors"
+                                variant="coral"
+                                size="md"
+                                fullWidth
                             >
-                                <Text variant="body" weight="light" className="text-white">
-                                    Erstgespräch vereinbaren
-                                </Text>
-                            </button>
+                                Erstgespräch vereinbaren
+                            </Button>
                         </div>
                     </div>
 
@@ -184,8 +185,8 @@ export function Footer() {
                         >
                             Anschrift
                         </Heading>
-                        <div className="space-y-6 text-primary-text">
-                            <address className="not-italic space-y-1">
+                        <div className="text-primary-text space-y-6">
+                            <address className="space-y-1 not-italic">
                                 <Text variant="body" weight="light" className="leading-relaxed">
                                     Systemica & Kolleg:innen,
                                 </Text>
@@ -197,7 +198,7 @@ export function Footer() {
                                 </Text>
                             </address>
 
-                            <address className="not-italic space-y-1">
+                            <address className="space-y-1 not-italic">
                                 <Text variant="body" weight="light" className="leading-relaxed">
                                     Systemica & Kolleg:innen,
                                 </Text>
@@ -209,7 +210,7 @@ export function Footer() {
                                 </Text>
                             </address>
 
-                            <address className="not-italic space-y-1">
+                            <address className="space-y-1 not-italic">
                                 <Text variant="body" weight="light" className="leading-relaxed">
                                     Systemica & Kolleg:innen,
                                 </Text>
