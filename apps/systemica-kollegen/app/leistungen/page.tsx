@@ -5,7 +5,7 @@ import { ServicesHero } from "@/components/services-page/ServicesHero";
 import { QuoteSection } from "@/components/services-page/QuoteSection";
 import { CostSection } from "@/components/services-page/CostSection";
 import { LeistungenTreatmentsSection } from "@/components/services-page/LeistungenTreatmentsSection";
-import { MobileFullWidthBackground } from "@/components/MobileFullWidthBackground";
+import Image from "next/image";
 
 const title = "Leistungen - Systemica Kollegen";
 const description =
@@ -56,7 +56,7 @@ const seoData = createSEO({
                 "Stressbewältigung",
                 "Burnout Behandlung",
                 "Schlafstörungen Behandlung",
-                "Trauerbegleitung"
+                "Trauerbegleitung",
             ],
             paymentAccepted: ["Private Krankenversicherung", "Selbstzahler:innen"],
         },
@@ -83,15 +83,16 @@ export default function ServicesPage() {
                 <CostSection />
                 <LeistungenTreatmentsSection />
 
-                {/* Mobile-only Full Width Photo Section */}
-                <MobileFullWidthBackground
-                    src="/home/home.jpg"
-                    alt="Systemica Kollegen"
-                    height={{
-                        mobile: "h-[400px]",
-                        tablet: "md:h-[500px]",
-                    }}
-                />
+                {/* Full Width Photo Section */}
+                <section className="relative left-[50%] right-[50%] -mb-64 -ml-[50vw] -mr-[50vw] h-[400px] w-screen md:-mb-80 md:h-[500px] lg:h-[600px]">
+                    <Image
+                        src="/home/home.jpg"
+                        alt="Systemica Kollegen"
+                        fill
+                        className="block object-cover"
+                        priority={false}
+                    />
+                </section>
             </main>
         </>
     );
