@@ -20,7 +20,6 @@ import { cn } from "@repo/utils";
 import { GlowingDot } from "../glowing-dot";
 import HamburgerIcon from "../hamburger-menu";
 import { Text } from "../ui/typography";
-import { teamMembers } from "@/config/team-members";
 
 interface MenuItem {
     title: string;
@@ -32,7 +31,6 @@ interface MenuItem {
 
 interface HeaderProps {
     logo?: JSX.Element;
-    logo2?: JSX.Element;
     logo3?: JSX.Element;
     menu?: MenuItem[];
     auth?: {
@@ -47,7 +45,7 @@ interface HeaderProps {
     };
 }
 
-const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
+const Header = ({ logo, logo3, menu, auth }: HeaderProps) => {
     const [isSheetOpen, setIsSheetOpen] = React.useState(false);
     const [isVisible, setIsVisible] = React.useState(true);
     const pathname = usePathname();
@@ -56,9 +54,6 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
     const closeSheet = () => {
         setIsSheetOpen(false);
     };
-
-    // Get first team member ID for desktop navigation
-    const firstTeamMemberId = teamMembers?.[0]?.id;
 
     React.useEffect(() => {
         const handleScroll = () => {
@@ -113,7 +108,7 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                         <div className={"flex p-4 pr-8"}>
                             <NavigationMenu>
                                 <NavigationMenuList className={"gap-6"}>
-                                    {menu?.map((item) => renderMenuItem(item, pathname, firstTeamMemberId))}
+                                    {menu?.map((item) => renderMenuItem(item, pathname))}
                                 </NavigationMenuList>
                             </NavigationMenu>
                         </div>
@@ -154,7 +149,6 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
                                 menu={menu}
                                 auth={auth}
                                 onNavigate={closeSheet}
-                                firstTeamMemberId={firstTeamMemberId}
                             />
                         </SheetContent>
                     </Sheet>
@@ -166,10 +160,9 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
 
 interface MobileSheetContentProps extends HeaderProps {
     onNavigate: () => void;
-    firstTeamMemberId?: string;
 }
 
-const MobileSheetContent = ({ logo, menu, auth, onNavigate, firstTeamMemberId }: MobileSheetContentProps) => {
+const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContentProps) => {
     const currentPath = usePathname();
 
     return (
@@ -188,7 +181,7 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate, firstTeamMemberId }:
             <div className="px-6 sm:px-8 lg:px-16 xl:px-24">
                 <div className={"my-12 flex flex-col gap-6"}>
                     <Accordion type={"single"} collapsible className={"flex w-full flex-col gap-4"}>
-                        {menu?.map((item) => renderMobileMenuItem(item, onNavigate, currentPath, firstTeamMemberId))}
+                        {menu?.map((item) => renderMobileMenuItem(item, onNavigate, currentPath))}
                     </Accordion>
                     {auth && (
                         <div className={"flex flex-col gap-3"}>
@@ -210,7 +203,7 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate, firstTeamMemberId }:
     );
 };
 
-const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?: string) => {
+const renderMenuItem = (item: MenuItem, currentPath: string) => {
     if (item.items) {
         const isActive = item.items.some((subItem) => subItem.url === currentPath);
         return (
@@ -241,54 +234,31 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
     }
 
     const isActive = isItemActive(item.url, currentPath);
+    const isKontakt = item.title === "Kontakt";
 
     return (
         <NavigationMenuItem key={item.title}>
             <NavigationMenuLink asChild>
-                <UnderlineLink href={item.url} glowing={item.title === "Kontakt"} underlined={isActive}>
-                    <Text variant="navitem" weight="bold" as="span" className={cn(isActive && "text-orange-accent")}>
-                        {item.title}
-                    </Text>
-                </UnderlineLink>
+                <span className="relative ml-4">
+                    <Link
+                        href={item.url}
+                        className="relative inline-block no-underline transition-all duration-200"
+                    >
+                        {isKontakt && <GlowingDot variant={"secondary"} />}
+                        <Text variant="navitem" weight="bold" as="span" className={cn(isActive && "text-orange-accent")}>
+                            {item.title}
+                        </Text>
+                    </Link>
+                </span>
             </NavigationMenuLink>
         </NavigationMenuItem>
-    );
-};
-
-const UnderlineLink = ({
-    children,
-    glowing = false,
-    href,
-    underlined = false,
-    onClick,
-    isMobile = false,
-}: {
-    children: React.ReactNode;
-    glowing?: boolean;
-    href: string;
-    underlined?: boolean;
-    onClick?: () => void;
-    isMobile?: boolean;
-}) => {
-    return (
-        <span className={cn("relative", !isMobile && "ml-4")}>
-            <Link
-                href={href}
-                className="relative inline-block no-underline transition-all duration-200"
-                onClick={onClick}
-            >
-                {glowing && <GlowingDot variant={"secondary"} />}
-                {children as any}
-            </Link>
-        </span>
     );
 };
 
 const renderMobileMenuItem = (
     item: MenuItem,
     onNavigate: () => void,
-    currentPath: string,
-    firstTeamMemberId?: string
+    currentPath: string
 ) => {
     if (item.items) {
         return (
@@ -307,22 +277,23 @@ const renderMobileMenuItem = (
         );
     }
 
-    // For mobile, always use the original URL (no special handling for team)
     const isActive = isItemActive(item.url, currentPath);
+    const isKontakt = item.title === "Kontakt";
 
     return (
         <div key={item.title}>
-            <UnderlineLink
-                href={item.url}
-                glowing={item.title === "Kontakt"}
-                underlined={isActive}
-                onClick={onNavigate}
-                isMobile={true}
-            >
-                <Text variant="navitemmobile" weight="bold" as="span" className={cn(isActive && "text-orange-accent")}>
-                    {item.title}
-                </Text>
-            </UnderlineLink>
+            <span className="relative">
+                <Link
+                    href={item.url}
+                    className="relative inline-block no-underline transition-all duration-200"
+                    onClick={onNavigate}
+                >
+                    {isKontakt && <GlowingDot variant={"secondary"} />}
+                    <Text variant="navitemmobile" weight="bold" as="span" className={cn(isActive && "text-orange-accent")}>
+                        {item.title}
+                    </Text>
+                </Link>
+            </span>
         </div>
     );
 };
