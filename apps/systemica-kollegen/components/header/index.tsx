@@ -19,6 +19,7 @@ import { cn } from "@repo/utils";
 
 import { GlowingDot } from "../glowing-dot";
 import HamburgerIcon from "../hamburger-menu";
+import { Text } from "../ui/typography";
 import { teamMembers } from "@/config/team-members";
 
 interface MenuItem {
@@ -83,6 +84,22 @@ const Header = ({ logo, logo2, logo3, menu, auth }: HeaderProps) => {
             window.removeEventListener("scroll", handleScroll);
         };
     }, []);
+
+    // Close mobile menu when viewport switches to desktop
+    React.useEffect(() => {
+        const handleResize = () => {
+            // Check if viewport is desktop size (lg breakpoint = 1024px)
+            if (window.innerWidth >= 1024 && isSheetOpen) {
+                setIsSheetOpen(false);
+            }
+        };
+
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            window.removeEventListener("resize", handleResize);
+        };
+    }, [isSheetOpen]);
 
     return (
         <header className={cn("fixed top-0 left-0 right-0 z-50 transition-transform duration-300", !isVisible && "-translate-y-full")}>
@@ -200,11 +217,13 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
             <NavigationMenuItem key={item.title}>
                 <NavigationMenuTrigger
                     className={cn(
-                        "font-playfair group bg-inherit text-[16px] font-bold capitalize leading-[19px] tracking-normal hover:bg-inherit",
+                        "group bg-inherit tracking-normal hover:bg-inherit",
                         isActive && "text-orange-accent"
                     )}
                 >
-                    {item.title}
+                    <Text variant="navitem" weight="bold" as="span" className={cn(isActive && "text-orange-accent")}>
+                        {item.title}
+                    </Text>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent
                     className={
@@ -227,14 +246,9 @@ const renderMenuItem = (item: MenuItem, currentPath: string, firstTeamMemberId?:
         <NavigationMenuItem key={item.title}>
             <NavigationMenuLink asChild>
                 <UnderlineLink href={item.url} glowing={item.title === "Kontakt"} underlined={isActive}>
-                    <span
-                        className={cn(
-                            "font-playfair text-[16px] font-bold capitalize leading-[19px] tracking-normal",
-                            isActive && "text-orange-accent"
-                        )}
-                    >
+                    <Text variant="navitem" weight="bold" as="span" className={cn(isActive && "text-orange-accent")}>
                         {item.title}
-                    </span>
+                    </Text>
                 </UnderlineLink>
             </NavigationMenuLink>
         </NavigationMenuItem>
@@ -279,12 +293,10 @@ const renderMobileMenuItem = (
     if (item.items) {
         return (
             <AccordionItem key={item.title} value={item.title} className={"border-b-0"}>
-                <AccordionTrigger
-                    className={
-                        "font-playfair py-0 text-[16px] font-bold capitalize leading-[21px] tracking-normal hover:no-underline md:leading-[19px]"
-                    }
-                >
-                    {item.title}
+                <AccordionTrigger className={"py-0 tracking-normal hover:no-underline"}>
+                    <Text variant="navitemmobile" weight="bold" as="span">
+                        {item.title}
+                    </Text>
                 </AccordionTrigger>
                 <AccordionContent className={"mt-2"}>
                     {item.items.map((subItem) => (
@@ -307,14 +319,9 @@ const renderMobileMenuItem = (
                 onClick={onNavigate}
                 isMobile={true}
             >
-                <span
-                    className={cn(
-                        "font-playfair text-[16px] capitalize leading-[19px] tracking-normal",
-                        isActive ? "text-orange-accent font-bold" : "font-bold"
-                    )}
-                >
+                <Text variant="navitemmobile" weight="bold" as="span" className={cn(isActive && "text-orange-accent")}>
                     {item.title}
-                </span>
+                </Text>
             </UnderlineLink>
         </div>
     );
@@ -331,8 +338,14 @@ const SubMenuLink = ({ item, onClick }: { item: MenuItem; onClick?: () => void }
         >
             <div className={"text-primary-text"}>{item.icon}</div>
             <div>
-                <div className={"text-sm font-semibold"}>{item.title}</div>
-                {item.description && <p className={"text-primary-text text-sm leading-snug"}>{item.description}</p>}
+                <Text variant="submenuTitle" as="div">
+                    {item.title}
+                </Text>
+                {item.description && (
+                    <Text variant="submenuDescription" as="p">
+                        {item.description}
+                    </Text>
+                )}
             </div>
         </a>
     );
