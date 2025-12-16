@@ -93,7 +93,7 @@ function TreatmentsSection() {
 
                 <div className="grid grid-cols-[1.5fr_1fr_1fr] gap-12 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     {/* Left Column: Text and Button */}
-                    <div className="flex flex-col justify-between">
+                    <div className="flex flex-col gap-8">
                         <Text variant="body" weight="light" className="text-primary-text">
                             Ambulante Psychotherapie ist unsere Kernkompetenz – hier behandeln wir
                             alle psychischen Störungen mit Krankheitswert. Ergänzend bieten wir Ihnen
@@ -101,7 +101,7 @@ function TreatmentsSection() {
                             psychotherapeutischer Hand. Sprechen Sie uns gerne darauf an, wir beraten
                             Sie gerne.
                         </Text>
-                        <Link href="/leistungen" className="mt-auto inline-block w-fit">
+                        <Link href="/leistungen" className="inline-block w-fit">
                             <Button variant="coral" size="md">
                                 Unsere Leistungen
                             </Button>

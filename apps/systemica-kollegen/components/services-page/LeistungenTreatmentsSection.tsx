@@ -89,7 +89,7 @@ function LeistungenTreatmentsSection() {
 
                 <div className="grid grid-cols-[1fr_1fr_1fr] gap-12 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     {/* Left Column: Text and Button */}
-                    <div className="flex flex-col gap-6">
+                    <div className="flex flex-col gap-8">
                         <Text variant="body" weight="light" className="text-primary-text">
                             Durch unseren methodenintegrativen und evidenzbasierten
                             Behandlungsansatz können wir Ihnen in unseren Praxen, unter anderem, bei
