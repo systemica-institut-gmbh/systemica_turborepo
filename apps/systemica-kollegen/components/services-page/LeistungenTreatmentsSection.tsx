@@ -49,24 +49,26 @@ function LeistungenTreatmentsSection() {
 
     return (
         <section className="w-full bg-white py-24 lg:py-28">
-            {/* Mobile: Single column layout with consistent gap-6 spacing */}
-            <div className="flex flex-col gap-6 lg:mx-0 lg:hidden lg:px-4 xl:px-16 2xl:px-24">
-                <Text variant="subtitle">Unser Behandlungsspektrum</Text>
-                <Heading level="h1" className="text-hero text-primary-text">
-                    Unser Behandlungsspektrum
-                </Heading>
-                <Text variant="body" weight="light" className="text-primary-text">
-                    Durch unseren methodenintegrativen und evidenzbasierten Behandlungsansatz
-                    können wir Ihnen in unseren Praxen, unter anderem, bei den folgenden
-                    psychischen Schwierigkeiten und Problemen angemessen weiterhelfen:
-                </Text>
-                <Link href="/kontakt#terminvereinbarung" className="block">
+            {/* Mobile: Single column layout with consistent gap-8 spacing */}
+            <div className="lg:mx-0 lg:hidden lg:px-4 xl:px-16 2xl:px-24">
+                <div className="flex flex-col gap-6">
+                    <Text variant="subtitle">Unser Behandlungsspektrum</Text>
+                    <Heading level="h1" className="text-hero text-primary-text">
+                        Unser Behandlungsspektrum
+                    </Heading>
+                    <Text variant="body" weight="light" className="text-primary-text">
+                        Durch unseren methodenintegrativen und evidenzbasierten Behandlungsansatz
+                        können wir Ihnen in unseren Praxen, unter anderem, bei den folgenden
+                        psychischen Schwierigkeiten und Problemen angemessen weiterhelfen:
+                    </Text>
+                </div>
+                <Link href="/kontakt#terminvereinbarung" className="mt-8 block">
                     <Button variant="coral" size="md" fullWidth>
                         Erstgespräch vereinbaren
                     </Button>
                 </Link>
                 {/* Mobile treatment list with uniform spacing */}
-                <div className="space-y-2">
+                <div className="mt-8 space-y-2">
                     {treatments.map((treatment, index) => (
                         <div key={index} className="flex items-start gap-4">
                             <CheckmarkIcon />

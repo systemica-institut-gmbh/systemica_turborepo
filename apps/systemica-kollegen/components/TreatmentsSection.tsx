@@ -51,26 +51,28 @@ function TreatmentsSection() {
 
     return (
         <section className="w-full bg-white py-24 lg:py-28">
-            {/* Mobile: Single column layout with consistent gap-6 spacing */}
-            <div className="flex flex-col gap-6 lg:mx-0 lg:hidden lg:px-4 xl:px-16 2xl:px-24">
-                <Text variant="subtitle">Unser Behandlungsspektrum</Text>
-                <Heading level="h1" className="text-hero text-primary-text">
-                    Unser Behandlungsspektrum
-                </Heading>
-                <Text variant="body" weight="light" className="text-primary-text">
-                    Ambulante Psychotherapie ist unsere Kernkompetenz – hier behandeln wir alle
-                    psychischen Störungen mit Krankheitswert. Ergänzend bieten wir Ihnen
-                    psychologisch fundierte Beratung und Paartherapie, sowie Coaching aus
-                    psychotherapeutischer Hand. Sprechen Sie uns gerne darauf an, wir beraten Sie
-                    gerne.
-                </Text>
-                <Link href="/leistungen" className="block">
+            {/* Mobile: Single column layout with consistent gap-8 spacing */}
+            <div className="lg:mx-0 lg:hidden lg:px-4 xl:px-16 2xl:px-24">
+                <div className="flex flex-col gap-6">
+                    <Text variant="subtitle">Unser Behandlungsspektrum</Text>
+                    <Heading level="h1" className="text-hero text-primary-text">
+                        Unser Behandlungsspektrum
+                    </Heading>
+                    <Text variant="body" weight="light" className="text-primary-text">
+                        Ambulante Psychotherapie ist unsere Kernkompetenz – hier behandeln wir alle
+                        psychischen Störungen mit Krankheitswert. Ergänzend bieten wir Ihnen
+                        psychologisch fundierte Beratung und Paartherapie, sowie Coaching aus
+                        psychotherapeutischer Hand. Sprechen Sie uns gerne darauf an, wir beraten Sie
+                        gerne.
+                    </Text>
+                </div>
+                <Link href="/leistungen" className="mt-8 block">
                     <Button variant="coral" size="md" fullWidth>
                         Unsere Leistungen
                     </Button>
                 </Link>
                 {/* Mobile treatment list with uniform spacing */}
-                <div className="space-y-2">
+                <div className="mt-8 space-y-2">
                     {allTreatments.map((treatment, index) => (
                         <div key={index} className="flex items-start gap-4">
                             <CheckmarkIcon />
