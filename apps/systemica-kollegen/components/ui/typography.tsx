@@ -48,7 +48,7 @@ const textVariants = cva("", {
                 "text-[18px] leading-[23px] md:text-[26px] md:leading-[34px] text-primary-text font-light",
             legal: "font-poppins text-[14px] leading-[21px] text-primary-text lg:text-[16px] lg:leading-[24px] font-normal",
             navitem: "font-[family-name:var(--font-playfair)] text-[16px] leading-[19px] font-bold capitalize",
-            navitemmobile: "font-[family-name:var(--font-playfair)] text-[16px] leading-[21px] md:leading-[19px] font-bold capitalize",
+            navitemmobile: "font-[family-name:var(--font-playfair)] text-[20px] leading-[26px] md:text-[24px] md:leading-[30px] font-bold capitalize",
             submenuTitle: "text-sm font-semibold",
             submenuDescription: "text-primary-text text-sm leading-snug",
         },

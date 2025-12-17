@@ -179,8 +179,8 @@ const MobileSheetContent = ({ logo, menu, auth, onNavigate }: MobileSheetContent
                 </SheetHeader>
             </div>
             <div className="px-6 sm:px-8 lg:px-16 xl:px-24">
-                <div className={"my-12 flex flex-col gap-6"}>
-                    <Accordion type={"single"} collapsible className={"flex w-full flex-col gap-4"}>
+                <div className={"mt-2 mb-6 flex flex-col gap-6"}>
+                    <Accordion type={"single"} collapsible className={"flex w-full flex-col gap-3"}>
                         {menu?.map((item) => renderMobileMenuItem(item, onNavigate, currentPath))}
                     </Accordion>
                     {auth && (
