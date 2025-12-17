@@ -14,7 +14,7 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from "@repo/ui-shadcn/navigation-menu";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@repo/ui-shadcn/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../ui/sheet";
 import { cn } from "@repo/utils";
 
 import { GlowingDot } from "../glowing-dot";
