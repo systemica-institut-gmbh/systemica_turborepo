@@ -23,7 +23,7 @@ export default function LocationContactSection() {
                 </Heading>
 
                 {/* First Section - Standorte Info */}
-                <div className="bg-white p-8 md:p-12 lg:p-16 mb-8">
+                <div className="bg-white p-8 lg:p-10 mb-8">
                         <Text variant="subtitle" className="mb-6">
                             Standorte
                         </Text>
@@ -57,7 +57,7 @@ export default function LocationContactSection() {
                 {/* Contact Information Section */}
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {/* Ulm Location */}
-                            <div className="bg-white block p-6 md:p-8">
+                            <div className="bg-white block p-8 lg:p-10">
                                 <Heading
                                     level="h3"
                                     className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
@@ -88,7 +88,7 @@ export default function LocationContactSection() {
                             </div>
 
                             {/* Karlsruhe Location */}
-                            <div className="bg-white block p-6 md:p-8">
+                            <div className="bg-white block p-8 lg:p-10">
                                 <Heading
                                     level="h3"
                                     className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
@@ -119,7 +119,7 @@ export default function LocationContactSection() {
                             </div>
 
                             {/* Stuttgart Location */}
-                            <div className="bg-white block p-6 md:p-8">
+                            <div className="bg-white block p-8 lg:p-10">
                                 <Heading
                                     level="h3"
                                     className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
@@ -150,7 +150,7 @@ export default function LocationContactSection() {
                             </div>
 
                     {/* Office Hours Box */}
-                    <div className="bg-white p-6 text-center md:p-8 lg:col-span-3">
+                    <div className="bg-white p-8 text-center lg:p-10 lg:col-span-3">
                         <Text
                             variant="body"
                             className="font-[family-name:var(--font-poppins)] text-[18px] leading-[28px]"
