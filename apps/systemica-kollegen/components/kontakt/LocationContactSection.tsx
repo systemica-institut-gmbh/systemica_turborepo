@@ -1,5 +1,6 @@
 import React from "react";
 import { Heading, Text } from "@/components/ui/typography";
+import { Phone, Mail } from "lucide-react";
 
 export default function LocationContactSection() {
     return (
@@ -66,8 +67,8 @@ export default function LocationContactSection() {
                                 <Text variant="body" className="font-[family-name:var(--font-poppins)]">
                                     Systemica & Kolleg:innen, Münsterplatz 40, 89073 Ulm
                                 </Text>
-                                <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
-                                    Telefon:{" "}
+                                <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)] flex items-center gap-2">
+                                    <Phone className="w-4 h-4 text-orange-accent" />
                                     <a
                                         href="tel:+4973171886250"
                                         className="!text-orange-accent hover:opacity-70 transition-opacity"
@@ -75,8 +76,8 @@ export default function LocationContactSection() {
                                         0731 718 862 50
                                     </a>
                                 </Text>
-                                <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                    E-Mail:{" "}
+                                <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)] flex items-center gap-2">
+                                    <Mail className="w-4 h-4 text-orange-accent" />
                                     <a
                                         href="mailto:kontakt.ul@systemica-kollegen.de"
                                         className="!text-orange-accent hover:opacity-70 transition-opacity"
@@ -97,8 +98,8 @@ export default function LocationContactSection() {
                                 <Text variant="body" className="font-[family-name:var(--font-poppins)]">
                                     Systemica & Kolleg:innen, Ettlinger Straße 59, 76137 Karlsruhe
                                 </Text>
-                                <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
-                                    Telefon:{" "}
+                                <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)] flex items-center gap-2">
+                                    <Phone className="w-4 h-4 text-orange-accent" />
                                     <a
                                         href="tel:+4973171886250"
                                         className="!text-orange-accent hover:opacity-70 transition-opacity"
@@ -106,8 +107,8 @@ export default function LocationContactSection() {
                                         0731 718 862 50
                                     </a>
                                 </Text>
-                                <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                    E-Mail:{" "}
+                                <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)] flex items-center gap-2">
+                                    <Mail className="w-4 h-4 text-orange-accent" />
                                     <a
                                         href="mailto:kontakt.ka@systemica-kollegen.de"
                                         className="!text-orange-accent hover:opacity-70 transition-opacity"
@@ -128,8 +129,8 @@ export default function LocationContactSection() {
                                 <Text variant="body" className="font-[family-name:var(--font-poppins)]">
                                     Systemica & Kolleg:innen, Martin-Luther-Straße 22, 70372 Stuttgart
                                 </Text>
-                                <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)]">
-                                    Telefon:{" "}
+                                <Text variant="body" className="mt-4 font-[family-name:var(--font-poppins)] flex items-center gap-2">
+                                    <Phone className="w-4 h-4 text-orange-accent" />
                                     <a
                                         href="tel:+4973171886250"
                                         className="!text-orange-accent hover:opacity-70 transition-opacity"
@@ -137,8 +138,8 @@ export default function LocationContactSection() {
                                         0731 718 862 50
                                     </a>
                                 </Text>
-                                <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)]">
-                                    E-Mail:{" "}
+                                <Text variant="body" className="mt-2 font-[family-name:var(--font-poppins)] flex items-center gap-2">
+                                    <Mail className="w-4 h-4 text-orange-accent" />
                                     <a
                                         href="mailto:kontakt.s@systemica-kollegen.de"
                                         className="!text-orange-accent hover:opacity-70 transition-opacity"
