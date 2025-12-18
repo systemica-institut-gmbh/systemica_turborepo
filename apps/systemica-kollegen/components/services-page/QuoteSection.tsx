@@ -28,7 +28,7 @@ export function QuoteSection() {
             </div>
 
             {/* Mobile Quote - Dark Background Full Width */}
-            <div className="bg-light-teal relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] w-screen px-10 py-16 md:hidden">
+            <div className="bg-light-teal relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] w-screen px-8 py-16 md:hidden">
                 {/* Quote Text */}
                 <blockquote className="mb-12">
                     <Heading level="h3" className="text-primary-text mb-0 leading-tight">
