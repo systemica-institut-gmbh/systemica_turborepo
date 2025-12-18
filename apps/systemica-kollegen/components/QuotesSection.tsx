@@ -100,44 +100,46 @@ export function QuotesSection() {
             </div>
 
             {/* Mobile/Tablet Version - Full Width */}
-            <div className="bg-light-teal relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] min-h-[400px] w-screen py-12 md:py-16 lg:hidden">
+            <div className="bg-light-teal relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] min-h-[400px] w-screen py-12 md:py-16 lg:hidden flex flex-col">
                 {/* Heading */}
-                <Heading level="h2" className="text-primary-text mb-12 px-6 text-center md:mb-16">
+                <Heading level="h2" className="text-primary-text mb-8 px-6 text-center">
                     Zufriedene Patienten
                 </Heading>
 
-                {/* Content Container with Grid - Full Width */}
-                <div className="mb-12 grid w-full grid-cols-[28px_1fr_28px] items-center gap-2 px-6 md:mb-16 md:grid-cols-[56px_1fr_56px] md:gap-2 md:px-10">
-                    {/* Left Arrow */}
-                    <button
-                        onClick={goToPrevious}
-                        className="hover:text-orange-accent text-orange-accent justify-self-start border-0 bg-transparent p-0 transition-colors"
-                        aria-label="Previous testimonial"
-                    >
-                        <ChevronLeft size={28} />
-                    </button>
+                {/* Content Container with Grid - Centered */}
+                <div className="flex-1 flex items-center">
+                    <div className="grid w-full grid-cols-[28px_1fr_28px] items-center gap-2 px-6 md:grid-cols-[56px_1fr_56px] md:gap-2 md:px-10">
+                        {/* Left Arrow */}
+                        <button
+                            onClick={goToPrevious}
+                            className="hover:text-orange-accent text-orange-accent justify-self-start border-0 bg-transparent p-0 transition-colors"
+                            aria-label="Previous testimonial"
+                        >
+                            <ChevronLeft size={28} />
+                        </button>
 
-                    {/* Quote Text */}
-                    <div className="flex min-h-[120px] items-center overflow-hidden px-4 text-center md:px-8">
-                        <div key={currentIndex} className="animate-slide-in w-full">
-                            <Text variant="body" className="text-primary-text">
-                                {testimonials[currentIndex].text}
-                            </Text>
+                        {/* Quote Text */}
+                        <div className="overflow-hidden px-4 text-center md:px-8">
+                            <div key={currentIndex} className="animate-slide-in w-full">
+                                <Text variant="body" className="text-primary-text">
+                                    {testimonials[currentIndex].text}
+                                </Text>
+                            </div>
                         </div>
-                    </div>
 
-                    {/* Right Arrow */}
-                    <button
-                        onClick={goToNext}
-                        className="text-orange-accent hover:text-orange-accent justify-self-end border-0 bg-transparent p-0 transition-colors"
-                        aria-label="Next testimonial"
-                    >
-                        <ChevronRight size={28} />
-                    </button>
+                        {/* Right Arrow */}
+                        <button
+                            onClick={goToNext}
+                            className="text-orange-accent hover:text-orange-accent justify-self-end border-0 bg-transparent p-0 transition-colors"
+                            aria-label="Next testimonial"
+                        >
+                            <ChevronRight size={28} />
+                        </button>
+                    </div>
                 </div>
 
-                {/* Pagination Dots */}
-                <div className="flex justify-center gap-2 px-6">
+                {/* Pagination Dots - At Bottom */}
+                <div className="flex justify-center gap-2 px-6 mt-8">
                     {testimonials.map((_, index) => (
                         <span
                             key={index}
