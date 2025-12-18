@@ -190,7 +190,7 @@ export default function KontaktPage() {
     };
 
     return (
-        <div className={"overflow-x-hidden pb-24 pt-12 md:pb-32 md:pt-16 lg:pt-20"}>
+        <div className={"overflow-x-hidden pb-24 pt-0 md:pb-32 md:pt-0 lg:pt-0"}>
             <div className="space-y-14 md:space-y-24 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                 <div className="space-y-12">
                     <div className="space-y-10">
