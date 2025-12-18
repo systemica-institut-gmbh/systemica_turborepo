@@ -51,7 +51,7 @@ function PromiseSection() {
                 {promises.map((promise, index) => (
                     <div
                         key={index}
-                        className="bg-light-teal flex min-h-[180px] flex-col items-start gap-3 p-6 md:min-h-[200px] md:p-8 lg:gap-4"
+                        className="bg-light-teal flex flex-col items-start gap-3 p-6 md:p-8 lg:gap-4"
                     >
                         {/* Title */}
                         <Heading
