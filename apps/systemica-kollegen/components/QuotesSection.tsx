@@ -23,77 +23,72 @@ export function QuotesSection() {
     const goToPrevious = () => {
         if (isAnimating) return;
         setIsAnimating(true);
-        setCurrentIndex((prevIndex) =>
-            prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
-        );
+        setCurrentIndex((prevIndex) => (prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1));
         setTimeout(() => setIsAnimating(false), 500);
     };
 
     const goToNext = () => {
         if (isAnimating) return;
         setIsAnimating(true);
-        setCurrentIndex((prevIndex) =>
-            prevIndex === testimonials.length - 1 ? 0 : prevIndex + 1
-        );
+        setCurrentIndex((prevIndex) => (prevIndex === testimonials.length - 1 ? 0 : prevIndex + 1));
         setTimeout(() => setIsAnimating(false), 500);
     };
 
     return (
-        <section className="w-full bg-white py-16 lg:py-20">
+        <section className="w-full bg-white py-16 lg:py-12">
             {/* Desktop Version - Contained */}
-            <div className="hidden lg:block lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
-                <div className="bg-[#2C5F5F] min-h-[400px] p-12 lg:p-16 xl:p-20 relative">
+            <div className="hidden lg:mx-0 lg:block lg:px-4 xl:px-16 2xl:px-24">
+                <div className="bg-light-teal relative flex min-h-[400px] flex-col p-12 lg:p-12 xl:p-14">
                     {/* Heading */}
-                    <Heading level="h2" className="text-white text-center mb-12 lg:mb-16">
+                    <Heading level="h2" className="text-primary-text mb-8 text-center">
                         Zufriedene Patienten
                     </Heading>
 
-                    {/* Content Container with Grid */}
-                    <div className="grid grid-cols-[auto_1fr_auto] items-center gap-8 mb-12 lg:mb-16 max-w-5xl mx-auto">
-                        {/* Left Arrow */}
-                        <button
-                            onClick={goToPrevious}
-                            className="text-orange-500 hover:text-orange-400 transition-colors flex-shrink-0 bg-transparent border-0 p-0 justify-self-start"
-                            aria-label="Previous testimonial"
-                        >
-                            <ChevronLeft size={32} />
-                        </button>
-
-                        {/* Quote Text */}
-                        <div className="text-center px-4 min-h-[120px] flex items-start overflow-hidden justify-self-center">
-                            <div
-                                key={currentIndex}
-                                className="w-full animate-slide-in"
+                    {/* Content Container with Grid - Centered */}
+                    <div className="flex flex-1 items-center">
+                        <div className="mx-auto grid w-full max-w-5xl grid-cols-[auto_1fr_auto] items-center gap-8">
+                            {/* Left Arrow */}
+                            <button
+                                onClick={goToPrevious}
+                                className="flex-shrink-0 justify-self-start border-0 bg-transparent p-0 text-orange-500 transition-colors hover:text-orange-400"
+                                aria-label="Previous testimonial"
                             >
-                                <Text variant="body" className="text-white">
-                                    {testimonials[currentIndex].text}
-                                </Text>
-                            </div>
-                        </div>
+                                <ChevronLeft size={32} />
+                            </button>
 
-                        {/* Right Arrow */}
-                        <button
-                            onClick={goToNext}
-                            className="text-orange-500 hover:text-orange-400 transition-colors flex-shrink-0 bg-transparent border-0 p-0 justify-self-end"
-                            aria-label="Next testimonial"
-                        >
-                            <ChevronRight size={32} />
-                        </button>
+                            {/* Quote Text */}
+                            <div className="justify-self-center overflow-hidden px-4 text-center">
+                                <div key={currentIndex} className="animate-slide-in w-full">
+                                    <Text variant="body" className="text-primary-text">
+                                        {testimonials[currentIndex].text}
+                                    </Text>
+                                </div>
+                            </div>
+
+                            {/* Right Arrow */}
+                            <button
+                                onClick={goToNext}
+                                className="flex-shrink-0 justify-self-end border-0 bg-transparent p-0 text-orange-500 transition-colors hover:text-orange-400"
+                                aria-label="Next testimonial"
+                            >
+                                <ChevronRight size={32} />
+                            </button>
+                        </div>
                     </div>
 
-                    {/* Pagination Dots */}
-                    <div className="flex gap-2 justify-center">
+                    {/* Pagination Dots - At Bottom */}
+                    <div className="mt-8 flex justify-center gap-2">
                         {testimonials.map((_, index) => (
                             <span
                                 key={index}
                                 onClick={() => setCurrentIndex(index)}
                                 style={{
-                                    backgroundColor: index === currentIndex ? 'hsl(18, 60%, 56%)' : 'white',
+                                    backgroundColor: index === currentIndex ? "hsl(18, 60%, 56%)" : "white",
                                 }}
-                                className="w-1.5 h-1.5 rounded-full transition-colors cursor-pointer block"
+                                className="block h-1.5 w-1.5 cursor-pointer rounded-full transition-colors"
                                 tabIndex={0}
                                 onKeyDown={(e) => {
-                                    if (e.key === 'Enter' || e.key === ' ') {
+                                    if (e.key === "Enter" || e.key === " ") {
                                         setCurrentIndex(index);
                                     }
                                 }}
@@ -105,30 +100,27 @@ export function QuotesSection() {
             </div>
 
             {/* Mobile/Tablet Version - Full Width */}
-            <div className="lg:hidden w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] bg-[#2C5F5F] min-h-[400px] py-12 md:py-16">
+            <div className="bg-light-teal relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] min-h-[400px] w-screen py-12 md:py-16 lg:hidden">
                 {/* Heading */}
-                <Heading level="h2" className="text-white text-center mb-12 md:mb-16 px-6">
+                <Heading level="h2" className="text-primary-text mb-12 px-6 text-center md:mb-16">
                     Zufriedene Patienten
                 </Heading>
 
                 {/* Content Container with Grid - Full Width */}
-                <div className="grid grid-cols-[28px_1fr_28px] md:grid-cols-[56px_1fr_56px] items-center gap-4 md:gap-6 mb-12 md:mb-16 w-full px-6 md:px-10">
+                <div className="mb-12 grid w-full grid-cols-[28px_1fr_28px] items-center gap-2 px-6 md:mb-16 md:grid-cols-[56px_1fr_56px] md:gap-2 md:px-10">
                     {/* Left Arrow */}
                     <button
                         onClick={goToPrevious}
-                        className="text-orange-500 hover:text-orange-400 transition-colors bg-transparent border-0 p-0 justify-self-start"
+                        className="hover:text-orange-accent text-orange-accent justify-self-start border-0 bg-transparent p-0 transition-colors"
                         aria-label="Previous testimonial"
                     >
                         <ChevronLeft size={28} />
                     </button>
 
                     {/* Quote Text */}
-                    <div className="text-center px-4 md:px-8 min-h-[120px] flex items-center overflow-hidden">
-                        <div
-                            key={currentIndex}
-                            className="w-full animate-slide-in"
-                        >
-                            <Text variant="body" className="text-white">
+                    <div className="flex min-h-[120px] items-center overflow-hidden px-4 text-center md:px-8">
+                        <div key={currentIndex} className="animate-slide-in w-full">
+                            <Text variant="body" className="text-primary-text">
                                 {testimonials[currentIndex].text}
                             </Text>
                         </div>
@@ -137,7 +129,7 @@ export function QuotesSection() {
                     {/* Right Arrow */}
                     <button
                         onClick={goToNext}
-                        className="text-orange-500 hover:text-orange-400 transition-colors bg-transparent border-0 p-0 justify-self-end"
+                        className="text-orange-accent hover:text-orange-accent justify-self-end border-0 bg-transparent p-0 transition-colors"
                         aria-label="Next testimonial"
                     >
                         <ChevronRight size={28} />
@@ -145,18 +137,18 @@ export function QuotesSection() {
                 </div>
 
                 {/* Pagination Dots */}
-                <div className="flex gap-2 justify-center px-6">
+                <div className="flex justify-center gap-2 px-6">
                     {testimonials.map((_, index) => (
                         <span
                             key={index}
                             onClick={() => setCurrentIndex(index)}
                             style={{
-                                backgroundColor: index === currentIndex ? 'hsl(18, 60%, 56%)' : 'white',
+                                backgroundColor: index === currentIndex ? "hsl(18, 60%, 56%)" : "white",
                             }}
-                            className="w-1.5 h-1.5 rounded-full transition-colors cursor-pointer block"
+                            className="block h-1.5 w-1.5 cursor-pointer rounded-full transition-colors"
                             tabIndex={0}
                             onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
+                                if (e.key === "Enter" || e.key === " ") {
                                     setCurrentIndex(index);
                                 }
                             }}
