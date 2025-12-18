@@ -171,13 +171,13 @@ export default function KontaktPage() {
             return (
                 <p className="text-primary-text font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
                     Schreiben Sie uns jederzeit an{" "}
-                    <span className="text-orange-accent">kontakt@systemica-kollegen.de</span>
+                    <span className="text-primary-text">kontakt@systemica-kollegen.de.</span>
                 </p>
             );
         } else if (info.title === "Telefon") {
             return (
                 <p className="text-primary-text font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
-                    Mo – Fr, 09:00 – 20:00 Uhr unter <span className="text-orange-accent">0731 718 862 50</span>
+                    Mo – Fr, 09:00 – 20:00 Uhr unter <span className="text-primary-text">0731 718 862 50.</span>
                 </p>
             );
         } else {
@@ -462,8 +462,8 @@ export default function KontaktPage() {
                                                         value={formData.nachricht}
                                                         onChange={(e) => handleInputChange("nachricht", e.target.value)}
                                                         placeholder="Teilen Sie uns weitere Details zu Ihrem Anliegen mit..."
-                                                        rows={4}
-                                                        className="!border-b-border focus:!border-b-primary !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph resize-none !rounded-none !border-0 !border-b-2 bg-transparent !px-0 !shadow-none !outline-none !ring-0 !ring-offset-0 focus:!border-0 focus:!border-b-2 focus:!bg-transparent focus:!shadow-none focus:!outline-none focus:!ring-0 focus:!ring-offset-0 focus-visible:!shadow-none focus-visible:!outline-none focus-visible:!ring-0"
+                                                        rows={6}
+                                                        className="!border-b-border focus:!border-b-primary !text-md !md:text-paragraph placeholder:!text-md placeholder:!md:text-paragraph resize-none !rounded-none !border-0 !border-b-2 bg-transparent !px-0 !pb-4 !shadow-none !outline-none !ring-0 !ring-offset-0 focus:!border-0 focus:!border-b-2 focus:!bg-transparent focus:!shadow-none focus:!outline-none focus:!ring-0 focus:!ring-offset-0 focus-visible:!shadow-none focus-visible:!outline-none focus-visible:!ring-0"
                                                         style={{
                                                             boxShadow: "none !important",
                                                             outline: "none !important",
