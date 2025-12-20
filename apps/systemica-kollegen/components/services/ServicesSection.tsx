@@ -1,8 +1,7 @@
 import React from "react";
 import { ServiceCard } from "./ServiceCard";
 
-export function 
-ServicesSection() {
+export function ServicesSection() {
     const services = [
         {
             subtitle: "Unsere Leistungen",
@@ -43,7 +42,7 @@ ServicesSection() {
     ];
 
     return (
-        <section className="w-full bg-white py-12 lg:py-16">
+        <section className="w-full bg-white pt-12 lg:pt-12">
             <div className="flex flex-col items-center space-y-12 lg:space-y-16">
                 {services.map((service, index) => (
                     <ServiceCard

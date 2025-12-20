@@ -44,7 +44,7 @@ function TreatmentsSection() {
     );
 
     return (
-        <section className="w-full bg-white py-24 lg:py-28">
+        <section className="w-full bg-white pt-12 lg:pt-28">
             {/* Mobile: Single column layout with consistent gap-8 spacing */}
             <div className="lg:mx-0 lg:hidden lg:px-4 xl:px-16 2xl:px-24">
                 <div className="flex flex-col gap-6">

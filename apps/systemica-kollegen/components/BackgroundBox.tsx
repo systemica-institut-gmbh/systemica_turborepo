@@ -3,7 +3,7 @@ import { Heading, Text } from "./ui/typography";
 
 function BackgroundBox() {
     return (
-        <section className="-mb-16 w-full bg-white pt-24 lg:pb-16 lg:pt-28">
+        <section className="w-full bg-white pt-12 lg:pt-28">
             <div className="lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                 <div className="relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] min-h-[300px] w-screen border border-gray-200 bg-white px-8 py-12 shadow-sm md:left-0 md:right-0 md:ml-0 md:mr-0 md:w-auto md:p-12 lg:p-16 xl:p-20">
                     <Text variant="accent" className="mb-6">

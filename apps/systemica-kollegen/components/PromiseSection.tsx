@@ -35,7 +35,7 @@ function PromiseSection() {
     ];
 
     return (
-        <section className="w-full bg-white py-12 md:py-16 lg:py-20">
+        <section className="w-full bg-white pt-12 lg:pt-28">
             {/* Section Header */}
             <div className="mb-8 flex flex-col gap-6 text-left md:mb-10 lg:mx-0 lg:mb-16 lg:px-4 lg:text-center xl:px-16 2xl:px-24">
                 <Text variant="accent">Unser Versprechen an sie</Text>

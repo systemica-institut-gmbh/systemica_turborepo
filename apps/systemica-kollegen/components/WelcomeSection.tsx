@@ -4,7 +4,7 @@ import { Text, Heading } from "./ui/typography";
 
 function WelcomeSection() {
     return (
-        <section className="w-full pt-12 lg:py-28">
+        <section className="w-full pt-12 lg:pt-28">
             {/* Desktop Layout with Grid */}
             <div className="hidden lg:block">
                 <div className="grid min-h-[650px] grid-cols-2 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
