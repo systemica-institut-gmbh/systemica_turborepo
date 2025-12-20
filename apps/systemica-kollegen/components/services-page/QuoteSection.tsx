@@ -3,9 +3,9 @@ import { Heading, Text } from "../ui/typography";
 
 export function QuoteSection() {
     return (
-        <section className="lg:py-18 w-full bg-white py-14">
+        <section className="lg:py-18 w-full bg-white py-14 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
             {/* Desktop Quote - Light Teal Background */}
-            <div className="hidden md:block lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+            <div className="hidden md:block">
                 <div className="bg-light-teal p-12 lg:p-16 xl:p-20">
                     {/* Quote Text */}
                     <blockquote className="mb-12 lg:mb-14">
@@ -17,10 +17,10 @@ export function QuoteSection() {
 
                     {/* Author Info */}
                     <div className="text-right">
-                        <Text variant="body" className="text-primary-text mb-1">
+                        <Text variant="body" className="text-primary-text mb-1 font-[family-name:var(--font-poppins)]">
                             Tonino Jahn
                         </Text>
-                        <Text variant="body" className="text-primary-text">
+                        <Text variant="body" className="text-primary-text font-[family-name:var(--font-poppins)]">
                             Ambulanzleitung Stuttgart von Systemica & Kolleg:innen
                         </Text>
                     </div>
@@ -39,10 +39,10 @@ export function QuoteSection() {
 
                 {/* Author Info */}
                 <div>
-                    <Text variant="body" className="text-primary-text mb-1 font-medium">
+                    <Text variant="body" className="text-primary-text mb-1 font-medium font-[family-name:var(--font-poppins)]">
                         Tonino Jahn
                     </Text>
-                    <Text variant="body" className="text-primary-text">
+                    <Text variant="body" className="text-primary-text font-[family-name:var(--font-poppins)]">
                         Ambulanzleitung Stuttgart von Systemica & Kolleg:innen
                     </Text>
                 </div>

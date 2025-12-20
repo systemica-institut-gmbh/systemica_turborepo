@@ -73,7 +73,7 @@ export function TeamGrid() {
     }
 
     return (
-        <div className="-mx-[calc((100vw-100%)/2)] bg-white px-[calc((100vw-100%)/2)] py-16 md:py-20">
+        <div className="-mx-[calc((100vw-100%)/2)] bg-white px-[calc((100vw-100%)/2)] py-16 md:py-24 lg:py-32">
             <div className="lg:mx-auto lg:px-4 xl:px-16 2xl:px-24">
                 <div className="lg:mx-0">
                     <div className="grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">{gridItems}</div>

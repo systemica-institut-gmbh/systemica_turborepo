@@ -83,9 +83,9 @@ export function ServicesHero() {
 
     return (
         <section
-            className="relative px-6 pb-16 pt-12 md:pt-16 lg:px-[calc(50vw-50%+6rem)] lg:pb-20"
+            className="relative px-6 pb-16 pt-12 md:pt-16 md:pb-24 lg:px-[calc(50vw-50%+6rem)] lg:pb-32"
             style={{
-                background: "linear-gradient(to bottom, hsl(180 38% 92%), white)",
+                background: "linear-gradient(to bottom, hsl(180 38% 92%) 0%, hsl(180 38% 88%) 20%, hsl(180 38% 90%) 40%, hsl(180 38% 91%) 60%, hsl(180 38% 93%) 75%, hsl(180 38% 95%) 88%, white 100%)",
                 marginLeft: "calc(-50vw + 50%)",
                 marginRight: "calc(-50vw + 50%)",
                 width: "100vw",
