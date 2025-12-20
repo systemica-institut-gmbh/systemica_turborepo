@@ -38,10 +38,11 @@ function PromiseSection() {
         <section className="w-full bg-white py-12 md:py-16 lg:py-20">
             {/* Section Header */}
             <div className="mb-8 flex flex-col gap-6 text-left md:mb-10 lg:mx-0 lg:mb-16 lg:px-4 lg:text-center xl:px-16 2xl:px-24">
-                <Text variant="subtitle">
-                    Unser Versprechen an sie
-                </Text>
-                <Heading level="h1" className="text-primary-text font-[family-name:var(--font-playfair)] text-3xl md:text-4xl lg:text-5xl">
+                <Text variant="subtitle">Unser Versprechen an sie</Text>
+                <Heading
+                    level="h1"
+                    className="text-primary-text font-[family-name:var(--font-playfair)] text-3xl md:text-4xl lg:text-5xl"
+                >
                     Ihre Vorteile bei Systemica & Kolleg:innen
                 </Heading>
             </div>
@@ -51,23 +52,15 @@ function PromiseSection() {
                 {promises.map((promise, index) => (
                     <div
                         key={index}
-                        className="bg-light-teal flex flex-col items-start gap-3 p-6 md:p-8 lg:gap-4"
+                        className="bg-light-teal relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] flex w-screen flex-col items-start gap-3 px-8 py-6 md:left-0 md:right-0 md:ml-0 md:mr-0 md:w-auto md:p-8 lg:gap-4"
                     >
                         {/* Title */}
-                        <Heading
-                            level="h3"
-                            weight="semibold"
-                            className="text-primary-text text-base leading-snug md:text-lg md:leading-normal lg:text-xl lg:leading-relaxed"
-                        >
+                        <Heading level="h3" weight="semibold" className="text-primary-text">
                             {promise.title}
                         </Heading>
 
                         {/* Description */}
-                        <Text
-                            variant="body"
-                            weight="light"
-                            className="font-poppins text-sm leading-relaxed text-primary-text md:text-[15px] md:leading-normal"
-                        >
+                        <Text variant="body" weight="light" className="font-poppins text-primary-text">
                             {promise.description}
                         </Text>
                     </div>
