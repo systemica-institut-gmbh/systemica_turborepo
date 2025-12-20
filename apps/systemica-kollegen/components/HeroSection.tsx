@@ -19,19 +19,10 @@ function HeroSection() {
                 <div className="container">
                     <div className="max-w-4xl lg:pl-4 lg:pr-0 xl:pl-16 2xl:pl-24">
                         {/* Text Content on Left Side */}
-                        <Heading
-                            level="h1"
-                            className="text-primary-text hyphen:auto font-[family-name:var(--font-playfair)] uppercase"
-                        >
-                            Gemeinsam neue Schritte
-                            <br />
-                            gehen & Räume für
-                            <br />
-                            heilsame Erfahrungen
-                            <br />
-                            entdecken.
+                        <Heading level="hero" className="text-primary-text hyphen:auto">
+                            Gemeinsam neue Schritte gehen & Räume für heilsame Erfahrungen entdecken.
                         </Heading>
-                        <Heading level="h2" weight="light" className="mb-8 hyphens-none md:mb-12">
+                        <Heading level="h3" weight="light" className="mb-8 mt-6 md:mb-12 md:mt-8">
                             Ihre Privatpraxis für Psychologische Psychotherapie. Systemica & Kolleg:innen.
                         </Heading>
                         <div className="flex flex-col gap-4 sm:flex-row">

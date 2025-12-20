@@ -13,7 +13,8 @@ const headingVariants = cva("text-primary-text tracking-tight", {
             h4: "text-base md:text-lg text-primary-text mb-6 text-[24px] leading-[31px] leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h5: "text-sm md:text-base leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h6: "text-sm leading-tight font-bold font-[family-name:var(--font-playfair)]",
-            orangebox: "text-[18px] leading-[24px] md:text-[24px] md:leading-[30px] font-medium font-[family-name:var(--font-playfair)]",
+            orangebox:
+                "text-[18px] leading-[24px] md:text-[24px] md:leading-[30px] font-medium font-[family-name:var(--font-playfair)]",
         },
         weight: {
             light: "font-light",
@@ -44,11 +45,11 @@ const textVariants = cva("", {
                 "text-[10px] leading-[10px] md:text-[14px] md:leading-[14px] text-orange-accent font-[family-name:var(--font-poppins)] font-light uppercase tracking-[0.35em]",
             accent: "text-[10px] leading-[10px] md:text-[14px] md:leading-[14px] text-orange-accent font-[family-name:var(--font-poppins)] font-light uppercase tracking-[0.35em]",
             primary: "text-[16px] leading-[24px] text-primary",
-            herodescription:
-                "text-[18px] leading-[23px] md:text-[26px] md:leading-[34px] text-primary-text font-light",
+            herodescription: "text-[18px] leading-[23px] md:text-[26px] md:leading-[34px] text-primary-text font-light",
             legal: "font-poppins text-[14px] leading-[21px] text-primary-text lg:text-[16px] lg:leading-[24px] font-normal",
             navitem: "font-[family-name:var(--font-playfair)] text-[16px] leading-[19px] font-bold capitalize",
-            navitemmobile: "font-[family-name:var(--font-playfair)] text-[20px] leading-[26px] md:text-[24px] md:leading-[30px] font-bold capitalize",
+            navitemmobile:
+                "font-[family-name:var(--font-playfair)] text-[20px] leading-[26px] md:text-[24px] md:leading-[30px] font-bold capitalize",
             submenuTitle: "text-sm font-semibold",
             submenuDescription: "text-primary-text text-sm leading-snug",
         },
@@ -75,7 +76,9 @@ interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement>, Variant
 
 function Heading({ className, level, weight, as, children, suppressHydrationWarning, ...props }: HeadingProps) {
     // Map 'hero' and 'orangebox' levels to appropriate HTML tags
-    const Component = (as || (level === "hero" ? "h1" : level === "orangebox" ? "h3" : level) || "h2") as React.ElementType;
+    const Component = (as ||
+        (level === "hero" ? "h1" : level === "orangebox" ? "h3" : level) ||
+        "h2") as React.ElementType;
 
     return (
         <Component
