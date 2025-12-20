@@ -832,7 +832,7 @@ export default function DatenschutzerklaerungPage() {
     return (
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
-            <div className="-mx-[calc((100vw-100%)/2)] min-h-screen bg-white px-[calc((100vw-100%)/2)]">
+            <div className="min-h-screen">
                 {/* Main Title */}
                 <div className="pb-16 pt-12 text-center md:pb-20 md:pt-16">
                     <Heading level="h1" weight="bold" className="font-playfair text-4xl text-primary-text md:text-5xl">
@@ -841,7 +841,7 @@ export default function DatenschutzerklaerungPage() {
                 </div>
 
                 {/* Content */}
-                <div className="container mx-auto px-6 pb-16 sm:px-8 md:pb-24 lg:px-16 xl:px-24">
+                <div className="pb-16 md:pb-24">
                     <div className="space-y-8">
                     {gridSectionsData.map((section, index) => {
                         if (section.type === "paragraph") {
