@@ -25,7 +25,7 @@ export function Footer() {
 
     return (
         <footer className="bg-light-teal w-full">
-            <div className="container py-16 lg:py-20">
+            <div className="container pb-16 pt-16 lg:pb-20 lg:pt-20">
                 {/* Logo at the top */}
                 <div className="mb-12 lg:mb-16 lg:px-4 xl:px-16 2xl:px-24">
                     <Image

@@ -75,7 +75,7 @@ export default function TeamPage() {
     return (
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
-            <div className="-mx-[calc((100vw-100%)/2)] min-h-screen bg-white px-[calc((100vw-100%)/2)]">
+            <div className="-mx-[calc((100vw-100%)/2)] min-h-screen bg-white px-[calc((100vw-100%)/2)] -mb-32">
                 {/* Gradient Section - Title and Provider Boxes */}
                 <TeamHero />
 
@@ -83,7 +83,7 @@ export default function TeamPage() {
                 <TeamGrid />
 
                 {/* Full Width Photo Section */}
-                <section className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] md:h-[500px] lg:h-[600px] -mb-64 md:-mb-80">
+                <section className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] md:h-[500px] lg:h-[600px]">
                     <Image
                         src="/home/home.jpg"
                         alt="Systemica Kollegen"

@@ -77,14 +77,14 @@ export default function ServicesPage() {
     return (
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
-            <main className="min-h-screen">
+            <main className="min-h-screen -mb-32">
                 <ServicesHero />
                 <QuoteSection />
                 <CostSection />
                 <LeistungenTreatmentsSection />
 
                 {/* Full Width Photo Section */}
-                <section className="relative left-[50%] right-[50%] -mb-64 -ml-[50vw] -mr-[50vw] h-[400px] w-screen md:-mb-80 md:h-[500px] lg:h-[600px]">
+                <section className="relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] w-screen md:h-[500px] lg:h-[600px]">
                     <Image
                         src="/home/home.jpg"
                         alt="Systemica Kollegen"

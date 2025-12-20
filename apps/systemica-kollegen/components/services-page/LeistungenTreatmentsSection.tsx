@@ -29,13 +29,7 @@ function LeistungenTreatmentsSection() {
 
     const CheckmarkIcon = () => (
         <div className="text-orange-accent flex-shrink-0">
-            <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-            >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                     d="M20 6L9 17L4 12"
                     stroke="currentColor"
@@ -52,14 +46,14 @@ function LeistungenTreatmentsSection() {
             {/* Mobile: Single column layout with consistent gap-8 spacing */}
             <div className="lg:mx-0 lg:hidden lg:px-4 xl:px-16 2xl:px-24">
                 <div className="flex flex-col gap-6">
-                    <Text variant="subtitle">Unser Behandlungsspektrum</Text>
+                    <Text variant="accent">Unser Behandlungsspektrum</Text>
                     <Heading level="h1" className="text-hero text-primary-text">
                         Unser Behandlungsspektrum
                     </Heading>
                     <Text variant="body" weight="light" className="text-primary-text">
-                        Durch unseren methodenintegrativen und evidenzbasierten Behandlungsansatz
-                        können wir Ihnen in unseren Praxen, unter anderem, bei den folgenden
-                        psychischen Schwierigkeiten und Problemen angemessen weiterhelfen:
+                        Durch unseren methodenintegrativen und evidenzbasierten Behandlungsansatz können wir Ihnen in
+                        unseren Praxen, unter anderem, bei den folgenden psychischen Schwierigkeiten und Problemen
+                        angemessen weiterhelfen:
                     </Text>
                 </div>
                 <Link href="/kontakt#terminvereinbarung" className="mt-8 block">
@@ -83,7 +77,7 @@ function LeistungenTreatmentsSection() {
             {/* Desktop: Original layout with header and grid */}
             <div className="hidden lg:block">
                 <div className="mb-16 flex flex-col gap-6 text-center lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
-                    <Text variant="subtitle">Unser Behandlungsspektrum</Text>
+                    <Text variant="accent">Unser Behandlungsspektrum</Text>
                     <Heading level="h1" className="text-hero text-primary-text">
                         Unser Behandlungsspektrum
                     </Heading>
@@ -93,10 +87,9 @@ function LeistungenTreatmentsSection() {
                     {/* Left Column: Text and Button */}
                     <div className="flex flex-col gap-8">
                         <Text variant="body" weight="light" className="text-primary-text">
-                            Durch unseren methodenintegrativen und evidenzbasierten
-                            Behandlungsansatz können wir Ihnen in unseren Praxen, unter anderem, bei
-                            den folgenden psychischen Schwierigkeiten und Problemen angemessen
-                            weiterhelfen:
+                            Durch unseren methodenintegrativen und evidenzbasierten Behandlungsansatz können wir Ihnen
+                            in unseren Praxen, unter anderem, bei den folgenden psychischen Schwierigkeiten und
+                            Problemen angemessen weiterhelfen:
                         </Text>
                         <Link href="/kontakt#terminvereinbarung" className="inline-block w-fit">
                             <Button variant="coral" size="md">

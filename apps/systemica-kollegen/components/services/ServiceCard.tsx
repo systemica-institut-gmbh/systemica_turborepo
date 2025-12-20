@@ -37,8 +37,8 @@ export function ServiceCard({
                     </div>
                     {/* Text content within container */}
                     <div className="flex w-full flex-col gap-4">
-                        <Text variant="subtitle">{subtitle}</Text>
-                        <Heading level={titleLevel || "h2"} className="mb-2 text-hero text-primary-text lg:mb-4">
+                        <Text variant="accent">{subtitle}</Text>
+                        <Heading level={titleLevel || "h2"} className="text-hero text-primary-text mb-2 lg:mb-4">
                             {title}
                         </Heading>
                         <Text variant="body" className="text-primary-text">
@@ -62,8 +62,8 @@ export function ServiceCard({
                     {/* Text Content Section */}
                     <div className="flex w-full lg:w-1/2 lg:self-stretch">
                         <div className="flex w-full flex-col gap-4">
-                            <Text variant="subtitle">{subtitle}</Text>
-                            <Heading level={titleLevel || "h2"} className="mb-2 text-hero text-primary-text lg:mb-4">
+                            <Text variant="accent">{subtitle}</Text>
+                            <Heading level={titleLevel || "h2"} className="text-hero text-primary-text mb-2 lg:mb-4">
                                 {title}
                             </Heading>
                             <Text variant="body" className="text-primary-text">
@@ -93,7 +93,7 @@ export function ServiceCard({
             <div className="flex w-full lg:w-1/2 lg:self-stretch">
                 {subtitle ? (
                     <div className="flex w-full flex-col gap-3">
-                        <Text variant="subtitle">{subtitle}</Text>
+                        <Text variant="accent">{subtitle}</Text>
                         <Heading level={titleLevel || "h2"} className="text-hero text-primary-text">
                             {title}
                         </Heading>
@@ -102,7 +102,7 @@ export function ServiceCard({
                         </Text>
                     </div>
                 ) : (
-                    <div className="flex w-full gap-4 lg:self-stretch lg:max-w-md">
+                    <div className="flex w-full gap-4 lg:max-w-md lg:self-stretch">
                         <div className="bg-orange-accent w-1 flex-shrink-0" />
                         <div className="flex flex-col justify-center gap-3">
                             <Heading level={titleLevel || "h3"} className="text-heading-lg text-primary-text">

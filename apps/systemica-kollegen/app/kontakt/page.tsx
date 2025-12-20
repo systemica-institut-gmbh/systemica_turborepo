@@ -68,7 +68,7 @@ export default function ContactPage() {
     return (
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
-            <div className="-mx-[calc((100vw-100%)/2)] min-h-screen bg-white px-[calc((100vw-100%)/2)]">
+            <div className="-mx-[calc((100vw-100%)/2)] min-h-screen bg-white px-[calc((100vw-100%)/2)] -mb-32">
                 {/* Location and Contact Information Section */}
                 <LocationContactSection />
 
@@ -78,12 +78,12 @@ export default function ContactPage() {
                 </div>
 
                 {/* Full Width Photo Section */}
-                <section className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] md:h-[500px] lg:h-[600px] -mb-64 md:-mb-80">
+                <section className="relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] w-screen md:h-[500px] lg:h-[600px]">
                     <Image
                         src="/home/home.jpg"
                         alt="Systemica Kollegen"
                         fill
-                        className="object-cover block"
+                        className="block object-cover"
                         priority={false}
                     />
                 </section>
