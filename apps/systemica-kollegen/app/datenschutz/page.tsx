@@ -30,7 +30,7 @@ const gridSectionsData = [
                 <div className="mb-4 grid gap-2 md:mb-5">
                     <div className="grid gap-1">
                         <IconLink
-                            href={`tel:${seoConfig.businessInfo.telephone.replace(/\s/g, '')}`}
+                            href={`tel:${seoConfig.businessInfo.telephone.replace(/\s/g, "")}`}
                             icon={Phone}
                             text={seoConfig.businessInfo.telephone}
                         />
@@ -98,28 +98,28 @@ const gridSectionsData = [
                 Zugriff Dritter ist unmöglich.
             </>,
             <>
-                <span className="font-bold text-primary-text">Personenbezogene Daten</span> sind alle Informationen über
+                <span className="text-primary-text font-bold">Personenbezogene Daten</span> sind alle Informationen über
                 eine identifizierte oder identifizierbare Person. Nennenswerte Beispiele für personenbezogene Daten sind
                 Gesundheitsdaten, berufliche Aufzeichnungen wie Fachwissen oder Qualifikationen, berufliche Position,
                 Bildungshintergrund, Geolokalisierung einer Person und Anmeldedaten.
             </>,
             <>
-                <span className="font-bold text-primary-text">Datenverantwortlicher</span> ist die Stelle, die für die
+                <span className="text-primary-text font-bold">Datenverantwortlicher</span> ist die Stelle, die für die
                 Verarbeitung personenbezogener Daten verantwortlich ist und die die Zwecke und Mittel der
                 Verarbeitungstätigkeiten bestimmt.
             </>,
             <>
-                <span className="font-bold text-primary-text">Auftragsverarbeiter</span> sind Stelle(n), die
+                <span className="text-primary-text font-bold">Auftragsverarbeiter</span> sind Stelle(n), die
                 personenbezogene Daten im Auftrag des Verantwortlichen verarbeiten.
             </>,
             <>
-                <span className="font-bold text-primary-text">Datenverarbeitung</span> ist ein (teil-)automatisierter oder
-                manueller Vorgang der im Zusammenhang mit personenbezogenen Daten geschieht, beispielsweise die Nutzung,
-                Offenlegung durch Übermittlung, Verbreitung oder anderweitiges Zurverfügungstellen, Abgleich oder
-                Kombination, Einschränkung oder Löschung dieser.
+                <span className="text-primary-text font-bold">Datenverarbeitung</span> ist ein (teil-)automatisierter
+                oder manueller Vorgang der im Zusammenhang mit personenbezogenen Daten geschieht, beispielsweise die
+                Nutzung, Offenlegung durch Übermittlung, Verbreitung oder anderweitiges Zurverfügungstellen, Abgleich
+                oder Kombination, Einschränkung oder Löschung dieser.
             </>,
             <>
-                <span className="font-bold text-primary-text">Aufsichtsbehörde</span> ist die offizielle Stelle, die für
+                <span className="text-primary-text font-bold">Aufsichtsbehörde</span> ist die offizielle Stelle, die für
                 die Anwendung des Datenschutzrechts in dem Land, in dem wir tätig sind, zuständig ist. Es handelt sich
                 um die Stelle, die Beschwerden bearbeitet, die von einer betroffenen Person oder einer Einrichtung,
                 Organisation oder Vereinigung eingereicht werden.
@@ -152,7 +152,7 @@ const gridSectionsData = [
                             <span>Relevante personenbezogene Daten im Rahmen einer Kontaktanbahnung können sein:</span>
                             <ul className="mt-2 list-disc pl-5">
                                 <li>
-                                    <span className="font-bold text-primary-text">Persönliche Daten</span> wie Anrede,
+                                    <span className="text-primary-text font-bold">Persönliche Daten</span> wie Anrede,
                                     Titel, Vor- und Zuname, Adresse, Emailadresse und Telefonnummer, sowie alle weiteren
                                     persönlichen Angaben die Sie mit uns teilen.
                                 </li>
@@ -167,16 +167,16 @@ const gridSectionsData = [
                             </span>
                             <ul className="mt-2 list-disc pl-5">
                                 <li>
-                                    <span className="font-bold text-primary-text">Persönliche Daten</span> wie Vor- und
+                                    <span className="text-primary-text font-bold">Persönliche Daten</span> wie Vor- und
                                     Zuname, Geburtdatum, Emailadresse, Straße, Hausnummer, Postleitzahl, Ort, Land und
                                     Verfügbarkeiten
                                 </li>
                                 <li>
-                                    <span className="font-bold text-primary-text">Kontaktdaten wie</span> Mobiltelefon und
-                                    Festnetz
+                                    <span className="text-primary-text font-bold">Kontaktdaten wie</span> Mobiltelefon
+                                    und Festnetz
                                 </li>
                                 <li>
-                                    <span className="font-bold text-primary-text">Gesundheitsdaten</span> wie
+                                    <span className="text-primary-text font-bold">Gesundheitsdaten</span> wie
                                     Versicherungsstatus und Behandlungsstatus
                                 </li>
                             </ul>
@@ -191,16 +191,16 @@ const gridSectionsData = [
                             </span>
                             <ul className="mt-2 list-disc pl-5">
                                 <li>
-                                    <span className="font-bold text-primary-text">Persönliche Daten</span> wie Vor- und
+                                    <span className="text-primary-text font-bold">Persönliche Daten</span> wie Vor- und
                                     Zuname, Geburtdatum, Emailadresse, Straße, Hausnummer, Postleitzahl, Ort, Land und
                                     Verfügbarkeiten
                                 </li>
                                 <li>
-                                    <span className="font-bold text-primary-text">Kontaktdaten wie</span> Mobiltelefon und
-                                    Festnetz
+                                    <span className="text-primary-text font-bold">Kontaktdaten wie</span> Mobiltelefon
+                                    und Festnetz
                                 </li>
                                 <li>
-                                    <span className="font-bold text-primary-text">Gesundheitsdaten</span> wie
+                                    <span className="text-primary-text font-bold">Gesundheitsdaten</span> wie
                                     Versicherungsstatus, Behandlungsstatus, Problembereiche, Symptome, Diagnosen,
                                     Krankenkassenzugehörigkeit, Größe, Gewicht, Versicherungsangaben (beispielsweise zu
                                     Tarif, Leistung und Beitrag), Suchtmittelkonsum, Medikamentendosierung und
@@ -215,7 +215,7 @@ const gridSectionsData = [
                             <span>Relevante personenbezogene Daten im Rahmen des Websitebesuchs können sein:</span>
                             <ul className="mt-2 list-disc pl-5">
                                 <li>
-                                    <span className="font-bold text-primary-text">Kommunikationsdaten</span> wie
+                                    <span className="text-primary-text font-bold">Kommunikationsdaten</span> wie
                                     Browsertyp, Browserversion, Betriebssystem, Referrer-URL, Hostname des zugreifenden
                                     Rechners, Uhrzeit der Serveranfrage und IP-Adresse
                                 </li>
@@ -312,20 +312,23 @@ const gridSectionsData = [
                 automatisch übermittelt.
             </>,
             <>
-                Empfänger Ihrer Daten sind alle internen Stellen, die an der technischen Organisation beteiligt sind, dies
-                betrifft insbesondere unsere Mitarbeiter:innen in der Organisation und IT-Administrator:innen.
+                Empfänger Ihrer Daten sind alle internen Stellen, die an der technischen Organisation beteiligt sind,
+                dies betrifft insbesondere unsere Mitarbeiter:innen in der Organisation und IT-Administrator:innen.
             </>,
             <>
                 Der externe Auftragsverarbeiter ist die Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen,
                 E-Mail:{" "}
-                <Link href="mailto:info@hetzner.com" className="font-medium text-orange-accent break-words transition-colors hover:opacity-70">
+                <Link
+                    href="mailto:info@hetzner.com"
+                    className="text-orange-accent break-words font-medium transition-colors hover:opacity-70"
+                >
                     info@hetzner.com
                 </Link>
                 , Website:{" "}
                 <Link
                     href={"https://www.hetzner.com"}
                     target="_blank"
-                    className="font-medium text-orange-accent break-words transition-colors hover:opacity-70"
+                    className="text-orange-accent break-words font-medium transition-colors hover:opacity-70"
                 >
                     www.hetzner.com
                 </Link>{" "}
@@ -498,7 +501,7 @@ const gridSectionsData = [
                 dem folgenden Link verfügbare Browser-Plugin herunterladen und installieren:{" "}
                 <Link
                     href={"https://tools.google.com/dlpage/gaoptout?hl=de"}
-                    className="font-medium text-orange-accent break-words transition-colors hover:opacity-70"
+                    className="text-orange-accent break-words font-medium transition-colors hover:opacity-70"
                 >
                     https://tools.google.com/dlpage/gaoptout?hl=de
                 </Link>
@@ -532,8 +535,8 @@ const gridSectionsData = [
                 Der Google Tool Manager implementiert lediglich Tags. Es werden keine Cookies eingesetzt und es werden
                 keine personenbezogenen Daten erfasst. Der Google Tool Manager löst andere Tags aus, die wiederum
                 gegebenenfalls Daten erfassen. Der Google Tag Manager greift jedoch nicht auf diese Daten zu. Wurde auf
-                Domain- oder Cookie-Ebene eine Deaktivierung vorgenommen, so bleibt sie für alle Tracking-Tags
-                bestehen, insofern diese mit dem Google Tag Manager implementiert werden.
+                Domain- oder Cookie-Ebene eine Deaktivierung vorgenommen, so bleibt sie für alle Tracking-Tags bestehen,
+                insofern diese mit dem Google Tag Manager implementiert werden.
             </>,
         ],
     },
@@ -681,7 +684,7 @@ const gridSectionsData = [
                 Verfügbare Behörden in Europa finden Sie hier:{" "}
                 <Link
                     href={"https://edpb.europa.eu/about-edpb/board/members_en"}
-                    className="font-medium text-orange-accent break-words transition-colors hover:opacity-70"
+                    className="text-orange-accent break-words font-medium transition-colors hover:opacity-70"
                 >
                     https://edpb.europa.eu/about-edpb/board/members_en
                 </Link>
@@ -820,7 +823,12 @@ const seoData = createSEO({
             "@type": "BreadcrumbList",
             itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Home", item: seoConfig.siteUrl },
-                { "@type": "ListItem", position: 2, name: "Datenschutzerklärung", item: `${seoConfig.siteUrl}/datenschutz` },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Datenschutzerklärung",
+                    item: `${seoConfig.siteUrl}/datenschutz`,
+                },
             ],
         },
     ],
@@ -832,54 +840,97 @@ export default function DatenschutzerklaerungPage() {
     return (
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
-            <div className="min-h-screen">
+            <main className="min-h-screen bg-white">
                 {/* Main Title */}
                 <div className="pb-16 pt-12 text-center md:pb-20 md:pt-16">
-                    <Heading level="h1" weight="bold" className="font-playfair text-4xl text-primary-text md:text-5xl">
+                    <Heading level="h1" weight="bold" className="font-playfair text-primary-text text-4xl md:text-5xl">
                         Datenschutzerklärung
                     </Heading>
                 </div>
 
                 {/* Content */}
-                <div className="pb-16 md:pb-24">
-                    <div className="space-y-8">
-                    {gridSectionsData.map((section, index) => {
-                        if (section.type === "paragraph") {
-                            const isGoogleAnalyticsSubsection =
-                                section.title === "IP Anonymisierung" ||
-                                section.title === "Browser Plugin" ||
-                                section.title === "Demografische Merkmale bei Google Analytics";
+                <section className="w-full bg-white pt-0 pb-14 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+                    {/* Desktop Content */}
+                    <div className="hidden md:block">
+                        <div className="space-y-8">
+                        {gridSectionsData.map((section, index) => {
+                            if (section.type === "paragraph") {
+                                const isGoogleAnalyticsSubsection =
+                                    section.title === "IP Anonymisierung" ||
+                                    section.title === "Browser Plugin" ||
+                                    section.title === "Demografische Merkmale bei Google Analytics";
 
-                            return (
-                                <section key={index} className="space-y-4">
-                                    <Heading
-                                        level={isGoogleAnalyticsSubsection ? "h4" : "h2"}
-                                        className={`mb-4 hyphens-auto break-words ${section.size || ""} ${
-                                            isGoogleAnalyticsSubsection ? "underline" : ""
-                                        }`}
-                                    >
-                                        {section.title}
-                                    </Heading>
-                                    <div className="space-y-4">
-                                        {section.paragraphs.map((paragraph, pIndex) => (
-                                            <Text
-                                                key={pIndex}
-                                                variant="legal"
-                                                className="hyphens-auto break-words leading-relaxed"
-                                                as="div"
-                                            >
-                                                {paragraph}
-                                            </Text>
-                                        ))}
-                                    </div>
-                                </section>
-                            );
-                        }
-                        return null;
-                    })}
+                                return (
+                                    <section key={index} className="space-y-4">
+                                        <Heading
+                                            level={isGoogleAnalyticsSubsection ? "h4" : "h2"}
+                                            className={`mb-4 break-words hyphens-auto ${section.size || ""} ${
+                                                isGoogleAnalyticsSubsection ? "underline" : ""
+                                            }`}
+                                        >
+                                            {section.title}
+                                        </Heading>
+                                        <div className="space-y-4">
+                                            {section.paragraphs.map((paragraph, pIndex) => (
+                                                <Text
+                                                    key={pIndex}
+                                                    variant="legal"
+                                                    className="break-words leading-relaxed hyphens-auto"
+                                                    as="div"
+                                                >
+                                                    {paragraph}
+                                                </Text>
+                                            ))}
+                                        </div>
+                                    </section>
+                                );
+                            }
+                            return null;
+                        })}
+                        </div>
                     </div>
-                </div>
-            </div>
+
+                    {/* Mobile Content */}
+                    <div className="relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] w-screen px-8 py-0 md:hidden">
+                        <div className="space-y-8">
+                        {gridSectionsData.map((section, index) => {
+                            if (section.type === "paragraph") {
+                                const isGoogleAnalyticsSubsection =
+                                    section.title === "IP Anonymisierung" ||
+                                    section.title === "Browser Plugin" ||
+                                    section.title === "Demografische Merkmale bei Google Analytics";
+
+                                return (
+                                    <section key={index} className="space-y-4">
+                                        <Heading
+                                            level={isGoogleAnalyticsSubsection ? "h4" : "h2"}
+                                            className={`mb-4 break-words hyphens-auto ${section.size || ""} ${
+                                                isGoogleAnalyticsSubsection ? "underline" : ""
+                                            }`}
+                                        >
+                                            {section.title}
+                                        </Heading>
+                                        <div className="space-y-4">
+                                            {section.paragraphs.map((paragraph, pIndex) => (
+                                                <Text
+                                                    key={pIndex}
+                                                    variant="legal"
+                                                    className="break-words leading-relaxed hyphens-auto"
+                                                    as="div"
+                                                >
+                                                    {paragraph}
+                                                </Text>
+                                            ))}
+                                        </div>
+                                    </section>
+                                );
+                            }
+                            return null;
+                        })}
+                        </div>
+                    </div>
+                </section>
+            </main>
         </>
     );
 }

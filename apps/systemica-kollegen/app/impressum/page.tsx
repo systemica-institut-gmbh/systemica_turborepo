@@ -168,21 +168,19 @@ export default function ImpressumPage() {
     return (
         <>
             {seoData.structuredData && <JsonLd data={seoData.structuredData} />}
-            <div className="min-h-screen">
+            <main className="min-h-screen bg-white">
                 {/* Main Title */}
                 <div className="pb-16 pt-12 text-center md:pb-20 md:pt-16">
-                    <Heading
-                        level="h1"
-                        weight="bold"
-                        className="font-playfair text-4xl text-primary-text md:text-5xl"
-                    >
+                    <Heading level="h1" weight="bold" className="font-playfair text-primary-text text-4xl md:text-5xl">
                         Impressum
                     </Heading>
                 </div>
 
                 {/* Content */}
-                <div className="pb-16 md:pb-24">
-                    <div className="space-y-8">
+                <section className="w-full bg-white pt-0 pb-14 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+                    {/* Desktop Content */}
+                    <div className="hidden md:block">
+                        <div className="space-y-8">
                         {/* Sitz der Gesellschaft */}
                         <section>
                             <Heading level="h2" className="mb-4">
@@ -281,16 +279,8 @@ export default function ImpressumPage() {
                                 </div>
 
                                 <div className="grid gap-1">
-                                    <IconLink
-                                        href="tel:+497116744700"
-                                        icon={Phone}
-                                        text="0711 67 44 70 0"
-                                    />
-                                    <IconLink
-                                        href="mailto:info@lpk-bw.de"
-                                        icon={Mail}
-                                        text="info@lpk-bw.de"
-                                    />
+                                    <IconLink href="tel:+497116744700" icon={Phone} text="0711 67 44 70 0" />
+                                    <IconLink href="mailto:info@lpk-bw.de" icon={Mail} text="info@lpk-bw.de" />
                                 </div>
                             </div>
                         </section>
@@ -331,7 +321,7 @@ export default function ImpressumPage() {
                                     Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit:{" "}
                                     <Link
                                         href="https://ec.europa.eu/consumers/odr"
-                                        className="font-medium text-orange-accent transition-colors hover:opacity-70"
+                                        className="text-orange-accent break-words font-medium transition-colors hover:opacity-70"
                                         target="_blank"
                                     >
                                         https://ec.europa.eu/consumers/odr
@@ -397,9 +387,222 @@ export default function ImpressumPage() {
                                 entsprechenden Hinweis um derartige Inhalte umgehend entfernen zu können.
                             </Text>
                         </section>
+                        </div>
                     </div>
-                </div>
-            </div>
+
+                    {/* Mobile Content */}
+                    <div className="relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] w-screen px-8 py-0 md:hidden">
+                        <div className="space-y-8">
+                        {/* Sitz der Gesellschaft */}
+                        <section>
+                            <Heading level="h2" className="mb-4">
+                                Sitz der Gesellschaft
+                            </Heading>
+                            <div className="flex flex-col gap-1">
+                                <Text variant="legal">Systemica Institut GmbH</Text>
+                                <Text variant="legal">Einsteinstraße 35</Text>
+                                <Text variant="legal">89077 Ulm</Text>
+                            </div>
+                        </section>
+
+                        {/* Kontakt */}
+                        <section>
+                            <Heading level="h2" className="mb-4">
+                                Kontakt
+                            </Heading>
+                            <div className="space-y-4">
+                                <div className="grid gap-2">
+                                    <div className="grid gap-1">
+                                        <IconLink
+                                            href={`tel:${seoConfig.businessInfo.telephone.replace(/\s/g, "")}`}
+                                            icon={Phone}
+                                            text={seoConfig.businessInfo.telephone}
+                                        />
+                                        <IconLink
+                                            href={`mailto:${seoConfig.businessInfo.email}`}
+                                            icon={Mail}
+                                            text={seoConfig.businessInfo.email}
+                                        />
+                                    </div>
+                                    <div className="mt-2">
+                                        <NavLink
+                                            href="/kontakt#terminvereinbarung"
+                                            text="Kontaktformular"
+                                            inline={true}
+                                            target="_self"
+                                        />
+                                    </div>
+                                </div>
+
+                                <Text variant="legal">
+                                    Systemica Kollegen, eine Marke der Systemica Institut GmbH, steht als Privatambulanz
+                                    für Psychotherapie, Beratung und Coaching zur Verfügung.
+                                </Text>
+
+                                <Text variant="legal">
+                                    Handelsregister Ulm, HRB: 739461
+                                    <br />
+                                    Umsatzsteuer-Identifikationsnummer: DE328932264
+                                    <br />
+                                    Geschäftsführung: Patrick Rotter
+                                </Text>
+                            </div>
+                        </section>
+
+                        {/* Berufsbezeichnung */}
+                        <section>
+                            <Heading level="h2" className="mb-4">
+                                Berufsbezeichnung
+                            </Heading>
+                            <Text variant="legal">
+                                In unseren Institutsambulanzen arbeiten approbierte Psychologische Psychotherapeut:innen
+                                oder Fachpsychotherapeut:innen. Titel anerkannt oder verliehen in der Bundesrepublik
+                                Deutschland.
+                            </Text>
+                        </section>
+
+                        {/* Bankverbindung */}
+                        <section>
+                            <Heading level="h2" className="mb-4">
+                                Bankverbindung
+                            </Heading>
+                            <div className="flex flex-col gap-1">
+                                <Text variant="legal">Systemica Institut GmbH</Text>
+                                <Text variant="legal">IBAN DE36 1001 0123 6698 6915 65</Text>
+                                <Text variant="legal">BIC/SWIFT QNTODEB2XXX</Text>
+                            </div>
+                        </section>
+
+                        {/* Berufskammer */}
+                        <section>
+                            <Heading level="h2" className="mb-4">
+                                Berufskammer
+                            </Heading>
+                            <div className="space-y-4">
+                                <Text variant="legal">
+                                    Landeskammer für Psychologische Psychotherapeuten und Kinder- und
+                                    Jugendlichenpsychotherapeuten (Landespsychotherapeutenkammer) Baden-Württemberg
+                                </Text>
+
+                                <div className="flex flex-col gap-1">
+                                    <Text variant="legal">Körperschaft des öffentlichen Rechts</Text>
+                                    <Text variant="legal">Jägerstr. 40</Text>
+                                    <Text variant="legal">70174 Stuttgart</Text>
+                                </div>
+
+                                <div className="grid gap-1">
+                                    <IconLink href="tel:+497116744700" icon={Phone} text="0711 67 44 70 0" />
+                                    <IconLink href="mailto:info@lpk-bw.de" icon={Mail} text="info@lpk-bw.de" />
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Berufsrechtliche Regelungen */}
+                        <section>
+                            <Heading level="h2" className="mb-4">
+                                Berufsrechtliche Regelungen
+                            </Heading>
+                            <div className="space-y-3">
+                                <NavLink
+                                    href="https://www.lpk-bw.de/sites/default/files/kammer/satzungen/berufsordnung-lpk-bw.pdf"
+                                    text="Berufsordnung der Landespsychotherapeutenkammer Baden-Württemberg"
+                                    inline={true}
+                                />
+
+                                <NavLink
+                                    href="https://www.landesrecht-bw.de/jportal/?quelle=jlink&query=HeilBKG+BW+%C2%A7+32&psml=bsbawueprod.psml&max=true"
+                                    text="Heilberufe-Kammergesetz Baden-Württemberg"
+                                    inline={true}
+                                />
+
+                                <NavLink
+                                    href="https://www.gesetze-im-internet.de/psychthg_2020/BJNR160410019.html"
+                                    text="Psychotherapeutengesetz (PsychThG)"
+                                    inline={true}
+                                />
+                            </div>
+                        </section>
+
+                        {/* Streitschlichtung */}
+                        <section>
+                            <Heading level="h2" className="mb-4">
+                                Streitschlichtung
+                            </Heading>
+                            <div className="space-y-4">
+                                <Text variant="legal">
+                                    Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit:{" "}
+                                    <Link
+                                        href="https://ec.europa.eu/consumers/odr"
+                                        className="text-orange-accent break-words font-medium transition-colors hover:opacity-70"
+                                        target="_blank"
+                                    >
+                                        https://ec.europa.eu/consumers/odr
+                                    </Link>
+                                </Text>
+
+                                <Text variant="legal">
+                                    Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+                                    Verbraucherschlichtungsstelle teilzunehmen.
+                                </Text>
+                            </div>
+                        </section>
+
+                        {/* Haftung für Inhalte */}
+                        <section>
+                            <Heading level="h2" className="mb-4">
+                                Haftung für Inhalte
+                            </Heading>
+                            <Text variant="legal">
+                                Als Diensteanbieter sind wir gemäss § 7 Abs. 1 TMG für eigene Inhalte auf dieser Website
+                                nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als
+                                Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte Informationen
+                                zu überwachen oder Ursachenforschung bezüglich potentiell rechtswidriger Tätigkeiten zu
+                                betreiben. Etwaige Verpflichtungen zur Entfernung oder Aufhebung der Nutzung von
+                                Informationen nach allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche
+                                Haftung kann jedoch erst ab Kenntnisnahme einer konkreten Verletzung geltenden Rechts
+                                vorliegen, weshalb mit dem Zeitpunkt des Bekanntwerdens entsprechender Verletzungen
+                                geltenden Rechts alle Inhalte umgehend entfernt werden.
+                            </Text>
+                        </section>
+
+                        {/* Haftung für Links */}
+                        <section>
+                            <Heading level="h2" className="mb-4">
+                                Haftung für Links
+                            </Heading>
+                            <Text variant="legal">
+                                Unser Angebot enthält Links zu externen Websiten Dritter, auf deren jeweilige Inhalte
+                                wir keinen Einfluss haben. Entsprechend übernehmen wir für jegliche Inhalte, die über
+                                einen Link zu einer anderen Website geöffnet werden, keinerlei Haftung oder Gewähr.
+                                Deshalb können wir für diese Inhalte auch keine Gewähr übernehmen. Für jegliche Inhalte
+                                der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten
+                                verantwortlich. Die verlinkten Seiten wurden zum jeweiligen Zeitpunkt der Verlinkung auf
+                                potentielle Verstösse hin überprüft, worauf keine rechtswidrigen Inhalte erkennbar
+                                waren. Da eine fortwährende Kontrolle unzumutbar wäre, wird auf diese verzichtet. Sollte
+                                jedoch ein entsprechendes rechtliches Vergehen bekannt werden, werden entsprechende
+                                Links umgehend entfernt.
+                            </Text>
+                        </section>
+
+                        {/* Urheberrecht */}
+                        <section>
+                            <Heading level="h2" className="mb-4">
+                                Urheberrecht
+                            </Heading>
+                            <Text variant="legal">
+                                Alle Inhalte und Werke dieser Website unterliegen dem deutschen Urheberrecht. Die
+                                Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der
+                                Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung. Soweit die Inhalte auf
+                                dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter
+                                beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie
+                                trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen
+                                entsprechenden Hinweis um derartige Inhalte umgehend entfernen zu können.
+                            </Text>
+                        </section>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </>
     );
 }
