@@ -13,7 +13,7 @@ function WelcomeSection() {
                     </div>
 
                     <div className="bg-light-teal text-primary-text flex flex-col justify-center gap-6 px-16 py-20">
-                        <Text variant="subtitle">Willkommen</Text>
+                        <Text variant="accent">Willkommen</Text>
                         <Heading level="h2">
                             Schön, dass Ihr erster Schritt in Richtung Heilung zu uns geführt hat.
                         </Heading>
@@ -52,7 +52,7 @@ function WelcomeSection() {
             <div className="bg-light-teal relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] w-screen py-12 lg:hidden">
                 <div className="container">
                     <div className="text-primary-foreground flex flex-col justify-center gap-4">
-                        <Text variant="subtitle">Willkommen</Text>
+                        <Text variant="accent">Willkommen</Text>
                         <Heading level="h2">
                             Schön, dass Ihr erster Schritt in Richtung Heilung zu uns geführt hat.
                         </Heading>

@@ -41,9 +41,7 @@ const textVariants = cva("", {
             muted: "text-sm text-muted-foreground leading-normal",
             paragraph: "text-paragraph text-primary-text leading-relaxed font-light",
             medium: "text-[16px] leading-[24px] text-primary-text",
-            subtitle:
-                "text-[10px] leading-[10px] md:text-[14px] md:leading-[14px] text-orange-accent font-[family-name:var(--font-poppins)] font-light uppercase tracking-[0.35em]",
-            accent: "text-[10px] leading-[10px] md:text-[14px] md:leading-[14px] text-orange-accent font-[family-name:var(--font-poppins)] font-light uppercase tracking-[0.35em]",
+            accent: "text-[10px] leading-[16px] md:text-[14px] md:leading-[22px] text-orange-accent font-[family-name:var(--font-poppins)] font-light uppercase tracking-[0.35em]",
             primary: "text-[16px] leading-[24px] text-primary",
             herodescription: "text-[18px] leading-[23px] md:text-[26px] md:leading-[34px] text-primary-text font-light",
             legal: "font-poppins text-[14px] leading-[21px] text-primary-text lg:text-[16px] lg:leading-[24px] font-normal",

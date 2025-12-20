@@ -21,7 +21,7 @@ function ServiceGridCard({
         <div className={`flex h-full flex-col bg-white p-8 lg:p-10 ${isFirst ? "lg:col-span-2" : ""}`}>
             <div>
                 {subtitle && (
-                    <Text variant="subtitle" className="mb-6">
+                    <Text variant="accent" className="mb-6">
                         {subtitle}
                     </Text>
                 )}
@@ -83,9 +83,10 @@ export function ServicesHero() {
 
     return (
         <section
-            className="relative px-6 pb-16 pt-12 md:pt-16 md:pb-24 lg:px-[calc(50vw-50%+6rem)] lg:pb-32"
+            className="relative px-6 pb-16 pt-12 md:pb-24 md:pt-16 lg:px-[calc(50vw-50%+6rem)] lg:pb-32"
             style={{
-                background: "linear-gradient(to bottom, hsl(180 38% 92%) 0%, hsl(180 38% 88%) 20%, hsl(180 38% 90%) 40%, hsl(180 38% 91%) 60%, hsl(180 38% 93%) 75%, hsl(180 38% 95%) 88%, white 100%)",
+                background:
+                    "linear-gradient(to bottom, hsl(180 38% 92%) 0%, hsl(180 38% 88%) 20%, hsl(180 38% 90%) 40%, hsl(180 38% 91%) 60%, hsl(180 38% 93%) 75%, hsl(180 38% 95%) 88%, white 100%)",
                 marginLeft: "calc(-50vw + 50%)",
                 marginRight: "calc(-50vw + 50%)",
                 width: "100vw",
@@ -95,7 +96,7 @@ export function ServicesHero() {
             <Heading level="h1" className="text-hero font-playfair text-primary-text mb-12 text-center lg:mb-16">
                 Unsere Leistungen
             </Heading>
-            <div className="grid grid-cols-1 gap-6 lg:auto-rows-fr lg:grid-cols-2 lg:gap-6 mb-6">
+            <div className="mb-6 grid grid-cols-1 gap-6 lg:auto-rows-fr lg:grid-cols-2 lg:gap-6">
                 {services.map((service, index) => (
                     <ServiceGridCard
                         key={index}

@@ -31,13 +31,7 @@ function TreatmentsSection() {
 
     const CheckmarkIcon = () => (
         <div className="text-orange-accent flex-shrink-0">
-            <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-            >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                     d="M20 6L9 17L4 12"
                     stroke="currentColor"
@@ -54,16 +48,15 @@ function TreatmentsSection() {
             {/* Mobile: Single column layout with consistent gap-8 spacing */}
             <div className="lg:mx-0 lg:hidden lg:px-4 xl:px-16 2xl:px-24">
                 <div className="flex flex-col gap-6">
-                    <Text variant="subtitle">Unser Behandlungsspektrum</Text>
+                    <Text variant="accent">Unser Behandlungsspektrum</Text>
                     <Heading level="h1" className="text-hero text-primary-text">
                         Unser Behandlungsspektrum
                     </Heading>
                     <Text variant="body" weight="light" className="text-primary-text">
-                        Ambulante Psychotherapie ist unsere Kernkompetenz – hier behandeln wir alle
-                        psychischen Störungen mit Krankheitswert. Ergänzend bieten wir Ihnen
-                        psychologisch fundierte Beratung und Paartherapie, sowie Coaching aus
-                        psychotherapeutischer Hand. Sprechen Sie uns gerne darauf an, wir beraten Sie
-                        gerne.
+                        Ambulante Psychotherapie ist unsere Kernkompetenz – hier behandeln wir alle psychischen
+                        Störungen mit Krankheitswert. Ergänzend bieten wir Ihnen psychologisch fundierte Beratung und
+                        Paartherapie, sowie Coaching aus psychotherapeutischer Hand. Sprechen Sie uns gerne darauf an,
+                        wir beraten Sie gerne.
                     </Text>
                 </div>
                 <Link href="/leistungen" className="mt-8 block">
@@ -87,7 +80,7 @@ function TreatmentsSection() {
             {/* Desktop: Original layout with header and grid */}
             <div className="hidden lg:block">
                 <div className="mb-16 flex flex-col gap-6 text-center lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
-                    <Text variant="subtitle">Unser Behandlungsspektrum</Text>
+                    <Text variant="accent">Unser Behandlungsspektrum</Text>
                     <Heading level="h1" className="text-hero text-primary-text">
                         Unser Behandlungsspektrum
                     </Heading>
@@ -97,11 +90,10 @@ function TreatmentsSection() {
                     {/* Left Column: Text and Button */}
                     <div className="flex flex-col gap-8">
                         <Text variant="body" weight="light" className="text-primary-text">
-                            Ambulante Psychotherapie ist unsere Kernkompetenz – hier behandeln wir
-                            alle psychischen Störungen mit Krankheitswert. Ergänzend bieten wir Ihnen
-                            psychologisch fundierte Beratung und Paartherapie, sowie Coaching aus
-                            psychotherapeutischer Hand. Sprechen Sie uns gerne darauf an, wir beraten
-                            Sie gerne.
+                            Ambulante Psychotherapie ist unsere Kernkompetenz – hier behandeln wir alle psychischen
+                            Störungen mit Krankheitswert. Ergänzend bieten wir Ihnen psychologisch fundierte Beratung
+                            und Paartherapie, sowie Coaching aus psychotherapeutischer Hand. Sprechen Sie uns gerne
+                            darauf an, wir beraten Sie gerne.
                         </Text>
                         <Link href="/leistungen" className="inline-block w-fit">
                             <Button variant="coral" size="md">
