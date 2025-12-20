@@ -78,7 +78,7 @@ function LeistungenTreatmentsSection() {
             <div className="hidden lg:block">
                 <div className="mb-16 flex flex-col gap-6 text-center lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     <Text variant="accent">Unser Behandlungsspektrum</Text>
-                    <Heading level="h1" className="text-hero text-primary-text">
+                    <Heading level="h2" className="text-primary-text">
                         Unser Behandlungsspektrum
                     </Heading>
                 </div>

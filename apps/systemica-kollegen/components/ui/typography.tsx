@@ -8,7 +8,7 @@ const headingVariants = cva("text-primary-text tracking-tight", {
         level: {
             h1: "text-[32px] leading-[42px] lg:text-[54px] lg:leading-[65px] font-medium font-[family-name:var(--font-playfair)]",
             hero: "text-[32px] leading-[35px] lg:text-[50px] lg:leading-[55px] font-medium font-[family-name:var(--font-playfair)]",
-            h2: "text-lg md:text-xl lg:text-2xl leading-tight font-bold font-[family-name:var(--font-playfair)]",
+            h2: "text-[24px] leading-[29px] lg:text-[36px] lg:leading-[47px] font-bold font-[family-name:var(--font-playfair)]",
             h3: "text-md md:text-lg lg:text-[32px] lg:leading-[42px] leading-tight font-semibold font-[family-name:var(--font-playfair)]",
             h4: "text-base md:text-lg text-primary-text mb-6 text-[24px] leading-[31px] leading-tight font-bold font-[family-name:var(--font-playfair)]",
             h5: "text-sm md:text-base leading-tight font-bold font-[family-name:var(--font-playfair)]",

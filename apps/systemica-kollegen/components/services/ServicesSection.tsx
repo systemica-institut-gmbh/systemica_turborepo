@@ -54,7 +54,7 @@ ServicesSection() {
                         imageAlt={service.imageAlt}
                         imagePosition={index % 2 === 0 ? "right" : "left"}
                         subtitle={"subtitle" in service ? service.subtitle : undefined}
-                        titleLevel={index === 0 ? "h1" : undefined}
+                        titleLevel={index === 0 ? "h2" : "h3"}
                         isFirstCard={index === 0}
                     />
                 ))}

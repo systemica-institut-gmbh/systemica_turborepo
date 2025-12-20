@@ -38,7 +38,7 @@ export function ServiceCard({
                     {/* Text content within container */}
                     <div className="flex w-full flex-col gap-4">
                         <Text variant="accent">{subtitle}</Text>
-                        <Heading level={titleLevel || "h2"} className="text-hero text-primary-text mb-2 lg:mb-4">
+                        <Heading level={titleLevel || "h2"} className="text-primary-text mb-2 lg:mb-4">
                             {title}
                         </Heading>
                         <Text variant="body" className="text-primary-text">

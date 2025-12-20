@@ -9,7 +9,7 @@ function BackgroundBox() {
                     <Text variant="accent" className="mb-6">
                         Unser Hintergrund, unsere Haltung
                     </Text>
-                    <Heading level="h1" className="text-hero text-primary-text mb-8">
+                    <Heading level="h2" className="text-primary-text mb-8">
                         Die Menschen hinter Ihrer Behandlung
                     </Heading>
                     <Text variant="body" className="text-primary-text">

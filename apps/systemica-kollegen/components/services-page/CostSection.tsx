@@ -55,7 +55,7 @@ export function CostSection() {
         <section className="w-full bg-white py-16 lg:py-20">
             <div className="lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                 {/* Section Title */}
-                <Heading level="h2" className="text-hero font-playfair text-primary-text mb-8">
+                <Heading level="h2" className="font-playfair text-primary-text mb-8">
                     Kosten
                 </Heading>
 
@@ -85,12 +85,7 @@ export function CostSection() {
                                 onClick={() => toggleAccordion(index)}
                                 className="flex w-full items-center justify-between !bg-transparent px-6 py-4 text-left lg:px-8 lg:py-5"
                             >
-                                <Text
-                                    as="span"
-                                    variant="body"
-                                    weight="semibold"
-                                    className="text-primary-text"
-                                >
+                                <Text as="span" variant="body" weight="semibold" className="text-primary-text">
                                     {item.title}
                                 </Text>
                                 <span className="ml-4 flex-shrink-0">

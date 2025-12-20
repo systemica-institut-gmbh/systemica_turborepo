@@ -16,10 +16,7 @@ function TeamInfoCard({ title, description, subtitle, isFirst = false }: TeamInf
                     {subtitle}
                 </Text>
             )}
-            <Heading
-                level="h3"
-                className={`font-playfair text-primary-text mb-4 lg:mb-6 ${isFirst ? "text-[36px] leading-[43px]" : "text-heading-md text-primary-text"}`}
-            >
+            <Heading level="h3" className={`font-playfair text-primary-text mb-4 lg:mb-6`}>
                 {title}
             </Heading>
             {typeof description === "string" ? (
