@@ -52,7 +52,7 @@ export function CostSection() {
     };
 
     return (
-        <section className="w-full bg-white py-16 lg:py-20">
+        <section className="w-full bg-white pt-6 lg:pt-12">
             <div className="lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                 {/* Section Title */}
                 <Heading level="h2" className="font-playfair text-primary-text mb-8">

@@ -84,7 +84,7 @@ export default function ServicesPage() {
                 <LeistungenTreatmentsSection />
 
                 {/* Full Width Photo Section */}
-                <section className="relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] w-screen md:h-[500px] lg:h-[600px]">
+                <section className="relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] mt-12 h-[400px] w-screen md:h-[500px] lg:mt-28 lg:h-[600px]">
                     <Image
                         src="/home/home.jpg"
                         alt="Systemica Kollegen"
