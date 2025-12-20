@@ -87,7 +87,7 @@ export function Footer() {
                         >
                             Übersicht
                         </Heading>
-                        <nav className="space-y-5">
+                        <nav className="space-y-3 lg:space-y-5">
                             <Link href="/" className="block">
                                 <Text
                                     variant="body"
