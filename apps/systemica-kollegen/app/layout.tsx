@@ -69,9 +69,7 @@ export default function RootLayout({
             >
                 <Header menu={navigationLinks} logo={<Logo />} logo3={<Logo3 />} />
                 <div className={"container pb-32 pt-[64px] lg:pt-[76px]"}>{children}</div>
-                <div className={"mt-32 md:mt-40"}>
-                    <Footer />
-                </div>
+                <Footer />
             </body>
         </html>
     );

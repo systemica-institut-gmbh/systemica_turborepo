@@ -72,7 +72,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
             </section>
 
             {/* Main Content */}
-            <main className="min-h-screen w-full bg-white pb-12 pt-12 md:pt-16 lg:pt-20">
+            <main className="min-h-screen w-full bg-white -mb-16 pt-12 md:pt-16 lg:-mb-0 lg:pb-0 lg:pt-20">
                 <div className="space-y-12 md:space-y-16 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     {/* Name and Title Section */}
                     <section className="space-y-6">
