@@ -3,7 +3,7 @@ import { Heading, Text } from "../ui/typography";
 
 export function QuoteSection() {
     return (
-        <section className="lg:py-18 w-full bg-white py-14 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+        <section className="lg:py-18 w-full bg-white pt-0 pb-14 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
             {/* Desktop Quote - Light Teal Background */}
             <div className="hidden md:block">
                 <div className="bg-light-teal p-12 lg:p-16 xl:p-20">

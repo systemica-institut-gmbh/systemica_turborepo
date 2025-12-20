@@ -80,7 +80,7 @@ export function TeamHero() {
             <Heading level="h1" className="text-hero font-playfair text-primary-text mb-12 text-center lg:mb-16">
                 Ambulanz & Team
             </Heading>
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-6 mb-6">
                 {teamInfo.map((info, index) => (
                     <TeamInfoCard
                         key={index}

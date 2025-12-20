@@ -95,7 +95,7 @@ export function ServicesHero() {
             <Heading level="h1" className="text-hero font-playfair text-primary-text mb-12 text-center lg:mb-16">
                 Unsere Leistungen
             </Heading>
-            <div className="grid grid-cols-1 gap-6 lg:auto-rows-fr lg:grid-cols-2 lg:gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:auto-rows-fr lg:grid-cols-2 lg:gap-6 mb-6">
                 {services.map((service, index) => (
                     <ServiceGridCard
                         key={index}
