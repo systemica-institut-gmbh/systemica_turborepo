@@ -101,7 +101,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                     </section>
 
                     {/* Contact Grid Section */}
-                    <section className="grid gap-12 md:grid-cols-2">
+                    <section className="grid gap-12 md:grid-cols-2 md:gap-x-32 lg:gap-x-48 xl:gap-x-56">
                         {/* Standort */}
                         <div className="flex flex-col gap-4">
                             <Heading level="h3" className="text-primary-text">
