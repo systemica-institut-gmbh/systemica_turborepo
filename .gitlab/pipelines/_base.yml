@@ -1,4 +1,4 @@
-image: docker:24.0.9
+image: docker:27.4.1
 
 variables:
   DOCKER_HOST: "tcp://docker:2375"
@@ -7,7 +7,7 @@ variables:
   DOCKER_BUILDKIT: 1
 
 services:
-  - name: docker:dind
+  - name: docker:27.4.1-dind
     alias: docker
     command:
       - "--tls=false"
