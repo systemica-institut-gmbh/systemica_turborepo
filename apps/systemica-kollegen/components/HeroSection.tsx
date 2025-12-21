@@ -19,7 +19,7 @@ function HeroSection() {
                 <div className="container">
                     <div className="max-w-4xl lg:pl-4 lg:pr-0 xl:pl-16 2xl:pl-24">
                         {/* Text Content on Left Side */}
-                        <Heading level="hero" className="text-primary-text hyphen:auto">
+                        <Heading level="hero" as="h2" className="text-primary-text hyphen:auto">
                             Gemeinsam neue Schritte gehen & Räume für heilsame Erfahrungen entdecken.
                         </Heading>
                         <Heading level="h3" weight="light" className="mb-8 mt-6 md:mb-12 md:mt-8">
