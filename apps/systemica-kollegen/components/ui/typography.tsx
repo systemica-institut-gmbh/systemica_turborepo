@@ -35,7 +35,7 @@ const textVariants = cva("", {
     variants: {
         variant: {
             body: "font-poppins text-[14px] leading-[21px] text-primary-text lg:text-[16px] lg:leading-[24px] font-light",
-            caption: "text-sm text-primary-text leading-normal",
+            caption: " text-primary-text text-[14px] leading-[20px] ",
             small: "text-xs text-primary-text leading-normal",
             lead: "text-lg text-primary-text leading-relaxed",
             muted: "text-sm text-muted-foreground leading-normal",

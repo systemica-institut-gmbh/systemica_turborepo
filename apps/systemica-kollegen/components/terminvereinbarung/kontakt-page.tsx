@@ -2,7 +2,7 @@
 
 import { AlertCircle, Mail, MessagesSquare, Phone, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { Heading, Text } from "@/components/ui/typography";
+import { Heading, Text } from "../ui/typography";
 import { Button } from "@/components/ui/button";
 
 import { Card, CardContent } from "@repo/ui-shadcn/card";
@@ -196,16 +196,10 @@ export default function KontaktPage() {
                     <div className="space-y-10">
                         {/* Header */}
                         <div className="space-y-8 text-left">
-                            <Heading
-                                level="h1"
-                                className="mb-4 font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
-                            >
+                            <Heading level="h2" className="mb-4 font-[family-name:var(--font-playfair)]">
                                 Terminvereinbarung
                             </Heading>
-                            <Text
-                                variant="body"
-                                className="max-w-2xl font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]"
-                            >
+                            <Text variant="body" className="max-w-2xl font-[family-name:var(--font-poppins)]">
                                 Uns ist wichtig, dass Sie bereits am Telefon mit Psychotherapeut:innen sprechen, um eine
                                 Ersteinschätzung zu erhalten. Sollten wir aufgrund laufender Behandlungen telefonisch
                                 nicht unmittelbar erreichbar sein, bitten wir Sie darum, uns eine Nachricht auf dem
@@ -223,7 +217,7 @@ export default function KontaktPage() {
                                             <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                                                 <div className="space-y-2">
                                                     <Text variant="body">
-                                                        <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                        <label className="font-[family-name:var(--font-poppins)]">
                                                             Vorname *
                                                         </label>
                                                     </Text>
@@ -290,7 +284,7 @@ export default function KontaktPage() {
                                             <div className="grid grid-cols-1 gap-8">
                                                 <div className="space-y-2">
                                                     <Text variant="body">
-                                                        <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                        <label className="font-[family-name:var(--font-poppins)]">
                                                             Telefon *
                                                         </label>
                                                     </Text>
@@ -353,7 +347,7 @@ export default function KontaktPage() {
 
                                             <div className="space-y-2">
                                                 <Text variant="body">
-                                                    <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                    <label className="font-[family-name:var(--font-poppins)]">
                                                         Ihr Kostenträger *
                                                     </label>
                                                 </Text>
@@ -402,7 +396,7 @@ export default function KontaktPage() {
 
                                             <div className="space-y-2">
                                                 <Text variant="body">
-                                                    <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                    <label className="font-[family-name:var(--font-poppins)]">
                                                         Gewünschter Standort *
                                                     </label>
                                                 </Text>
@@ -453,7 +447,7 @@ export default function KontaktPage() {
                                             <div className="space-y-8">
                                                 <div className="space-y-2">
                                                     <Text variant="body">
-                                                        <label className="font-[family-name:var(--font-poppins)] text-[16px] leading-[24px]">
+                                                        <label className="font-[family-name:var(--font-poppins)]">
                                                             Ihre Nachricht an uns
                                                         </label>
                                                     </Text>
@@ -582,14 +576,22 @@ export default function KontaktPage() {
                                                 </div>
                                                 <div className="min-w-0 flex-1">
                                                     <div className="mb-2 flex items-center gap-2">
-                                                        <p className="font-[family-name:var(--font-poppins)] text-[16px] font-bold leading-[24px] text-[#EF3A57]">
+                                                        <Text
+                                                            variant="medium"
+                                                            weight="bold"
+                                                            className="font-[family-name:var(--font-poppins)] font-bold text-[#EF3A57]"
+                                                        >
                                                             Akute Notfälle und Krisen
-                                                        </p>
+                                                        </Text>
                                                     </div>
-                                                    <p className="mb-2 font-[family-name:var(--font-poppins)] text-[16px] leading-[24px] text-[#EF3A57]">
+                                                    <Text
+                                                        variant="medium"
+                                                        weight="bold"
+                                                        className="mb-2 font-[family-name:var(--font-poppins)] text-[#EF3A57]"
+                                                    >
                                                         In akuten psychischen Notfällen oder Krisen wenden Sie sich
                                                         bitte an die bundesweite Notfallnummer 112.
-                                                    </p>
+                                                    </Text>
                                                 </div>
                                             </div>
                                         </CardContent>

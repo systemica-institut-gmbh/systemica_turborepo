@@ -56,13 +56,10 @@ export function TeamGrid() {
                 href={`/team/${teamMembers[2].id}`}
                 className="bg-light-teal block aspect-[7/3] w-full p-6 md:aspect-[5/3] md:p-8"
             >
-                <Heading
-                    level="h3"
-                    className="text-primary-text mb-2 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
-                >
+                <Heading level="h3" className="text-primary-text mb-2 font-[family-name:var(--font-playfair)]">
                     {teamMembers[2].name}
                 </Heading>
-                <Text variant="caption" className="font-[family-name:var(--font-poppins)] text-[14px] leading-[20px]">
+                <Text variant="caption" className="font-[family-name:var(--font-poppins)]">
                     {teamMembers[2].title}
                 </Text>
             </Link>

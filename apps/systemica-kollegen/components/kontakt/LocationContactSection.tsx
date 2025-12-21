@@ -18,7 +18,7 @@ export default function LocationContactSection() {
             >
                 <Heading
                     level="h1"
-                    className="text-primary-text mb-12 text-center font-[family-name:var(--font-playfair)] text-[54px] leading-[65px] lg:mb-16"
+                    className="text-primary-text mb-12 text-center font-[family-name:var(--font-playfair)] lg:mb-16"
                 >
                     Kontakt
                 </Heading>
@@ -30,10 +30,7 @@ export default function LocationContactSection() {
                     </Text>
 
                     <div className="space-y-4">
-                        <Heading
-                            level="h2"
-                            className="text-primary-text font-[family-name:var(--font-playfair)] text-[32px] leading-[42px]"
-                        >
+                        <Heading level="h2" className="text-primary-text font-[family-name:var(--font-playfair)]">
                             Loren ipsum dolor sit amet
                         </Heading>
                     </div>
@@ -59,10 +56,7 @@ export default function LocationContactSection() {
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {/* Ulm Location */}
                     <div className="block bg-white p-8 lg:p-10">
-                        <Heading
-                            level="h3"
-                            className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
-                        >
+                        <Heading level="h3" className="text-primary-text mb-4 font-[family-name:var(--font-playfair)]">
                             Ulm
                         </Heading>
                         <div className="font-[family-name:var(--font-poppins)]">
@@ -98,10 +92,7 @@ export default function LocationContactSection() {
 
                     {/* Karlsruhe Location */}
                     <div className="block bg-white p-8 lg:p-10">
-                        <Heading
-                            level="h3"
-                            className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
-                        >
+                        <Heading level="h3" className="text-primary-text mb-4 font-[family-name:var(--font-playfair)]">
                             Karlsruhe
                         </Heading>
                         <div className="font-[family-name:var(--font-poppins)]">
@@ -137,10 +128,7 @@ export default function LocationContactSection() {
 
                     {/* Stuttgart Location */}
                     <div className="block bg-white p-8 lg:p-10">
-                        <Heading
-                            level="h3"
-                            className="text-primary-text mb-4 font-[family-name:var(--font-playfair)] text-[28px] leading-[36px]"
-                        >
+                        <Heading level="h3" className="text-primary-text mb-4 font-[family-name:var(--font-playfair)]">
                             Stuttgart
                         </Heading>
                         <div className="font-[family-name:var(--font-poppins)]">
@@ -176,10 +164,7 @@ export default function LocationContactSection() {
 
                     {/* Office Hours Box */}
                     <div className="bg-white p-8 text-center lg:col-span-3 lg:p-10">
-                        <Text
-                            variant="body"
-                            className="font-[family-name:var(--font-poppins)] text-[18px] leading-[28px]"
-                        >
+                        <Text variant="body" className="font-[family-name:var(--font-poppins)]">
                             Sprechzeiten: Montag – Freitag von 09 – 20 Uhr
                         </Text>
                     </div>

@@ -72,13 +72,13 @@ export default function TeamMemberContent({ params }: ComponentProps) {
             </section>
 
             {/* Main Content */}
-            <main className="min-h-screen w-full bg-white -mb-16 pt-12 md:pt-16 lg:-mb-0 lg:pb-0 lg:pt-20">
-                <div className="space-y-12 md:space-y-16 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
+            <main className="-mb-16 min-h-screen w-full bg-white pt-12 md:pt-16 lg:-mb-0 lg:pb-0 lg:pt-20">
+                <div className="space-y-6 lg:mx-0 lg:px-4 xl:px-16 2xl:px-24">
                     {/* Name and Title Section */}
-                    <section className="space-y-6">
+                    <section className="space-y-4">
                         <Heading
                             level="h1"
-                            className="font-[family-name:var(--font-playfair)] text-[36px] font-semibold leading-[47px] text-primary-text md:text-[42px] md:leading-[52px]"
+                            className="text-primary-text font-[family-name:var(--font-playfair)] text-[36px] font-semibold leading-[47px] md:text-[42px] md:leading-[52px]"
                         >
                             {member.name}
                         </Heading>
@@ -101,7 +101,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                     </section>
 
                     {/* Contact Grid Section */}
-                    <section className="grid gap-12 md:grid-cols-2 md:gap-x-32 lg:gap-x-48 xl:gap-x-56">
+                    <section className="grid gap-6 md:grid-cols-2 md:gap-x-32 lg:gap-x-48 xl:gap-x-56">
                         {/* Standort */}
                         <div className="flex flex-col gap-4">
                             <Heading level="h3" className="text-primary-text">
@@ -126,7 +126,9 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                                 className="!text-orange-accent flex items-center gap-2 hover:opacity-75"
                             >
                                 <Phone width={18} className="text-orange-accent" />
-                                <Text variant="body" className="!text-orange-accent">{member.telephone}</Text>
+                                <Text variant="body" className="!text-orange-accent">
+                                    {member.telephone}
+                                </Text>
                             </Link>
                         </div>
 
@@ -145,13 +147,15 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                                 className="!text-orange-accent flex items-center gap-2 hover:opacity-75"
                             >
                                 <Mail width={18} className="text-orange-accent" />
-                                <Text variant="body" className="!text-orange-accent">Email schreiben</Text>
+                                <Text variant="body" className="!text-orange-accent">
+                                    Email schreiben
+                                </Text>
                             </Link>
                         </div>
                     </section>
 
                     {/* Description Section */}
-                    <section className="space-y-6">
+                    <section className="space-y-4">
                         <Heading level="h2" className="text-primary-text">
                             Beschreibung
                         </Heading>
@@ -161,7 +165,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                     </section>
 
                     {/* Qualifications Section */}
-                    <section className="space-y-6">
+                    <section className="space-y-4">
                         <Heading level="h2" className="text-primary-text">
                             Qualifikationen
                         </Heading>
@@ -177,7 +181,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                     </section>
 
                     {/* Focus Areas Section */}
-                    <section className="space-y-6">
+                    <section className="space-y-4">
                         <Heading level="h2" className="text-primary-text">
                             Schwerpunkte
                         </Heading>
@@ -193,7 +197,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                     </section>
 
                     {/* Education Section */}
-                    <section className="space-y-6">
+                    <section className="space-y-4">
                         <Heading level="h2" className="text-primary-text">
                             Ausbildung
                         </Heading>
@@ -209,7 +213,7 @@ export default function TeamMemberContent({ params }: ComponentProps) {
                     </section>
 
                     {/* Memberships Section */}
-                    <section className="space-y-6">
+                    <section className="space-y-4">
                         <Heading level="h2" className="text-primary-text">
                             Mitgliedschaften
                         </Heading>
